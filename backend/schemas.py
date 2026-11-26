@@ -3,7 +3,7 @@ Pydantic request and response schemas for the chatbot API.
 """
 from __future__ import annotations
 
-from typing import Optional
+from typing import Any, Optional
 from pydantic import BaseModel, Field
 
 
@@ -181,6 +181,33 @@ class FacultyReindexResponse(BaseModel):
     message: str
     resource_id: str
     chunk_count: int
+
+
+# ── LLM Provider Switching Schemas ───────────────────────────────────────────
+
+
+class ProviderSwitchRequest(BaseModel):
+    provider: str  # "ollama" | "gemini" | "cloudflare"
+
+
+class LLMProviderInfoSchema(BaseModel):
+    id: str
+    name: str
+    short_name: str
+    description: str
+    model: str
+    is_active: boolean if "boolean" in dir() else bool
+    is_configured: bool
+    badge: str
+    icon: str
+
+
+class LLMProvidersResponse(BaseModel):
+    active_provider: str
+    active_model: str
+    provider_status: dict[str, Any]
+    providers: list[dict[str, Any]]
+
 
 
 

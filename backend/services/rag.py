@@ -793,25 +793,24 @@ def build_chat_messages(
                         {"role": "user", "content": ex_list[0]["user_prompt"]},
                         {"role": "assistant", "content": ex_list[0]["example_response"]},
                     ]
-            # Anchor generation to eliminate Ollama Qwen3 thinking latency and keep persona strictly in character
-            p_display = persona.get("display_name", persona_id)
+            # Persona voice - speak naturally without artificial prefixes or disclaimers
+            anchor = None
             if is_persona_autobiographical_query(query):
+                p_display = persona.get("display_name", persona_id)
                 if persona_id == "shivaji_maharaj" and re.search(r"\b(family|father|mother|parents|wives|sons?)\b", query, re.IGNORECASE):
-                    anchor = f"Greetings! I am {p_display}. Regarding my family, my father is "
+                    anchor = f"Greetings! Regarding my family, my revered father is "
                 else:
                     anchor = f"Greetings! I am {p_display}. "
-            elif not history_messages:
-                anchor = f"Greetings! I am {p_display}. "
-            else:
-                anchor = f"As {p_display}, "
 
-            return [
+            messages_list = [
                 {"role": "system", "content": system_content},
                 *exemplar_messages,
                 *history_messages,
                 {"role": "user", "content": query},
-                {"role": "assistant", "content": anchor},
             ]
+            if anchor:
+                messages_list.append({"role": "assistant", "content": anchor})
+            return messages_list
 
     # --- Mode: general_chat ---
     if mode == "general_chat":
@@ -821,7 +820,7 @@ def build_chat_messages(
             "Do NOT force textbook citations or talk about lessons unless the student specifically asks.\n"
             "If the student says hi, greet them warmly.\n"
             "If the student asks for a joke, tell a fun, clean, kid-friendly joke.\n"
-            "Keep answers concise (1-3 sentences) and engaging.\n"
+            "Provide clear, thorough, and engaging answers with sufficient depth and detail.\n"
             "Do NOT prepend 'Student:' or 'Tutor:'. Do NOT add generic closing lines."
         )
         return [
@@ -895,7 +894,7 @@ def build_chat_messages(
             "- Prioritize strict factual correctness above all else. Never invent or misclassify historical figures, geographic locations, scientific concepts, events, or dates.\n"
             "- Strictly adhere to all geographic, temporal, and categorical constraints in the student's question. For example, if asked for rivers, mountains, or cities in a specific country, name only those that genuinely exist in that country; if asked about a specific historical era, include only authentic figures from that era.\n"
             "- Answer directly, clearly, and engagingly in clean, well-formatted Markdown.\n"
-            "- Keep answers concise (2 to 4 sentences or a clean numbered list) and age-appropriate.\n"
+            "- Provide clear, detailed, and comprehensive explanations with historical depth and vivid narrative.\n"
             "- Do NOT prepend 'Student:' or 'Tutor:'. Do NOT append generic closing lines."
         )
         return [
@@ -1043,84 +1042,12 @@ def _clean_output_text(text: str) -> str:
 
 def generate_with_ollama_chat(messages: list[dict], temperature: float = 0.25) -> str:
     """
-    Send structured chat messages to Ollama's /api/chat endpoint.
-    Strips chain-of-thought thinking blocks and dialog artifacts.
-    Enforces num_thread, lean num_ctx, num_predict, and assistant prefill anchor for high-speed local inference.
+    Send structured chat messages to the configured LLM provider (Ollama or Gemini).
+    Maintains full backward compatibility with existing callers while honoring LLM_PROVIDER and token limits.
     """
-    url = f"{settings.ollama_base_url}/api/chat"
-    models_to_try = [settings.ollama_model]
-    if "qwen3:4b" not in models_to_try:
-        models_to_try.append("qwen3:4b")
-    if "qwen3:0.6b" not in models_to_try:
-        models_to_try.append("qwen3:0.6b")
-
-    # If the last message is an assistant prefill anchor, extract it to prepend to generation
-    prefix_anchor = ""
-    effective_messages = list(messages)
-    if effective_messages and effective_messages[-1].get("role") == "assistant":
-        prefix_anchor = effective_messages[-1].get("content", "")
-
-    last_error = None
-    for model_name in models_to_try:
-        payload = {
-            "model": model_name,
-            "messages": effective_messages,
-            "stream": False,
-            "options": {
-                "temperature": temperature,
-                "num_predict": 450,
-                "num_thread": 6,
-                "num_ctx": 2048,
-                "stop": [
-                    "\n\nWait",
-                    "\n\nNote",
-                    "\n\nOkay",
-                    "\n\nLet me",
-                    "\n\nIn summary",
-                    "<|im_end|>",
-                    "<|im_start|>",
-                ],
-            },
-        }
-
-        try:
-            resp = requests.post(url, json=payload, timeout=settings.ollama_timeout)
-            if resp.status_code == 404 and model_name != models_to_try[-1]:
-                # Model not found, try next candidate
-                continue
-            resp.raise_for_status()
-            data = resp.json()
-            raw = data.get("message", {}).get("content", "").strip()
-            # Clean any internal reasoning tokens if leaked into content
-            if raw:
-                raw = re.sub(r"<think>.*?</think>", "", raw, flags=re.DOTALL).strip()
-            if prefix_anchor and raw:
-                raw = prefix_anchor + raw
-            elif prefix_anchor and not raw:
-                raw = prefix_anchor
-            if raw:
-                return _clean_output_text(raw)
-        except requests.exceptions.ConnectionError:
-            raise RuntimeError(
-                f"Cannot connect to Ollama at {settings.ollama_base_url}. "
-                "Make sure Ollama is running: `ollama serve`"
-            )
-        except requests.exceptions.Timeout:
-            raise RuntimeError(
-                f"Ollama timed out after {settings.ollama_timeout}s. "
-                "The model may be loading. Try again in a moment."
-            )
-        except requests.exceptions.HTTPError as e:
-            if resp.status_code == 404 and model_name != models_to_try[-1]:
-                continue
-            raise RuntimeError(f"Ollama HTTP error: {e}")
-        except Exception as e:
-            last_error = e
-
-    if last_error:
-        raise RuntimeError(f"Ollama error: {last_error}")
-    raise RuntimeError("Ollama failed to generate response")
-
+    from backend.services.llm_provider import generate_chat_completion
+    max_tokens = getattr(settings, "llm_max_output_tokens", 2048)
+    return generate_chat_completion(messages, temperature=temperature, max_tokens=max_tokens)
 
 # ── Source Citation Assembly ───────────────────────────────────────────────────
 
@@ -1307,4 +1234,5 @@ def get_diagnostics(
             {"pdf": s.pdf_filename, "page": s.page_number}
             for s in sources
         ],
+        "llm_provider": __import__("backend.services.llm_provider", fromlist=["get_provider_status"]).get_provider_status(),
     }

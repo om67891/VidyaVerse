@@ -194,60 +194,13 @@ def _clean_output_text(text: str) -> str:
 
 
 def call_llm(messages: list[dict], temperature: float = 0.3, max_tokens: int = 500) -> str:
-    """Send chat messages to local Ollama with prefix anchor support."""
-    url = f"{settings.ollama_base_url}/api/chat"
-    models_to_try = [settings.ollama_model]
-    if "qwen3:4b" not in models_to_try:
-        models_to_try.append("qwen3:4b")
-    if "qwen3:0.6b" not in models_to_try:
-        models_to_try.append("qwen3:0.6b")
-
-    prefix_anchor = ""
-    effective_messages = list(messages)
-    if effective_messages and effective_messages[-1].get("role") == "assistant":
-        prefix_anchor = effective_messages[-1].get("content", "")
-
-    for m in models_to_try:
-        payload = {
-            "model": m,
-            "messages": effective_messages,
-            "stream": False,
-            "options": {
-                "temperature": temperature,
-                "num_predict": max_tokens,
-                "num_thread": 6,
-                "num_ctx": 2048,
-                "stop": [
-                    "\n\nWait",
-                    "\n\nNote",
-                    "\n\nOkay",
-                    "\n\nLet me",
-                    "\n\nIn summary",
-                    "<|im_end|>",
-                    "<|im_start|>",
-                ],
-            },
-        }
-        try:
-            resp = requests.post(url, json=payload, timeout=settings.ollama_timeout)
-            if resp.status_code == 404:
-                continue
-            resp.raise_for_status()
-            data = resp.json()
-            raw = data.get("message", {}).get("content", "").strip()
-            if raw:
-                raw = re.sub(r"<think>.*?</think>", "", raw, flags=re.DOTALL).strip()
-            if prefix_anchor and raw:
-                raw = prefix_anchor + raw
-            elif prefix_anchor and not raw:
-                raw = prefix_anchor
-            if raw:
-                return _clean_output_text(raw)
-        except Exception as e:
-            print(f"Ollama call ({m}) warning: {e}")
-            continue
-    return ""
-
+    """Send chat messages to the configured LLM provider (Ollama or Gemini)."""
+    from backend.services.llm_provider import generate_chat_completion
+    try:
+        return generate_chat_completion(messages, temperature=temperature, max_tokens=max_tokens)
+    except Exception as e:
+        print(f"LLM call warning: {e}")
+        return ""
 
 # ── Textbook Retrieval ────────────────────────────────────────────────────────
 

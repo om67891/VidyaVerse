@@ -24,6 +24,7 @@ import { api } from "@/lib/api";
 import { chatStorage, type SavedConversation } from "@/lib/chatStorage";
 import ChatSidebar from "@/components/ChatSidebar";
 import PersonaSelectionModal from "@/components/personas/PersonaSelectionModal";
+import ProviderSwitcher from "@/components/ProviderSwitcher";
 import { SinglePersonaAvatar } from "@/components/Avatar";
 import RichMarkdown from "@/components/RichMarkdown";
 import type { Chapter, UIMessage, HistoryMessage, Persona } from "@/types";
@@ -636,6 +637,7 @@ function ChatContent() {
           </div>
 
           <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+            <ProviderSwitcher variant="compact" />
             <button
               className="btn-ghost"
               onClick={() => setPersonaModalOpen(true)}

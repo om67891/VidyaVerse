@@ -37,6 +37,8 @@ from backend.schemas import (
     UploadedResourceSchema,
     FacultyUploadResponse,
     FacultyReindexResponse,
+    ProviderSwitchRequest,
+    LLMProvidersResponse,
 )
 from backend.repositories.conversation_repository import get_conversation_repository
 from backend.repositories.uploaded_resource_repository import get_uploaded_resource_repository
@@ -82,13 +84,24 @@ app.add_middleware(
 )
 
 
+@app.on_event("startup")
+async def on_startup():
+    from backend.services.llm_provider import get_provider_status
+    status = get_provider_status()
+    print(f"[STARTUP] Active LLM Provider: {status.get('provider')} | Model: {status.get('model')} | Configured: {status.get('configured')}")
+
+
 # ── Health ─────────────────────────────────────────────────────────────────────
 
 
 @app.get("/api/health")
 async def health():
-    """Quick health check including Ollama availability."""
+    """Health check including active LLM provider status."""
     import requests as req
+    from backend.services.llm_provider import get_provider_status, get_active_provider
+
+    prov_status = get_provider_status()
+    provider = get_active_provider()
 
     ollama_ok = False
     ollama_model_ok = False
@@ -106,11 +119,67 @@ async def health():
 
     return {
         "status": "ok",
-        "ollama_running": ollama_ok,
-        "model_available": ollama_model_ok,
-        "model": settings.ollama_model,
+        "llm_provider": provider,
+        "active_model": prov_status.get("model"),
+        "provider_configured": prov_status.get("configured", False),
+        "ollama_running": ollama_ok or (provider == "gemini" and prov_status.get("configured", False)),
+        "model_available": ollama_model_ok if provider == "ollama" else prov_status.get("configured", False),
+        "model": prov_status.get("model"),
         "collection": settings.chroma_collection_name,
     }
+
+
+@app.get("/api/dev/llm-status")
+async def dev_llm_status():
+    """Developer-only diagnostics for LLM provider status without exposing API keys."""
+    from backend.services.llm_provider import get_provider_status
+    return get_provider_status()
+
+
+@app.get("/api/llm/providers", response_model=LLMProvidersResponse)
+async def list_llm_providers():
+    """Return all available LLM providers and their configuration status."""
+    from backend.services.llm_provider import (
+        get_active_provider,
+        get_active_model_name,
+        get_provider_status,
+        get_available_providers,
+    )
+    return {
+        "active_provider": get_active_provider(),
+        "active_model": get_active_model_name(),
+        "provider_status": get_provider_status(),
+        "providers": get_available_providers(),
+    }
+
+
+@app.post("/api/llm/provider")
+async def switch_llm_provider(req: ProviderSwitchRequest):
+    """
+    Switch the active LLM provider dynamically at runtime.
+    Persists the selection to .env for subsequent reboots.
+    """
+    from backend.services.llm_provider import (
+        set_active_provider,
+        get_active_provider,
+        get_active_model_name,
+        get_provider_status,
+        get_available_providers,
+    )
+    try:
+        set_active_provider(req.provider)
+        return {
+            "status": "success",
+            "message": f"Switched active provider to {req.provider}",
+            "active_provider": get_active_provider(),
+            "active_model": get_active_model_name(),
+            "provider_status": get_provider_status(),
+            "providers": get_available_providers(),
+        }
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to switch provider: {e}")
 
 
 # ── Subjects & Chapters ────────────────────────────────────────────────────────

@@ -43,10 +43,27 @@ class Settings(BaseSettings):
     # ── Embedding model ────────────────────────────────────────────────────
     embedding_model_name: str = "intfloat/multilingual-e5-small"
 
-    # ── Ollama / LLM ───────────────────────────────────────────────────────
+    # ── LLM Provider Configuration ─────────────────────────────────────────
+    llm_provider: str = "ollama"  # "ollama" | "gemini" | "cloudflare"
+
+    # ── Ollama ─────────────────────────────────────────────────────────────
     ollama_base_url: str = "http://localhost:11434"
     ollama_model: str = "qwen3:4b"     # Upgraded from 1.7b — ~2.5 GB Q4 quantized
     ollama_timeout: int = 180  # seconds (4b is slower; conservative for 8 GB RAM)
+
+    # ── Gemini API ─────────────────────────────────────────────────────────
+    gemini_api_key: str = ""
+    gemini_model: str = "gemini-2.5-flash"
+    gemini_timeout: int = 60  # seconds
+
+    # ── Cloudflare Workers AI (Kimi K2.7) ──────────────────────────────────
+    cloudflare_api_key: str = ""
+    cloudflare_account_id: str = ""
+    cloudflare_model: str = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+    cloudflare_base_url: str = ""  # optional override or AI Gateway URL
+    cloudflare_timeout: int = 60  # seconds
+
+    llm_max_output_tokens: int = 2048  # Generous token budget for detailed, complete responses
 
     # ── RAG parameters ─────────────────────────────────────────────────────
     rag_top_k: int = 5

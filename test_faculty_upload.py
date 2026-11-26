@@ -400,6 +400,18 @@ class TestFacultyPDFUpload(unittest.TestCase):
     def test_14_clean_deletion(self):
         res_id = "res_test_del_99"
         chap_id = "upload_evs_c05_ch99"
+        # Ensure clean state from any prior interrupted runs
+        try:
+            self.svc.delete_resource_and_vectors(res_id)
+        except Exception:
+            pass
+        existing = self.repo.get_resource_by_chapter_id(chap_id)
+        if existing:
+            try:
+                self.svc.delete_resource_and_vectors(existing["resource_id"])
+            except Exception:
+                pass
+
         pdf_bytes = create_in_memory_pdf(["Temporary chapter for deletion testing."])
 
         saved_path = self.svc.save_pdf_to_disk(

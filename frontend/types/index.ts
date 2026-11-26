@@ -269,4 +269,33 @@ export interface FacultyReindexResponse {
   chunk_count: number;
 }
 
+// ── LLM Provider Configuration & Switching ───────────────────────────────────
+
+export interface LLMProviderInfo {
+  id: "ollama" | "gemini" | "cloudflare" | string;
+  name: string;
+  short_name: string;
+  description: string;
+  model: string;
+  is_active: boolean;
+  is_configured: boolean;
+  badge: string;
+  icon: string;
+}
+
+export interface LLMProvidersResponse {
+  active_provider: string;
+  active_model: string;
+  provider_status: {
+    provider: string;
+    model: string;
+    configured: boolean;
+    has_api_key?: boolean;
+    has_account_id?: boolean;
+    timeout_seconds?: number;
+  };
+  providers: LLMProviderInfo[];
+}
+
+
 
