@@ -1,0 +1,34 @@
+FROM python:3.12-slim
+
+WORKDIR /app
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install PyTorch CPU wheel first for fast, lightweight build
+RUN pip install --no-cache-dir --extra-index-url https://download.pytorch.org/whl/cpu torch torchvision
+
+# Install Python requirements
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy source directories and textbooks
+COPY backend/ ./backend/
+COPY personas/ ./personas/
+COPY History/ ./History/
+COPY Maths/ ./Maths/
+COPY ["Environmental Studies/", "./Environmental Studies/"]
+COPY data/ ./data/
+COPY vectorstore/ ./vectorstore/
+COPY test_llm_provider.py .
+COPY compare_providers.py .
+
+EXPOSE 8000
+
+ENV PYTHONUNBUFFERED=1
+ENV PYTHONPATH=/app
+
+CMD ["uvicorn", "backend.main:app", "--host", "0.0.0.0", "--port", "8000"]

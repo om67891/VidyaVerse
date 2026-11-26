@@ -4,6 +4,7 @@ import Link from "next/navigation";
 import { useEffect, useState } from "react";
 import { BookOpen, Sparkles, GraduationCap, Compass, ShieldCheck, UploadCloud } from "lucide-react";
 import { api } from "@/lib/api";
+import ProviderSwitcher from "@/components/ProviderSwitcher";
 
 export default function Navbar() {
   const [backendOk, setBackendOk] = useState<boolean | null>(null);
@@ -74,8 +75,9 @@ export default function Navbar() {
           </a>
         </nav>
 
-        {/* Status Pill */}
-        <div className="flex items-center gap-2">
+        {/* Provider Switcher & Status Pill */}
+        <div className="flex items-center gap-2.5">
+          <ProviderSwitcher variant="navbar" />
           <div
             className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border ${
               backendOk === true

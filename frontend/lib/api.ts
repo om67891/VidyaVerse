@@ -238,6 +238,19 @@ export const api = {
       method: "POST",
     });
   },
+
+  // ── LLM Provider Switching ─────────────────────────────────────────────────
+
+  getProviders(): Promise<import("@/types").LLMProvidersResponse> {
+    return apiFetch("/api/llm/providers");
+  },
+
+  setProvider(provider: string): Promise<import("@/types").LLMProvidersResponse> {
+    return apiFetch("/api/llm/provider", {
+      method: "POST",
+      body: JSON.stringify({ provider }),
+    });
+  },
 };
 
 
