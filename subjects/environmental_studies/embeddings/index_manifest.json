@@ -1,0 +1,7 @@
+{
+  "subject_id": "environmental_studies",
+  "collection_name": "class5_evs_chapters",
+  "status": "ready",
+  "vector_store_type": "ChromaDB",
+  "embedding_model": "intfloat/multilingual-e5-small"
+}

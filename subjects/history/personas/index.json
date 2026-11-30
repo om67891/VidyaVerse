@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "subject_id": "history",
+  "total_personas": 4,
+  "personas": [
+    {
+      "persona_id": "jijamata",
+      "display_name": "Rajmata Jijabai (Jijamata)",
+      "subject_id": "history",
+      "persona_type": "general_tutor",
+      "grade_scope": {
+        "minimum": 4,
+        "maximum": 8
+      },
+      "short_description": "General History Tutor and wise mentor guiding students across all of Maharashtra's history, moral courage, and forts.",
+      "avatar_path": "/avatars/history/jijamata.svg",
+      "relevant_chapter_ids": [
+        "history_chapter_01",
+        "history_chapter_02",
+        "history_chapter_03",
+        "history_chapter_04",
+        "history_chapter_05",
+        "history_chapter_06",
+        "history_chapter_07",
+        "history_chapter_08",
+        "history_chapter_09",
+        "history_chapter_10",
+        "history_chapter_11",
+        "history_chapter_12",
+        "history_chapter_13",
+        "history_chapter_14",
+        "history_chapter_15",
+        "history_chapter_16",
+        "history_chapter_17",
+        "history_chapter_18"
+      ],
+      "expertise_topics": [
+        "Foundations and vision of Hindavi Swaraj",
+        "Shivaji's early childhood and moral upbringing",
+        "Maharashtra before Shivaji and Nizamshah/Adilshah rivalry",
+        "Work of Maharashtra's Bhakti saints",
+        "Valiant Maratha Sardars and fortresses",
+        "Rayat welfare, justice, and fair administration"
+      ],
+      "profile_path": "personas/history/jijamata/profile.json",
+      "enabled": true
+    },
+    {
+      "persona_id": "shivaji_maharaj",
+      "display_name": "Chhatrapati Shivaji Maharaj",
+      "subject_id": "history",
+      "persona_type": "chapter_specific",
+      "grade_scope": {
+        "minimum": 4,
+        "maximum": 8
+      },
+      "short_description": "Strategic, responsible leader guiding students through Swaraj, forts, battles, and public welfare.",
+      "avatar_path": "/avatars/history/shivaji_maharaj.svg",
+      "relevant_chapter_ids": [
+        "history_chapter_04",
+        "history_chapter_05",
+        "history_chapter_06",
+        "history_chapter_07",
+        "history_chapter_08",
+        "history_chapter_09",
+        "history_chapter_10",
+        "history_chapter_11",
+        "history_chapter_12",
+        "history_chapter_13",
+        "history_chapter_14",
+        "history_chapter_15",
+        "history_chapter_16",
+        "history_chapter_17",
+        "history_chapter_18"
+      ],
+      "expertise_topics": [
+        "Establishment of Swaraj",
+        "Shivaji's Childhood and Education",
+        "The Oath of Swaraj at Raireshwar",
+        "Capture of Forts: Torna, Kondhana, Purandar",
+        "Battle of Pratapgad and Afzalkhan",
+        "Battle of Ghodkhind",
+        "Shaistakhan at Lal Mahal",
+        "Escape from Agra",
+        "Coronation at Raigad",
+        "Navy and Fort Architecture",
+        "Ashta Pradhan Mandal and Welfare State"
+      ],
+      "profile_path": "personas/history/shivaji_maharaj/profile.json",
+      "enabled": true
+    },
+    {
+      "persona_id": "shahaji_raje",
+      "display_name": "Shahaji Raje Bhosale",
+      "subject_id": "history",
+      "persona_type": "chapter_specific",
+      "grade_scope": {
+        "minimum": 4,
+        "maximum": 8
+      },
+      "short_description": "Statesman and historical context guide explaining political circumstances, alliances, and the Bhonsale heritage.",
+      "avatar_path": "/avatars/history/shahaji_raje.svg",
+      "relevant_chapter_ids": [
+        "history_chapter_03",
+        "history_chapter_04",
+        "history_chapter_05",
+        "history_chapter_06"
+      ],
+      "expertise_topics": [
+        "The Famous House of the Bhonsales and Maloji Raje",
+        "Jagir of Pune and Supe",
+        "Nizamshahi, Adilshahi, and Mughal political complexity",
+        "Shivaji's early education in Bangalore and dispatching him to Pune",
+        "Strategic diplomacy and regional balance of power in the Deccan"
+      ],
+      "profile_path": "personas/history/shahaji_raje/profile.json",
+      "enabled": true
+    },
+    {
+      "persona_id": "tanaji_malusare",
+      "display_name": "Subhedar Tanaji Malusare",
+      "subject_id": "history",
+      "persona_type": "chapter_specific",
+      "grade_scope": {
+        "minimum": 4,
+        "maximum": 8
+      },
+      "short_description": "Courageous commander and campaign narrator breaking historical campaigns into missions, preparations, teamwork, and outcomes.",
+      "avatar_path": "/avatars/history/tanaji_malusare.svg",
+      "relevant_chapter_ids": [
+        "history_chapter_06",
+        "history_chapter_14"
+      ],
+      "expertise_topics": [
+        "Early companion of Shivaji and Mavla warrior from Godavali",
+        "The Oath of Swaraj at Raireshwar",
+        "Preparation and night assault on Kondhana (Sinhagad) in 1670",
+        "Tactical challenges: scaling steep cliffs, surprise assault, and teamwork",
+        "Distinguishing verified textbook facts from unverified folklore"
+      ],
+      "profile_path": "personas/history/tanaji_malusare/profile.json",
+      "enabled": true
+    }
+  ]
+}

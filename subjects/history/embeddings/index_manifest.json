@@ -1,0 +1,7 @@
+{
+  "subject_id": "history",
+  "collection_name": "history_master",
+  "status": "ready",
+  "vector_store_type": "ChromaDB",
+  "embedding_model": "intfloat/multilingual-e5-small"
+}

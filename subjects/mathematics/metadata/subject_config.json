@@ -1,0 +1,11 @@
+{
+  "subject_id": "mathematics",
+  "display_name": "Mathematics Part II (Geometry)",
+  "standard": 10,
+  "board": "Maharashtra State Board",
+  "medium": "English",
+  "source_document": "Mathematics.pdf",
+  "default_general_tutor": "math_tutor",
+  "collection_name": "mathematics_master",
+  "total_chapters": 7
+}

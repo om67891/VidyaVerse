@@ -1,0 +1,7 @@
+{
+  "subject_id": "hindi",
+  "collection_name": "hindi_master",
+  "status": "pending",
+  "vector_store_type": "ChromaDB",
+  "embedding_model": "intfloat/multilingual-e5-small"
+}

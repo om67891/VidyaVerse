@@ -1,0 +1,11 @@
+{
+  "subject_id": "hindi",
+  "display_name": "Hindi Lokbharti",
+  "standard": 10,
+  "board": "Maharashtra State Board",
+  "medium": "Hindi",
+  "source_document": "Hindi.pdf",
+  "default_general_tutor": "hindi_tutor",
+  "collection_name": "hindi_master",
+  "total_chapters": 22
+}
