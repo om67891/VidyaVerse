@@ -19,6 +19,8 @@ import {
   Info,
   Sparkles,
   Lightbulb,
+  X,
+  BookOpen,
 } from "lucide-react";
 import { api } from "@/lib/api";
 import { chatStorage, type SavedConversation } from "@/lib/chatStorage";
@@ -26,7 +28,8 @@ import ChatSidebar from "@/components/ChatSidebar";
 import PersonaSelectionModal from "@/components/personas/PersonaSelectionModal";
 import { SinglePersonaAvatar } from "@/components/Avatar";
 import RichMarkdown from "@/components/RichMarkdown";
-import type { Chapter, UIMessage, HistoryMessage, Persona } from "@/types";
+import { MathDiagramRenderer } from "@/components/VisualLearning";
+import type { Chapter, UIMessage, HistoryMessage, Persona, SourceReference } from "@/types";
 
 function genId(): string {
   return Math.random().toString(36).slice(2, 9);
@@ -51,12 +54,14 @@ function MessageBubble({
   personaAvatar,
   personaName,
   subjectId,
+  onPreviewSource,
 }: {
   msg: UIMessage;
   onSelectChoice?: (choice: string) => void;
   personaAvatar?: string;
   personaName?: string;
   subjectId?: string;
+  onPreviewSource?: (source: SourceReference) => void;
 }) {
   const isUser = msg.role === "user";
 
@@ -154,16 +159,37 @@ function MessageBubble({
             </div>
           )}
           <RichMarkdown content={msg.content} isUser={false} subjectId={subjectId} />
+
+          {/* Inline Mathematical Visualizations */}
+          {msg.visualizations && msg.visualizations.length > 0 && (
+            <div style={{ marginTop: "0.6rem" }}>
+              {msg.visualizations.map((vis, vIdx) => (
+                <MathDiagramRenderer key={vIdx} visualization={vis} />
+              ))}
+            </div>
+          )}
         </div>
 
         {/* Verified Textbook Citations */}
         {msg.sources && msg.sources.length > 0 && (
           <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem", marginTop: "0.15rem" }}>
             {msg.sources.map((s, i) => (
-              <span key={i} className="source-chip">
+              <button
+                key={i}
+                type="button"
+                onClick={() => onPreviewSource?.(s)}
+                className="source-chip"
+                style={{
+                  cursor: "pointer",
+                  border: "1px solid var(--border)",
+                  background: "var(--bg-inset)",
+                  transition: "all 0.15s ease",
+                }}
+                title="Click to preview verified textbook evidence"
+              >
                 <FileText size={11} />
                 <span>{s.pdf_filename} · Page {s.page_number}</span>
-              </span>
+              </button>
             ))}
           </div>
         )}
@@ -211,31 +237,58 @@ function MessageBubble({
           </span>
         </div>
 
-        {/* Contextual Suggested Next Steps */}
-        {msg.suggested_choices && msg.suggested_choices.length > 0 && onSelectChoice && (
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem", marginTop: "0.4rem" }}>
-            {msg.suggested_choices.map((choice, i) => (
-              <button
-                key={i}
-                onClick={() => onSelectChoice(choice)}
-                className="btn-ghost"
-                style={{
-                  fontSize: "0.74rem",
-                  padding: "0.25rem 0.65rem",
-                  borderRadius: "9999px",
-                  background: "var(--bg-secondary)",
-                  border: "1px solid var(--border)",
-                  color: "var(--text-secondary)",
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "0.3rem",
-                  cursor: "pointer",
-                }}
-              >
-                <Sparkles size={11} color="var(--accent)" />
-                <span>{choice}</span>
-              </button>
-            ))}
+        {/* Contextual Suggested Next Steps with Adaptive Heading */}
+        {((msg.recommended_actions && msg.recommended_actions.length > 0) || (msg.suggested_choices && msg.suggested_choices.length > 0)) && onSelectChoice && (
+          <div style={{ marginTop: "0.55rem" }}>
+            <div style={{ fontSize: "0.68rem", fontWeight: 700, color: "var(--text-muted)", marginBottom: "0.3rem", display: "flex", alignItems: "center", gap: "0.3rem", textTransform: "uppercase", letterSpacing: "0.04em" }}>
+              <Sparkles size={11} color="var(--accent)" />
+              <span>{msg.recommended_heading || "Explore Next"}</span>
+            </div>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.35rem" }}>
+              {msg.recommended_actions && msg.recommended_actions.length > 0
+                ? msg.recommended_actions.map((action, i) => (
+                    <button
+                      key={action.action_id || i}
+                      onClick={() => onSelectChoice(action.prompt || action.label)}
+                      className="btn-ghost"
+                      style={{
+                        fontSize: "0.74rem",
+                        padding: "0.25rem 0.65rem",
+                        borderRadius: "9999px",
+                        background: "var(--bg-secondary)",
+                        border: "1px solid var(--border)",
+                        color: "var(--text-primary)",
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: "0.3rem",
+                        cursor: "pointer",
+                      }}
+                    >
+                      <span>{action.label}</span>
+                    </button>
+                  ))
+                : msg.suggested_choices?.map((choice, i) => (
+                    <button
+                      key={i}
+                      onClick={() => onSelectChoice(choice)}
+                      className="btn-ghost"
+                      style={{
+                        fontSize: "0.74rem",
+                        padding: "0.25rem 0.65rem",
+                        borderRadius: "9999px",
+                        background: "var(--bg-secondary)",
+                        border: "1px solid var(--border)",
+                        color: "var(--text-primary)",
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: "0.3rem",
+                        cursor: "pointer",
+                      }}
+                    >
+                      <span>{choice}</span>
+                    </button>
+                  ))}
+            </div>
           </div>
         )}
       </div>
@@ -297,6 +350,7 @@ function ChatContent() {
   // Scoped Conversation History & Modal
   const [conversations, setConversations] = useState<SavedConversation[]>([]);
   const [activeConvId, setActiveConvId] = useState<string | null>(null);
+  const [previewSource, setPreviewSource] = useState<SourceReference | null>(null);
   const [personaModalOpen, setPersonaModalOpen] = useState(false);
 
   const bottomRef = useRef<HTMLDivElement>(null);
@@ -318,29 +372,56 @@ function ChatContent() {
         if (!mounted) return;
         setAvailablePersonas(personas);
 
+        // Determine requested or default persona
+        const matchedReqPersona = personaIdParam ? personas.find((p) => p.persona_id === personaIdParam) : null;
+        const defaultPersona = matchedReqPersona || personas[0] || null;
+
         // Load existing conversations strictly scoped to this chapter
         const savedConvs = chatStorage.getScopedConversations("chapter", chapterId);
         setConversations(savedConvs);
 
-        if (savedConvs.length > 0) {
+        if (personaIdParam && matchedReqPersona) {
+          // If URL explicitly requests a persona, check if an existing conversation exists for it in this chapter
+          const existingConv = savedConvs.find((c) => c.personaId === matchedReqPersona.persona_id);
+          if (existingConv) {
+            setActiveConvId(existingConv.id);
+            setMessages(existingConv.messages);
+            setSelectedPersona(matchedReqPersona);
+          } else {
+            // Create a dedicated conversation for the requested persona in this chapter
+            setSelectedPersona(matchedReqPersona);
+            const welcomeMsg = makeWelcome(ch, matchedReqPersona);
+            const newConv = chatStorage.createConversation({
+              scopeType: "chapter",
+              scopeId: chapterId,
+              subjectId: ch.subject_id,
+              personaId: matchedReqPersona.persona_id,
+              personaName: matchedReqPersona.name,
+              personaAvatar: matchedReqPersona.avatar_url,
+              initialMessages: [welcomeMsg],
+            });
+            setActiveConvId(newConv.id);
+            setMessages([welcomeMsg]);
+            setConversations(chatStorage.getScopedConversations("chapter", chapterId));
+          }
+        } else if (savedConvs.length > 0) {
+          // Resume most recent conversation if no persona explicitly forced in URL
           const latest = savedConvs[0];
           setActiveConvId(latest.id);
           setMessages(latest.messages);
-          const matchedP = personas.find((p) => p.persona_id === latest.personaId) || personas[0] || null;
+          const matchedP = personas.find((p) => p.persona_id === latest.personaId) || defaultPersona;
           setSelectedPersona(matchedP);
         } else {
-          // Initialize fresh conversation with requested or default persona
-          const chosen =
-            personas.find((p) => p.persona_id === personaIdParam) || personas[0] || null;
-          setSelectedPersona(chosen);
-          const welcomeMsg = makeWelcome(ch, chosen);
+          // Initialize fresh conversation with default persona
+          setSelectedPersona(defaultPersona);
+          const welcomeMsg = makeWelcome(ch, defaultPersona);
           const newConv = chatStorage.createConversation({
             scopeType: "chapter",
             scopeId: chapterId,
             subjectId: ch.subject_id,
-            personaId: chosen?.persona_id || "default",
-            personaName: chosen?.name || "AI Tutor",
-            personaAvatar: chosen?.avatar_url,
+            personaId: defaultPersona?.persona_id || "default",
+            personaName: defaultPersona?.name || "AI Tutor",
+            personaAvatar: defaultPersona?.avatar_url,
             initialMessages: [welcomeMsg],
           });
           setActiveConvId(newConv.id);
@@ -410,6 +491,9 @@ function ChatContent() {
           persona_name: selectedPersona?.name,
           persona_avatar: selectedPersona?.avatar_url,
           suggested_choices: res.suggested_choices,
+          recommended_heading: res.recommended_heading,
+          recommended_actions: res.recommended_actions,
+          visualizations: res.visualizations,
         };
 
         const updatedMessages = [...newMessages, assistantMsg];
@@ -428,10 +512,17 @@ function ChatContent() {
           }
         }
       } catch (e: unknown) {
+        const rawErrMsg = e instanceof Error ? e.message : "Something went wrong.";
+        let friendlyMessage = "We encountered a temporary issue generating this response. Please try again or rephrase your question.";
+        if (rawErrMsg.includes("403") || rawErrMsg.includes("not authorized")) {
+          friendlyMessage = rawErrMsg;
+        } else if (rawErrMsg.includes("503") || rawErrMsg.includes("Ollama") || rawErrMsg.includes("timed out")) {
+          friendlyMessage = "The AI model is temporarily busy or loading. Please try again in a few moments.";
+        }
         const errorMsg: UIMessage = {
           id: genId(),
           role: "assistant",
-          content: e instanceof Error ? e.message : "Something went wrong. Please try again.",
+          content: friendlyMessage,
           timestamp: new Date(),
           isError: true,
           persona_name: selectedPersona?.name,
@@ -498,6 +589,8 @@ function ChatContent() {
     const chosen = availablePersonas.find((p) => p.persona_id === newPersonaId) || null;
     setSelectedPersona(chosen);
     setPersonaModalOpen(false);
+    // Keep URL parameter in sync
+    router.replace(`/chat/${chapterId}?persona=${newPersonaId}`);
     // Start fresh new conversation locked to this guide (Section 13 rule)
     if (chapter) {
       const initialMsg = makeWelcome(chapter, chosen);
@@ -691,6 +784,7 @@ function ChatContent() {
                 personaAvatar={selectedPersona?.avatar_url}
                 personaName={selectedPersona?.name}
                 subjectId={subjectId}
+                onPreviewSource={setPreviewSource}
               />
             ))}
 
@@ -840,6 +934,59 @@ function ChatContent() {
           chapterTitle={chapter.title}
           onSelectPersona={handlePersonaSelected}
         />
+      )}
+
+      {/* Textbook Citation Preview Modal */}
+      {previewSource && (
+        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl max-w-lg w-full p-5 shadow-xl animate-in zoom-in-95 duration-200">
+            <div className="flex items-center justify-between pb-3 border-b border-[var(--border)]">
+              <div className="flex items-center gap-2.5">
+                <FileText className="w-5 h-5 text-[var(--accent)]" />
+                <div>
+                  <h4 className="text-sm font-bold text-[var(--text-primary)]">Textbook Evidence Preview</h4>
+                  <p className="text-[11px] text-[var(--text-muted)]">{previewSource.pdf_filename}</p>
+                </div>
+              </div>
+              <button
+                onClick={() => setPreviewSource(null)}
+                className="p-1.5 rounded-lg hover:bg-[var(--bg-hover)] text-[var(--text-muted)] cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="py-4 space-y-3">
+              <div className="flex items-center justify-between bg-[var(--bg-inset)] p-3 rounded-xl border border-[var(--border)] text-xs">
+                <div>
+                  <span className="text-[var(--text-muted)] block text-[10px] uppercase font-semibold">Chapter</span>
+                  <span className="font-bold text-[var(--text-primary)]">{previewSource.chapter_title}</span>
+                </div>
+                <div className="text-right">
+                  <span className="text-[var(--text-muted)] block text-[10px] uppercase font-semibold">Page Reference</span>
+                  <span className="font-bold text-[var(--accent)]">
+                    PDF Page {previewSource.page_number} {previewSource.book_page ? `(Book P. ${previewSource.book_page})` : ""}
+                  </span>
+                </div>
+              </div>
+              <div>
+                <span className="text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider block mb-1.5">
+                  Verified Source Passage:
+                </span>
+                <div className="p-3.5 rounded-xl bg-[var(--bg-inset)] border border-[var(--border)] text-xs sm:text-sm text-[var(--text-primary)] leading-relaxed italic">
+                  &ldquo;{previewSource.snippet || "Verified textbook passage grounding this response."}&rdquo;
+                </div>
+              </div>
+            </div>
+            <div className="pt-3 border-t border-[var(--border)] flex justify-end">
+              <button
+                onClick={() => setPreviewSource(null)}
+                className="px-4 py-2 rounded-xl bg-[var(--accent)] text-white text-xs font-semibold hover:bg-[var(--accent-hover)] transition-colors shadow-xs cursor-pointer"
+              >
+                Close Preview
+              </button>
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );

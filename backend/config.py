@@ -5,6 +5,12 @@ Values can be overridden via environment variables or a .env file.
 from __future__ import annotations
 
 import os
+
+# Guard against mixed global Keras 3 / TensorFlow installs triggering Transformers TF import errors
+os.environ.setdefault("USE_TF", "0")
+os.environ.setdefault("TRANSFORMERS_NO_TF", "1")
+os.environ.setdefault("USE_TORCH", "1")
+
 from pathlib import Path
 from pydantic_settings import BaseSettings, SettingsConfigDict
 

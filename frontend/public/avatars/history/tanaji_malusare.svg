@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="bg_tanaji" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#DC2626" />
+      <stop offset="100%" stop-color="#7F1D1D" />
+    </linearGradient>
+    <filter id="shadow_tanaji" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <!-- Outer Ring and Background Circle -->
+  <circle cx="100" cy="100" r="96" fill="url(#bg_tanaji)" stroke="#FEF08A" stroke-width="4" filter="url(#shadow_tanaji)"/>
+  <circle cx="100" cy="100" r="91" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+
+  <!-- Character Graphic: Valiant Commander Subhedar Tanaji Malusare -->
+  <g id="illustration">
+    <!-- Warrior Mavla Turban (Fheta) -->
+    <path d="M52,78 Q100,32 148,78 Q155,102 136,112 Q100,118 64,112 Z" fill="#EA580C" stroke="#9A3412" stroke-width="2"/>
+    <path d="M97,32 L103,32 L101,16 L99,16 Z" fill="#FCD34D" stroke="#D97706" stroke-width="1.5"/>
+
+    <!-- Face Profile -->
+    <ellipse cx="100" cy="108" rx="29" ry="32" fill="#FDE68A"/>
+
+    <!-- Valiant Warrior Moustache -->
+    <path d="M74,112 Q100,126 126,112 Q116,122 100,122 Q84,122 74,112 Z" fill="#18181B"/>
+    <circle cx="100" cy="126" r="2" fill="#18181B"/>
+
+    <!-- Eyes (Focused, courageous) -->
+    <circle cx="90" cy="98" r="2.5" fill="#18181B"/>
+    <circle cx="110" cy="98" r="2.5" fill="#18181B"/>
+    <path d="M84,92 L96,94" stroke="#713F12" stroke-width="2" stroke-linecap="round"/>
+    <path d="M116,92 L104,94" stroke="#713F12" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Saffron warrior Tilak -->
+    <path d="M98,82 L102,82 L100,88 Z" fill="#DC2626"/>
+
+    <!-- Warrior Armor & Shield Shoulder Strap -->
+    <path d="M60,140 C72,130 128,130 140,140 L150,185 L50,185 Z" fill="#451A03" stroke="#291102" stroke-width="2"/>
+    <path d="M70,145 L130,185" stroke="#D97706" stroke-width="4"/>
+    <circle cx="95" cy="162" r="5" fill="#F59E0B" stroke="#78350F" stroke-width="1.5"/>
+  </g>
+
+  <!-- Bottom Identity Pill Badge -->
+  <g transform="translate(100, 182)">
+    <rect x="-70" y="-12" width="140" height="18" rx="9" fill="rgba(15, 23, 42, 0.9)" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
+    <text x="0" y="0.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" dominant-baseline="central" letter-spacing="0.3">Hero of Sinhagad</text>
+  </g>
+</svg>

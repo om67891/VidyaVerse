@@ -150,18 +150,11 @@ def extract_history_pages(pdf_path: Path) -> list[dict]:
 # ── Embedding & ChromaDB ──────────────────────────────────────────────────────
 
 
-_embedding_model = None
-
-
 def get_embedding_model():
-    """Load and cache the sentence-transformers model."""
-    global _embedding_model
-    if _embedding_model is None:
-        from sentence_transformers import SentenceTransformer
-        print(f"Loading embedding model: {settings.embedding_model_name} ...")
-        _embedding_model = SentenceTransformer(settings.embedding_model_name)
-        print("  ✓ Embedding model loaded.")
-    return _embedding_model
+    """Load and cache the shared sentence-transformers model singleton."""
+    from backend.services.indexing import get_embedding_model as _get_shared_model
+    return _get_shared_model()
+
 
 
 def embed_passages(texts: list[str]) -> list[list[float]]:
@@ -182,9 +175,8 @@ def embed_query(query: str) -> list[float]:
 
 def get_history_collection():
     """Return (or create) the dedicated ChromaDB collection for the master History textbook."""
-    import chromadb
-    settings.vectorstore_path.mkdir(parents=True, exist_ok=True)
-    client = chromadb.PersistentClient(path=str(settings.vectorstore_path))
+    from backend.services.indexing import get_chroma_client
+    client = get_chroma_client()
     collection = client.get_or_create_collection(
         name=settings.history_collection_name,
         metadata={"hnsw:space": "cosine"},

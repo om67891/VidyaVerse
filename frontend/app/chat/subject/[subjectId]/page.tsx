@@ -74,33 +74,60 @@ function SubjectChatContent() {
         if (!mounted) return;
         setSubject(subData);
 
-        const personas = await api.getPersonas(subjectId);
+        const personas = await api.getPersonas(subjectId, undefined, true);
         if (!mounted) return;
         setAvailablePersonas(personas);
+
+        // Determine requested or default persona
+        const matchedReqPersona = personaIdParam ? personas.find((p) => p.persona_id === personaIdParam) : null;
+        const defaultPersona = matchedReqPersona || personas[0] || null;
 
         // Load existing conversations strictly scoped to this subject-wide scope
         const savedConvs = chatStorage.getScopedConversations("subject", subjectId);
         setConversations(savedConvs);
 
-        if (savedConvs.length > 0) {
+        if (personaIdParam && matchedReqPersona) {
+          // If URL explicitly requests a persona, check if an existing conversation exists for it
+          const existingConv = savedConvs.find((c) => c.personaId === matchedReqPersona.persona_id);
+          if (existingConv) {
+            setActiveConvId(existingConv.id);
+            setMessages(existingConv.messages);
+            setSelectedPersona(matchedReqPersona);
+          } else {
+            // Create a dedicated conversation for the requested persona
+            setSelectedPersona(matchedReqPersona);
+            const welcomeMsg = makeWelcome(subData, matchedReqPersona);
+            const newConv = chatStorage.createConversation({
+              scopeType: "subject",
+              scopeId: subjectId,
+              subjectId: subjectId,
+              personaId: matchedReqPersona.persona_id,
+              personaName: matchedReqPersona.name,
+              personaAvatar: matchedReqPersona.avatar_url,
+              initialMessages: [welcomeMsg],
+            });
+            setActiveConvId(newConv.id);
+            setMessages([welcomeMsg]);
+            setConversations(chatStorage.getScopedConversations("subject", subjectId));
+          }
+        } else if (savedConvs.length > 0) {
+          // Resume most recent conversation if no persona explicitly forced in URL
           const latest = savedConvs[0];
           setActiveConvId(latest.id);
           setMessages(latest.messages);
-          const matchedP = personas.find((p) => p.persona_id === latest.personaId) || personas[0] || null;
+          const matchedP = personas.find((p) => p.persona_id === latest.personaId) || defaultPersona;
           setSelectedPersona(matchedP);
         } else {
-          // Initialize fresh conversation with requested or default persona
-          const chosen =
-            personas.find((p) => p.persona_id === personaIdParam) || personas[0] || null;
-          setSelectedPersona(chosen);
-          const welcomeMsg = makeWelcome(subData, chosen);
+          // Initialize fresh conversation with default persona
+          setSelectedPersona(defaultPersona);
+          const welcomeMsg = makeWelcome(subData, defaultPersona);
           const newConv = chatStorage.createConversation({
             scopeType: "subject",
             scopeId: subjectId,
             subjectId: subjectId,
-            personaId: chosen?.persona_id || "default",
-            personaName: chosen?.name || `${subData.name} Tutor`,
-            personaAvatar: chosen?.avatar_url,
+            personaId: defaultPersona?.persona_id || "default",
+            personaName: defaultPersona?.name || `${subData.name} Tutor`,
+            personaAvatar: defaultPersona?.avatar_url,
             initialMessages: [welcomeMsg],
           });
           setActiveConvId(newConv.id);
@@ -145,10 +172,11 @@ function SubjectChatContent() {
         .map((m) => ({ role: m.role, content: m.content }));
 
       try {
-        const anchorChapterId = subject.chapters[0]?.chapter_id || `${subjectId}_all`;
+        // STRICTLY subject-wide scope for subject chat! Never default to chapter 1
+        const subjectScopeChapterId = `${subjectId}_all`;
 
         const res = await api.chat({
-          chapter_id: anchorChapterId,
+          chapter_id: subjectScopeChapterId,
           subject_id: subjectId,
           persona_id: selectedPersona?.persona_id,
           message: userText,
@@ -167,6 +195,8 @@ function SubjectChatContent() {
           persona_name: selectedPersona?.name || `${subject.name} AI Tutor`,
           persona_avatar: selectedPersona?.avatar_url,
           suggested_choices: res.suggested_choices,
+          recommended_heading: res.recommended_heading,
+          recommended_actions: res.recommended_actions,
         };
 
         const updatedMessages = [...newMessages, assistantMsg];
@@ -185,10 +215,17 @@ function SubjectChatContent() {
           }
         }
       } catch (err: any) {
+        const rawErrMsg = err?.message || "Something went wrong.";
+        let friendlyMessage = "We encountered a temporary issue generating this response. Please try again or rephrase your question.";
+        if (rawErrMsg.includes("403") || rawErrMsg.includes("not authorized")) {
+          friendlyMessage = rawErrMsg;
+        } else if (rawErrMsg.includes("503") || rawErrMsg.includes("Ollama") || rawErrMsg.includes("timed out")) {
+          friendlyMessage = "The AI model is temporarily busy or loading. Please try again in a few moments.";
+        }
         const errorMsg: UIMessage = {
           id: genId(),
           role: "assistant",
-          content: `I encountered an issue retrieving the response: ${err.message}. Please check that the local AI engine is running.`,
+          content: friendlyMessage,
           timestamp: new Date(),
           isError: true,
           persona_name: selectedPersona?.name,
@@ -255,6 +292,8 @@ function SubjectChatContent() {
     const chosen = availablePersonas.find((p) => p.persona_id === newPersonaId) || null;
     setSelectedPersona(chosen);
     setPersonaModalOpen(false);
+    // Keep URL parameter in sync
+    router.replace(`/chat/subject/${subjectId}?persona=${newPersonaId}`);
     // Start fresh new conversation locked to this guide (Section 13 rule)
     if (subject) {
       const initialMsg = makeWelcome(subject, chosen);
@@ -380,19 +419,34 @@ function SubjectChatContent() {
                     )}
                     <RichMarkdown content={msg.content} isUser={isUser} subjectId={subjectId} />
 
-                    {/* Contextual Suggested Choices */}
-                    {msg.suggested_choices && msg.suggested_choices.length > 0 && (
-                      <div className="pt-2 flex flex-wrap gap-1.5 border-t border-slate-100 mt-2">
-                        {msg.suggested_choices.map((choice, i) => (
-                          <button
-                            key={i}
-                            onClick={() => handleSendMessageWithText(choice)}
-                            className="text-xs px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200/60 transition-colors inline-flex items-center gap-1 cursor-pointer"
-                          >
-                            <Sparkles size={11} />
-                            <span>{choice}</span>
-                          </button>
-                        ))}
+                    {/* Contextual Suggested Next Steps with Adaptive Heading */}
+                    {((msg.recommended_actions && msg.recommended_actions.length > 0) || (msg.suggested_choices && msg.suggested_choices.length > 0)) && (
+                      <div className="pt-2 border-t border-slate-100 mt-2">
+                        <div className="text-[10px] font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1 mb-1.5">
+                          <Sparkles size={11} className="text-blue-600" />
+                          <span>{msg.recommended_heading || "Explore Next"}</span>
+                        </div>
+                        <div className="flex flex-wrap gap-1.5">
+                          {msg.recommended_actions && msg.recommended_actions.length > 0
+                            ? msg.recommended_actions.map((action, i) => (
+                                <button
+                                  key={action.action_id || i}
+                                  onClick={() => handleSendMessageWithText(action.prompt || action.label)}
+                                  className="text-xs px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200/60 transition-colors inline-flex items-center gap-1 cursor-pointer"
+                                >
+                                  <span>{action.label}</span>
+                                </button>
+                              ))
+                            : msg.suggested_choices?.map((choice, i) => (
+                                <button
+                                  key={i}
+                                  onClick={() => handleSendMessageWithText(choice)}
+                                  className="text-xs px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200/60 transition-colors inline-flex items-center gap-1 cursor-pointer"
+                                >
+                                  <span>{choice}</span>
+                                </button>
+                              ))}
+                        </div>
                       </div>
                     )}
 

@@ -69,6 +69,16 @@ app.add_middleware(
 )
 
 
+@app.on_event("startup")
+async def startup_event():
+    """Preload single shared embedding model on server startup."""
+    try:
+        from backend.services.indexing import get_embedding_model
+        get_embedding_model()
+    except Exception as e:
+        print(f"[Startup Warning] Could not preload embedding model: {e}")
+
+
 # ── Health ─────────────────────────────────────────────────────────────────────
 
 
@@ -137,9 +147,13 @@ async def get_chapter_detail(chapter_id: str):
 
 
 @app.get("/api/personas", response_model=list[PersonaSchema])
-async def list_personas(subject_id: Optional[str] = None, chapter_id: Optional[str] = None):
+async def list_personas(
+    subject_id: Optional[str] = None,
+    chapter_id: Optional[str] = None,
+    is_subject_chat: bool = False,
+):
     """Return registered personas from catalog, optionally filtered/prioritized by subject and chapter."""
-    return get_personas(subject_id=subject_id, chapter_id=chapter_id)
+    return get_personas(subject_id=subject_id, chapter_id=chapter_id, is_subject_chat=is_subject_chat)
 
 
 @app.get("/api/personas/{persona_id}")
@@ -159,11 +173,13 @@ async def get_persona_details(persona_id: str):
 async def chat(request: ChatRequest):
     """Process a chat message and return an AI-generated response."""
     from backend.services.rag import process_chat
+    from backend.services.persona_manager import get_persona_manager
 
     # Check if chapter is standard chapter ID or subject-level chat
     clean_chap = request.chapter_id.strip()
     is_subject_chat = clean_chap.lower().endswith("_all") or clean_chap.lower() in ("subject", "all", "history", "mathematics", "evs")
 
+    chapter = None
     if not is_subject_chat:
         chapter = get_chapter(clean_chap)
         if chapter is None:
@@ -172,6 +188,18 @@ async def chat(request: ChatRequest):
         if chapter is None:
             raise HTTPException(status_code=404, detail=f"Chapter not found: {request.chapter_id}")
         request = request.model_copy(update={"chapter_id": chapter.chapter_id})
+
+    # Strict Persona Permission Enforcement (Phase 5 / Requirement 8.4)
+    if request.persona_id:
+        req_sub = request.subject_id or (chapter.subject_id if chapter else clean_chap)
+        valid, err_detail, status_code = get_persona_manager().validate_persona_authorization(
+            persona_id=request.persona_id,
+            subject_id=req_sub,
+            chapter_id=request.chapter_id if not is_subject_chat else None,
+            is_subject_chat=is_subject_chat,
+        )
+        if not valid:
+            raise HTTPException(status_code=status_code, detail=err_detail)
 
     try:
         return process_chat(request)

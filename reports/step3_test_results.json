@@ -1,0 +1,62 @@
+[
+  {
+    "id": "T01_SUBJECT_CATALOG",
+    "desc": "Verify all 8 subjects and chapter manifests",
+    "status": "PASSED",
+    "time_sec": 7.089
+  },
+  {
+    "id": "T02_VECTORSTORE_INTEGRITY",
+    "desc": "Verify all 9 ChromaDB collections and records",
+    "status": "PASSED",
+    "time_sec": 19.804
+  },
+  {
+    "id": "T03_HISTORY_PERSONAS",
+    "desc": "Verify Four Core History Personas & Avatar Files",
+    "status": "PASSED",
+    "time_sec": 0.091
+  },
+  {
+    "id": "T04_PERSONA_PERMISSIONS",
+    "desc": "Verify Server-Side HTTP 403/200 Persona Authorization",
+    "status": "PASSED",
+    "time_sec": 0.001
+  },
+  {
+    "id": "T05_DYNAMIC_RECOMMENDATIONS",
+    "desc": "Verify Recommendation Catalogue, Dynamic Heading & De-duplication",
+    "status": "PASSED",
+    "time_sec": 0.002
+  },
+  {
+    "id": "T06_ACTION_EXECUTION",
+    "desc": "Verify Recommended Action Execution and Return Flow",
+    "status": "PASSED",
+    "time_sec": 21.75
+  },
+  {
+    "id": "T07_DOMAIN_BOUNDARIES",
+    "desc": "Verify Cross-Subject Refusal and 0 Citation Enforcement",
+    "status": "PASSED",
+    "time_sec": 0.003
+  },
+  {
+    "id": "T08_MATH_DIAGRAMS",
+    "desc": "Verify Mathematical Visualization Schemas & Allowlist",
+    "status": "PASSED",
+    "time_sec": 0.002
+  },
+  {
+    "id": "T09_PROMPT_LEAKAGE",
+    "desc": "Verify System Prompt Quality & Reasoning Leakage Suppression",
+    "status": "PASSED",
+    "time_sec": 0.001
+  },
+  {
+    "id": "T10_NAVIGATION_ROUTES",
+    "desc": "Verify Frontend Route Inventory & Component Existence",
+    "status": "PASSED",
+    "time_sec": 0.004
+  }
+]

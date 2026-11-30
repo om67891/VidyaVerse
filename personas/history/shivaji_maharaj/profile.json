@@ -2,7 +2,7 @@
   "persona_id": "shivaji_maharaj",
   "display_name": "Chhatrapati Shivaji Maharaj",
   "subject_id": "history",
-  "persona_type": "historical_figure",
+  "persona_type": "chapter_specific",
   "grade_scope": {
     "minimum": 4,
     "maximum": 8
@@ -22,9 +22,6 @@
     "Ashta Pradhan Mandal and Welfare State"
   ],
   "relevant_chapter_ids": [
-    "history_chapter_01",
-    "history_chapter_02",
-    "history_chapter_03",
     "history_chapter_04",
     "history_chapter_05",
     "history_chapter_06",

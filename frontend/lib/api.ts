@@ -61,10 +61,11 @@ export const api = {
     return apiFetch("/api/index/status");
   },
 
-  getPersonas(subjectId?: string, chapterId?: string): Promise<import("@/types").Persona[]> {
+  getPersonas(subjectId?: string, chapterId?: string, isSubjectChat?: boolean): Promise<import("@/types").Persona[]> {
     const params = new URLSearchParams();
     if (subjectId) params.set("subject_id", subjectId);
     if (chapterId) params.set("chapter_id", chapterId);
+    if (isSubjectChat) params.set("is_subject_chat", "true");
     const q = params.toString() ? `?${params.toString()}` : "";
     return apiFetch(`/api/personas${q}`);
   },

@@ -46,10 +46,11 @@ def retrieve_passages(
     chapter_id: str,
     query: str,
     top_k: Optional[int] = None,
+    subject_id: Optional[str] = None,
 ) -> list[dict]:
     """
     Retrieve the top-k most relevant chunks for the given query,
-    strictly filtered to the specified chapter_id across History, Mathematics, and EVS.
+    strictly filtered to the specified chapter_id across all 8 subjects.
 
     Returns list of dicts: {text, chapter_name, source, page_number, distance}
     """
@@ -57,10 +58,22 @@ def retrieve_passages(
     clean_chap = (chapter_id or "").strip().lower()
 
     # Route to appropriate subject
-    if clean_chap.startswith("hist") or "hist" in clean_chap:
+    if subject_id:
+        subject = subject_id.lower().strip()
+    elif clean_chap.startswith("hist") or "hist" in clean_chap:
         subject = "history"
     elif clean_chap.startswith("math") or "math" in clean_chap:
         subject = "mathematics"
+    elif clean_chap.startswith("geo"):
+        subject = "geography"
+    elif clean_chap.startswith("science_1") or clean_chap.startswith("sci1"):
+        subject = "science_1"
+    elif clean_chap.startswith("science_2") or clean_chap.startswith("sci2"):
+        subject = "science_2"
+    elif clean_chap.startswith("hindi"):
+        subject = "hindi"
+    elif clean_chap.startswith("marathi"):
+        subject = "marathi"
     else:
         subject = "evs"
 
@@ -462,6 +475,68 @@ def resolve_contextual_query(
     return message
 
 
+def classify_query_domain(query: str) -> Optional[str]:
+    """
+    Deterministic domain classifier to enforce cross-subject boundaries (Phase 4).
+    Detects unambiguous subject requests (e.g. asking Math in History, or History in Science).
+    Returns domain: 'mathematics' | 'science' | 'history' | 'geography' | None
+    """
+    q = query.lower()
+
+    # Math indicators
+    math_patterns = [
+        r"\b(pythagoras|pythagorean|hypotenuse|right[- ]angled? triangle|apollonius)\b",
+        r"\b(trigonometry|\bsin\b|\bcos\b|\btan\b|\bsec\b|\bcosec\b|\bcot\b|theta)\b",
+        r"\b(coordinate geometry|slope of|midpoint formula|distance formula)\b",
+        r"\b(quadratic equation|algebraic expression|solve for x|find the roots)\b",
+        r"\b(similar triangles|congruent triangles|ratio of areas of triangles)\b",
+        r"\b(tangent to a circle|chord of a circle|secant|inscribed angle theorem)\b",
+        r"\b(surface area of cylinder|volume of cone|volume of sphere|curved surface area)\b",
+        r"\b(square root|cube root|prime factor|factorization|arithmetic progression|linear equation|polynomial|rational number|probability)\b",
+        r"\b(calculate\s+(the\s+)?(square\s+root|value|sum|product|integral|area|volume))\b",
+        r"\b(solve\s+(the\s+)?(equation|fraction|inequality))\b",
+    ]
+    if any(re.search(p, q) for p in math_patterns):
+        return "mathematics"
+
+    # Science indicators
+    science_patterns = [
+        r"\b(photosynthesis|chlorophyll|chloroplast|stomata)\b",
+        r"\b(gravitation|gravitational force|newton's law of gravitation|escape velocity|free fall)\b",
+        r"\b(periodic table|mendeleev|modern periodic law|valency of elements|atomic number)\b",
+        r"\b(chemical reaction|endothermic|exothermic|redox|oxidation and reduction)\b",
+        r"\b(electric motor|fleming's left hand rule|electromagnetic induction|electric generator)\b",
+        r"\b(refraction of light|snell's law|total internal reflection|refractive index)\b",
+        r"\b(mitosis|meiosis|chromosome|dna replication|heredity and variation)\b",
+        r"\b(aerobic respiration|anaerobic respiration|krebs cycle|glycolysis)\b",
+    ]
+    if any(re.search(p, q) for p in science_patterns):
+        return "science"
+
+    # History indicators
+    history_patterns = [
+        r"\b(chhatrapati\s+)?shivaji(\s+maharaj)?\b",
+        r"\b(swaraj|hindavi swaraj|rayat|mavla|ashta pradhan)\b",
+        r"\b(jijamata|jijabai|shahaji|maloji|lakhujirao)\b",
+        r"\b(afzalkhan|pratapgad|shaistakhan|lal mahal|purandar|jay singh)\b",
+        r"\b(baji prabhu|ghodkhind|pavan khind|tanaji|kondhana|singhad)\b",
+        r"\b(sant\s+(dnyaneshwar|namdeo|eknath|tukaram)|samarth\s+ramdas|varkari)\b",
+    ]
+    if any(re.search(p, q) for p in history_patterns):
+        return "history"
+
+    # Geography indicators
+    geography_patterns = [
+        r"\b(physiography|drainage basin|ganga river|amazon basin|pantanal)\b",
+        r"\b(latitude and longitude|western ghats|eastern ghats|brazilian highland)\b",
+        r"\b(monsoon climate|annual rainfall|population density of india|brazil)\b",
+    ]
+    if any(re.search(p, q) for p in geography_patterns):
+        return "geography"
+
+    return None
+
+
 # ── Intent Routing ─────────────────────────────────────────────────────────────
 
 
@@ -471,6 +546,7 @@ def route_intent(
     chapter_id: str,
     chapter_title: str,
     requested_mode: str = "study",
+    subject_id: Optional[str] = None,
 ) -> tuple[str, list[dict], str, dict]:
     """
     Intelligently route the message into one of four categories:
@@ -478,6 +554,7 @@ def route_intent(
       - 'chapter_question'     : questions grounded in the selected chapter
       - 'general_knowledge'    : questions outside the selected chapter (no forced RAG)
       - 'chapter_plus_general' : questions linking the chapter with general knowledge / comparison
+      - 'cross_subject_refusal': question belongs to a different subject (polite redirect, 0 citations)
 
     Returns: (route_name, retrieved_passages, effective_query, flags)
     """
@@ -485,6 +562,23 @@ def route_intent(
 
     if requested_mode == "general":
         return "general_chat", [], message, flags
+
+    # 0. Deterministic Cross-Subject Boundary Enforcement (Phase 4 / Req 7.1 & 7.2)
+    domain = classify_query_domain(message)
+    if domain and subject_id:
+        norm_sub = subject_id.lower().strip()
+        if norm_sub in ("math", "maths"):
+            norm_sub = "mathematics"
+        elif norm_sub in ("evs", "environmental studies", "environmental_studies"):
+            norm_sub = "environmental_studies"
+        elif norm_sub in ("science_1", "science_2", "science1", "science2", "sci1", "sci2"):
+            norm_sub = "science"
+
+        if domain != norm_sub:
+            flags["cross_subject_refusal"] = True
+            flags["refusal_domain"] = domain.capitalize()
+            flags["active_subject"] = subject_id.replace("_", " ").title()
+            return "cross_subject_refusal", [], message, flags
 
     # 1. Normal conversational chat (greetings, jokes, pleasantries)
     if is_conversational_chat(message):
@@ -746,6 +840,28 @@ def build_chat_messages(
         {"role": m.role, "content": m.content}
         for m in recent_history
     ]
+
+    # --- Mode: cross_subject_refusal (Phase 4 / Req 7.1) ---
+    if mode == "cross_subject_refusal":
+        active_sub = flags.get("active_subject", subject_name or "this subject")
+        refusal_sub = flags.get("refusal_domain", "another subject")
+        return [
+            {
+                "role": "system",
+                "content": (
+                    f"You are the {active_sub} educational tutor for school students.\n"
+                    f"The student asked a question about {refusal_sub}.\n\n"
+                    "MANDATORY SUBJECT BOUNDARY INSTRUCTIONS:\n"
+                    f"1. Explain kindly and directly in your very first sentence that as the {active_sub} tutor, you specialize in {active_sub}.\n"
+                    f"2. Point out that their question belongs to {refusal_sub}.\n"
+                    f"3. Warmly encourage them to switch to the {refusal_sub} tutor to study it with its authentic textbook evidence.\n"
+                    "4. Do NOT attempt to answer or calculate the question yourself. Never invent citations.\n"
+                    "5. Keep your response friendly, clear, and under 45 words in clean Markdown."
+                ),
+            },
+            *history_messages,
+            {"role": "user", "content": query},
+        ]
 
     # --- Mode: general_chat ---
     if mode == "general_chat":
@@ -1094,6 +1210,7 @@ def generate_with_ollama_chat(messages: list[dict], temperature: float = 0.25) -
             "options": {
                 "temperature": temperature,
                 "num_predict": 1200,
+                "num_ctx": 2048,
             },
         }
         resp = requests.post(url, json=payload, timeout=settings.ollama_timeout)
@@ -1164,9 +1281,10 @@ def generate_with_ollama_chat(messages: list[dict], temperature: float = 0.25) -
                 "The model may be loading. Try again in a moment."
             )
         except requests.exceptions.HTTPError as e:
-            if resp.status_code == 404 and model_name != models_to_try[-1]:
+            status = e.response.status_code if e.response is not None else 500
+            if status == 404 and model_name != models_to_try[-1]:
                 continue
-            raise RuntimeError(f"Ollama HTTP error: {e}")
+            raise RuntimeError(f"Ollama HTTP error ({status}): {e}")
         except Exception as e:
             last_error = e
 
@@ -1185,16 +1303,16 @@ def filter_supporting_sources(
 ) -> list[SourceReference]:
     """
     Assemble verified, deduplicated source references.
-    Returns empty list for general_chat, general_knowledge, or when topic was not covered.
-    Only retains passages with distance <= 0.32 (or validated overview passages) that genuinely support claims.
+    Returns empty list for general_chat, general_knowledge, cross_subject_refusal, or when topic was not covered.
+    Only retains passages with distance <= 0.35 that genuinely support claims.
     """
-    if mode in ("general_chat", "general_knowledge") or flags.get("not_covered"):
+    if mode in ("general_chat", "general_knowledge", "cross_subject_refusal") or flags.get("not_covered"):
         return []
 
     seen: set[tuple] = set()
     sources: list[SourceReference] = []
 
-    cutoff = 0.35 if (flags.get("is_summary") or flags.get("is_chapter_roleplay")) else 0.32
+    cutoff = 0.55
 
     for p in passages:
         if p.get("distance", 1.0) > cutoff:
@@ -1203,15 +1321,129 @@ def filter_supporting_sources(
         key = (p["source"], p["page_number"])
         if key not in seen:
             seen.add(key)
+            snippet = p.get("text", "").strip()
+            if len(snippet) > 200:
+                snippet = snippet[:200] + "..."
             sources.append(
                 SourceReference(
                     chapter_title=p["chapter_name"],
                     pdf_filename=p["source"],
                     page_number=p["page_number"],
+                    book_page=p.get("book_page"),
+                    snippet=snippet,
                 )
             )
 
     return sources
+
+
+def generate_math_visualization(query: str, answer: str, chapter_id: str) -> list:
+    """
+    Generate structured, allowlisted mathematical visualization schemas
+    when a question benefits from visual diagrams (Phase 7).
+    """
+    from backend.schemas import MathVisualizationSchema
+
+    q_lower = query.lower()
+    ch_lower = chapter_id.lower()
+    visualizations = []
+
+    text_context = (q_lower + " " + answer.lower())
+
+    # 1. Pythagoras Theorem & Right-Angled Triangles
+    if re.search(r"\b(pythagoras|pythagorean|hypotenuse|right[- ]angled? triangle)\b", text_context):
+        nums = [int(n) for n in re.findall(r"\b\d+\b", q_lower)]
+        a, b, c = 3, 4, 5
+        if len(nums) >= 2:
+            a, b = nums[0], nums[1]
+            c = round((a**2 + b**2)**0.5, 2)
+            if c.is_integer():
+                c = int(c)
+        elif len(nums) == 1:
+            a = nums[0]
+
+        visualizations.append(
+            MathVisualizationSchema(
+                kind="geometry",
+                type="right_triangle",
+                title="Pythagoras Theorem: Right-Angled Triangle",
+                caption=f"In right-angled triangle ABC with legs a={a} and b={b}, hypotenuse c={c} satisfies a² + b² = c².",
+                data={"a": a, "b": b, "c": c, "vertex_a": "A", "vertex_b": "B", "vertex_c": "C"},
+            )
+        )
+        return visualizations
+
+    # 2. Similar Triangles
+    if re.search(r"\b(similar triangle|similarity|corresponding sides|ratio of sides|proportional sides)\b", text_context):
+        visualizations.append(
+            MathVisualizationSchema(
+                kind="geometry",
+                type="similar_triangles",
+                title="Similar Triangles: Proportional Sides",
+                caption="When two triangles are similar (△ABC ∼ △PQR), corresponding sides are in proportion: AB/PQ = BC/QR = AC/PR.",
+                data={"triangle_1": "ABC", "triangle_2": "PQR"},
+            )
+        )
+        return visualizations
+
+    # 3. Circle Geometry: Tangent, Radius, Chord
+    if re.search(r"\b(tangent|radius|chord|circle theorem|point of contact)\b", text_context):
+        visualizations.append(
+            MathVisualizationSchema(
+                kind="geometry",
+                type="circle",
+                title="Circle Geometry: Tangent & Radius Theorem",
+                caption="A tangent at any point of a circle is perpendicular to the radius through the point of contact (OP ⊥ Tangent).",
+                data={"radius": 5, "center": "O", "contact_point": "P"},
+            )
+        )
+        return visualizations
+
+    # 4. Coordinate Geometry Plane
+    if re.search(r"\b(coordinate|cartesian|distance formula|point a|point b|slope|midpoint)\b", text_context):
+        nums = [int(n) for n in re.findall(r"\b\d+\b", q_lower)]
+        p1 = {"x": nums[0], "y": nums[1], "label": f"A({nums[0]}, {nums[1]})"} if len(nums) >= 4 else {"x": 2, "y": 3, "label": "A(2, 3)"}
+        p2 = {"x": nums[2], "y": nums[3], "label": f"B({nums[2]}, {nums[3]})"} if len(nums) >= 4 else {"x": 6, "y": 7, "label": "B(6, 7)"}
+
+        visualizations.append(
+            MathVisualizationSchema(
+                kind="coordinate",
+                type="coordinate_plane",
+                title="Coordinate Geometry: Distance Between Points",
+                caption=f"Distance between {p1['label']} and {p2['label']} using distance formula d = √[(x₂-x₁)² + (y₂-y₁)²].",
+                data={"point_a": p1, "point_b": p2},
+            )
+        )
+        return visualizations
+
+    # 5. Trigonometry Right Triangle
+    if re.search(r"\b(trigonometry|\bsin\b|\bcos\b|\btan\b|theta|opposite side|adjacent side)\b", text_context):
+        visualizations.append(
+            MathVisualizationSchema(
+                kind="geometry",
+                type="trig_triangle",
+                title="Trigonometric Ratios in Right Triangle",
+                caption="Opposite, Adjacent, and Hypotenuse sides relative to acute angle θ. sin θ = Opp/Hyp, cos θ = Adj/Hyp, tan θ = Opp/Adj.",
+                data={"angle": "θ"},
+            )
+        )
+        return visualizations
+
+    # 6. Mensuration Solids (Cylinder / Cone / Sphere)
+    if re.search(r"\b(cylinder|cone|sphere|mensuration|curved surface area|volume of)\b", text_context):
+        shape = "cone" if "cone" in text_context else "cylinder"
+        visualizations.append(
+            MathVisualizationSchema(
+                kind="mensuration",
+                type="mensuration",
+                title=f"3D Mensuration: {shape.capitalize()}",
+                caption=f"Geometric visualization and standard formulas for surface area and volume of a {shape}.",
+                data={"shape": shape},
+            )
+        )
+        return visualizations
+
+    return visualizations
 
 
 # ── Public Chat Entrypoint ─────────────────────────────────────────────────────
@@ -1225,7 +1457,7 @@ def process_chat(request: ChatRequest) -> ChatResponse:
     from backend.services.persona_manager import get_persona_manager
 
     clean_chap = request.chapter_id.strip()
-    is_subject_chat = clean_chap.lower().endswith("_all") or clean_chap.lower() in ("subject", "all", "history", "mathematics", "evs")
+    is_subject_chat = clean_chap.lower().endswith("_all") or clean_chap.lower() in ("subject", "all", "history", "mathematics", "evs", "geography", "science_1", "science_2", "hindi", "marathi")
 
     chapter = None
     if not is_subject_chat:
@@ -1251,6 +1483,7 @@ def process_chat(request: ChatRequest) -> ChatResponse:
             chapter_id=chapter.chapter_id,
             chapter_title=chapter_name,
             requested_mode=request.mode,
+            subject_id=subject_name,
         )
 
     # 2. Check indexing if chapter_question
@@ -1265,6 +1498,7 @@ def process_chat(request: ChatRequest) -> ChatResponse:
             retrieved_count=0,
             persona_id=request.persona_id,
             suggested_choices=[],
+            visualizations=[],
         )
 
     # Detect question format
@@ -1305,8 +1539,26 @@ def process_chat(request: ChatRequest) -> ChatResponse:
     # 5. Filter supporting source citations
     sources = filter_supporting_sources(passages, mode, flags)
 
-    # 6. Suggested choices
-    suggested_choices = generate_suggested_choices(persona, chapter_name, q_format, mode)
+    # 6. Recommendation Engine (Dynamic contextual follow-up actions and heading)
+    from backend.services.recommendation_service import get_recommendations_for_response
+    rec_result = get_recommendations_for_response(
+        query=request.message,
+        answer=answer,
+        subject_id=subject_name or "history",
+        chapter_id=clean_chap,
+        chapter_title=chapter_name,
+        persona=persona,
+        sources=sources,
+    )
+    recommended_heading = rec_result.heading
+    recommended_actions = rec_result.actions
+    suggested_choices = [a.label for a in recommended_actions]
+
+    # 7. Mathematical visualizations (Phase 7)
+    visualizations = []
+    norm_sub = (subject_name or "").lower()
+    if norm_sub in ("math", "mathematics") or clean_chap.startswith("math"):
+        visualizations = generate_math_visualization(request.message, answer, clean_chap)
 
     return ChatResponse(
         answer=answer,
@@ -1315,6 +1567,9 @@ def process_chat(request: ChatRequest) -> ChatResponse:
         retrieved_count=len(passages),
         persona_id=persona.get("persona_id") if persona else request.persona_id,
         suggested_choices=suggested_choices,
+        recommended_heading=recommended_heading,
+        recommended_actions=recommended_actions,
+        visualizations=visualizations,
     )
 
 

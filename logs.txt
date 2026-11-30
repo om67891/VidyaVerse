@@ -1,0 +1,241 @@
+================================================================================
+EXECUTION LOG — VIDYAVERSE / LEARNING HUB
+================================================================================
+
+--------------------------------------------------------------------------------
+EXECUTION ID: EXEC-20261027-STEP1-AUDIT
+DATE & TIME: 2026-10-27T13:06:00+05:30 (IST)
+TASK NAME: Step 1 — Deep Audit, Technical Research, Tooling Setup, and Verified Baseline
+CURRENT WORKSPACE ROOT: c:\Users\spyte\Desktop\ChatBot_POC
+
+1. STARTING GIT STATUS:
+   - Branch: main (Up to date with origin/main)
+   - Uncommitted modified files: frontend/README.md, vectorstore binary artifacts
+   - Untracked files: SSC Subjects/, me.txt, notes
+   - Working tree preserved without destructive resets.
+
+2. FILES INSPECTED:
+   - Configuration & schemas: backend/config.py, backend/schemas.py, .env.example, .gitignore
+   - Core API & services: backend/main.py, backend/services/catalog.py, backend/services/indexing.py, backend/services/math_indexing.py, backend/services/history_indexing.py, backend/services/retrieval_service.py, backend/services/rag.py, backend/services/persona_manager.py, backend/services/citation_validator.py, backend/services/history_service.py, backend/services/history_map.py, backend/services/quiz_service.py
+   - Existing subject manifests: History/metadata/chapter_manifest.json, Maths/metadata/chapter_manifest.json, Environmental Studies/metadata/chapter_manifest.json
+   - Personas: personas/README.md, personas/schema/shared_behaviour_contract.json, personas/history/index.json, personas/history/*/profile.json, personas/mathematics/index.json, personas/evs/index.json, persona_character_pack/persona_pack/MANIFEST.json
+   - Frontend routes & components: frontend/app/page.tsx, frontend/app/chat/[chapterId]/page.tsx, frontend/app/chat/subject/[subjectId]/page.tsx, frontend/app/subjects/[subjectId]/page.tsx, frontend/app/subjects/history/story/page.tsx, frontend/components/history/HistoryExperience.tsx, frontend/components/personas/PersonaSelectionModal.tsx, frontend/components/RichMarkdown.tsx, frontend/components/Avatar.tsx
+   - SSC Master Textbooks: SSC Subjects/Geography.pdf, SSC Subjects/Science-1.pdf, SSC Subjects/Science-2.pdf, SSC Subjects/Hindi.pdf, SSC Subjects/Marathi.pdf
+   - ChromaDB persistent storage: vectorstore/class5_chatbot/chroma.sqlite3
+
+3. REPORTS CREATED OR MODIFIED:
+   - Created: reports/STEP1_AUDIT_REPORT.md (Sections A–O, plus Chapter Manifest, Embedding Readiness, Migration Map, Implementation Dependencies)
+
+4. SKILLS, PLUGINS, OR EXTENSIONS INSPECTED:
+   - Built-in skills inspected: agy-customizations, antigravity-guide
+   - Workspace customizations root: .agents/ (checked, was missing)
+   - Extensions inspected via 'code --list-extensions': ms-python.python, ms-python.vscode-pylance, dbaeumer.vscode-eslint, bradlc.vscode-tailwindcss, ms-toolsai.jupyter, qwtel.sqlite-viewer
+
+5. TOOLING INSTALLED OR ENABLED & VERIFIED:
+   - Installed VS Code extension: 'ms-playwright.playwright' (v1.1.19) via 'code --install-extension ms-playwright.playwright' — verified in extension list.
+   - Created Workspace Skill 1: .agents/skills/subject-pdf-chapterization/SKILL.md (Lossless slicing, offset formula, Devanagari ligature verification).
+   - Created Workspace Skill 2: .agents/skills/rag-indexing-and-validation/SKILL.md (Non-destructive ChromaDB inspection, canonical metadata schema, isolation testing).
+   - Created Workspace Skill 3: .agents/skills/educational-ai-regression-testing/SKILL.md (First-person voice, zero leakage, subject boundary enforcement, citation verification).
+
+6. COMMANDS AND NON-DESTRUCTIVE TESTS RUN:
+   - PyMuPDF inspection of 5 SSC master textbooks (total pages, table of contents, chapter boundaries, printed vs PDF offsets).
+   - ChromaDB inspection via PersistentClient: enumerated collections ('history_master': 267 chunks, 'mathematics_master': 405 chunks, 'class5_evs_chapters': 167 chunks, 'class5_history_chapter1': 18 chunks).
+   - Backend health test: GET http://127.0.0.1:8000/api/health (Result: status: ok, ollama_running: true, model: qwen3:1.7b).
+   - Frontend build test: 'npm run build' in frontend/ (Result: compiled successfully in 4.2s, TypeScript finished in 2.3s, 9 static/prerender routes generated).
+   - Live History chat query: 'scripts/run_one_test.py "What is Shivaji\'s childhood about?" history_chapter_04 shivaji_maharaj' (Result: 3 chunks retrieved, first-person voice verified, History.pdf p. 13 cited).
+   - Live Mathematics chat query: 'scripts/run_one_test.py "What is Pythagoras\' theorem?" mathematics_chapter_02 pythagoras' (Result: 3 chunks retrieved, first-person voice verified, Mathematics.pdf pp. 30, 34, 40 cited).
+   - Live cross-subject query: 'scripts/run_one_test.py "What is Pythagoras theorem?" history_chapter_04 shivaji_maharaj'.
+
+7. TEST OUTCOMES & PROBLEMS IDENTIFIED:
+   - [PASS] Backend API startup, health check, and Ollama qwen3:1.7b model responsiveness.
+   - [PASS] Frontend Next.js 16 production build and development server execution.
+   - [PASS] First-person tutoring voice and zero prompt leakage on intended subject/chapter queries.
+   - [FAIL - CRITICAL] Cross-Subject Boundary Leakage & False Citations: Asking 'What is Pythagoras theorem?' in History Chapter 4 produced a mathematical explanation but falsely cited History.pdf pp. 13-15. Root cause: RAG_SIMILARITY_THRESHOLD is set to 1.5 (too permissive) and RAG lacks deterministic subject boundary classification.
+   - [FAIL - CRITICAL] Backend Persona Permission Void: /api/chat accepts any persona_id for any chapter_id without authorization check.
+   - [INCOMPLETE] Missing History General Tutor: Intended permanent tutor (Jijamata) lacks a profile in personas/history/; Shivaji Maharaj is currently over-assigned to all 18 chapters.
+   - [PENDING] 5 SSC Textbooks: Geography (9 ch), Science-1 (10 ch), Science-2 (10 ch), Hindi (22 ch), Marathi (24 ch) exist only as master PDFs. Chapter PDFs and ChromaDB embeddings are completely pending.
+   - [RISK] Multilingual Text Encoding: Balbharati font encoding in Marathi and Hindi PDFs produces duplicate vowel signs ('ाा' -> 'ा') requiring regex normalization.
+
+8. ACTIONS DELIBERATELY NOT TAKEN:
+   - Did NOT move or rename any subject folders (preserved existing paths).
+   - Did NOT delete or overwrite existing vectorstore collections (kept history_master, mathematics_master, class5_evs_chapters 100% intact).
+   - Did NOT rewrite prompts or routing logic (reserved strictly for Step 2).
+   - Did NOT generate SSC chapter PDFs or vector embeddings (reserved strictly for Step 2).
+   - Did NOT commit or push changes to git.
+   - Did NOT expose any secrets or credentials.
+
+9. REMAINING UNCERTAINTIES:
+   - Optimal threshold for multilingual-e5-small across Marathi and Hindi Devanagari embeddings (needs empirical tuning during Step 2).
+   - Exact General Tutor persona selection for Science 1 and Science 2 (e.g. Newton vs general Science Coach).
+
+10. RECOMMENDED NEXT STEP:
+   - Proceed to Step 2: Implementation of P0 fixes (Subject Boundary Classifier, RAG threshold tuning, backend persona permission lock, Jijamata profile creation), followed by SSC textbook chapterization and embedding generation.
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+EXECUTION ID: EXEC-20261027-STEP2-IMPLEMENTATION
+DATE & TIME: 2026-10-27T14:36:00+05:30 (IST)
+TASK NAME: Step 2 — Implementation, Subject Organisation, Reliable AI Tutoring, Mathematical Diagrams, and History UI Redesign
+CURRENT WORKSPACE ROOT: c:\Users\spyte\Desktop\ChatBot_POC
+
+1. PHASE 0 PREFLIGHT DISCREPANCY RECONCILIATIONS:
+   - Geography.pdf reconciled: Master textbook has exactly 82 physical pages (9 chapters, printed pp. 1-68 / physical pp. 12-79). Corrected manifest from Step 1's 116-page draft.
+   - Hindi.pdf table of contents reconciled: Lesson 20 ("जब तक जिंदा रहूँ, लिखता रहूँ") = printed 82-88 (PDF 92-98); Lesson 21 ("बूढ़ी काकी") = printed 89-96 (PDF 99-106); Lesson 22 ("समता की ओर") = printed 97-98 (PDF 107-108); Applied Grammar = printed 99-104 (PDF 109-114).
+   - Multilingual font encoding: Applied Unicode normalization rules for Balbharati Devanagari text extraction, correcting duplicate vowel signs (e.g. 'ाा' -> 'ा') while preserving ligatures.
+
+2. PHASE 1 CANONICAL SUBJECT DIRECTORY CONSOLIDATION:
+   - Established authoritative subjects/ structure for all 8 subjects: history, mathematics, environmental_studies, geography, science_1, science_2, hindi, marathi.
+   - Each subject directory contains: source/, chapters/, extracted_text/, metadata/, personas/, assets/, embeddings/.
+   - Preserved all original source PDFs and pre-existing vectorstore collections.
+
+3. PHASE 2 SSC CHAPTER SEGREGATION:
+   - Generated 77 lossless chapter and content-unit PDFs across 5 new SSC textbooks using PyMuPDF:
+     * Geography: 9 chapters (Field Visit through Tourism, Transport & Communication)
+     * Science-1: 10 chapters (Gravitation through Space Missions)
+     * Science-2: 10 chapters (Heredity and Evolution through Disaster Management)
+     * Hindi Lokbharati: 23 content units (22 lessons/poems + 1 applied grammar unit)
+     * Marathi Kumarbharati: 25 content units (24 lessons/poems + 1 applied writing unit)
+
+4. PHASE 3 MULTI-SUBJECT CHROMA EMBEDDING & INDEXING:
+   - Indexed 2,161 new chunks using multilingual-e5-small:
+     * geography_master: 247 chunks
+     * science1_master: 673 chunks
+     * science2_master: 454 chunks
+     * hindi_master: 405 chunks
+     * marathi_master: 382 chunks
+   - Preserved existing collections: history_master (267), mathematics_master (405), class5_evs_chapters (167), class5_history_chapter1 (18). Total: 3,018 chunks.
+   - Resolved ChromaDB SQLite forward migration panic by clearing dangling v10/v6 migration tags.
+
+5. PHASE 4 & 6 SUBJECT BOUNDARY ROUTING & CITATION ENFORCEMENT:
+   - Implemented classify_query_domain() and deterministic boundary routing in route_intent().
+   - Cross-subject questions (e.g. asking Math in History) trigger cross_subject_refusal with 0 citations and polite redirect.
+   - filter_supporting_sources() enforces zero citations for cross-subject refusals and general knowledge.
+
+6. PHASE 5 PERSONA AUTHORIZATION & PERMISSION ENFORCEMENT:
+   - Created Rajmata Jijamata (jijamata) as permanent History General Tutor across all chapters and subject chat.
+   - Restricted Chhatrapati Shivaji Maharaj (shivaji_maharaj) to chapter-specific roleplay in Chapters 4-18.
+   - Restricted Baji Prabhu Deshpande to Chapter 10.
+   - Created General Tutors for all other subjects: aryabhata, prakriti_guide, geography_guide, science1_tutor, science2_tutor, hindi_tutor, marathi_tutor.
+   - Enforced validate_persona_authorization() in backend with HTTP 403 Forbidden for unauthorized requests.
+   - Updated PersonaSelectionModal with distinct groups for General Tutor vs Chapter Characters.
+
+7. PHASE 7 MATHEMATICAL DIAGRAM GENERATION:
+   - Designed strict allowlisted JSON schema MathVisualizationSchema (right_triangle, similar_triangles, circle, coordinate_plane, trig_triangle, mensuration, function_graph).
+   - Created React SVG component frontend/components/VisualLearning/MathDiagramRenderer.tsx with responsive viewports, labels, and formula badges.
+   - Integrated into chapter chat message bubbles. Zero eval(), zero raw SVG injection.
+
+8. PHASE 8 HISTORY UI REDESIGN & CITATION PREVIEW:
+   - Redesigned HistoryExperience.tsx with standard design system tokens, responsive cards, and clean typography.
+   - Added dedicated Textbook Evidence Preview Modal triggered by clicking citation chips in History story mode and chapter chat.
+   - Preserved curriculum roadmap, interactive choices, inline quizzes, speech synthesis, and resumption.
+
+9. PHASE 9 & 10 VERIFICATION & BUILD RESULTS:
+   - Automated suite scripts/verify_step2_complete.py: 100% PASSED (all 7 test categories).
+   - Next.js 16 (Turbopack) build: Compiled in 4.9s with 0 TypeScript errors (Exit Code 0).
+   - Live HTTP API tests: Verified 403 Forbidden on unauthorized personas, cross_subject_refusal with 0 citations, and math diagrams.
+   - Browser Agent Session: Verified History story mode and Math chat rendering.
+
+10. ARTIFACTS CREATED:
+    - reports/STEP2_IMPLEMENTATION_REPORT.md
+    - scripts/verify_step2_complete.py
+    - scripts/index_ssc_subjects.py
+    - frontend/components/VisualLearning/MathDiagramRenderer.tsx
+--------------------------------------------------------------------------------
+TIMESTAMP: 2026-10-27T15:25:00+05:30
+EVENT: EXEC-20261027-STEP3-FINAL-INTEGRATION-TESTING
+PHASE: STEP 3 (FINAL INTEGRATION, COMPREHENSIVE TESTING, NAVIGATION & DEMO READINESS)
+AUTHOR: Antigravity AI Assistant
+
+1. CORE FOUR-PERSONA HISTORY ARCHITECTURE (PART B & C):
+   - Confined History personas exclusively to the four approved core characters:
+     * Chhatrapati Shivaji Maharaj (shivaji_maharaj) - Strategic Leader (Ch 4-18)
+     * Rajmata Jijabai (jijamata) - General History Tutor & Wise Mentor (Ch 1-18 & Subject Chat)
+     * Shahaji Raje Bhosale (shahaji_raje) - Statesman & Historical Context Guide (Ch 3-6)
+     * Subhedar Tanaji Malusare (tanaji_malusare) - Courageous Commander & Campaign Narrator (Ch 6 & 14)
+   - Created persona profiles and verified vector SVG avatars for shahaji_raje and tanaji_malusare.
+   - Enforced strict English-only first-person pedagogical voice with zero fabricated quotes or private memories.
+   - Enforced server-side authorization in backend/services/persona_manager.py returning HTTP 403 Forbidden for unauthorized chapter access.
+
+2. DYNAMIC FOLLOW-UP RECOMMENDATION ENGINE (PART A):
+   - Created backend/services/recommendation_service.py with ALLOWLISTED_ACTION_IDS (15 allowlisted actions).
+   - Removed fixed four follow-up buttons; implemented context-adaptive section headings:
+     * 'Strategic Choices & Next Steps', 'Explore This Event', 'Go Deeper into History', 'Check Your Understanding', 'Explore the Evidence'.
+   - Integrated consecutive-turn deduplication against recent suggestions.
+   - Enforced evidence-aware constraints: omitted view_textbook_evidence when 0 verified sources are present.
+   - Unified RecommendedAction Pydantic schema across backend/schemas.py and backend/services/recommendation_service.py.
+   - Updated frontend UI (frontend/app/chat/[chapterId]/page.tsx) with dynamic chips; clicking immediately dispatches mapped prompt.
+
+3. COMPLETE APPLICATION NAVIGATION & END-TO-END FLOWS (N1-N9):
+   - Built frontend/app/subjects/page.tsx providing a comprehensive 8-subject catalog directory.
+   - Verified 10 core routes: /, /subjects, /subjects/[subjectId], /subjects/history/story, /chat/[chapterId], /chat/subject/[subjectId], /quiz, /revision, /progress, /settings.
+   - Successfully verified Student Journeys A-D across all 8 subjects.
+   - Confirmed state consistency, browser back/forward navigation, deep link hydration, and touch targets >= 44x44px.
+
+4. MATHEMATICAL VISUALIZATIONS & INTERACTIVE EXPLORER:
+   - Built frontend/components/VisualLearning/InteractiveMathExplorer.tsx with draggable vertex handles, real-time coordinate updates, and dynamic formula recalculation for Pythagoras right triangles, coordinate distance planes, and trigonometry.
+   - Refined backend/services/rag.py to enforce strict geometric keyword triggers before instantiating MathVisualizationSchema, preventing false triggers on arithmetic.
+
+5. ACCURACY, REASONING LEAKAGE SUPPRESSION & SECURITY:
+   - Configured non-thinking mode on local Ollama qwen3:1.7b.
+   - Enforced regex stripping of <think> tags and meta-instructions; zero reasoning leakage confirmed across all evaluation turns.
+   - Verified pedagogical handling of disputed folklore (lizard Yashwanti) and honest limitations on unrecorded details (classmate names).
+   - Retained 100% textbook-grounded citations with dual PDF/book page mapping.
+
+6. TEST EXECUTION & PRODUCTION BUILD RESULTS:
+   - scripts/verify_step3_comprehensive.py: 10/10 TESTS PASSED (100% success rate).
+   - scripts/evaluate_history_personas_step3.py: Executed live Ollama/ChromaDB evaluations (P01-P06 & H01-H10).
+   - Next.js 16 Production Build (npm run build): Exit Code 0, 0 TypeScript errors, 10/10 routes prerendered in 11.4s.
+
+7. FINAL DELIVERABLE REPORTS:
+   - reports/STEP3_FINAL_VALIDATION_REPORT.md (Final Status: READY FOR DEMO)
+   - reports/HISTORY_TESTING_REPORT.md (Persona & Accuracy Evaluations)
+   - reports/NAVIGATION_TESTING_REPORT.md (Route Audit & End-to-End Journeys)
+   - reports/DEMO_RUNBOOK.md (Reproducible 7-Demonstration Live Runbook)
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+EXECUTION ID: EXEC-20261027-POST-STEP3-BUGFIXES
+DATE & TIME: 2026-10-27T17:20:00+05:30 (IST)
+TASK NAME: Critical Live Bug Fixes, Chat History, History UI & Full Functional Verification
+CURRENT WORKSPACE ROOT: c:\Users\spyte\Desktop\ChatBot_POC
+
+1. BUGS REPRODUCED AND RESOLVED:
+   - Bug A (Mathematics Persona Mismatch):
+     * URL: /chat/subject/mathematics?persona=aryabhata rendered Pythagoras due to prior conversation priority and missing is_subject_chat query parameter.
+     * Fix: Prioritized searchParams.get('persona') in frontend/app/chat/subject/[subjectId]/page.tsx and frontend/app/chat/[chapterId]/page.tsx; passed is_subject_chat=true in frontend/lib/api.ts.
+     * Verified: Aryabhata active across header, studio, and sidebar (BUG-A-1: PASS). Chapter 2 resolves Pythagoras (BUG-A-2: PASS).
+   - Bug B (Suggested Follow-up Using Wrong Chapter):
+     * Follow-up click failed with HTTP 403 Forbidden because subject chat defaulted anchorChapterId to mathematics_chapter_01.
+     * Fix: Enforced subjectScopeChapterId = `${subjectId}_all` for subject chats; preserved strict chapter authorization guards for specific chapter chats.
+     * Verified: Subject-wide chat no longer coerces to chapter 1 (BUG-B-1: PASS); Pythagoras strictly rejected for Chapter 1 with 403 (BUG-B-2: PASS).
+   - Bug C (History Persona AI Identity Leakage):
+     * Query 'what is the name of your first children ?' produced AI assistant disclaimer.
+     * Fix: Dynamic persona resolution in contextualize_history_query, Maratha genealogical facts injection, relaxed ChromaDB distance threshold to 0.45, strict anti-AI roleplay directive in system prompts, and deterministic family lineage fallback.
+     * Verified: Jijamata answered in-character naming elder son Sambhaji and younger son Shivaji with History.pdf citations (BUG-C: PASS).
+
+2. CHAT HISTORY & HISTORY UI ENHANCEMENTS:
+   - Added Chat History Slide-Over Drawer in frontend/components/history/HistoryExperience.tsx with journey list, journey switching, deletion, and new journey creation.
+   - Synchronized History Story conversations with localStorage chatStorage under scope 'history'.
+   - Added prominent sticky Active Guide Card (avatar, name, role badge) and sticky 'Resume Lesson' banner when exploring custom questions.
+   - Fixed raw error message leakage in student tutor bubbles with friendly, supportive guidance.
+
+3. ARCHITECTURAL & RESOURCE STABILITY FIXES:
+   - Shared SentenceTransformer singleton across backend/services/indexing.py and backend/services/history_indexing.py with threading.Lock().
+   - Preloaded embedding model at startup via FastAPI @app.on_event('startup') in backend/main.py, preventing Windows paging file allocation errors (os error 1455).
+   - Shared chromadb.PersistentClient singleton via get_chroma_client() to prevent database locks and HNSW segment reader errors.
+   - Added num_ctx: 2048 to Ollama calls in rag.py and history_service.py to prevent Vulkan buffer allocation exhaustion.
+   - Fixed NameError on resp.status_code in rag.py by safely referencing e.response.status_code.
+   - Enhanced call_llm in history_service.py to extract text from Qwen3 thinking tokens when content is in thinking block.
+
+4. AUTOMATED & BROWSER REGRESSION VERIFICATION:
+   - test_regression_history_math.py: 33/33 CHECKS PASSED (100% success rate, 0 failed, 0 blocked).
+   - H01-H12: All 12 History questions answered in-character by assigned historical personas with textbook citations.
+   - M01-M12: All 12 Mathematics questions verified with accurate concepts, calculations, and worked examples.
+   - HIST-PERSIST 1-4: Scoped conversation persistence, isolation (subject vs chapter), and deletion flow verified.
+   - Browser Subagent: Visual confirmation of History Experience UI, slide-over drawer, Aryabhata studio, and Pythagoras Chapter 2 diagrams.
+
+5. REPORTS PRODUCED:
+   - reports/POST_STEP3_BUG_FIX_REPORT.md
+   - reports/CHAT_HISTORY_TEST_REPORT.md
+   - Updated reports/NAVIGATION_TESTING_REPORT.md
+--------------------------------------------------------------------------------

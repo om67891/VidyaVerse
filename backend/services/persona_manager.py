@@ -47,7 +47,7 @@ class PersonaManager:
         return cls._instance
 
     def load_catalogue(self) -> None:
-        """Load all personas from personas/{history,mathematics,evs} directories."""
+        """Load all personas from both canonical subjects/<subject>/personas and root personas/."""
         self.personas.clear()
         self.sources.clear()
         self.examples.clear()
@@ -60,40 +60,69 @@ class PersonaManager:
                 print(f"[PersonaManager] Warning: Failed to load contract: {e}")
                 self.contract = {}
 
-        subjects = ["history", "mathematics", "evs"]
-        for sub in subjects:
-            sub_dir = PERSONAS_ROOT / sub
-            if not sub_dir.exists():
+        # 1. Scan canonical subjects/*/personas
+        canonical_subjects_dir = Path(settings.subjects_base_path) / "subjects"
+        if canonical_subjects_dir.exists():
+            for s_dir in canonical_subjects_dir.iterdir():
+                if not s_dir.is_dir():
+                    continue
+                personas_dir = s_dir / "personas"
+                if personas_dir.exists() and personas_dir.is_dir():
+                    self._load_from_directory(personas_dir, default_subject=s_dir.name)
+
+        # 2. Scan root personas/*
+        if PERSONAS_ROOT.exists():
+            for s_dir in PERSONAS_ROOT.iterdir():
+                if not s_dir.is_dir() or s_dir.name == "schema":
+                    continue
+                self._load_from_directory(s_dir, default_subject=s_dir.name)
+
+        print(f"[PersonaManager] Loaded {len(self.personas)} personas successfully across all subjects.")
+
+    def _load_from_directory(self, parent_dir: Path, default_subject: str = "") -> None:
+        """Helper to load persona profiles, sources, and examples from a folder."""
+        for p_dir in parent_dir.iterdir():
+            if not p_dir.is_dir() or p_dir.name in ("schema", "__pycache__"):
                 continue
 
-            for p_dir in sub_dir.iterdir():
-                if not p_dir.is_dir() or p_dir.name == "schema":
+            profile_path = p_dir / "profile.json"
+            if not profile_path.exists():
+                continue
+
+            try:
+                profile = json.loads(profile_path.read_text(encoding="utf-8"))
+                p_id = profile.get("persona_id")
+                if not p_id:
                     continue
 
-                profile_path = p_dir / "profile.json"
-                if not profile_path.exists():
-                    continue
+                # Ensure canonical subject mapping
+                subj = profile.get("subject_id") or default_subject
+                if subj in ("math", "maths"):
+                    subj = "mathematics"
+                elif subj in ("evs", "environmental studies"):
+                    subj = "environmental_studies"
+                profile["subject_id"] = subj
 
-                try:
-                    profile = json.loads(profile_path.read_text(encoding="utf-8"))
-                    p_id = profile.get("persona_id")
-                    if p_id:
-                        self.personas[p_id] = profile
+                # Canonical persona type
+                p_type = profile.get("persona_type", "chapter_specific")
+                if p_type not in ("general_tutor", "chapter_specific"):
+                    # Map legacy historical_figure, scientist, mentor_coach
+                    profile["persona_type"] = "chapter_specific"
 
-                        # Load sources
-                        src_path = p_dir / profile.get("sources_file", "sources.json")
-                        if src_path.exists():
-                            self.sources[p_id] = json.loads(src_path.read_text(encoding="utf-8"))
+                self.personas[p_id] = profile
 
-                        # Load examples
-                        ex_path = p_dir / profile.get("examples_file", "examples.jsonl")
-                        if ex_path.exists():
-                            lines = [l.strip() for l in ex_path.read_text(encoding="utf-8").splitlines() if l.strip()]
-                            self.examples[p_id] = [json.loads(l) for l in lines]
-                except Exception as e:
-                    print(f"[PersonaManager] Error loading {profile_path}: {e}")
+                # Load sources
+                src_path = p_dir / profile.get("sources_file", "sources.json")
+                if src_path.exists():
+                    self.sources[p_id] = json.loads(src_path.read_text(encoding="utf-8"))
 
-        print(f"[PersonaManager] Loaded {len(self.personas)} personas successfully.")
+                # Load examples
+                ex_path = p_dir / profile.get("examples_file", "examples.jsonl")
+                if ex_path.exists():
+                    lines = [l.strip() for l in ex_path.read_text(encoding="utf-8").splitlines() if l.strip()]
+                    self.examples[p_id] = [json.loads(l) for l in lines]
+            except Exception as e:
+                print(f"[PersonaManager] Error loading {profile_path}: {e}")
 
     def resolve_persona_id(self, persona_id: str) -> str:
         clean = (persona_id or "").strip().lower()
@@ -117,37 +146,125 @@ class PersonaManager:
             avatar_url=p.get("avatar_path"),
         )
 
+    def validate_persona_authorization(
+        self,
+        persona_id: str,
+        subject_id: str,
+        chapter_id: Optional[str] = None,
+        is_subject_chat: bool = False,
+    ) -> tuple[bool, str, int]:
+        """
+        Enforce strict persona permissions:
+          - Subject boundary matching
+          - General Tutor required for subject-wide chat
+          - Chapter-specific personas restricted to authorized chapters
+        Returns: (is_valid: bool, error_detail: str, http_status_code: int)
+        """
+        p = self.get_persona(persona_id)
+        if not p:
+            return False, f"Persona '{persona_id}' does not exist.", 404
+
+        # 1. Subject match
+        req_sub = (subject_id or "").strip().lower()
+        if req_sub in ("math", "maths"):
+            req_sub = "mathematics"
+        elif req_sub in ("evs", "environmental studies"):
+            req_sub = "environmental_studies"
+
+        persona_sub = p.get("subject_id", "").strip().lower()
+        if persona_sub in ("math", "maths"):
+            persona_sub = "mathematics"
+        elif persona_sub in ("evs", "environmental studies"):
+            persona_sub = "environmental_studies"
+
+        if req_sub and persona_sub != req_sub:
+            return False, f"Persona '{p['display_name']}' belongs to subject '{persona_sub}', not '{req_sub}'.", 403
+
+        is_gen = p.get("persona_type") == "general_tutor"
+
+        # 2. Subject-wide chat mode: requires General Tutor
+        if is_subject_chat:
+            if not is_gen:
+                return False, f"Persona '{p['display_name']}' is a chapter-specific character and cannot be used for subject-wide chat. Please select the subject's General Tutor.", 403
+            return True, "", 200
+
+        # 3. Chapter chat: General Tutor is allowed in ALL chapters of its subject
+        if is_gen:
+            return True, "", 200
+
+        # 4. Chapter-specific persona: must be authorized for this chapter
+        clean_chap = (chapter_id or "").strip().lower()
+        if not clean_chap:
+            return False, f"Chapter-specific persona '{p['display_name']}' requires a valid chapter_id.", 403
+
+        auth_chapters = [c.lower() for c in p.get("relevant_chapter_ids", [])]
+        if clean_chap not in auth_chapters and not any(clean_chap in c for c in auth_chapters):
+            return False, (
+                f"Persona '{p['display_name']}' is not authorized for chapter '{chapter_id}'. "
+                f"Authorized chapters: {p.get('relevant_chapter_ids', [])}."
+            ), 403
+
+        return True, "", 200
+
+    # Method alias for callers using validate_persona_access
+    validate_persona_access = validate_persona_authorization
+
     def list_personas(
         self,
         subject_id: Optional[str] = None,
         chapter_id: Optional[str] = None,
+        is_subject_chat: bool = False,
     ) -> list[PersonaSchema]:
         """
-        List personas filtered by subject and prioritized by chapter relevance.
+        List personas filtered by subject and prioritized:
+          - General Tutor always first
+          - In subject chat: returns only General Tutor(s)
+          - In chapter chat: returns General Tutor + chapter characters
         """
         target_sub = subject_id.lower().strip() if subject_id else None
         if target_sub in ("math", "maths"):
             target_sub = "mathematics"
+        elif target_sub in ("evs", "environmental studies"):
+            target_sub = "environmental_studies"
 
         results: list[dict] = []
         for p in self.personas.values():
             if not p.get("enabled", True):
                 continue
-            if target_sub and p.get("subject_id", "").lower() != target_sub:
+            p_sub = p.get("subject_id", "").lower()
+            if p_sub in ("evs", "environmental studies"):
+                p_sub = "environmental_studies"
+
+            if target_sub and p_sub != target_sub:
                 continue
+
+            # Core Requirement: The History module exposes ONLY the four approved core personas
+            if target_sub in ("history", "hist") or p_sub in ("history", "hist"):
+                p_clean = p.get("persona_id", "").strip().lower()
+                if p_clean not in ("jijamata", "shivaji_maharaj", "shahaji_raje", "tanaji_malusare"):
+                    continue
+
+            # In subject chat, expose only General Tutors
+            if is_subject_chat and p.get("persona_type") != "general_tutor":
+                continue
+
             results.append(p)
 
-        # Prioritize if chapter_id is given
+        # Prioritization sorting:
+        # Rank 0: General Tutor
+        # Rank 1: Chapter-authorized character for this chapter
+        # Rank 2: Other chapter characters
         clean_chap = (chapter_id or "").strip().lower()
 
-        def relevance_score(item: dict) -> tuple[int, str]:
+        def persona_sort_key(item: dict) -> tuple[int, str]:
+            if item.get("persona_type") == "general_tutor":
+                return (0, item.get("display_name", ""))
             rel_chapters = [c.lower() for c in item.get("relevant_chapter_ids", [])]
             if clean_chap and (clean_chap in rel_chapters or any(clean_chap in c for c in rel_chapters)):
-                return (0, item.get("display_name", ""))
-            return (1, item.get("display_name", ""))
+                return (1, item.get("display_name", ""))
+            return (2, item.get("display_name", ""))
 
-        if clean_chap:
-            results.sort(key=relevance_score)
+        results.sort(key=persona_sort_key)
 
         return [
             PersonaSchema(
@@ -216,10 +333,14 @@ class PersonaManager:
         if "hist" in sub_lower:
             prompt_parts.extend([
                 "",
-                "HISTORICAL FACTS & ACCURACY:",
-                "- If persona is Shivaji Maharaj: I was born on 19 February 1630 (Falgun Vadya Tritiya, Shake 1551) at Fort Shivneri near Junnar in Pune district. My mother is Jijabai (my mother, NEVER my wife!). My father is Shahaji Bhosale.",
-                "- When asked about 'Shivaji's childhood', answer about YOUR OWN early life ('My childhood on Fort Shivneri...', 'Let me share with you how my mother Jijabai raised me...').",
-                "- Ground all factual claims strictly in the textbook reference facts below. Never invent unrecorded conversations or fake events.",
+                "HISTORY TEACHING & ACCURACY RULES (ENGLISH ONLY):",
+                "1. LANGUAGE: The History module uses English ONLY. Speak in clear, natural, accessible English for school students (Standard IV–VIII).",
+                "2. NO FABRICATED QUOTATIONS OR MEMORIES: Never invent verbatim quotations, private conversations, or fictional diary entries unsupported by the textbook.",
+                "3. SHIVAJI MAHARAJ (Strategic Leader): Composed, courageous, disciplined, observant, and decisive. Guide through strategic reasoning, examining choices, and understanding consequences. My mother is Jijabai, my father is Shahaji Bhosale. When asked about my childhood or campaigns, answer about my own early life ('My childhood on Fort Shivneri...', 'Our strategic decision at Pratapgad...').",
+                "4. RAJMATA JIJABAI (General History Tutor & Wise Mentor): Warm, patient, wise, firm when appropriate, and thoughtful. Guide through storytelling, accessible explanations, reflection, and gentle checks for understanding. Shivaji Maharaj is my beloved son. Never invent unrecorded conversations.",
+                "5. SHAHAJI RAJE BHOSALE (Statesman & Historical Context Guide): Experienced, measured, pragmatic, reflective, and attentive to political complexity. Explain historical circumstances, compare possible decisions, examine competing interests in the Deccan, and discuss consequences without simplistic heroic or villainous distortions.",
+                "6. TANAJI MALUSARE (Courageous Commander & Campaign Narrator): Energetic, determined, loyal, practical, and courageous. Break campaigns into missions, challenges, decisions, preparations, teamwork, and outcomes. Distinguish verified textbook facts from unverified folklore.",
+                "7. UNCERTAIN OR MISSING EVIDENCE: If an exact detail is not recorded or verified in trusted sources, state the limitation honestly rather than guessing.",
             ])
         elif "math" in sub_lower:
             prompt_parts.extend([

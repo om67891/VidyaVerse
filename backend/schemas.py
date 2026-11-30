@@ -79,6 +79,24 @@ class SourceReference(BaseModel):
     chapter_title: str
     pdf_filename: str
     page_number: int
+    book_page: Optional[int] = None
+    snippet: Optional[str] = None
+
+
+class MathVisualizationSchema(BaseModel):
+    kind: str = "geometry"  # "geometry" | "coordinate" | "mensuration" | "graph"
+    type: str  # "right_triangle" | "similar_triangles" | "circle" | "coordinate_plane" | "trig_triangle" | "mensuration" | "function_graph"
+    title: str = ""
+    caption: str = ""
+    data: dict = Field(default_factory=dict)
+
+
+class RecommendedAction(BaseModel):
+    action_id: str
+    label: str
+    prompt: str
+    action_type: str = "query"
+    context: dict = Field(default_factory=dict)
 
 
 class ChatResponse(BaseModel):
@@ -88,6 +106,9 @@ class ChatResponse(BaseModel):
     retrieved_count: int = 0
     persona_id: Optional[str] = None
     suggested_choices: list[str] = []
+    recommended_heading: str = "Explore Next"
+    recommended_actions: list[RecommendedAction] = []
+    visualizations: list[MathVisualizationSchema] = Field(default_factory=list)
 
 
 # ── Indexing schemas ───────────────────────────────────────────────────────────

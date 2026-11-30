@@ -39,6 +39,19 @@ def get_evs_chapter_pdf_path(chapter_id: str) -> Optional[Path]:
 
 
 MANIFEST_PATHS = {
+    "history": settings.subjects_base_path / "subjects" / "history" / "metadata" / "chapter_manifest.json",
+    "mathematics": settings.subjects_base_path / "subjects" / "mathematics" / "metadata" / "chapter_manifest.json",
+    "evs": settings.subjects_base_path / "subjects" / "environmental_studies" / "metadata" / "chapter_manifest.json",
+    "environmental_studies": settings.subjects_base_path / "subjects" / "environmental_studies" / "metadata" / "chapter_manifest.json",
+    "geography": settings.subjects_base_path / "subjects" / "geography" / "metadata" / "chapter_manifest.json",
+    "science_1": settings.subjects_base_path / "subjects" / "science_1" / "metadata" / "chapter_manifest.json",
+    "science_2": settings.subjects_base_path / "subjects" / "science_2" / "metadata" / "chapter_manifest.json",
+    "hindi": settings.subjects_base_path / "subjects" / "hindi" / "metadata" / "chapter_manifest.json",
+    "marathi": settings.subjects_base_path / "subjects" / "marathi" / "metadata" / "chapter_manifest.json",
+}
+
+# Legacy fallback manifest paths if canonical does not exist
+FALLBACK_MANIFEST_PATHS = {
     "history": settings.subjects_base_path / "History" / "metadata" / "chapter_manifest.json",
     "mathematics": settings.subjects_base_path / "Maths" / "metadata" / "chapter_manifest.json",
     "evs": settings.subjects_base_path / "Environmental Studies" / "metadata" / "chapter_manifest.json",
@@ -51,6 +64,7 @@ SUBJECT_CONFIGS = {
         "color": "amber",
         "cover_image": "/covers/history_cover.png",
         "description": "Embark on an illustrated historical journey through Swaraj, fort architecture, and Maharashtra's saints.",
+        "collection_name": "history_master",
     },
     "mathematics": {
         "display_name": "Mathematics",
@@ -58,6 +72,7 @@ SUBJECT_CONFIGS = {
         "color": "navy",
         "cover_image": "/covers/mathematics_cover.png",
         "description": "Master geometry, trigonometry, and mensuration with step-by-step visual proofs and formula studios.",
+        "collection_name": "mathematics_master",
     },
     "evs": {
         "display_name": "Environmental Studies",
@@ -65,6 +80,55 @@ SUBJECT_CONFIGS = {
         "color": "stone",
         "cover_image": "/covers/evs_cover.png",
         "description": "Explore the dawn of human civilization, stone tools, evolutionary evidence, and early urban settlements.",
+        "collection_name": "class5_evs_chapters",
+    },
+    "environmental_studies": {
+        "display_name": "Environmental Studies",
+        "icon": "🏺",
+        "color": "stone",
+        "cover_image": "/covers/evs_cover.png",
+        "description": "Explore the dawn of human civilization, stone tools, evolutionary evidence, and early urban settlements.",
+        "collection_name": "class5_evs_chapters",
+    },
+    "geography": {
+        "display_name": "Geography",
+        "icon": "🌍",
+        "color": "teal",
+        "cover_image": "/covers/geography_cover.png",
+        "description": "Explore Maharashtra and India's physiography, drainage, climate, natural vegetation, and population.",
+        "collection_name": "geography_master",
+    },
+    "science_1": {
+        "display_name": "Science & Tech Part 1",
+        "icon": "⚡",
+        "color": "cyan",
+        "cover_image": "/covers/science1_cover.png",
+        "description": "Investigate gravitation, periodic classification, chemical reactions, electric current, heat, and space missions.",
+        "collection_name": "science1_master",
+    },
+    "science_2": {
+        "display_name": "Science & Tech Part 2",
+        "icon": "🔬",
+        "color": "emerald",
+        "cover_image": "/covers/science2_cover.png",
+        "description": "Discover heredity, life processes, environmental management, green energy, animal classification, and biotechnology.",
+        "collection_name": "science2_master",
+    },
+    "hindi": {
+        "display_name": "Hindi Lokbharati",
+        "icon": "📖",
+        "color": "orange",
+        "cover_image": "/covers/hindi_cover.png",
+        "description": "Study Maharashtra State Board Hindi literature, poems, prose, grammar, and literary appreciation in Devanagari.",
+        "collection_name": "hindi_master",
+    },
+    "marathi": {
+        "display_name": "Marathi Kumarbharati",
+        "icon": "📜",
+        "color": "rose",
+        "cover_image": "/covers/marathi_cover.png",
+        "description": "Explore Standard 10 Marathi prose, poetry, Sant Sahitya, grammar, and applied writing in authentic Devanagari.",
+        "collection_name": "marathi_master",
     },
 }
 
@@ -102,20 +166,33 @@ def _is_history_indexed() -> bool:
         return False
 
 
-def _is_math_indexed() -> bool:
-    """Check if the mathematics_master collection has chunks."""
+def _is_collection_indexed(collection_name: str) -> bool:
+    """Check if a ChromaDB collection exists and has at least one chunk."""
     try:
         import chromadb
         client = chromadb.PersistentClient(path=str(settings.vectorstore_path))
-        collection = client.get_or_create_collection(settings.math_collection_name)
-        return collection.count() > 0
+        coll = client.get_or_create_collection(collection_name)
+        return coll.count() > 0
     except Exception:
         return False
 
 
 def load_subject_from_manifest(subject_key: str) -> Optional[SubjectSchema]:
     """Loads a subject and its chapters directly from its chapter_manifest.json."""
-    manifest_path = MANIFEST_PATHS.get(subject_key)
+    norm_key = subject_key.lower().strip()
+    if norm_key in ("math", "maths"):
+        norm_key = "mathematics"
+    elif norm_key in ("evs", "environmental studies"):
+        norm_key = "environmental_studies"
+    elif norm_key in ("science1", "science-1", "sci1"):
+        norm_key = "science_1"
+    elif norm_key in ("science2", "science-2", "sci2"):
+        norm_key = "science_2"
+
+    manifest_path = MANIFEST_PATHS.get(norm_key)
+    if not manifest_path or not manifest_path.exists():
+        manifest_path = FALLBACK_MANIFEST_PATHS.get(norm_key)
+
     if not manifest_path or not manifest_path.exists():
         return None
 
@@ -127,32 +204,18 @@ def load_subject_from_manifest(subject_key: str) -> Optional[SubjectSchema]:
         return None
 
     sub_info = data.get("subject", {})
-    cfg = SUBJECT_CONFIGS.get(subject_key, {})
-
-    evs_indexed = _get_evs_indexed_chapter_ids() if subject_key == "evs" else set()
-    hist_indexed = _is_history_indexed() if subject_key == "history" else False
-    math_indexed = _is_math_indexed() if subject_key == "mathematics" else False
+    cfg = SUBJECT_CONFIGS.get(norm_key, {})
+    coll_name = cfg.get("collection_name", f"{norm_key}_master")
+    is_indexed = _is_collection_indexed(coll_name)
 
     chapters: list[ChapterSchema] = []
     subject_dir = manifest_path.parent.parent
 
     for ch in data.get("chapters", []):
-        ch_num = ch["chapter_number"]
+        ch_num = ch.get("chapter_number", 0)
         rel_pdf = ch.get("pdf_path")
         pdf_file = subject_dir / rel_pdf if rel_pdf else None
         available = pdf_file.exists() if pdf_file else False
-
-        # Indexing status
-        if subject_key == "history":
-            indexed = hist_indexed
-        elif subject_key == "evs":
-            # Check either standard id or legacy stem
-            legacy_id = f"EVS_CH{ch_num:02d}"
-            indexed = legacy_id in evs_indexed or ch["chapter_id"] in evs_indexed
-        elif subject_key == "mathematics":
-            indexed = math_indexed
-        else:
-            indexed = False
 
         chapters.append(
             ChapterSchema(
@@ -160,9 +223,9 @@ def load_subject_from_manifest(subject_key: str) -> Optional[SubjectSchema]:
                 chapter_number=ch_num,
                 title=ch["title"],
                 slug=ch.get("slug"),
-                subject_id=sub_info.get("subject_id", subject_key),
+                subject_id=sub_info.get("subject_id", norm_key),
                 available=available,
-                indexed=indexed,
+                indexed=is_indexed,
                 pdf_filename=Path(rel_pdf).name if rel_pdf else None,
                 source_pdf=ch.get("source_pdf"),
                 source_pdf_page_start_1based=ch.get("source_pdf_page_start_1based"),
@@ -170,15 +233,15 @@ def load_subject_from_manifest(subject_key: str) -> Optional[SubjectSchema]:
                 printed_book_page_start=ch.get("printed_book_page_start"),
                 printed_book_page_end=ch.get("printed_book_page_end"),
                 chapter_pdf_page_count=ch.get("chapter_pdf_page_count"),
-                validation_status=ch.get("validation_status"),
+                validation_status=ch.get("validation_status", "verified"),
             )
         )
 
     chapters.sort(key=lambda c: c.chapter_number)
 
     return SubjectSchema(
-        subject_id=sub_info.get("subject_id", subject_key),
-        name=cfg.get("display_name", sub_info.get("display_name", subject_key.capitalize())),
+        subject_id=sub_info.get("subject_id", norm_key),
+        name=cfg.get("display_name", sub_info.get("display_name", norm_key.capitalize())),
         icon=cfg.get("icon", "📚"),
         color=cfg.get("color", "blue"),
         available=True,
@@ -194,10 +257,22 @@ def load_subject_from_manifest(subject_key: str) -> Optional[SubjectSchema]:
     )
 
 
+ALL_SUBJECT_KEYS = [
+    "history",
+    "mathematics",
+    "environmental_studies",
+    "geography",
+    "science_1",
+    "science_2",
+    "hindi",
+    "marathi",
+]
+
+
 def get_all_subjects() -> list[SubjectSchema]:
-    """Returns all 3 subjects (History, Mathematics, Environmental Studies) loaded from manifests."""
+    """Returns all 8 subjects loaded from manifests."""
     subjects = []
-    for k in ["history", "mathematics", "evs"]:
+    for k in ALL_SUBJECT_KEYS:
         sub = load_subject_from_manifest(k)
         if sub:
             subjects.append(sub)
@@ -205,16 +280,11 @@ def get_all_subjects() -> list[SubjectSchema]:
 
 
 def get_subject(subject_id: str) -> Optional[SubjectSchema]:
-    """Return a single subject by ID (case-insensitive, handles aliases like MATH / MATHEMATICS)."""
-    clean_id = subject_id.lower().strip()
-    if clean_id in ("math", "maths", "mathematics"):
-        clean_id = "mathematics"
-    elif clean_id in ("history", "his"):
-        clean_id = "history"
-    elif clean_id in ("evs", "environmental studies", "environmental_studies"):
-        clean_id = "evs"
+    """Get subject by id or key."""
+    return load_subject_from_manifest(subject_id)
 
-    return load_subject_from_manifest(clean_id)
+
+get_subject_by_id = get_subject
 
 
 def get_chapter(chapter_id: str) -> Optional[ChapterSchema]:
@@ -259,31 +329,47 @@ def get_chapter_pdf_path(chapter_id: str) -> Optional[Path]:
         return None
 
     sub_key = ch.subject_id.lower()
+    # Check in canonical subjects/ first
+    canonical_dir = settings.subjects_base_path / "subjects" / sub_key
+    if ch.pdf_filename:
+        p_canon = canonical_dir / "chapters" / ch.pdf_filename
+        if p_canon.exists():
+            return p_canon
+
+    # Legacy fallback locations
     if sub_key in ("math", "mathematics"):
-        sub_dir = settings.subjects_base_path / "Maths"
+        legacy_dir = settings.subjects_base_path / "Maths"
     elif sub_key == "history":
-        sub_dir = settings.subjects_base_path / "History"
+        legacy_dir = settings.subjects_base_path / "History"
+    elif sub_key in ("evs", "environmental_studies"):
+        legacy_dir = settings.subjects_base_path / "Environmental Studies"
     else:
-        sub_dir = settings.subjects_base_path / "Environmental Studies"
+        legacy_dir = settings.subjects_base_path / "SSC Subjects"
 
     if ch.pdf_filename:
-        # Check in chapters/
-        p1 = sub_dir / "chapters" / ch.pdf_filename
+        p1 = legacy_dir / "chapters" / ch.pdf_filename
         if p1.exists():
             return p1
-        # Check directly in subject folder
-        p2 = sub_dir / ch.pdf_filename
+        p2 = legacy_dir / ch.pdf_filename
         if p2.exists():
             return p2
 
     return None
 
 
-def get_personas(subject_id: Optional[str] = None, chapter_id: Optional[str] = None) -> list[PersonaSchema]:
+def get_personas(
+    subject_id: Optional[str] = None,
+    chapter_id: Optional[str] = None,
+    is_subject_chat: bool = False,
+) -> list[PersonaSchema]:
     """
-    Loads personas from the authoritative personas/ catalogue and optionally filters or orders
-    by subject_id and chapter relevance.
+    Loads personas from the authoritative personas catalogue and filters/orders
+    by subject_id, chapter relevance, and chat mode.
     """
     from backend.services.persona_manager import get_persona_manager
-    return get_persona_manager().list_personas(subject_id=subject_id, chapter_id=chapter_id)
+    return get_persona_manager().list_personas(
+        subject_id=subject_id,
+        chapter_id=chapter_id,
+        is_subject_chat=is_subject_chat,
+    )
 

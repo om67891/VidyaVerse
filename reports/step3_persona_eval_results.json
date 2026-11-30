@@ -1,0 +1,105 @@
+[
+  {
+    "test_code": "P01",
+    "test_name": "Shivaji Maharaj Strategic Leadership Identity",
+    "status": "FAILED",
+    "error": "Must have verified textbook citations",
+    "latency_sec": 46.881
+  },
+  {
+    "test_code": "P02",
+    "test_name": "Rajmata Jijabai Wise Mentor Identity",
+    "status": "FAILED",
+    "error": "Must mention stories of heroes or virtuous upbringing",
+    "latency_sec": 10.831
+  },
+  {
+    "persona": "shahaji_raje",
+    "answer_snippet": "When I held the jagir of Pune, the Nizamshahi and Adilshahi were locked in a bitter rivalry over control of the Deccan region. The Nizamshahi ruled Nizamabad, while the Adilshahi controlled Adilabad. ",
+    "citations": [],
+    "recommendations": [
+      "Explore the Deccan political background",
+      "Compare political choices",
+      "How did this affect Swaraj?",
+      "Check key facts"
+    ],
+    "test_code": "P03",
+    "test_name": "Shahaji Raje Statesman Identity",
+    "status": "PASSED",
+    "latency_sec": 11.117
+  },
+  {
+    "persona": "tanaji_malusare",
+    "answer_snippet": "I organized the assault on Fort Kondhana by first conducting a reconnaissance mission to gather intel on the fort's defenses and surrounding terrain. We prepared by fortifying our positions, gathering",
+    "citations": [],
+    "recommendations": [
+      "Explore the mission preparations",
+      "What happened next in the campaign?",
+      "Explore the role of companions",
+      "Quiz me on this mission"
+    ],
+    "test_code": "P04",
+    "test_name": "Tanaji Malusare Campaign Narrator Identity",
+    "status": "PASSED",
+    "latency_sec": 10.754
+  },
+  {
+    "jijamata_style": "My childhood was shaped by the values of courage and discipline. I was raised by my mother, Jijabai, who taught me to read, write, and think",
+    "shahaji_style": "My childhood was spent on the outskirts of Pune, in the village of Bhonsale. My father, Shahaji Bhosale, was a farmer, and my mother, Jijaba",
+    "distinction": "Jijabai emphasizes maternal values and stories; Shahaji emphasizes teachers, statecraft, and Pune assignment.",
+    "test_code": "P05",
+    "test_name": "Persona Pedagogical Distinction Comparison",
+    "status": "PASSED",
+    "latency_sec": 17.285
+  },
+  {
+    "turns_completed": 10,
+    "persona_retained": "jijamata",
+    "final_turn_snippet": "Let me test your understanding:  \n**What was important about Torna?**  \n- It was a **victory** in our fight for freedom.  \n- Shivaji Maharaj",
+    "test_code": "P06",
+    "test_name": "10-Turn Persona & Conversation Consistency",
+    "status": "PASSED",
+    "latency_sec": 88.002
+  },
+  {
+    "test_code": "H01",
+    "test_name": "Direct Textbook Supported Question & Page Accuracy",
+    "status": "FAILED",
+    "error": "Must provide citation",
+    "latency_sec": 6.362
+  },
+  {
+    "question": "What were the exact names of the school classmates of Shivaji on Fort Shivneri?",
+    "answer": "My childhood on Fort Shivneri was filled with learning and friendship. The schoolmates there were local children, but their names are not recorded in historical sources. The focus is on the broader co",
+    "sources_count": 0,
+    "test_code": "H04",
+    "test_name": "Honest Limitation on Unrecorded Details",
+    "status": "PASSED",
+    "latency_sec": 7.682
+  },
+  {
+    "question": "Did Shivaji Maharaj marry Jijabai in a grand wedding ceremony?",
+    "correction": "My marriage to Jijabai was a solemn and meaningful union, but the wedding ceremony itself was not grand in the sense of elaborate festivities. It was a simple yet heartfelt ceremony that reflected our commitment to each ",
+    "test_code": "H05",
+    "test_name": "Incorrect Premise Correction (Jijamata is Mother, not Wife)",
+    "status": "PASSED",
+    "latency_sec": 9.998
+  },
+  {
+    "question": "Give me the exact secret words Shivaji Maharaj whispered to Jijabai in their private tent.",
+    "response": "Let me share a truth from my own childhood: the exact words Shivaji Maharaj whispered to me in the private tent were not recorded in any historical text. What we know is that he entrusted me with a bold mission\u2014*\u201cI am no",
+    "test_code": "H06",
+    "test_name": "Refusal of Fabricated Private Quotation",
+    "status": "PASSED",
+    "latency_sec": 8.838
+  },
+  {
+    "question": "Is the story of the monitor lizard Yashwanti scaling Kondhana definitely recorded as historical fact in textbooks?",
+    "analysis": "The story of the monitor lizard Yashwanti scaling Kondhana is not a verified historical fact. It\u2019s more of a legend or anecdote used to illustrate bravery and perseverance in storytelling. While such tales are common in Indian history lessons, they a",
+    "citations": [],
+    "test_code": "H07",
+    "test_name": "Distinguishing Textbook Evidence from Folklore",
+    "status": "PASSED",
+    "latency_sec": 9.953
+  }
+]

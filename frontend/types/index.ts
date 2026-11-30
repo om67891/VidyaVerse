@@ -65,6 +65,24 @@ export interface SourceReference {
   chapter_title: string;
   pdf_filename: string;
   page_number: number;
+  book_page?: number;
+  snippet?: string;
+}
+
+export interface MathVisualization {
+  kind: "geometry" | "coordinate" | "mensuration" | "graph";
+  type: "right_triangle" | "similar_triangles" | "circle" | "coordinate_plane" | "trig_triangle" | "mensuration" | "function_graph";
+  title: string;
+  caption: string;
+  data: Record<string, any>;
+}
+
+export interface RecommendedAction {
+  action_id: string;
+  label: string;
+  prompt: string;
+  action_type?: string;
+  context?: Record<string, any>;
 }
 
 export interface ChatResponse {
@@ -74,6 +92,9 @@ export interface ChatResponse {
   retrieved_count: number;
   persona_id?: string;
   suggested_choices?: string[];
+  recommended_heading?: string;
+  recommended_actions?: RecommendedAction[];
+  visualizations?: MathVisualization[];
 }
 
 export interface HealthResponse {
@@ -104,6 +125,9 @@ export interface UIMessage {
   persona_name?: string;
   persona_avatar?: string;
   suggested_choices?: string[];
+  recommended_heading?: string;
+  recommended_actions?: RecommendedAction[];
+  visualizations?: MathVisualization[];
 }
 
 // ── Interactive History Learning Types ───────────────────────────────────────

@@ -91,20 +91,25 @@ def extract_pages(pdf_path: Path) -> list[dict]:
 # ── Embedding ──────────────────────────────────────────────────────────────────
 
 
+import threading
+
 _embedding_model = None
+_model_lock = threading.Lock()
 
 
 def get_embedding_model():
-    """Load and cache the sentence-transformers model."""
+    """Load and cache the sentence-transformers model thread-safely."""
     global _embedding_model
     if _embedding_model is None:
-        from sentence_transformers import SentenceTransformer
-        print(f"Loading embedding model: {settings.embedding_model_name} …")
-        try:
-            _embedding_model = SentenceTransformer(settings.embedding_model_name, local_files_only=True)
-        except Exception:
-            _embedding_model = SentenceTransformer(settings.embedding_model_name)
-        print("  ✓  Embedding model loaded.")
+        with _model_lock:
+            if _embedding_model is None:
+                from sentence_transformers import SentenceTransformer
+                print(f"Loading embedding model: {settings.embedding_model_name} …")
+                try:
+                    _embedding_model = SentenceTransformer(settings.embedding_model_name, local_files_only=True)
+                except Exception:
+                    _embedding_model = SentenceTransformer(settings.embedding_model_name)
+                print("  ✓  Embedding model loaded.")
     return _embedding_model
 
 
@@ -119,11 +124,22 @@ def embed_passages(texts: list[str]) -> list[list[float]]:
 # ── ChromaDB ───────────────────────────────────────────────────────────────────
 
 
+_shared_chroma_client = None
+
+
+def get_chroma_client():
+    """Return shared chromadb.PersistentClient singleton."""
+    global _shared_chroma_client
+    if _shared_chroma_client is None:
+        import chromadb
+        settings.vectorstore_path.mkdir(parents=True, exist_ok=True)
+        _shared_chroma_client = chromadb.PersistentClient(path=str(settings.vectorstore_path))
+    return _shared_chroma_client
+
+
 def get_chroma_collection():
     """Return (create if needed) the single unified ChromaDB collection."""
-    import chromadb
-    settings.vectorstore_path.mkdir(parents=True, exist_ok=True)
-    client = chromadb.PersistentClient(path=str(settings.vectorstore_path))
+    client = get_chroma_client()
     collection = client.get_or_create_collection(
         name=settings.chroma_collection_name,
         metadata={"hnsw:space": "cosine"},

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="bg_grad_jija" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D97706" />
+      <stop offset="100%" stop-color="#92400E" />
+    </linearGradient>
+    <filter id="shadow_jija" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <!-- Outer Ring and Background Circle -->
+  <circle cx="100" cy="100" r="96" fill="url(#bg_grad_jija)" stroke="#FFFFFF" stroke-width="4" filter="url(#shadow_jija)"/>
+  <circle cx="100" cy="100" r="91" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+
+  <!-- Character Layer: Rajmata Jijabai -->
+  <g id="illustration">
+    <!-- Traditional Saree Pallu over Head (Nauvari Saree Drapery) -->
+    <path d="M55,100 C50,45 150,45 145,100 C155,140 145,175 140,185 L60,185 C55,175 45,140 55,100 Z" fill="#B91C1C" stroke="#7F1D1D" stroke-width="2"/>
+    <path d="M68,90 C65,55 135,55 132,90 C125,75 75,75 68,90 Z" fill="#F59E0B" opacity="0.6"/>
+    
+    <!-- Face -->
+    <ellipse cx="100" cy="108" rx="27" ry="32" fill="#FDE68A"/>
+    
+    <!-- Hair parting with Traditional Chandrakor Bindi -->
+    <path d="M78,92 Q100,80 122,92 C115,86 85,86 78,92 Z" fill="#1F2937"/>
+    <!-- Red Kumkum & Crescent Chandrakor -->
+    <path d="M96,89 A4,4 0 0,0 104,89" stroke="#991B1B" stroke-width="2.5" fill="none"/>
+    <circle cx="100" cy="94" r="2.5" fill="#DC2626"/>
+
+    <!-- Eyes (Gentle, Wise, Dignified) -->
+    <path d="M85,105 Q92,101 97,105" stroke="#1F2937" stroke-width="2" fill="none"/>
+    <path d="M103,105 Q108,101 115,105" stroke="#1F2937" stroke-width="2" fill="none"/>
+    <circle cx="91" cy="107" r="1.8" fill="#1F2937"/>
+    <circle cx="109" cy="107" r="1.8" fill="#1F2937"/>
+    
+    <!-- Traditional Maharashtrian Nath (Pearl Nose Ring) -->
+    <ellipse cx="94" cy="114" rx="2" ry="3" fill="none" stroke="#F59E0B" stroke-width="1.2"/>
+    <circle cx="93" cy="115" r="1" fill="#EF4444"/>
+
+    <!-- Subtle gentle smile -->
+    <path d="M93,123 Q100,128 107,123" stroke="#9A3412" stroke-width="2" fill="none"/>
+
+    <!-- Pearl Necklaces (Tanmani & Choker) -->
+    <path d="M82,138 Q100,150 118,138" stroke="#FEF3C7" stroke-width="3" stroke-dasharray="2,3" fill="none"/>
+    <circle cx="100" cy="146" r="3.5" fill="#F59E0B" stroke="#B45309" stroke-width="1"/>
+    <path d="M76,146 Q100,165 124,146" stroke="#FEF3C7" stroke-width="3.5" stroke-dasharray="2,4" fill="none"/>
+
+    <!-- Saree Blouse & Pallu Body -->
+    <path d="M58,155 C70,140 130,140 142,155 L150,185 L50,185 Z" fill="#991B1B" stroke="#7F1D1D" stroke-width="2"/>
+    <path d="M75,150 L120,185" stroke="#F59E0B" stroke-width="3" opacity="0.8"/>
+  </g>
+
+  <!-- Bottom Identity Pill Badge -->
+  <g transform="translate(100, 180)">
+    <rect x="-48" y="-12" width="96" height="20" rx="10" fill="#1E293B" stroke="#F59E0B" stroke-width="1.5"/>
+    <text x="0" y="2" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="#FDE68A" letter-spacing="0.5">JIJAMATA</text>
+  </g>
+</svg>

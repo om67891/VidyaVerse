@@ -72,6 +72,16 @@ def normalize_subject_id(subject_id: str) -> str:
         return "history"
     if clean in ("evs", "environmental studies", "environmental_studies"):
         return "evs"
+    if clean in ("geography", "geo"):
+        return "geography"
+    if clean in ("science_1", "science1", "science-1", "sci1"):
+        return "science_1"
+    if clean in ("science_2", "science2", "science-2", "sci2"):
+        return "science_2"
+    if clean in ("hindi", "hin"):
+        return "hindi"
+    if clean in ("marathi", "mar"):
+        return "marathi"
     return clean
 
 
@@ -107,6 +117,16 @@ class RetrievalService:
             return settings.math_collection_name
         elif norm_sub == "evs":
             return settings.chroma_collection_name
+        elif norm_sub == "geography":
+            return "geography_master"
+        elif norm_sub == "science_1":
+            return "science1_master"
+        elif norm_sub == "science_2":
+            return "science2_master"
+        elif norm_sub == "hindi":
+            return "hindi_master"
+        elif norm_sub == "marathi":
+            return "marathi_master"
         raise ValueError(f"Unknown subject '{subject_id}'")
 
     def retrieve(
@@ -183,6 +203,13 @@ class RetrievalService:
                 if target_num is not None:
                     canonical_id = f"EVS_CH{target_num:02d}"
                     where_filter = {"chapter_id": canonical_id}
+                else:
+                    where_filter = {"chapter_id": chapter_id.strip()}
+
+            else:
+                # SSC Subjects (geography, science_1, science_2, hindi, marathi)
+                if target_num is not None:
+                    where_filter = {"chapter_number": target_num}
                 else:
                     where_filter = {"chapter_id": chapter_id.strip()}
 
