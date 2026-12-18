@@ -16,7 +16,7 @@
   <!-- Character / Educational Graphic Layer -->
   <g id="illustration">
     
-            <!-- Warrior Turban & Intrepid Face -->
+            <!-- Warrior Turban &amp; Intrepid Face -->
             <path d="M70,72 Q100,48 130,72 Q135,85 120,92 Q100,94 80,92 Z" fill="#B91C1C" stroke="#7F1D1D" stroke-width="2"/>
             <ellipse cx="100" cy="98" rx="26" ry="29" fill="#FDE68A"/>
             <!-- Warrior Moustache -->

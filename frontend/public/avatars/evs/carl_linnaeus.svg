@@ -16,7 +16,7 @@
   <!-- Character / Educational Graphic Layer -->
   <g id="illustration">
     
-            <!-- 18th-century Peruke Wig & Botany Specimen -->
+            <!-- 18th-century Peruke Wig &amp; Botany Specimen -->
             <path d="M72,70 Q100,50 128,70 Q138,100 128,115 Q100,118 72,115 Z" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1.5"/>
             <ellipse cx="100" cy="95" rx="24" ry="26" fill="#FDE68A"/>
             <circle cx="92" cy="92" r="2" fill="#1E293B"/>
@@ -33,6 +33,6 @@
   <!-- Bottom Identity Pill Badge -->
   <g transform="translate(100, 182)">
     <rect x="-70" y="-12" width="140" height="18" rx="9" fill="rgba(15, 23, 42, 0.88)" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
-    <text x="0" y="0.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" dominant-baseline="central" letter-spacing="0.3">Botanist & Taxonomy Guide</text>
+    <text x="0" y="0.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" dominant-baseline="central" letter-spacing="0.3">Botanist &amp; Taxonomy Guide</text>
   </g>
 </svg>

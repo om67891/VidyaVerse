@@ -16,7 +16,7 @@
   <!-- Character / Educational Graphic Layer -->
   <g id="illustration">
     
-            <!-- Greek Scholar with Scroll & Geometric Compass -->
+            <!-- Greek Scholar with Scroll &amp; Geometric Compass -->
             <ellipse cx="100" cy="90" rx="25" ry="28" fill="#FDE68A"/>
             <path d="M78,96 Q100,126 122,96 Q100,120 78,96 Z" fill="#E2E8F0"/>
             <circle cx="92" cy="88" r="2" fill="#0F172A"/>
@@ -32,6 +32,6 @@
   <!-- Bottom Identity Pill Badge -->
   <g transform="translate(100, 182)">
     <rect x="-70" y="-12" width="140" height="18" rx="9" fill="rgba(15, 23, 42, 0.88)" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
-    <text x="0" y="0.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" dominant-baseline="central" letter-spacing="0.3">Conics & Proof Guide</text>
+    <text x="0" y="0.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" dominant-baseline="central" letter-spacing="0.3">Conics &amp; Proof Guide</text>
   </g>
 </svg>

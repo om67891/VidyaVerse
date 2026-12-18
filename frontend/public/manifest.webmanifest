@@ -1,0 +1,16 @@
+{
+  "name": "VidyaVerse Learning Hub",
+  "short_name": "VidyaVerse",
+  "description": "Textbook-grounded persona AI tutoring and classroom learning hub",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "/avatars/history/jijamata.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

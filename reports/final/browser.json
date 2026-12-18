@@ -1,0 +1,146 @@
+[
+  [
+    "login",
+    "http://127.0.0.1:3000/login?portal=student",
+    {
+      "overflow": false,
+      "broken": []
+    }
+  ],
+  [
+    "dashboard",
+    "http://127.0.0.1:3000/student/dashboard",
+    {
+      "overflow": false,
+      "broken": []
+    }
+  ],
+  [
+    "M01",
+    "http://127.0.0.1:3000/chat/subject/mathematics?conversationId=conv_55c74ea79a06",
+    {
+      "overflow": false,
+      "broken": []
+    }
+  ],
+  [
+    "H02b",
+    "http://127.0.0.1:3000/chat/subject/history?conversationId=conv_246d4c2e233e",
+    {
+      "overflow": false,
+      "broken": []
+    }
+  ],
+  [
+    "mobile",
+    "http://127.0.0.1:3000/chat/subject/history?conversationId=conv_246d4c2e233e",
+    {
+      "overflow": false,
+      "broken": []
+    }
+  ],
+  [
+    "faculty",
+    "http://127.0.0.1:3000/faculty",
+    {
+      "overflow": false,
+      "broken": []
+    }
+  ],
+  [
+    "upload",
+    "http://127.0.0.1:3000/faculty/upload",
+    {
+      "overflow": false,
+      "broken": []
+    }
+  ],
+  [
+    "edit",
+    "http://127.0.0.1:3000/faculty/assessments",
+    {
+      "overflow": false,
+      "broken": []
+    }
+  ],
+  [
+    "assessment",
+    "http://127.0.0.1:3000/faculty/assessments",
+    {
+      "overflow": false,
+      "broken": []
+    }
+  ],
+  [
+    "submitted",
+    "http://127.0.0.1:3000/student/assessments/ass_f7622f25e1",
+    {
+      "overflow": false,
+      "broken": []
+    }
+  ],
+  [
+    "grade",
+    "http://127.0.0.1:3000/faculty/assessments",
+    {
+      "overflow": false,
+      "broken": []
+    }
+  ],
+  [
+    "released",
+    "http://127.0.0.1:3000/student/assessments/ass_f7622f25e1",
+    {
+      "overflow": false,
+      "broken": []
+    }
+  ],
+  [
+    "faculty-mobile",
+    "http://127.0.0.1:3000/faculty",
+    {
+      "overflow": false,
+      "broken": []
+    }
+  ],
+  [
+    "subject",
+    "http://127.0.0.1:3000/subjects/mathematics",
+    {
+      "overflow": false,
+      "broken": []
+    }
+  ],
+  [
+    "angles",
+    "http://127.0.0.1:3000/chat/subject/mathematics?conversationId=conv_77ec7a20e323",
+    {
+      "overflow": false,
+      "broken": []
+    }
+  ],
+  [
+    "lesson",
+    "http://127.0.0.1:3000/chat/history_chapter_04?conversationId=conv_5c4525014e03",
+    {
+      "overflow": false,
+      "broken": []
+    }
+  ],
+  [
+    "live-pythagoras",
+    "http://127.0.0.1:3000/chat/subject/mathematics?conversationId=conv_9429e77c6723",
+    {
+      "overflow": false,
+      "broken": []
+    }
+  ],
+  [
+    "corrected-pythagoras",
+    "http://127.0.0.1:3000/chat/subject/mathematics?conversationId=conv_b97704eb003a",
+    {
+      "overflow": false,
+      "broken": []
+    }
+  ]
+]

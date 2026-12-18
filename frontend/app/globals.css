@@ -418,3 +418,11 @@ body {
   font-weight: 600;
 }
 
+
+:focus-visible { outline: 3px solid #4757c6; outline-offset: 3px; }
+.min-h-screen.bg-slate-50 { background: #faf8f3; }
+main { overflow-wrap: anywhere; }
+main svg { max-width:100%; }
+main select, main input { min-width:0; }
+@media print { header, button, aside, nav { display:none !important; } }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transition: none !important; } }

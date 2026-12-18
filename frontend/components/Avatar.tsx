@@ -1,8 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
-import { Shield, Sparkles, User, Award } from "lucide-react";
+import { Shield, Award } from "lucide-react";
 
 interface AvatarProps {
   src: string;

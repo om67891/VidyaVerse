@@ -16,7 +16,7 @@
   <!-- Character / Educational Graphic Layer -->
   <g id="illustration">
     
-            <!-- Varkari Pheta & Gentle Face -->
+            <!-- Varkari Pheta &amp; Gentle Face -->
             <ellipse cx="100" cy="74" rx="26" ry="14" fill="#FDE047" stroke="#CA8A04" stroke-width="1.5"/>
             <ellipse cx="100" cy="98" rx="25" ry="28" fill="#FDE68A"/>
             <!-- Traditional Tilak -->
@@ -36,6 +36,6 @@
   <!-- Bottom Identity Pill Badge -->
   <g transform="translate(100, 182)">
     <rect x="-70" y="-12" width="140" height="18" rx="9" fill="rgba(15, 23, 42, 0.88)" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
-    <text x="0" y="0.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" dominant-baseline="central" letter-spacing="0.3">Abhang & Equality Guide</text>
+    <text x="0" y="0.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" dominant-baseline="central" letter-spacing="0.3">Abhang &amp; Equality Guide</text>
   </g>
 </svg>

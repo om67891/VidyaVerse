@@ -10,13 +10,57 @@ import type {
   IndexStatusResponse,
 } from "@/types";
 
+import type {
+  AuthSessionResponse,
+  CanonicalChatRequest,
+  CanonicalChatResponse,
+} from "@/types/contracts";
+
 const BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+  typeof window !== "undefined"
+    ? ""
+    : process.env.BACKEND_INTERNAL_URL ?? process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:8000";
+
+let _cachedCsrfToken: string | null = null;
+
+function getCookie(name: string): string | null {
+  if (typeof document === "undefined") return null;
+  const parts = document.cookie.split("; ");
+  for (const part of parts) {
+    const idx = part.indexOf("=");
+    if (idx > 0 && part.slice(0, idx) === name) {
+      return decodeURIComponent(part.slice(idx + 1));
+    }
+  }
+  return null;
+}
+
+export function setCsrfTokenCache(token: string | null) {
+  _cachedCsrfToken = token;
+}
 
 async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
+  const isFormData = init?.body instanceof FormData;
+  const headers: Record<string, string> = isFormData
+    ? {}
+    : { "Content-Type": "application/json" };
+
+  const method = (init?.method || "GET").toUpperCase();
+  if (["POST", "PUT", "PATCH", "DELETE"].includes(method)) {
+    const csrf = getCookie("vidyaverse_csrf") || _cachedCsrfToken;
+    if (csrf) {
+      headers["X-CSRF-Token"] = csrf;
+    }
+  }
+
+  if (init?.headers) {
+    Object.assign(headers, init.headers);
+  }
+
   const res = await fetch(`${BASE_URL}${path}`, {
-    headers: { "Content-Type": "application/json" },
     ...init,
+    credentials: "include",
+    headers,
   });
   if (!res.ok) {
     let detail = `HTTP ${res.status}`;
@@ -30,6 +74,10 @@ async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export const api = {
+  request<T>(path: string, init?: RequestInit): Promise<T> {
+    return apiFetch<T>(path, init);
+  },
+
   health(): Promise<HealthResponse> {
     return apiFetch("/api/health");
   },
@@ -61,11 +109,10 @@ export const api = {
     return apiFetch("/api/index/status");
   },
 
-  getPersonas(subjectId?: string, chapterId?: string, isSubjectChat?: boolean): Promise<import("@/types").Persona[]> {
+  getPersonas(subjectId?: string, chapterId?: string): Promise<import("@/types").Persona[]> {
     const params = new URLSearchParams();
     if (subjectId) params.set("subject_id", subjectId);
     if (chapterId) params.set("chapter_id", chapterId);
-    if (isSubjectChat) params.set("is_subject_chat", "true");
     const q = params.toString() ? `?${params.toString()}` : "";
     return apiFetch(`/api/personas${q}`);
   },
@@ -119,7 +166,7 @@ export const api = {
     chapter_id?: string | null;
     persona_id: string;
     title?: string;
-  }): Promise<any> {
+  }): Promise<Record<string, unknown>> {
     return apiFetch("/api/conversations", {
       method: "POST",
       body: JSON.stringify(req),
@@ -131,7 +178,7 @@ export const api = {
     chat_scope?: string;
     chapter_id?: string;
     limit?: number;
-  }): Promise<any[]> {
+  }): Promise<Array<Record<string, unknown>>> {
     const q = new URLSearchParams();
     if (params?.subject_id) q.set("subject_id", params.subject_id);
     if (params?.chat_scope) q.set("chat_scope", params.chat_scope);
@@ -141,7 +188,7 @@ export const api = {
     return apiFetch(`/api/conversations${qs}`);
   },
 
-  getConversation(conversationId: string): Promise<any> {
+  getConversation(conversationId: string): Promise<Record<string, unknown>> {
     return apiFetch(`/api/conversations/${encodeURIComponent(conversationId)}`);
   },
 
@@ -149,47 +196,188 @@ export const api = {
     conversationId: string,
     req: {
       message: string;
-      action_payload?: any;
+      action_payload?: Record<string, unknown>;
       response_mode?: string;
       question_format?: string;
     }
-  ): Promise<any> {
+  ): Promise<Record<string, unknown>> {
     return apiFetch(`/api/conversations/${encodeURIComponent(conversationId)}/messages`, {
       method: "POST",
       body: JSON.stringify(req),
     });
   },
 
-  deleteConversation(conversationId: string): Promise<any> {
+  deleteConversation(conversationId: string): Promise<Record<string, unknown>> {
     return apiFetch(`/api/conversations/${encodeURIComponent(conversationId)}`, {
       method: "DELETE",
     });
   },
 
-  getLearningMap(subjectId: string, chapterId: string): Promise<any> {
+  getLearningMap(subjectId: string, chapterId: string): Promise<Record<string, unknown>> {
     return apiFetch(`/api/learning-map/${encodeURIComponent(subjectId)}/${encodeURIComponent(chapterId)}`);
   },
 
-  getGlossary(subjectId: string, chapterId?: string): Promise<any[]> {
+  getGlossary(subjectId: string, chapterId?: string): Promise<Array<Record<string, unknown>>> {
     const q = chapterId ? `?chapter_id=${encodeURIComponent(chapterId)}` : "";
     return apiFetch(`/api/glossary/${encodeURIComponent(subjectId)}${q}`);
   },
 
-  getQuiz(subjectId: string, chapterId: string): Promise<any[]> {
+  getQuiz(subjectId: string, chapterId: string): Promise<Array<Record<string, unknown>>> {
     return apiFetch(`/api/quiz/${encodeURIComponent(subjectId)}/${encodeURIComponent(chapterId)}`);
   },
 
-  validateQuiz(req: { question_id: string; selected_index: number }): Promise<any> {
+  validateQuiz(req: { question_id: string; selected_index: number }): Promise<Record<string, unknown>> {
     return apiFetch("/api/quiz/validate", {
       method: "POST",
       body: JSON.stringify(req),
     });
   },
 
-  validateMath(req: { operation: string; params: any }): Promise<any> {
+  validateMath(req: { operation: string; params: Record<string, unknown> }): Promise<Record<string, unknown>> {
     return apiFetch("/api/math/validate", {
       method: "POST",
       body: JSON.stringify(req),
+    });
+  },
+
+  // ── Faculty Upload & Ingestion ─────────────────────────────────────────────
+
+  uploadFacultyPDF(formData: FormData): Promise<import("@/types").FacultyUploadResponse> {
+    return apiFetch("/api/faculty/upload", {
+      method: "POST",
+      body: formData,
+    });
+  },
+
+  getUploadedResource(resourceId: string): Promise<import("@/types").UploadedResource> {
+    return apiFetch(`/api/faculty/uploads/${encodeURIComponent(resourceId)}`);
+  },
+
+  listUploadedResources(params?: {
+    subject_id?: string;
+    class_number?: number;
+    status?: string;
+  }): Promise<import("@/types").UploadedResource[]> {
+    const q = new URLSearchParams();
+    if (params?.subject_id) q.set("subject_id", params.subject_id);
+    if (params?.class_number !== undefined) q.set("class_number", String(params.class_number));
+    if (params?.status) q.set("status", params.status);
+    const qs = q.toString() ? `?${q.toString()}` : "";
+    return apiFetch(`/api/faculty/uploads${qs}`);
+  },
+
+  deleteUploadedResource(resourceId: string): Promise<{ status: string; resource_id: string }> {
+    return apiFetch(`/api/faculty/uploads/${encodeURIComponent(resourceId)}`, {
+      method: "DELETE",
+    });
+  },
+
+  reindexUploadedResource(resourceId: string): Promise<import("@/types").FacultyReindexResponse> {
+    return apiFetch(`/api/faculty/uploads/${encodeURIComponent(resourceId)}/reindex`, {
+      method: "POST",
+    });
+  },
+
+  reviewUploadedResource(
+    resourceId: string,
+    review_status: "pending" | "approved" | "quarantined" | "revoked",
+    reason?: string
+  ): Promise<{ status: string; resource: import("@/types").UploadedResource }> {
+    return apiFetch(`/api/faculty/uploads/${encodeURIComponent(resourceId)}/review`, {
+      method: "POST",
+      body: JSON.stringify({ review_status, reason }),
+    });
+  },
+
+  // ── LLM Provider Switching ─────────────────────────────────────────────────
+
+  getProviders(): Promise<import("@/types").LLMProvidersResponse> {
+    return apiFetch("/api/llm/providers");
+  },
+
+  setProvider(provider: string): Promise<import("@/types").LLMProvidersResponse> {
+    return apiFetch("/api/llm/provider", {
+      method: "POST",
+      body: JSON.stringify({ provider }),
+    });
+  },
+
+  // ── Authentication & Sessions ──────────────────────────────────────────────
+
+  async login(
+    username: string,
+    password: string,
+    portal: "student" | "faculty"
+  ): Promise<AuthSessionResponse> {
+    const res = await apiFetch<AuthSessionResponse>("/api/auth/login", {
+      method: "POST",
+      body: JSON.stringify({ username, password, portal }),
+    });
+    if (res.csrf_token) setCsrfTokenCache(res.csrf_token);
+    return res;
+  },
+
+  async logout(): Promise<{ status: string }> {
+    const res = await apiFetch<{ status: string }>("/api/auth/logout", {
+      method: "POST",
+    });
+    setCsrfTokenCache(null);
+    return res;
+  },
+
+  async getSession(): Promise<AuthSessionResponse> {
+    const res = await apiFetch<AuthSessionResponse>("/api/auth/me");
+    if (res.csrf_token) setCsrfTokenCache(res.csrf_token);
+    return res;
+  },
+
+  getMyClassrooms(): Promise<{ classrooms: Array<Record<string, unknown>> }> {
+    return apiFetch("/api/auth/my-classrooms");
+  },
+
+  renameConversation(
+    conversationId: string,
+    title: string
+  ): Promise<{ status: string; conversation_id: string; title: string }> {
+    return apiFetch(`/api/conversations/${encodeURIComponent(conversationId)}`, {
+      method: "PATCH",
+      body: JSON.stringify({ title }),
+    });
+  },
+
+  deleteV2Conversation(conversationId: string): Promise<{ status: string; conversation_id: string }> {
+    return apiFetch(`/api/v2/conversations/${encodeURIComponent(conversationId)}`, {
+      method: "DELETE",
+    });
+  },
+
+  reviewFlashcard(cardId: string, quality: number): Promise<Record<string, unknown>> {
+    return apiFetch(`/api/student/flashcards/${encodeURIComponent(cardId)}/review`, {
+      method: "POST",
+      body: JSON.stringify({ quality }),
+    });
+  },
+
+  v2Chat(req: CanonicalChatRequest): Promise<CanonicalChatResponse> {
+    return apiFetch("/api/v2/chat", {
+      method: "POST",
+      body: JSON.stringify(req),
+    });
+  },
+
+  importLegacyConversations(
+    threads: Array<{
+      legacy_key: string;
+      subject_id: string;
+      chapter_id?: string | null;
+      persona_id: string;
+      title?: string;
+      messages: Array<Record<string, unknown>>;
+    }>
+  ): Promise<{ status: string; imported_count: number }> {
+    return apiFetch("/api/v2/conversations/import-legacy", {
+      method: "POST",
+      body: JSON.stringify({ threads }),
     });
   },
 };

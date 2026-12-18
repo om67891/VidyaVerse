@@ -1,11 +1,21 @@
 "use client";
 
-import React, { useState, useRef, useCallback } from "react";
-import { Move, RotateCcw, Sparkles, Sliders, CheckCircle2 } from "lucide-react";
+import React, { useState, useRef } from "react";
+import { Sparkles, Sliders, CheckCircle2 } from "lucide-react";
+
+interface MathDiagramData {
+  a?: number;
+  b?: number;
+  c?: number;
+  angle?: number;
+  point_a?: { x?: number; y?: number; label?: string };
+  point_b?: { x?: number; y?: number; label?: string };
+  [key: string]: unknown;
+}
 
 interface InteractiveMathExplorerProps {
   type: string;
-  initialData?: Record<string, any>;
+  initialData?: MathDiagramData;
 }
 
 export default function InteractiveMathExplorer({
@@ -29,7 +39,7 @@ export default function InteractiveMathExplorer({
 /* ═══════════════════════════════════════════════════════════════
    1. Interactive Pythagoras Theorem Explorer
    ═══════════════════════════════════════════════════════════════ */
-function PythagorasExplorer({ initialData }: { initialData: Record<string, any> }) {
+function PythagorasExplorer({ initialData }: { initialData: MathDiagramData }) {
   // Base (a) in grid units: 2 to 8
   // Height (b) in grid units: 2 to 7
   const [baseA, setBaseA] = useState<number>(initialData.a || 4);
@@ -375,7 +385,7 @@ function PythagorasExplorer({ initialData }: { initialData: Record<string, any> 
 /* ═══════════════════════════════════════════════════════════════
    2. Interactive Coordinate Plane Explorer (Distance Formula)
    ═══════════════════════════════════════════════════════════════ */
-function CoordinatePlaneExplorer({ initialData }: { initialData: Record<string, any> }) {
+function CoordinatePlaneExplorer({ initialData }: { initialData: MathDiagramData }) {
   const [p1, setP1] = useState<{ x: number; y: number }>({
     x: initialData.point_a?.x ?? 2,
     y: initialData.point_a?.y ?? 3,
@@ -593,7 +603,7 @@ function CoordinatePlaneExplorer({ initialData }: { initialData: Record<string, 
 /* ═══════════════════════════════════════════════════════════════
    3. Interactive Trigonometry Ratio Explorer
    ═══════════════════════════════════════════════════════════════ */
-function TrigonometryExplorer({ initialData }: { initialData: Record<string, any> }) {
+function TrigonometryExplorer({ initialData }: { initialData: MathDiagramData }) {
   const [angleDeg, setAngleDeg] = useState<number>(initialData.angle || 30);
 
   const rad = (angleDeg * Math.PI) / 180;
@@ -755,8 +765,8 @@ function TrigonometryExplorer({ initialData }: { initialData: Record<string, any
 /* ═══════════════════════════════════════════════════════════════
    4. Interactive Circle Tangent & Perpendicular Theorem Explorer
    ═══════════════════════════════════════════════════════════════ */
-function CircleTangentExplorer({ initialData }: { initialData: Record<string, any> }) {
-  const [tangentAngle, setTangentAngle] = useState<number>(90); // 90 deg = bottom of circle
+function CircleTangentExplorer({ initialData }: { initialData: MathDiagramData }) {
+  const [tangentAngle, setTangentAngle] = useState<number>(initialData.angle || 90); // 90 deg = bottom of circle
 
   const centerX = 160;
   const centerY = 110;

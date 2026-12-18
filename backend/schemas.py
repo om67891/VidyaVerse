@@ -3,7 +3,7 @@ Pydantic request and response schemas for the chatbot API.
 """
 from __future__ import annotations
 
-from typing import Optional
+from typing import Any, Optional
 from pydantic import BaseModel, Field
 
 
@@ -79,24 +79,6 @@ class SourceReference(BaseModel):
     chapter_title: str
     pdf_filename: str
     page_number: int
-    book_page: Optional[int] = None
-    snippet: Optional[str] = None
-
-
-class MathVisualizationSchema(BaseModel):
-    kind: str = "geometry"  # "geometry" | "coordinate" | "mensuration" | "graph"
-    type: str  # "right_triangle" | "similar_triangles" | "circle" | "coordinate_plane" | "trig_triangle" | "mensuration" | "function_graph"
-    title: str = ""
-    caption: str = ""
-    data: dict = Field(default_factory=dict)
-
-
-class RecommendedAction(BaseModel):
-    action_id: str
-    label: str
-    prompt: str
-    action_type: str = "query"
-    context: dict = Field(default_factory=dict)
 
 
 class ChatResponse(BaseModel):
@@ -106,9 +88,6 @@ class ChatResponse(BaseModel):
     retrieved_count: int = 0
     persona_id: Optional[str] = None
     suggested_choices: list[str] = []
-    recommended_heading: str = "Explore Next"
-    recommended_actions: list[RecommendedAction] = []
-    visualizations: list[MathVisualizationSchema] = Field(default_factory=list)
 
 
 # ── Indexing schemas ───────────────────────────────────────────────────────────
@@ -168,5 +147,72 @@ class QuizValidateRequest(BaseModel):
 class MathValidateRequest(BaseModel):
     operation: str  # "pythagoras" | "30_60_90" | "distance" | "midpoint" | "slope" | "cylinder" | "cone" | "sphere" | "trig"
     params: dict = Field(default_factory=dict)
+
+
+# ── Faculty PDF Upload & Resource Schemas ─────────────────────────────────────
+
+
+class UploadedResourceSchema(BaseModel):
+    resource_id: str
+    subject_id: str
+    class_number: int
+    chapter_id: str
+    chapter_number: int
+    chapter_name: str
+    source_type: str = "faculty_upload"
+    original_filename: str
+    file_size_bytes: int
+    processing_status: str  # "uploaded" | "processing" | "indexed" | "failed"
+    review_status: Optional[str] = "pending"
+    classroom_id: Optional[str] = None
+    board_id: Optional[str] = "maharashtra_ssc"
+    uploaded_by: Optional[str] = None
+    quarantine_reason: Optional[str] = None
+    chunk_count: int = 0
+    error_message: Optional[str] = None
+    created_at: str
+    updated_at: str
+    indexed_at: Optional[str] = None
+
+
+class FacultyUploadResponse(BaseModel):
+    status: str  # "uploaded" | "processing" | "indexed" | "failed"
+    message: str
+    resource: UploadedResourceSchema
+
+
+class FacultyReindexResponse(BaseModel):
+    status: str
+    message: str
+    resource_id: str
+    chunk_count: int
+
+
+# ── LLM Provider Switching Schemas ───────────────────────────────────────────
+
+
+class ProviderSwitchRequest(BaseModel):
+    provider: str  # "ollama" | "gemini" | "cloudflare"
+
+
+class LLMProviderInfoSchema(BaseModel):
+    id: str
+    name: str
+    short_name: str
+    description: str
+    model: str
+    is_active: bool = True
+    is_configured: bool
+    badge: str
+    icon: str
+
+
+class LLMProvidersResponse(BaseModel):
+    active_provider: str
+    active_model: str
+    provider_status: dict[str, Any]
+    providers: list[dict[str, Any]]
+
+
 
 

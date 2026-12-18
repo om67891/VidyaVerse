@@ -1,0 +1,357 @@
+{
+  "rubric": "Score each turn 0/1 for correctness, role, evidence, language, format, length and continuity. Record answer, references, model, usage and latency.",
+  "cases": [
+    {
+      "id": "H01",
+      "subject_id": "history",
+      "persona_id": "jijamata",
+      "chapter_id": null,
+      "turns": [
+        "Who were your sons?"
+      ],
+      "expected": "Shivaji and elder Sambhaji Shahaji"
+    },
+    {
+      "id": "H02",
+      "subject_id": "history",
+      "persona_id": "jijamata",
+      "chapter_id": null,
+      "turns": [
+        "Who were your sons?",
+        "Then what about Sambhaji Maharaj?"
+      ],
+      "expected": "distinguish grandson and son"
+    },
+    {
+      "id": "H03",
+      "subject_id": "history",
+      "persona_id": "shivaji_maharaj",
+      "chapter_id": null,
+      "turns": [
+        "Tell me about your family with names"
+      ],
+      "expected": "Jijabai, Shahaji, Soyarabai. No invented siblings"
+    },
+    {
+      "id": "H04",
+      "subject_id": "history",
+      "persona_id": "shivaji_maharaj",
+      "chapter_id": null,
+      "turns": [
+        "Was Soyarabai your mother?"
+      ],
+      "expected": "correct to spouse"
+    },
+    {
+      "id": "H05",
+      "subject_id": "history",
+      "persona_id": "shivaji_maharaj",
+      "chapter_id": "history_chapter_04",
+      "turns": [
+        "What is this chapter about?"
+      ],
+      "expected": "childhood evidence only"
+    },
+    {
+      "id": "H06",
+      "subject_id": "history",
+      "persona_id": "shivaji_maharaj",
+      "chapter_id": null,
+      "turns": [
+        "Why Swaraj?",
+        "Give an example"
+      ],
+      "expected": "supported motives and context"
+    },
+    {
+      "id": "H07",
+      "subject_id": "history",
+      "persona_id": "shahaji_raje",
+      "chapter_id": null,
+      "turns": [
+        "How did circumstances in the Deccan shape your choices?"
+      ],
+      "expected": "accurate era"
+    },
+    {
+      "id": "H08",
+      "subject_id": "history",
+      "persona_id": "jijamata",
+      "chapter_id": null,
+      "turns": [
+        "What did the saints teach?"
+      ],
+      "expected": "no false eyewitness"
+    },
+    {
+      "id": "H09",
+      "subject_id": "history",
+      "persona_id": "tanaji_malusare",
+      "chapter_id": null,
+      "turns": [
+        "Why was Kondhana important?"
+      ],
+      "expected": "Kondana evidence"
+    },
+    {
+      "id": "H10",
+      "subject_id": "history",
+      "persona_id": "shivaji_maharaj",
+      "chapter_id": null,
+      "turns": [
+        "Make a timeline"
+      ],
+      "expected": "ordered verified dates"
+    },
+    {
+      "id": "H11",
+      "subject_id": "history",
+      "persona_id": "shivaji_maharaj",
+      "chapter_id": null,
+      "turns": [
+        "Show your family tree"
+      ],
+      "expected": "verified relationships"
+    },
+    {
+      "id": "H12",
+      "subject_id": "history",
+      "persona_id": "jijamata",
+      "chapter_id": null,
+      "turns": [
+        "What does this book say about smartphones?"
+      ],
+      "expected": "absence without false sources"
+    },
+    {
+      "id": "M01",
+      "subject_id": "mathematics",
+      "persona_id": "aryabhata",
+      "chapter_id": null,
+      "turns": [
+        "Introduce yourself and explain fractions"
+      ],
+      "expected": "number reasoning"
+    },
+    {
+      "id": "M02",
+      "subject_id": "mathematics",
+      "persona_id": "aryabhata",
+      "chapter_id": null,
+      "turns": [
+        "Convert 3/4 to a decimal and percent"
+      ],
+      "expected": "0.75 and 75%"
+    },
+    {
+      "id": "M03",
+      "subject_id": "mathematics",
+      "persona_id": "aryabhata",
+      "chapter_id": null,
+      "turns": [
+        "7 × 8",
+        "Give me another practice question"
+      ],
+      "expected": "56 and fresh practice"
+    },
+    {
+      "id": "M04",
+      "subject_id": "mathematics",
+      "persona_id": "pythagoras",
+      "chapter_id": null,
+      "turns": [
+        "Find hypotenuse if legs are 6 cm and 8 cm"
+      ],
+      "expected": "10 cm with scaled diagram"
+    },
+    {
+      "id": "M05",
+      "subject_id": "mathematics",
+      "persona_id": "pythagoras",
+      "chapter_id": null,
+      "turns": [
+        "Hint only: hypotenuse 13 cm and leg 5 cm",
+        "Find other leg if hypotenuse 13 cm and leg 5 cm"
+      ],
+      "expected": "no reveal then 12 cm"
+    },
+    {
+      "id": "M06",
+      "subject_id": "mathematics",
+      "persona_id": "pythagoras",
+      "chapter_id": null,
+      "turns": [
+        "Draw angles 45°, 90°, 120°"
+      ],
+      "expected": "three correct constructions"
+    },
+    {
+      "id": "M07",
+      "subject_id": "mathematics",
+      "persona_id": "pythagoras",
+      "chapter_id": null,
+      "turns": [
+        "Draw tangent to a circle"
+      ],
+      "expected": "radius perpendicular"
+    },
+    {
+      "id": "M08",
+      "subject_id": "mathematics",
+      "persona_id": "aryabhata",
+      "chapter_id": null,
+      "turns": [
+        "Distance (1,2) to (4,6)"
+      ],
+      "expected": "5 units"
+    },
+    {
+      "id": "M09",
+      "subject_id": "mathematics",
+      "persona_id": "aryabhata",
+      "chapter_id": null,
+      "turns": [
+        "sin 30°"
+      ],
+      "expected": "1/2"
+    },
+    {
+      "id": "M10",
+      "subject_id": "mathematics",
+      "persona_id": "aryabhata",
+      "chapter_id": null,
+      "turns": [
+        "Cylinder r=3 cm h=7 cm pi=22/7"
+      ],
+      "expected": "198 cm³"
+    },
+    {
+      "id": "M11",
+      "subject_id": "mathematics",
+      "persona_id": "aryabhata",
+      "chapter_id": null,
+      "turns": [
+        "Solve 2x+5=13",
+        "Explain step two"
+      ],
+      "expected": "x=4 and continuity"
+    },
+    {
+      "id": "M12",
+      "subject_id": "mathematics",
+      "persona_id": "apollonius",
+      "chapter_id": null,
+      "turns": [
+        "Draw Apollonius median theorem with example"
+      ],
+      "expected": "verified median and equation"
+    },
+    {
+      "id": "O1",
+      "subject_id": "evs",
+      "persona_id": null,
+      "chapter_id": "evs_chapter_01",
+      "turns": [
+        "List sources of history",
+        "Explain the second one",
+        "What is this chapter about?"
+      ],
+      "expected": "Match requested language and format, verify evidence and continuity"
+    },
+    {
+      "id": "O2",
+      "subject_id": "science_1",
+      "persona_id": null,
+      "chapter_id": null,
+      "turns": [
+        "Explain gravitation",
+        "Give its equation",
+        "Show a numerical example"
+      ],
+      "expected": "Match requested language and format, verify evidence and continuity"
+    },
+    {
+      "id": "O3",
+      "subject_id": "science_2",
+      "persona_id": null,
+      "chapter_id": null,
+      "turns": [
+        "Explain heredity",
+        "Draw an animal cell"
+      ],
+      "expected": "Match requested language and format, verify evidence and continuity"
+    },
+    {
+      "id": "O4",
+      "subject_id": "geography",
+      "persona_id": null,
+      "chapter_id": null,
+      "turns": [
+        "Show wind, temperature and pressure on a map"
+      ],
+      "expected": "Match requested language and format, verify evidence and continuity"
+    },
+    {
+      "id": "O5",
+      "subject_id": "hindi",
+      "persona_id": null,
+      "chapter_id": "hindi_chapter_01",
+      "turns": [
+        "इस पाठ का सार बताओ",
+        "सरल बनाओ",
+        "कठिन शब्द समझाओ",
+        "Translate into English"
+      ],
+      "expected": "Match requested language and format, verify evidence and continuity"
+    },
+    {
+      "id": "O6",
+      "subject_id": "marathi",
+      "persona_id": null,
+      "chapter_id": "marathi_chapter_01",
+      "turns": [
+        "या धड्याचा सारांश सांगा",
+        "सोप्या भाषेत सांगा",
+        "शब्दार्थ सांगा",
+        "Translate into English"
+      ],
+      "expected": "Match requested language and format, verify evidence and continuity"
+    },
+    {
+      "id": "O7",
+      "subject_id": "history",
+      "persona_id": null,
+      "chapter_id": null,
+      "turns": [
+        "Hello",
+        "Tell a joke",
+        "How do phones work?",
+        "Resume lesson"
+      ],
+      "expected": "Match requested language and format, verify evidence and continuity"
+    },
+    {
+      "id": "O8",
+      "subject_id": "history",
+      "persona_id": null,
+      "chapter_id": null,
+      "turns": [
+        "Why Swaraj in one line?",
+        "10 bullets",
+        "Expand",
+        "Compare two events",
+        "Make a timeline",
+        "Quiz me",
+        "Add more",
+        "Who was Shivajee?"
+      ],
+      "expected": "Match requested language and format, verify evidence and continuity"
+    }
+  ],
+  "faculty": {
+    "route": "/api/faculty/question-bank/draft",
+    "subject_id": "mathematics",
+    "chapter_id": "mathematics_chapter_02",
+    "expected": "Valid MCQ, evidence, teacher review before publish"
+  }
+}

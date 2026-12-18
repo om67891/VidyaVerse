@@ -107,12 +107,14 @@ class CitationValidator:
 
             # Scope check
             if chat_scope == "chapter" and current_chapter_id:
-                # Normalize comparison
-                cur_num = self._extract_num(current_chapter_id)
-                ev_num = self._extract_num(ev.chapter_id)
-                if cur_num is not None and ev_num is not None and cur_num != ev_num:
-                    # Reject out-of-chapter evidence
-                    continue
+                if ev.chapter_id.lower() == current_chapter_id.lower():
+                    pass
+                else:
+                    cur_num = self._extract_num(current_chapter_id)
+                    ev_num = self._extract_num(ev.chapter_id)
+                    if cur_num is not None and ev_num is not None and cur_num != ev_num:
+                        # Reject out-of-chapter evidence
+                        continue
 
             # Format human-readable display label
             label = self._build_display_label(ev)
@@ -177,41 +179,6 @@ class CitationValidator:
                         flags=re.IGNORECASE,
                     )
 
-            # Check for false birth date (e.g. 23 November 1630)
-            if re.search(r"23(?:rd)?\s+nov(?:ember)?(?:\s*,?\s*1630)?", answer_text, re.IGNORECASE):
-                warnings.append("Detected unverified birth date claim (23 November). Correcting to 19 February 1630.")
-                answer_text = re.sub(
-                    r"23(?:rd)?\s+nov(?:ember)?(?:\s*,?\s*1630)?",
-                    "19 February 1630 (Falgun Vadya Tritiya, Shake 1551)",
-                    answer_text,
-                    flags=re.IGNORECASE,
-                )
-
-            # Check for false river association with birthplace (e.g. Tapti River)
-            if re.search(r"\b(?:tapti|tapi)\b", answer_text, re.IGNORECASE):
-                warnings.append("Detected false river claim (Tapti). Correcting fort geography to Junnar in Pune district.")
-                answer_text = re.sub(
-                    r"(?:on\s+or\s+)?(?:near\s+(?:the\s+)?)?(?:tapti|tapi)(?:\s+river)?",
-                    "near Junnar in Pune district",
-                    answer_text,
-                    flags=re.IGNORECASE,
-                )
-
-            # Check for confused mother as wife (e.g. "Jijabai was my wife" or "she was my wife")
-            if re.search(r"\b(?:Jijabai\s+was\s+my\s+wife|she\s+was\s+my\s+wife|my\s+wife[,\s]+Jijabai)\b", answer_text, re.IGNORECASE):
-                warnings.append("Detected hallucinated claim of Jijabai as wife. Correcting to mother.")
-                answer_text = re.sub(r"\b(?:and\s+)?she\s+was\s+my\s+wife[,\.]?\s*", "", answer_text, flags=re.IGNORECASE)
-                answer_text = re.sub(r"\bJijabai\s+was\s+my\s+wife\b", "Jijabai was my mother", answer_text, flags=re.IGNORECASE)
-
-            # Ensure first-person voice for self-referential statements
-            answer_text = re.sub(r"^(?:Chhatrapati\s+)?Shivaji\s+Maharaj\s+was\s+born\b", "I was born", answer_text, flags=re.IGNORECASE)
-            answer_text = re.sub(r"^(?:Chhatrapati\s+)?Shivaji(?:'s)?\s+childhood\s+was\b", "My childhood was", answer_text, flags=re.IGNORECASE)
-            answer_text = re.sub(r"^(?:Chhatrapati\s+)?Shivaji\s+Maharaj's\s+parents\s+were\b", "My parents were", answer_text, flags=re.IGNORECASE)
-
-        elif norm_pid == "pythagoras":
-            answer_text = re.sub(r"^(?:Pythagoras'\s+theorem\s+is\s+about|The\s+Pythagorean\s+theorem\s+is\s+about)\b", "My theorem is about", answer_text, flags=re.IGNORECASE)
-            answer_text = re.sub(r"^Pythagoras\s+discovered\s+that\b", "I discovered that", answer_text, flags=re.IGNORECASE)
-
         return (len(warnings) == 0, answer_text, warnings)
 
     def _extract_num(self, text: str) -> Optional[int]:
@@ -219,7 +186,9 @@ class CitationValidator:
         return int(m.group(1)) if m else None
 
     def _build_display_label(self, ev: RetrievalEvidence) -> str:
-        if ev.subject_id == "history":
+        if ev.verification_status == "faculty_upload" or ev.chapter_id.lower().startswith("upload_"):
+            return f"[Faculty Material] {ev.chapter_title}, p. {ev.pdf_page} ({ev.source_document})"
+        elif ev.subject_id == "history":
             return f"Shivachhatrapati (Std IV), Lesson {ev.chapter_number}: '{ev.chapter_title}', p. {ev.book_page}"
         elif ev.subject_id == "mathematics":
             return f"Mathematics Part II (Std X), Ch. {ev.chapter_number}: '{ev.chapter_title}', p. {ev.book_page}"

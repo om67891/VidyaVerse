@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Leaf, MapPin, Clock, Layers } from "lucide-react";
+import { Leaf, MapPin, Layers } from "lucide-react";
 
 interface ConceptNode {
   id: string;
@@ -50,12 +50,6 @@ const COLOR_SCHEMES = {
     headerBg: "#E11D48",
     dot: "#F43F5E",
   },
-};
-
-const SUBJECT_ICONS = {
-  evs: "🌿",
-  history: "⚔️",
-  mathematics: "📐",
 };
 
 function ConceptNodeCard({ node, allNodes, depth = 0 }: { node: ConceptNode; allNodes: Map<string, ConceptNode>; depth?: number }) {

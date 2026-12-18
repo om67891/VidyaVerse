@@ -1,0 +1,13 @@
+{
+  "rate_limits": {
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "55",
+    "x-ratelimit-remaining-tokens": "6335",
+    "x-ratelimit-reset-requests": "10h48m0s",
+    "x-ratelimit-reset-tokens": "12.487s"
+  },
+  "tokens_in_today": 49286,
+  "tokens_out_today": 9795,
+  "total_tokens_today": 59081
+}

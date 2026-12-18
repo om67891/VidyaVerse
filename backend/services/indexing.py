@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import re
 import sys
+import threading
 from pathlib import Path
 from typing import Optional
 
@@ -81,35 +82,31 @@ def extract_pages(pdf_path: Path) -> list[dict]:
             if len(cleaned) >= 20:   # skip near-empty/scanned pages
                 pages.append({"page": page_num, "text": cleaned})
             else:
-                print(f"  ⚠  Page {page_num}: little text extracted (possibly scanned)")
+                print(f"  [WARN]  Page {page_num}: little text extracted (possibly scanned)")
         doc.close()
     except Exception as e:
-        print(f"  ✗  Failed to open {pdf_path.name}: {e}")
+        print(f"  [ERROR]  Failed to open {pdf_path.name}: {e}")
     return pages
 
 
 # ── Embedding ──────────────────────────────────────────────────────────────────
 
 
-import threading
-
 _embedding_model = None
-_model_lock = threading.Lock()
+_model_load_lock = threading.Lock()
 
 
 def get_embedding_model():
-    """Load and cache the sentence-transformers model thread-safely."""
+    """Load and cache the sentence-transformers model with thread-safe double-checked locking."""
     global _embedding_model
-    if _embedding_model is None:
-        with _model_lock:
-            if _embedding_model is None:
-                from sentence_transformers import SentenceTransformer
-                print(f"Loading embedding model: {settings.embedding_model_name} …")
-                try:
-                    _embedding_model = SentenceTransformer(settings.embedding_model_name, local_files_only=True)
-                except Exception:
-                    _embedding_model = SentenceTransformer(settings.embedding_model_name)
-                print("  ✓  Embedding model loaded.")
+    if _embedding_model is not None:
+        return _embedding_model
+    with _model_load_lock:
+        if _embedding_model is None:
+            from sentence_transformers import SentenceTransformer
+            print(f"Loading embedding model: {settings.embedding_model_name}...")
+            _embedding_model = SentenceTransformer(settings.embedding_model_name, device="cpu", local_files_only=True)
+            print("  [OK]  Embedding model loaded.")
     return _embedding_model
 
 
@@ -124,22 +121,11 @@ def embed_passages(texts: list[str]) -> list[list[float]]:
 # ── ChromaDB ───────────────────────────────────────────────────────────────────
 
 
-_shared_chroma_client = None
-
-
-def get_chroma_client():
-    """Return shared chromadb.PersistentClient singleton."""
-    global _shared_chroma_client
-    if _shared_chroma_client is None:
-        import chromadb
-        settings.vectorstore_path.mkdir(parents=True, exist_ok=True)
-        _shared_chroma_client = chromadb.PersistentClient(path=str(settings.vectorstore_path))
-    return _shared_chroma_client
-
-
 def get_chroma_collection():
     """Return (create if needed) the single unified ChromaDB collection."""
-    client = get_chroma_client()
+    import chromadb
+    settings.vectorstore_path.mkdir(parents=True, exist_ok=True)
+    client = chromadb.PersistentClient(path=str(settings.vectorstore_path))
     collection = client.get_or_create_collection(
         name=settings.chroma_collection_name,
         metadata={"hnsw:space": "cosine"},

@@ -65,24 +65,6 @@ export interface SourceReference {
   chapter_title: string;
   pdf_filename: string;
   page_number: number;
-  book_page?: number;
-  snippet?: string;
-}
-
-export interface MathVisualization {
-  kind: "geometry" | "coordinate" | "mensuration" | "graph";
-  type: "right_triangle" | "similar_triangles" | "circle" | "coordinate_plane" | "trig_triangle" | "mensuration" | "function_graph";
-  title: string;
-  caption: string;
-  data: Record<string, any>;
-}
-
-export interface RecommendedAction {
-  action_id: string;
-  label: string;
-  prompt: string;
-  action_type?: string;
-  context?: Record<string, any>;
 }
 
 export interface ChatResponse {
@@ -92,15 +74,16 @@ export interface ChatResponse {
   retrieved_count: number;
   persona_id?: string;
   suggested_choices?: string[];
-  recommended_heading?: string;
-  recommended_actions?: RecommendedAction[];
-  visualizations?: MathVisualization[];
 }
 
 export interface HealthResponse {
   status: string;
+  llm_provider?: string;
+  active_model?: string;
+  provider_configured?: boolean;
+  llm_ready?: boolean;
   ollama_running: boolean;
-  model_available: boolean;
+  model_available: boolean | null;
   model: string;
   collection: string;
 }
@@ -125,9 +108,6 @@ export interface UIMessage {
   persona_name?: string;
   persona_avatar?: string;
   suggested_choices?: string[];
-  recommended_heading?: string;
-  recommended_actions?: RecommendedAction[];
-  visualizations?: MathVisualization[];
 }
 
 // ── Interactive History Learning Types ───────────────────────────────────────
@@ -259,4 +239,85 @@ export interface LessonNode {
   knowledge_check: QuizCheck;
   next_lesson_id?: string | null;
 }
+
+// ── Faculty Upload Types ──────────────────────────────────────────────────────
+
+export interface UploadedResource {
+  resource_id: string;
+  subject_id: string;
+  class_number: number;
+  chapter_id: string;
+  chapter_number: number;
+  chapter_name: string;
+  source_type: string;
+  original_filename: string;
+  file_size_bytes: number;
+  processing_status: "uploaded" | "processing" | "indexed" | "failed";
+  review_status?: "pending" | "approved" | "quarantined" | "revoked";
+  classroom_id?: string | null;
+  chunk_count: number;
+  error_message?: string | null;
+  created_at: string;
+  updated_at: string;
+  indexed_at?: string | null;
+}
+
+export interface FacultyUploadResponse {
+  status: "uploaded" | "processing" | "indexed" | "failed";
+  message: string;
+  resource: UploadedResource;
+}
+
+export interface FacultyReindexResponse {
+  status: string;
+  message: string;
+  resource_id: string;
+  chunk_count: number;
+}
+
+// ── LLM Provider Configuration & Switching ───────────────────────────────────
+
+export interface MathVisualization {
+  kind: "geometry" | "coordinate" | "mensuration" | "graph";
+  type: "right_triangle" | "similar_triangles" | "circle" | "coordinate_plane" | "trig_triangle" | "mensuration" | "function_graph";
+  title: string;
+  caption: string;
+  data: Record<string, unknown>;
+}
+
+export interface RecommendedAction {
+  action_id: string;
+  label: string;
+  prompt: string;
+  action_type?: string;
+  context?: Record<string, unknown>;
+}
+
+export interface LLMProviderInfo {
+  id: "grok" | "ollama" | "gemini" | "cloudflare" | string;
+  name: string;
+  short_name: string;
+  description: string;
+  model: string;
+  is_active: boolean;
+  is_configured: boolean;
+  badge: string;
+  icon: string;
+}
+
+export interface LLMProvidersResponse {
+  active_provider: string;
+  active_model: string;
+  provider_status: {
+    provider: string;
+    model: string;
+    configured: boolean;
+    has_api_key?: boolean;
+    has_account_id?: boolean;
+    timeout_seconds?: number;
+  };
+  providers: LLMProviderInfo[];
+}
+
+
 

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { BookOpen, ArrowLeft, ArrowRight, Sparkles, GraduationCap, Compass, Layers } from "lucide-react";
+import { BookOpen, ArrowLeft, ArrowRight, GraduationCap, Compass, Layers } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import { api } from "@/lib/api";
 import type { Subject } from "@/types";

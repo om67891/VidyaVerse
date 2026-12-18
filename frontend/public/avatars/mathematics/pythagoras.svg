@@ -16,7 +16,7 @@
   <!-- Character / Educational Graphic Layer -->
   <g id="illustration">
     
-            <!-- Classical Greek Philosopher Profile & Beard -->
+            <!-- Classical Greek Philosopher Profile &amp; Beard -->
             <ellipse cx="100" cy="90" rx="26" ry="28" fill="#FDE68A"/>
             <path d="M78,98 Q100,135 122,98 Q115,125 100,130 Q85,125 78,98 Z" fill="#F5F5F4"/>
             <!-- Olive Wreath (Laurel) -->

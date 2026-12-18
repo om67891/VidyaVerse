@@ -35,7 +35,7 @@
     <!-- Saffron warrior Tilak -->
     <path d="M98,82 L102,82 L100,88 Z" fill="#DC2626"/>
 
-    <!-- Warrior Armor & Shield Shoulder Strap -->
+    <!-- Warrior Armor &amp; Shield Shoulder Strap -->
     <path d="M60,140 C72,130 128,130 140,140 L150,185 L50,185 Z" fill="#451A03" stroke="#291102" stroke-width="2"/>
     <path d="M70,145 L130,185" stroke="#D97706" stroke-width="4"/>
     <circle cx="95" cy="162" r="5" fill="#F59E0B" stroke="#78350F" stroke-width="1.5"/>

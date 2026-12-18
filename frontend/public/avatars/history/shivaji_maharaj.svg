@@ -22,14 +22,14 @@
             <circle cx="100" cy="40" r="5" fill="#EF4444" stroke="#F59E0B" stroke-width="1.5"/>
             <!-- Face Profile -->
             <ellipse cx="100" cy="110" rx="30" ry="34" fill="#FDE68A"/>
-            <!-- Moustache & Royal Beard -->
+            <!-- Moustache &amp; Royal Beard -->
             <path d="M78,118 Q100,128 122,118 Q115,135 100,138 Q85,135 78,118 Z" fill="#1F2937"/>
             <path d="M85,112 Q100,118 115,112 Q100,115 85,112 Z" fill="#111827"/>
-            <!-- Eyes & Tilak (Chandra-kor) -->
+            <!-- Eyes &amp; Tilak (Chandra-kor) -->
             <path d="M96,86 A4,4 0 0,0 104,86" stroke="#B45309" stroke-width="2" fill="none"/>
             <circle cx="90" cy="100" r="2.5" fill="#1F2937"/>
             <circle cx="110" cy="100" r="2.5" fill="#1F2937"/>
-            <!-- Royal Armor & Pearl Necklace -->
+            <!-- Royal Armor &amp; Pearl Necklace -->
             <path d="M65,142 C75,132 125,132 135,142 L145,185 L55,185 Z" fill="#9A3412" stroke="#7C2D12" stroke-width="2"/>
             <path d="M80,146 Q100,160 120,146" stroke="#FEF3C7" stroke-width="3" stroke-dasharray="2,4" fill="none"/>
             <circle cx="100" cy="162" r="4" fill="#F59E0B"/>

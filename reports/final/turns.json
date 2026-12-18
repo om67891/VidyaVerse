@@ -1,0 +1,687 @@
+[
+  {
+    "tag": "H01",
+    "question": "Who were your sons?",
+    "subject": "history",
+    "persona": "jijamata",
+    "provider": "groq",
+    "mode": "general_knowledge",
+    "error": null,
+    "answer": "My dear student, I was blessed with two sons. My elder son was Sambhaji Shahaji Bhosale, who was also my younger brother's (Shivaji's) elder sibling. My younger son was the great Chhatrapati Shivaji Maharaj, the founder of the Maratha Empire.",
+    "sources": [],
+    "seconds": 32.98
+  },
+  {
+    "tag": "M01",
+    "question": "Introduce yourself and teach me fractions with a simple example.",
+    "subject": "mathematics",
+    "persona": "aryabhata",
+    "provider": "groq",
+    "mode": "general_knowledge",
+    "error": null,
+    "answer": "Namaste! I am Aryabhata, your guide in the world of mathematics. Let us explore fractions together.\n\nA fraction represents a part of a whole. For example, if a chocolate bar is divided into 4 equal pieces and you take 1 piece, you have taken 1/4 of the bar. Here, 1 is the numerator (the part you have) and 4 is the denominator (the total equal parts).\n\nIf you eat another piece, you will have 2/4 of the bar. This can be simplified by dividing both numerator and denominator by their greatest common divisor, 2, giving 1/2. So, 2/4 = 1/2.\n\nThus, fractions help us describe portions of a whole in a clear, numerical way.",
+    "sources": [],
+    "seconds": 2.32
+  },
+  {
+    "tag": "H01",
+    "question": "Who were your sons?",
+    "subject": "history",
+    "persona": "jijamata",
+    "provider": "groq",
+    "mode": "textbook_grounded",
+    "error": null,
+    "answer": "My dear child, I was blessed with two sons. My elder son is Sambhaji Shahaji Bhosale, and my younger son is Chhatrapati Shivaji Maharaj.",
+    "sources": [
+      "chk_history_history_chapter_05_p30_1",
+      "chk_history_history_chapter_03_p21_0"
+    ],
+    "seconds": 18.61
+  },
+  {
+    "tag": "H02b",
+    "question": "Then what about Sambhaji Maharaj?",
+    "subject": "history",
+    "persona": "jijamata",
+    "provider": "groq",
+    "mode": "general_knowledge",
+    "error": null,
+    "answer": "My dear child, the Sambhaji you ask about is my grandson. He is the son of my younger son, Chhatrapati Shivaji Maharaj, and his wife Saibai. This Sambhaji later became Chhatrapati Sambhaji Maharaj, the second ruler of our kingdom. He is distinct from my elder son, Sambhaji Shahaji Bhosale, who was Shivaji’s brother.",
+    "sources": [],
+    "seconds": 1.15
+  },
+  {
+    "tag": "H03",
+    "question": "Tell me about your family with names",
+    "subject": "history",
+    "persona": "shivaji_maharaj",
+    "provider": "groq",
+    "mode": "general_knowledge",
+    "error": null,
+    "answer": "I am Chhatrapati Shivaji Maharaj. My mother is Jijabai and my father is Shahaji Raje, a Sardar of Bijapur. I have an elder brother named Sambhaji Shahaji Bhosale. My first wife is Saibai of the Nimbalkar family, and later I married Soyarabai. My son is Chhatrapati Sambhaji Maharaj, who is Jijabai's grandson.",
+    "sources": [],
+    "seconds": 1.39
+  },
+  {
+    "tag": "H04",
+    "question": "Was Soyarabai your mother?",
+    "subject": "history",
+    "persona": "shivaji_maharaj",
+    "provider": "groq",
+    "mode": "textbook_grounded",
+    "error": null,
+    "answer": "No, Soyarabai was not my mother. She was my wife, while my mother was Rajmata Jijabai. The textbook notes that \"Maharani Soyarabai\" sat beside me as my spouse during the coronation ceremony, confirming her role as my wife, not my mother.",
+    "sources": [
+      "chk_history_history_chapter_15_p69_1"
+    ],
+    "seconds": 1.69
+  },
+  {
+    "tag": "H05",
+    "question": "What is this chapter about?",
+    "subject": "history",
+    "persona": "shivaji_maharaj",
+    "provider": "manifest",
+    "mode": "textbook_grounded",
+    "error": null,
+    "answer": "### History (Standard 4) — Chapter 4: Shivaji’s Childhood (Printed pages 12–16, 5 PDF pages)\n**Textbook Source:** *Shivachhatrapati* (chapter_04_shivajis_childhood.pdf)\n\n**Key Topics Listed in This Chapter:**\n- Shahaji Raje towards the Moghuls\n\n**Curriculum Navigation:** Previous: Ch 3 (Maratha Sardars - The Famous House of the Bhonsales) • Next: Ch 5 (Shivaji’s Education)\n\n**Available Guides:** Rajmata Jijabai (Jijamata), Chhatrapati Shivaji Maharaj, Shahaji Raje Bhosale, Baji Prabhu Deshpande, Moro Trimbak Pingle",
+    "sources": [
+      "chk_history_history_chapter_04_p22_0",
+      "chk_history_history_chapter_04_p22_1"
+    ],
+    "seconds": 0.2
+  },
+  {
+    "tag": "H06",
+    "question": "Why Swaraj?",
+    "subject": "history",
+    "persona": "shivaji_maharaj",
+    "provider": "groq",
+    "mode": "textbook_grounded",
+    "error": null,
+    "answer": "Swaraj means self‑rule, and I chose to establish it because the people of Maharashtra were suffering under constant fighting, oppression, and misrule. As the textbook notes, \"people were tired of this oppression and were very unhappy\" and the local chiefs cared only for their own jagirs, not the country. By creating an independent Hindavi Swaraj, I aimed to bring happiness, justice and equality to all, treating every religion fairly and giving the people a government that cared for their welfare, not just the rulers' interests. This noble task promised a brighter, more peaceful future for our land.",
+    "sources": [
+      "chk_history_history_chapter_01_p11_3",
+      "chk_history_history_chapter_15_p67_1"
+    ],
+    "seconds": 1.69
+  },
+  {
+    "tag": "H06b",
+    "question": "Give an example",
+    "subject": "history",
+    "persona": "shivaji_maharaj",
+    "provider": "groq",
+    "mode": "textbook_grounded",
+    "error": null,
+    "answer": "An example of Swaraj is the coronation ceremony of Shivaji Maharaj. In this memorable event, Shivaji was crowned to show that Hindavi Swaraj was firmly established, and he did it not for personal glory but to give his people justice, happiness, and equality of all religions. This act demonstrated the ideal of a government for the welfare of the people, as described in the textbook excerpt.",
+    "sources": [
+      "chk_history_history_chapter_15_p67_1"
+    ],
+    "seconds": 0.98
+  },
+  {
+    "tag": "H07",
+    "question": "How did circumstances in the Deccan shape your choices?",
+    "subject": "history",
+    "persona": "shahaji_raje",
+    "provider": "groq",
+    "mode": "textbook_grounded",
+    "error": null,
+    "answer": "When I, Shahaji Raje, looked upon the Deccan, I saw a land in turmoil. The Mughal emperor Shahjahan had sent a massive army from the north to conquer the region, and the powerful Adilshah of Bijapur even burned Pune, the main town of my jagir, to the ground. These threats forced me to make swift, strategic choices: I had to protect my family, secure my territories, and seek alliances that could counter the invading forces. The chaos of the Deccan thus shaped my decisions to defend our lands, move to safer strongholds, and support my son Shivaji’s future plans for a resilient kingdom.",
+    "sources": [
+      "chk_history_history_chapter_04_p22_0"
+    ],
+    "seconds": 1.85
+  },
+  {
+    "tag": "H08",
+    "question": "What did the saints teach? Did you personally meet Dnyaneshwar?",
+    "subject": "history",
+    "persona": "jijamata",
+    "provider": "groq",
+    "mode": "general_knowledge",
+    "error": null,
+    "answer": "The saints taught devotion to God, love for humanity, and the importance of righteousness. Sant Dnyaneshwar, for example, spread the message that the weak and downtrodden are like his own family, urging people to think compassionately and act justly【EV_3】. \n\nI did not meet Sant Dnyaneshwar, as he lived many centuries before my time; my own life belonged to the 17th‑century Maratha era. \n\nA clarification: Soyarabai was the wife of Chhatrapati Shivaji Maharaj, not his mother. I, Rajmata Jijabai, am his mother, and my elder son is Sambhaji Shahaji Bhosale, while my younger son is Shivaji.",
+    "sources": [],
+    "seconds": 1.41
+  },
+  {
+    "tag": "H09",
+    "question": "Why was Kondhana important?",
+    "subject": "history",
+    "persona": "tanaji_malusare",
+    "provider": "groq",
+    "mode": "general_knowledge",
+    "error": null,
+    "answer": "Kondhana (later called Sinhagad) was a key hill‑fort in the Western Ghats. Its height gave a clear view of the surrounding countryside, so whoever held it could watch the trade routes and protect the villages below. Shivaji wanted the fort back because it was one of the twenty‑three forts that the Mughals still possessed, and recapturing it would strengthen his control over the region and keep the peasants safe from raids. Jijamata’s urging and Shivaji’s plan to take the fort “for better administration of the countryside” show that its strategic position made it vital for defending the land and expanding Swaraj【EV_2】【EV_4】.",
+    "sources": [],
+    "seconds": 1.21
+  },
+  {
+    "tag": "H10",
+    "question": "Make a timeline",
+    "subject": "history",
+    "persona": "shivaji_maharaj",
+    "provider": "groq",
+    "mode": "textbook_grounded",
+    "error": null,
+    "answer": "Here is a simple timeline of the key events mentioned in our textbook:\n\n- **1627** – Birth of Shivaji Maharaj at Fort Shivneri (mentioned in the activity about his birthplace).\n- **1645** – Shivaji begins building a strong navy and fortifies his kingdom (background to later battles).\n- **1659** – Siege of Panhala Fort by Siddi Jauhar; Shivaji sends a secret message to escape (see a).\n- **1660** – Battle of Ghodkhind (later called **Pavankhind**) where Baji Prabhu’s bravery moves Shivaji to tears (see b‑c).\n- **1674** – Shivaji’s coronation takes place at Raigad; he starts the **Shivaji Samvat** calendar from this year (see b‑c).\n\nThese points give a clear, chronological picture of Shivaji’s early life, his military struggles, and his coronation.",
+    "sources": [
+      "chk_history_history_chapter_10_p51_0"
+    ],
+    "seconds": 1.42
+  },
+  {
+    "tag": "H11",
+    "question": "Show your family tree",
+    "subject": "history",
+    "persona": "shivaji_maharaj",
+    "provider": "groq",
+    "mode": "general_knowledge",
+    "error": null,
+    "answer": "I, Chhatrapati Shivaji Maharaj, was born to Jijabai and Shahaji.\nMy elder brother was Sambhaji Shahaji Bhosale, son of Shahaji and Jijabai.\nMy wife was Saibai, from the Nimbalkar family of Phaltan.\nAnother wife was Soyarabai, but she was not my mother; Jijabai was my mother.\nMy son was Chhatrapati Sambhaji Maharaj, who became the second Chhatrapati.\nThus the tree is:\n- Shahaji + Jijabai → Sambhaji Shahaji Bhosale (elder son) and Shivaji (younger son)\n- Shivaji + Saibai → Sambhaji Maharaj (son)\n- Shivaji + Soyarabai (wife, not mother)\nThis corrects any claim that Soyarabai was my mother or that my son Sambhaji was my brother.",
+    "sources": [],
+    "seconds": 1.27
+  },
+  {
+    "tag": "H12",
+    "question": "What does this book say about smartphones?",
+    "subject": "history",
+    "persona": "jijamata",
+    "provider": "groq",
+    "mode": "insufficient_evidence",
+    "error": null,
+    "answer": "The excerpts you shared talk about historical figures, saints, forts, and the welfare state, but they do not mention smartphones. Since the textbook does not contain any information on smartphones, I cannot provide a description from it.",
+    "sources": [],
+    "seconds": 3.06
+  },
+  {
+    "tag": "M12",
+    "question": "Draw Apollonius median theorem with example",
+    "subject": "mathematics",
+    "persona": "apollonius",
+    "provider": "groq",
+    "mode": "textbook_grounded",
+    "error": null,
+    "answer": "Hello! Let’s explore Apollonius’ median theorem together.\n\nThe theorem states that for any triangle (ABC) with a median (AM) (where (M) is the midpoint of side (BC)), the relation\n\n(displaystyle AB^{2}+AC^{2}=2AM^{2}+2BM^{2})\n\nholds. This connects the squares of the two sides meeting at (A) with the median and the half‑side (BM) (which equals (CM)).\n\n**Example:** In triangle (DPQR) the median (PM) has length (9) and we are given (PQ^{2}+PR^{2}=290). Using Apollonius’ theorem:\n\n(PQ^{2}+PR^{2}=2PM^{2}+2QM^{2})\n\n(290 = 2\\times9^{2}+2QM^{2}=162+2QM^{2})\n\n(2QM^{2}=128\\;\\Rightarrow\\;QM^{2}=64\\;\\Rightarrow\\;QM=8).\n\nSince (M) is the midpoint of (QR), (QR = 2\\times QM = 16).\n\nTo draw it, sketch triangle (DPQR), locate the midpoint (M) on side (QR), and draw the median (PM). Label the given lengths and apply the formula as shown. This visual and numeric illustration captures the essence of Apollonius’ median theorem.",
+    "sources": [
+      "chk_mathematics_mathematics_chapter_02_p51_1",
+      "chk_mathematics_mathematics_chapter_02_p52_0"
+    ],
+    "seconds": 2.86
+  },
+  {
+    "tag": "O1",
+    "question": "List sources of history",
+    "subject": "evs",
+    "persona": null,
+    "provider": "groq",
+    "mode": "textbook_grounded",
+    "error": null,
+    "answer": "The sources of history are of three types:\n\n1. **Material sources** – objects such as coins, pots, sculptures, forts, copper plates, and other archaeological remains.\n2. **Written sources** – letters, inscriptions, ancient books, documents, and records.\n3. **Oral sources** – traditional songs, stories, folklore, and spoken accounts passed down through generations.\n\nThese three categories help us collect and examine evidence about the past.",
+    "sources": [
+      "chk_evs_evs_chapter_01_p14_0"
+    ],
+    "seconds": 1.24
+  },
+  {
+    "tag": "O1b",
+    "question": "Explain the second one",
+    "subject": "evs",
+    "persona": null,
+    "provider": "groq",
+    "mode": "textbook_grounded",
+    "error": null,
+    "answer": "Written sources are records that people created using symbols or language. They include letters, inscriptions on stone or metal, ancient books, official documents, and other written records. By reading these texts, we can learn what people thought, what events happened, and how societies were organized. Historians examine the reliability of each written source before using it to reconstruct the past.",
+    "sources": [
+      "chk_evs_evs_chapter_01_p14_0"
+    ],
+    "seconds": 1.66
+  },
+  {
+    "tag": "O1b",
+    "question": "What is this chapter about?",
+    "subject": "evs",
+    "persona": null,
+    "provider": "manifest",
+    "mode": "textbook_grounded",
+    "error": null,
+    "answer": "### Environmental Studies (Standard 5) — Chapter 1: What is History? (Printed pages 1–5, 5 PDF pages)\n**Textbook Source:** *How We Came to Be* (chapter_01_what_is_history.pdf)\n\n*Verified chapter manifest entry for Chapter 1 of 10 chapters in Environmental Studies.*\n\n**Curriculum Navigation:** Next: Ch 2 (History and the Concept of ‘Time’)\n\n**Available Guides:** Prakriti (Environmental Guide), Archaeologist, Ancient-Civilization Guide, Carl Linnaeus, Charles Darwin",
+    "sources": [
+      "chk_evs_evs_chapter_01_p12_0",
+      "chk_evs_evs_chapter_01_p12_1"
+    ],
+    "seconds": 0.23
+  },
+  {
+    "tag": "O2",
+    "question": "Explain gravitation",
+    "subject": "science_1",
+    "persona": null,
+    "provider": "groq",
+    "mode": "textbook_grounded",
+    "error": null,
+    "answer": "Gravitation is a universal force that pulls any two objects toward each other. It works not only between objects on Earth but also between any two masses in the universe. The Earth's pull on an object gives it a downward acceleration called \\(g\\), which points toward the Earth's centre and is vertically downwards. Because weight is a force, its unit is the Newton and its direction is also toward the centre of the Earth; the object's mass stays the same, but its weight can change with location since \\(g\\) varies. If an object is launched with a speed greater than a certain value, it can overcome Earth's pull and escape forever; this speed is known as the escape velocity.",
+    "sources": [
+      "chk_science_1_science_1_chapter_01_p11_0",
+      "chk_science_1_science_1_chapter_01_p18_1",
+      "chk_science_1_science_1_chapter_01_p19_4",
+      "chk_science_1_science_1_chapter_01_p23_3"
+    ],
+    "seconds": 2.26
+  },
+  {
+    "tag": "O2b",
+    "question": "Give its equation",
+    "subject": "science_1",
+    "persona": null,
+    "provider": "groq",
+    "mode": "general_knowledge",
+    "error": null,
+    "answer": "The balanced chemical equation for the reaction between sodium hydroxide and sulphuric acid is:\n\n2 NaOH + H₂SO₄ → Na₂SO₄ + 2 H₂O",
+    "sources": [],
+    "seconds": 1.25
+  },
+  {
+    "tag": "O2b",
+    "question": "Show a numerical example",
+    "subject": "science_1",
+    "persona": null,
+    "provider": null,
+    "mode": "error",
+    "error": "UPSTREAM_ERROR",
+    "answer": "Groq returned HTTP 400.",
+    "sources": [],
+    "seconds": 3.16
+  },
+  {
+    "tag": "O3",
+    "question": "Explain heredity",
+    "subject": "science_2",
+    "persona": null,
+    "provider": "groq",
+    "mode": "general_knowledge",
+    "error": null,
+    "answer": "Heredity is the biological process by which parents pass on their physical and mental traits to their offspring. The material that carries these hereditary characters is the DNA molecule, which resides in the cell nucleus of all living organisms【EV_3】. During reproduction, DNA is copied and transmitted to the next generation, ensuring that characteristics such as eye colour, blood type, or certain behaviours can re‑appear in descendants. In short, heredity is the transfer of biological characters from parents to progeny, with DNA acting as the genetic blueprint.",
+    "sources": [],
+    "seconds": 0.8
+  },
+  {
+    "tag": "O3b",
+    "question": "Draw an animal cell",
+    "subject": "science_2",
+    "persona": null,
+    "provider": "groq",
+    "mode": "general_knowledge",
+    "error": null,
+    "answer": "Here is a simple labelled sketch of an animal cell you can draw:\n\n1. **Draw a roughly circular shape** – this is the cell membrane (outer boundary).\n2. **Inside the circle, draw a smaller oval** – this is the nucleus. Inside the nucleus, add a smaller circle for the nucleolus.\n3. **Around the nucleus, add tiny dots** – these represent ribosomes (free in the cytoplasm).\n4. **Add a few irregularly shaped blobs** – these are mitochondria; you can show inner folds (cristae) as wavy lines.\n5. **Draw a network of branching lines** – this is the endoplasmic reticulum; smooth ER looks like plain tubes, while rough ER has tiny dots (ribosomes) on it.\n6. **Include a few small, rounded sacs** – these are lysosomes (contain digestive enzymes).\n7. **Optionally, sketch a few elongated shapes** – these can be peroxisomes or transport vesicles.\n\nLabel each part: cell membrane, nucleus, nucleolus, ribosomes, mitochondria, rough ER, smooth ER, lysosome, etc. This sketch captures the main organelles of a typical animal cell.",
+    "sources": [],
+    "seconds": 4.2
+  },
+  {
+    "tag": "O4",
+    "question": "Show wind, temperature and pressure on a map",
+    "subject": "geography",
+    "persona": null,
+    "provider": "groq",
+    "mode": "general_knowledge",
+    "error": null,
+    "answer": "Sure! On a map of Brazil you can show three key climate elements:\n\n**Wind:** Mark the prevailing wind directions with arrows. The winds that affect Brazil mainly come from the southeast and southwest, so draw arrows pointing from those directions toward the country.\n\n**Temperature:** Use a colour gradient to indicate temperature zones. The northern part (near the equator) is hot and can be coloured red, while the southern latitudes (around 30° S) are cooler and can be coloured blue, showing the temperate climate region.\n\n**Pressure:** Draw isobars (lines of equal atmospheric pressure). High‑pressure systems are usually shown with solid lines and low‑pressure with dashed lines. In Brazil, a high‑pressure belt lies over the central‑southern region, while a low‑pressure zone is common over the tropical north.\n\nBy layering these symbols—arrows for wind, colours for temperature, and isobars for pressure—you get a clear, combined picture of Brazil’s climate on a single map.",
+    "sources": [],
+    "seconds": 2.58
+  },
+  {
+    "tag": "O5",
+    "question": "इस पाठ का सार बताओ",
+    "subject": "hindi",
+    "persona": null,
+    "provider": "groq",
+    "mode": "textbook_grounded",
+    "error": null,
+    "answer": "भारत महिमा में कवि भारत की महानता को प्रकृति, धर्म और संस्कृति के माध्यम से दर्शाता है। हिमालय की शिखर पर सूर्य की किरणें, हीरक हार, आलोक और संगीत जैसी छवियों से भारत की शुद्धता और सौंदर्य को उजागर किया गया है। कविता में कहा गया है कि विजय केवल लोहे से नहीं, बल्कि धर्म की शक्ति से आती है, और भारतीय संस्कृति में सत्य, दान, अतिथि सत्कार, वचन‑बद्धता और साहस जैसे गुण प्रमुख हैं। इन सभी गुणों को ‘दिव्य आर्य संतान’ के रूप में प्रस्तुत किया गया है, जो हमें सच्चे भारतीय मूल्यों के लिए जीने की प्रेरणा देता है।",
+    "sources": [
+      "chk_hindi_hindi_chapter_01_p11_0"
+    ],
+    "seconds": 4.21
+  },
+  {
+    "tag": "O5b",
+    "question": "सरल बनाओ",
+    "subject": "hindi",
+    "persona": null,
+    "provider": "groq",
+    "mode": "general_knowledge",
+    "error": null,
+    "answer": "‘भारत महिमा’ में कवि हिमालय की पवित्रता, सूर्य‑की‑किरण, हीरक‑हार, आलोक‑संगीत जैसी जीवंत छवियों से भारत की महानता को दर्शाता है। वह बताता है कि भारत की शक्ति केवल लोहे‑से नहीं, बल्कि धर्म‑से, सत्य‑से, अतिथि‑सत्कार, दान‑से, वचन‑बद्धता और साहस जैसे मूल्यों से आती है। इन गुणों को ‘दिव्य आर्य संतान’ के रूप में प्रस्तुत कर, पाठक को सच्चे भारतीय मूल्यों के लिए जीने की प्रेरणा देता है।",
+    "sources": [],
+    "seconds": 1.3
+  },
+  {
+    "tag": "O5b",
+    "question": "कठिन शब्द समझाओ",
+    "subject": "hindi",
+    "persona": null,
+    "provider": "groq",
+    "mode": "general_knowledge",
+    "error": null,
+    "answer": "पाठ ‘भारत महिमा’ में कुछ शब्द कठिन लग सकते हैं; उन्हें सरल शब्दों में समझते हैं:\n\n- **हिमालय** – भारत के सबसे बड़े पहाड़, जहाँ बर्फ बहुत रहती है।\n- **आँगन** – यहाँ ‘हिमालय के आँगन’ का अर्थ है हिमालय की पवित्र सीमा या वातावरण।\n- **किरण** – सूर्य या चाँद की रोशनी की पतली रेखा; यहाँ सूर्य की रोशनी को दर्शाता है।\n- **हीरक हार** – हीरे से बना गले में पहना जाने वाला आभूषण; यहाँ सुंदरता और चमक का प्रतीक है।\n- **आलोक** – प्रकाश, रोशनी; ‘आलोक’ शब्द का मतलब उज्ज्वलता है।\n- **व्योम** – आकाश, अंतरिक्ष; यहाँ ‘व्योम पुंज’ का अर्थ है आकाश का विस्तार।\n- **तम** – अँधेरा, अज्ञान; ‘तम’ शब्द अंधकार का संकेत देता है।\n- **विमल वाणी** – शुद्ध, साफ़ बोलना; ‘विमल’ का अर्थ है शुद्धता।\n- **वीणा** – एक संगीत वाद्य; यहाँ संगीत की मधुरता को दर्शाता है।\n- **कमल** – जल में उगने वाला सुंदर फूल; शुद्धता और सौंदर्य का प्रतीक।\n- **सप्तस्वर** – सात संगीत स्वर (सा, रे, गा, मा, पा, धा, नि); संगीत की विविधता।\n- **सप्तसिंधु** – सात समुद्र; यहाँ व्यापकता और विशालता का संकेत।\n- **धर्म** – सही काम करना, नैतिकता; यहाँ शक्ति का स्रोत बताया गया है।\n- **दिव्य आर्य संतान** – पवित्र, महान भारतीय लोग; ‘दिव्य’ का अर्थ है ईश्वरीय, ‘आर्य’ का अर्थ है शौर्यपूर्ण।\n- **संचय** – संग्रह, जमा किया हुआ धन या गुण; यहाँ अच्छे गुणों का संग्रह।\n- **वचन** – कहा हुआ शब्द, प्रतिज्ञा; सत्यता से जुड़ा।\n- **दान** – मदद या उपहार देना; सामाजिक सेवा।\n- **अतिथि** – जो घर में आता है, मेहमान; सम्मान से स्वागत करना।\n- **हृदय** – दिल, भावना; यहाँ साहस और तेज़ी का प्रतीक।\n- **साहस** – डर न मानना, हिम्मत।\n\nइन शब्दों को समझकर आप कविता के भाव को आसानी से पकड़ सकते हैं।",
+    "sources": [],
+    "seconds": 2.85
+  },
+  {
+    "tag": "O5b",
+    "question": "Translate into English",
+    "subject": "hindi",
+    "persona": null,
+    "provider": "groq",
+    "mode": "error",
+    "error": "UPSTREAM_ERROR",
+    "answer": "Groq returned HTTP 400.",
+    "sources": [],
+    "seconds": 5.94
+  },
+  {
+    "tag": "O6",
+    "question": "या धड्याचा सारांश सांगा",
+    "subject": "marathi",
+    "persona": null,
+    "provider": "groq",
+    "mode": "general_knowledge",
+    "error": null,
+    "answer": "‘जय जय हे भारत देशा’ हा गीतधर्मीय पाठ इयत्ता १० वीच्या मराठी कुमारभारतीचा भाग आहे. यात देशप्रेम, एकात्मता आणि नव्या जगाची आशा यांचे भाव उभे केले आहेत. पहिल्या भागात भारताला ‘नव्या जगाची आशा’, ‘युगधैर्याचा’ व ‘नवसूर्याचा’ देश म्हणून गौरवले आहे; उपनिषदांची वाणी, जनमलेले नररत्न, आत्मशक्ती व त्यागभक्ती यांचे उल्लेख आहेत. दुसऱ्या भागात अंधाराला जाळणाऱ्या झळकत्या मशालींची प्रतिमा, लोकशक्ती, दलितमुक्ती, शौर्य व अभिमान यांचे गुणधर्म सादर केले आहेत. कवी मंगेश पाडगावकर यांनी शब्दप्रभाव, गेयता व वृततबद्ध रचना यावर भर दिला आहे, ज्यामुळे विद्यार्थ्यांना तालासुरात गाणे सादर करणे सोपे होते. संक्षेपात, हे गीत भारताच्या विविध सामाजिक व सांस्कृतिक पैलूंची प्रशंसा करते व विद्यार्थ्यांमध्ये राष्ट्रीय अभिमान व एकात्मतेची भावना वाढवते.",
+    "sources": [],
+    "seconds": 2.14
+  },
+  {
+    "tag": "O6b",
+    "question": "सोप्या भाषेत सांगा",
+    "subject": "marathi",
+    "persona": null,
+    "provider": "groq",
+    "mode": "general_knowledge",
+    "error": null,
+    "answer": "‘जय जय हे भारत देशा’ हा गीतधर्मीय पाठ भारताच्या देशभक्तीचा उत्सव सादर करतो.\\nपहिल्या भागात भारताला ‘नव्या जगाची आशा’, ‘युगधैर्याचा’ व ‘नवसूर्याचा’ देश म्हणून गौरवले आहे; उपनिषदांची वाणी, जनमलेले नररत्न, आत्मशक्ती व त्यागभक्ती यांचे गुणधर्म उभे केले आहेत (\\[EV_3\\]).\\nदुसऱ्या भागात अंधाराला जाळणाऱ्या झळकत्या मशालींची प्रतिमा, लोकशक्ती, दलितमुक्ती, शौर्य व अभिमान यांचे गुणधर्म सादर केले आहेत (\\[EV_1\\]).\\nकवी मंगेश पाडगावकर यांनी शब्दप्रभाव, गेयता व वृततबद्ध रचना यावर भर दिला आहे, ज्यामुळे विद्यार्थ्यांना तालासुरात गाणे सादर करणे सोपे होते (\\[EV_1\\]).\\nसोप्या शब्दांत, हे गीत भारताची विविध सामाजिक‑सांस्कृतिक ताकद आणि एकात्मता दर्शवते, व विद्यार्थ्यांमध्ये राष्ट्रीय अभिमान वाढवते.",
+    "sources": [],
+    "seconds": 1.51
+  },
+  {
+    "tag": "O6b",
+    "question": "शब्दार्थ सांगा",
+    "subject": "marathi",
+    "persona": null,
+    "provider": "groq",
+    "mode": "general_knowledge",
+    "error": null,
+    "answer": "जय – विजय किंवा प्रशंसा दर्शवणारा शब्द;\\nभारत – आपला देश;\\nदेशा – देशाचे रूप, ‘देशा’ म्हणजे ‘देशाचे’ किंवा ‘देशाचा’;\\nनव्या – नवीन, अद्याप न झालेला;\\nजग – संपूर्ण पृथ्वी, मानवजातीचे जग;\\nआशा – भविष्याची सकारात्मक अपेक्षा;\\nतपोवन – तपस्येचे स्थान, आध्यात्मिक साधनेचे ठिकाण;\\nउपनिषदांची – उपनिषद (प्राचीन शास्त्र) चे; वाणी – शब्द, आवाज;\\nमातीमधुनी – मातीच्या मधून, ‘मधुनी’ म्हणजे ‘मधून’;\\nनररत्न – पुरुषांच्या मौल्यवान गुणांचे प्रतीक;\\nयुगधैर्य – काळाच्या धैर्याचा अर्थ, मोठ्या काळातील धैर्य;\\nनवसूर्य – नवीन सूर्य, नव्याने उगवलेला प्रकाश;\\nबळ – शक्ती, ताकद;\\nछळ – अत्याचार, दडपशाही;\\nवाकल्या – वाकणे, झुकणे;\\nअन्याय – अन्यायकारक वर्तन;\\nकापरे – कपडे, परिधान;\\nशूर – धाडसी, साहसी;\\nअत्मशक्ती – अंतर्गत शक्ती, स्व-शक्ती;\\nत्यागभक्ती – स्वार्थ न करता इतरांसाठी समर्पण व भक्ती.",
+    "sources": [],
+    "seconds": 1.88
+  },
+  {
+    "tag": "O6b",
+    "question": "Translate into English",
+    "subject": "marathi",
+    "persona": null,
+    "provider": "groq",
+    "mode": "general_knowledge",
+    "error": null,
+    "answer": "‘जय जय हे भारत देशा’ या गीताचा इंग्रजी अनुवाद खालीलप्रमाणे आहे:\n\n**English Translation**\n\n*Jay, Jay, O India, the land of India!*\\\n*Part 1*\\\n*You are the hope of a new world,*\\\n*Jay, Jay, O India, the land of India.*\\\n*From the fire‑sacred forest shines the voice of the Upanishads,*\\\n*From the earth’s womb arise the mines of the precious gems of mankind.*\\\n*Hail the land of epoch‑bravery,*\\\n*Hail the land of the new sun.*\\\n*You are the hope of a new world, Jay, Jay, O India, the land of India.*\\\n*When faced with force or oppression, the necks do not bow;*\\\n*Injustice is clothed in the garb of brave pride.*\\\n*Hail the land of self‑strength,*\\\n*Hail the land of self‑sacrifice.*\\\n*…* (पुढील भागात अंधाराला जाळणाऱ्या मशाली, लोकशक्ती, दलितमुक्ती इत्यादींचा उल्लेख आहे.)\n\n**स्पष्टीकरण (मराठी)**\n\n- ‘जय जय’ म्हणजे ‘विजय, प्रशंसा’.\\\n- ‘भारत देशा’ म्हणजे ‘भारताचा देश’.\\\n- ‘नव्या जगाची आशा’ – भारत हा भविष्यातील नव्या जगाचा आधार आहे.\\\n- ‘तपोवनातून उजळली उपनिषदांची वाणी’ – आध्यात्मिक ज्ञानाचे प्रकाश भारतातून येते.\\\n- ‘मातीमधुनी जनमलेले नररत्न’ – मातीतून उगवलेले मानवी गुण (नररत्न) दर्शवते.\\\n- ‘युगधैर्य’, ‘नवसूर्य’ – काळाच्या धैर्याचा आणि नव्या प्रकाशाचा प्रतीक.\\\n- ‘बळापुढे वा छळापुढे नच इथे वाकल्या माना’ – बल किंवा अत्याचारासमोरही भारताची माने वाकत नाहीत.\\\n- ‘आत्मशक्तिचा देश’, ‘त्यागभक्तिचा देश’ – स्व‑शक्ती व निःस्वार्थ भक्तीचे प्रतीक.\\\n- दुसऱ्या भागात ‘अंधाराला जाळणाऱ्या झळकत लाख मशाली’, ‘लोकशक्ती’, ‘दलितमुक्ती’ इत्यादींचा उल्लेख आहे, जे सामाजिक समता व एकात्मतेचा संदेश देतात.\n\nहे अनुवाद आणि स्पष्टीकरण विद्यार्थ्यांना गीतातील भावना व अर्थ समजून घेण्यास मदत करेल.",
+    "sources": [],
+    "seconds": 3.67
+  },
+  {
+    "tag": "H10r0",
+    "question": "Make a timeline",
+    "subject": "history",
+    "persona": "shivaji_maharaj",
+    "provider": "local",
+    "mode": "general_knowledge",
+    "error": null,
+    "answer": "I was born at Shivneri on **19 February 1630**. Follow the milestones from the oath at Raireshwar to the coronation at Raigad in **1674**.",
+    "sources": [],
+    "seconds": 0.19
+  },
+  {
+    "tag": "M02r0",
+    "question": "Convert 3/4 to a decimal and percent",
+    "subject": "mathematics",
+    "persona": "aryabhata",
+    "provider": "local",
+    "mode": "verified_math",
+    "error": null,
+    "answer": "**0.75 (75%) **",
+    "sources": [],
+    "seconds": 0.08
+  },
+  {
+    "tag": "M03r0",
+    "question": "7 × 8",
+    "subject": "mathematics",
+    "persona": "aryabhata",
+    "provider": "local",
+    "mode": "verified_math",
+    "error": null,
+    "answer": "**56 **",
+    "sources": [],
+    "seconds": 0.08
+  },
+  {
+    "tag": "M04r0",
+    "question": "Find hypotenuse if legs are 6 cm and 8 cm",
+    "subject": "mathematics",
+    "persona": "pythagoras",
+    "provider": "local",
+    "mode": "verified_math",
+    "error": null,
+    "answer": "**10 cm**",
+    "sources": [],
+    "seconds": 0.08
+  },
+  {
+    "tag": "M05r0",
+    "question": "Hint only: hypotenuse 13 cm and leg 5 cm",
+    "subject": "mathematics",
+    "persona": "pythagoras",
+    "provider": "local",
+    "mode": "general_knowledge",
+    "error": null,
+    "answer": "Start with a² + b² = c². Which side is opposite the right angle?",
+    "sources": [],
+    "seconds": 0.09
+  },
+  {
+    "tag": "M05r1",
+    "question": "Find other leg if hypotenuse 13 cm and leg 5 cm",
+    "subject": "mathematics",
+    "persona": "pythagoras",
+    "provider": "local",
+    "mode": "verified_math",
+    "error": null,
+    "answer": "**12 cm**",
+    "sources": [],
+    "seconds": 0.06
+  },
+  {
+    "tag": "M06r0",
+    "question": "Draw angles 45°, 90°, 120°",
+    "subject": "mathematics",
+    "persona": "pythagoras",
+    "provider": "local",
+    "mode": "general_knowledge",
+    "error": null,
+    "answer": "Move each slider. An acute angle is less than **90°**, a right angle equals **90°**, and an obtuse angle lies between **90° and 180°**.",
+    "sources": [],
+    "seconds": 0.11
+  },
+  {
+    "tag": "M07r0",
+    "question": "Draw tangent to a circle",
+    "subject": "mathematics",
+    "persona": "pythagoras",
+    "provider": "local",
+    "mode": "general_knowledge",
+    "error": null,
+    "answer": "A tangent touches a circle at exactly one point. The radius to that point makes a **90° angle** with the tangent.",
+    "sources": [],
+    "seconds": 0.09
+  },
+  {
+    "tag": "M08r0",
+    "question": "Distance (1,2) to (4,6)",
+    "subject": "mathematics",
+    "persona": "aryabhata",
+    "provider": "local",
+    "mode": "verified_math",
+    "error": null,
+    "answer": "**5 units**",
+    "sources": [],
+    "seconds": 0.1
+  },
+  {
+    "tag": "M09r0",
+    "question": "sin 30°",
+    "subject": "mathematics",
+    "persona": "aryabhata",
+    "provider": "local",
+    "mode": "verified_math",
+    "error": null,
+    "answer": "**1/2 **",
+    "sources": [],
+    "seconds": 0.09
+  },
+  {
+    "tag": "M10r0",
+    "question": "Cylinder r=3 cm h=7 cm pi=22/7",
+    "subject": "mathematics",
+    "persona": "aryabhata",
+    "provider": "local",
+    "mode": "verified_math",
+    "error": null,
+    "answer": "**198 cm³**",
+    "sources": [],
+    "seconds": 0.09
+  },
+  {
+    "tag": "M11r0",
+    "question": "Solve 2x+5=13",
+    "subject": "mathematics",
+    "persona": "aryabhata",
+    "provider": "local",
+    "mode": "verified_math",
+    "error": null,
+    "answer": "**x = 4 **",
+    "sources": [],
+    "seconds": 0.13
+  },
+  {
+    "tag": "M12r0",
+    "question": "Draw Apollonius median theorem with example",
+    "subject": "mathematics",
+    "persona": "apollonius",
+    "provider": "local",
+    "mode": "verified_math",
+    "error": null,
+    "answer": "**AM = √17 units**",
+    "sources": [],
+    "seconds": 0.06
+  },
+  {
+    "tag": "O4r0",
+    "question": "Show wind, temperature and pressure on a map",
+    "subject": "geography",
+    "persona": null,
+    "provider": "local",
+    "mode": "general_knowledge",
+    "error": null,
+    "answer": "Try lowering the land pressure. In this simplified model, air flows from higher to lower pressure. Predict what happens when the pressures match, then check.",
+    "sources": [],
+    "seconds": 0.07
+  },
+  {
+    "tag": "O2r",
+    "question": "Give its equation",
+    "subject": "science_1",
+    "persona": null,
+    "provider": "local",
+    "mode": "verified_math",
+    "error": null,
+    "answer": "**F = Gm₁m₂/r² **",
+    "sources": [],
+    "seconds": 0.05
+  },
+  {
+    "tag": "O2r",
+    "question": "Show a numerical example",
+    "subject": "science_1",
+    "persona": null,
+    "provider": "groq",
+    "mode": "general_knowledge",
+    "error": null,
+    "answer": "The universal gravitation formula is\n\nF = G \\frac{m_1 m_2}{r^2}\n\nwhere **G = 6.67×10⁻¹¹ N·m²·kg⁻²**, m₁ and m₂ are the two masses (in kg) and r is the distance between their centres (in metres). \n\n**Numerical example:**\n\nFind the gravitational force between the Earth (mass = 5.97×10²⁴ kg) and a 70 kg person standing on the surface. The Earth’s radius is r = 6.37×10⁶ m.\n\nF = (6.67×10⁻¹¹) × (5.97×10²⁴ × 70) / (6.37×10⁶)²\n   = (6.67×10⁻¹¹) × (4.179×10²⁶) / (4.06×10¹³)\n   ≈ (2.787×10¹⁶) / (4.06×10¹³)\n   ≈ 6.87×10² N.\n\nSo the Earth pulls the person with a force of about **687 N**, which is the weight of the person (≈ 70 kg × 9.8 m/s²).",
+    "sources": [],
+    "seconds": 31.39
+  },
+  {
+    "tag": "H08r",
+    "question": "What did the saints teach? Did you personally meet Dnyaneshwar?",
+    "subject": "history",
+    "persona": "jijamata",
+    "provider": "groq",
+    "mode": "textbook_grounded",
+    "error": null,
+    "answer": "The saints of Maharashtra taught love for God, devotion, and service to the weak. Sant Dnyaneshwar, for example, spread the message that everyone should live with compassion and seek spiritual knowledge, while Sant Tukaram reminded people to sing the praises of the divine and help those in need. I did not meet Sant Dnyaneshwar personally; he lived many centuries before my time, so our meeting was not possible.",
+    "sources": [
+      "chk_history_history_chapter_02_p16_1",
+      "chk_history_history_chapter_02_p14_1"
+    ],
+    "seconds": 1.41
+  },
+  {
+    "tag": "O5r",
+    "question": "Translate the previous explanation into English",
+    "subject": "hindi",
+    "persona": null,
+    "provider": "groq",
+    "mode": "general_knowledge",
+    "error": null,
+    "answer": "Here are the difficult Hindi words from the poem “Bharat Mahima” explained in simple English:\n\n- **Himalaya** – the great mountain range in India, covered with snow.\n- **Aangan** – literally “courtyard”; in the poem it means the sacred surroundings or realm of the Himalayas.\n- **Kiran** – a ray of light, such as sunlight or moonlight.\n- **Heerak haar** – a necklace made of diamonds; used as a symbol of brilliance and beauty.\n- **Alok** – light or brightness.\n- **Vyom** – the sky or outer space.\n- **Tam** – darkness or ignorance.\n- **Vimal vaani** – pure, clean speech; “vimal” means spotless.\n- **Veena** – a stringed musical instrument, representing sweet music.\n- **Kamal** – the lotus flower that grows in water, symbolising purity and beauty.",
+    "sources": [],
+    "seconds": 1.93
+  },
+  {
+    "tag": "O6r",
+    "question": "Translate the previous explanation into English",
+    "subject": "marathi",
+    "persona": null,
+    "provider": "groq",
+    "mode": "general_knowledge",
+    "error": null,
+    "answer": "Here is the English rendering of the Marathi word‑meaning list you asked for:\n\n- **जय** – a word expressing victory, praise or triumph.\n- **भारत** – our country, India.\n- **देशा** – the form of “देश”; meaning “of the country” or “the country’s”.\n- **नव्या** – new, fresh, not yet existing.\n- **जग** – the world, the whole earth or humanity.\n- **आशा** – hope, a positive expectation for the future.\n- **तपोवन** – a sacred forest or hermitage where ascetics perform penance; a place of spiritual practice.\n- **उपनिषदांची** – belonging to the Upanishads (ancient philosophical scriptures).\n- **वाणी** – speech, voice, utterance.\n- **मातीमधुनी** – literally “from the womb of the soil”; i.e., “emerging from the earth”.\n- **नररत्न** – a metaphor for the precious qualities or gems of mankind.\n- **युगधैर्य** – courage spanning ages; epoch‑long bravery.\n- **नवसूर्य** – a new sun, a newly risen light.\n- **बळ** – strength, power.\n- **छळ** – oppression, cruelty, harsh treatment.\n- **वाकल्या** – to bend, to bow down.\n- **अन्याय** – injustice, unfair conduct.\n- **कापरे** – garments, clothing.\n- **शूर** – brave, valiant, heroic.\n- **आत्मशक्ती** – inner power, self‑strength.\n- **त्यागभक्ती** – self‑sacrifice and devotion without selfish desire.",
+    "sources": [],
+    "seconds": 2.6
+  },
+  {
+    "tag": "O8r",
+    "question": "Explain why Swaraj mattered in ten concise numbered points.",
+    "subject": "history",
+    "persona": "shivaji_maharaj",
+    "provider": "groq",
+    "mode": "general_knowledge",
+    "error": null,
+    "answer": "1. Swaraj meant freedom from the constant fighting among jagirdars, which had caused misery for the people. \n2. It aimed to end the misrule and oppression that made people unhappy. \n3. Shivaji wanted to bring happiness and justice to his subjects. \n4. Establishing Swaraj would unite the people under a single, fair rule. \n5. It promised protection of all religions, ensuring equality. \n6. Swaraj gave the people a sense of security and stability. \n7. It allowed the administration to focus on the welfare of the country, not personal jagirs. \n8. The oath taken by followers showed their willingness to sacrifice for Swaraj. \n9. The coronation ceremony highlighted that Swaraj was firmly established for the common good, not personal glory. \n10. Overall, Swaraj created a just, happy, and prosperous society for Maharashtra.",
+    "sources": [],
+    "seconds": 2.67
+  },
+  {
+    "tag": "O8rb",
+    "question": "Give one practical example from your reign.",
+    "subject": "history",
+    "persona": "shivaji_maharaj",
+    "provider": "groq",
+    "mode": "general_knowledge",
+    "error": null,
+    "answer": "During my reign, I introduced a system of **‘Shivaji’s forts’** where each fort had its own well‑trained garrison and a reliable supply of water stored in hidden tanks. This practical measure ensured that even when enemies laid siege, the defenders could hold out for months without starvation, protecting the kingdom and its people.",
+    "sources": [],
+    "seconds": 1.85
+  }
+]

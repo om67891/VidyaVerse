@@ -131,94 +131,48 @@ class TutoringService:
                 payload=action_payload,
             )
 
-        # 2. Intent Routing & Scope Determination
-        is_gk = self._detect_general_knowledge(raw_query)
+        # 2. Delegate conversational turn to canonical UnifiedOrchestrator
+        from backend.schemas_v2 import CanonicalChatRequest, ScopeSpec, UserProfile
+        from backend.services.orchestrator import get_orchestrator
+
         detected_format = request.question_format or self._detect_format_type(raw_query)
-
-        # 3. Retrieval
-        retrieved_evidences: list[RetrievalEvidence] = []
-        citations: list[ValidatedCitation] = []
-        retrieval_status = "ok"
-
-        if not is_gk:
-            ret_res = self.retrieval.retrieve(
+        actor = UserProfile(
+            user_id=conv.get("user_id") or "usr_demo_student",
+            username=conv.get("user_id") or "student",
+            display_name="Student",
+            role="student",
+            school_id=conv.get("school_id") or "school_default",
+            standard=conv.get("standard"),
+            board_id=conv.get("board_id") or "maharashtra_ssc",
+        )
+        canon_req = CanonicalChatRequest(
+            conversation_id=conv["conversation_id"],
+            text=raw_query,
+            scope=ScopeSpec(
+                board_id=conv.get("board_id") or "maharashtra_ssc",
+                standard=conv.get("standard"),
                 subject_id=subject_id,
-                query=raw_query,
-                chat_scope=chat_scope,
                 chapter_id=chapter_id,
-                top_k=4,
-            )
-            retrieval_status = ret_res.status
-            if ret_res.status == "ok":
-                retrieved_evidences = ret_res.evidences
-                # Validate citations
-                citations = self.citation_val.validate_citations(
-                    candidate_chunk_ids=[ev.chunk_id for ev in retrieved_evidences[:2]],
-                    retrieved_evidences=retrieved_evidences,
-                    chat_scope=chat_scope,
-                    current_chapter_id=chapter_id,
-                    is_general_knowledge=False,
-                )
-            elif ret_res.status == "unindexed_chapter":
-                return self._build_error_response(
-                    conv,
-                    persona,
-                    f"The requested chapter '{chapter_id}' has not been indexed yet.",
-                )
-
-        # 4. Prompt Assembly
-        recent_messages = self.repo.get_recent_messages(conv["conversation_id"], limit=4)
-        history_msgs = [{"role": m["role"], "content": m["content"]} for m in recent_messages]
-
-        context_str = ""
-        if retrieved_evidences:
-            context_str = "\n\n".join(
-                f"[Source: {e.source_document}, p. {e.book_page}]\n{e.content}"
-                for e in retrieved_evidences
-            )
-
-        system_prompt = self.persona_mgr.build_system_prompt(
+                scope_type="chapter" if chapter_id else "subject",
+            ),
             persona_id=persona_id,
-            subject_name=subject_id.capitalize(),
-            chapter_name=chapter_id or f"All {subject_id.capitalize()}",
-            context_str=context_str,
-            response_mode=request.response_mode or ("persona_inspired" if is_gk else "documented"),
-            question_format=detected_format,
+            length_preference="detailed" if request.response_mode == "detailed" else "short" if request.response_mode == "short" else "standard",
         )
-
-        llm_messages = [
-            {"role": "system", "content": system_prompt},
-            *history_msgs,
-            {"role": "user", "content": raw_query},
+        orch_res = get_orchestrator().process_turn(canon_req, actor)
+        answer_text = next((b.payload.get("markdown", "") for b in orch_res.blocks if b.type == "text"), "")
+        citations = [
+            ValidatedCitation(
+                chunk_id=c.chunk_id or c.evidence_id,
+                source_document=c.source_id or "textbook",
+                chapter_id=c.chapter_id or (chapter_id or subject_id),
+                chapter_title=c.chapter_title or c.title,
+                page_number=c.physical_page or 1,
+                excerpt=c.snippet,
+                is_verified=True,
+            )
+            for c in orch_res.citations
         ]
-
-        # 5. LLM Generation
-        answer_text = generate_with_ollama_chat(llm_messages, temperature=0.25)
-
-        # 6. Post-processing & Guardrails
-        # Biographical guardrails
-        _, answer_text, _ = self.citation_val.validate_biographical_content(
-            persona_id=persona_id,
-            answer_text=answer_text,
-            retrieved_evidences=retrieved_evidences,
-        )
-
-        # Mathematical verification
-        if subject_id == "mathematics":
-            math_ok, correction = self.math_val.verify_answer_calculation(answer_text)
-            if not math_ok and correction:
-                answer_text += f"\n\n*Note on calculation:* {correction}"
-
-        # Glossary term detection
         glossary_chips = self.glossary.detect_terms_in_text(answer_text, subject_id)
-
-        # 7. Check if this query interrupts an active learning moment
-        cur_moment_id = learning_state.get("current_moment_id")
-        if cur_moment_id and cur_moment_id not in explored_moments:
-            # Save as suspended so student can resume
-            learning_state["suspended_moment_id"] = cur_moment_id
-
-        # 8. Suggested Next Actions
         suggested_actions = self._generate_suggested_actions(
             subject_id=subject_id,
             chat_scope=chat_scope,
@@ -227,32 +181,15 @@ class TutoringService:
             format_type=detected_format,
             suspended_moment_id=learning_state.get("suspended_moment_id"),
         )
-
-        # 9. Compute Progress
-        progress = {}
-        if chapter_id:
-            progress = self.learning_maps.compute_progress(
+        progress = (
+            self.learning_maps.compute_progress(
                 subject_id=subject_id,
                 chapter_id=chapter_id,
                 explored_moment_ids=explored_moments,
             )
-
-        # 10. Persist to SQLite
-        self.repo.add_message(
-            conversation_id=conv["conversation_id"],
-            role="user",
-            content=raw_query,
+            if chapter_id
+            else {}
         )
-        self.repo.add_message(
-            conversation_id=conv["conversation_id"],
-            role="assistant",
-            content=answer_text,
-            response_format=detected_format,
-            response_mode="general_knowledge" if is_gk else "textbook_grounded",
-            citations=[c.model_dump() for c in citations],
-            suggested_actions=[a.model_dump() for a in suggested_actions],
-        )
-        self.repo.update_learning_state(conv["conversation_id"], learning_state)
 
         return TutoringResponse(
             conversation_id=conv["conversation_id"],
@@ -262,8 +199,8 @@ class TutoringService:
             subject_id=subject_id,
             chat_scope=chat_scope,
             chapter_id=chapter_id,
-            intent="general_knowledge" if is_gk else "textbook_question",
-            response_mode="general_knowledge" if is_gk else "textbook_grounded",
+            intent="textbook_question",
+            response_mode=orch_res.mode,
             format_type=detected_format,
             answer=answer_text,
             citations=citations,

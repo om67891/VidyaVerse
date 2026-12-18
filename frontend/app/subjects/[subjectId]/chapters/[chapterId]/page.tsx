@@ -1,20 +1,16 @@
 "use client";
 
 import { useEffect, useState, Suspense } from "react";
+import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import {
   ArrowLeft,
   MessageCircle,
-  Sparkles,
-  BookOpen,
   CheckCircle2,
-  ListOrdered,
   Lightbulb,
-  Compass,
-  Layers,
-  Clock,
-  ChevronRight,
+
 } from "lucide-react";
+import Revision from "@/components/Revision";
 import Navbar from "@/components/Navbar";
 import PersonaSelectionModal from "@/components/personas/PersonaSelectionModal";
 import { api } from "@/lib/api";
@@ -45,9 +41,9 @@ function ChapterOverviewContent() {
         ]);
         setSubject(subData);
         setChapter(chData);
-      } catch (err: any) {
+      } catch (err: unknown) {
         console.error("Failed to load chapter overview:", err);
-        setError(err.message || "Failed to load chapter data");
+        setError(err instanceof Error ? err.message : "Failed to load chapter data");
       } finally {
         setLoading(false);
       }
@@ -87,12 +83,12 @@ function ChapterOverviewContent() {
           </div>
           <h2 className="text-xl font-bold text-slate-900">Chapter Not Found</h2>
           <p className="text-sm text-slate-600">{error || "Could not resolve chapter metadata."}</p>
-          <a
+          <Link
             href={`/subjects/${subjectId}`}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 transition-colors"
           >
             <ArrowLeft size={16} /> Return to {subject?.name || "Subject"}
-          </a>
+          </Link>
         </div>
       </div>
     );
@@ -100,7 +96,6 @@ function ChapterOverviewContent() {
 
   const isHistory = subject.subject_id.toLowerCase() === "history";
   const isMaths = subject.subject_id.toLowerCase() === "mathematics";
-  const isEvs = subject.subject_id.toLowerCase() === "evs";
 
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col font-sans">
@@ -109,9 +104,9 @@ function ChapterOverviewContent() {
       <main className="flex-1 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 w-full space-y-6">
         {/* Breadcrumb Navigation */}
         <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
-          <a href="/" className="hover:text-blue-600 transition-colors">Classroom</a>
+          <Link href="/" className="hover:text-blue-600 transition-colors">Classroom</Link>
           <span>/</span>
-          <a href={`/subjects/${subjectId}`} className="hover:text-blue-600 transition-colors">{subject.name}</a>
+          <Link href={`/subjects/${subjectId}`} className="hover:text-blue-600 transition-colors">{subject.name}</Link>
           <span>/</span>
           <span className="text-slate-900 font-bold truncate">Chapter {chapter.chapter_number}</span>
         </div>
@@ -159,12 +154,12 @@ function ChapterOverviewContent() {
               <MessageCircle size={18} />
               <span>Start Chapter Chat</span>
             </button>
-            <a
+            <Link
               href={`/subjects/${subjectId}`}
               className="py-3 px-5 rounded-xl font-semibold text-sm bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors"
             >
               Back to Chapter Explorer
-            </a>
+            </Link>
           </div>
         </div>
 
@@ -198,13 +193,13 @@ function ChapterOverviewContent() {
                   <p className="text-[11px] text-slate-500">First-person narration with Chhatrapati Shivaji Maharaj</p>
                 </div>
               ) : (
-                /* EVS illustration preview */
+                /* Subject icon card */
                 <div className="text-center space-y-2">
                   <div className="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-3xl mx-auto shadow-2xs">
-                    🏺
+                    {subject.icon || "📚"}
                   </div>
-                  <p className="text-xs font-bold text-emerald-900">Archaeological & Evolutionary Evidence</p>
-                  <p className="text-[11px] text-slate-500">How We Came to Be · Standard V</p>
+                  <p className="text-xs font-bold text-slate-900">{subject.name} · Standard {subject.standard}</p>
+                  <p className="text-[11px] text-slate-500">{chapter.title}</p>
                 </div>
               )}
             </div>
@@ -236,21 +231,10 @@ function ChapterOverviewContent() {
           </div>
         </div>
 
-        {/* Prior Conversations for this Chapter */}
-        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xs space-y-3">
-          <div className="flex items-center justify-between">
-            <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-              <Clock size={16} className="text-slate-500" />
-              <span>Previous Conversations for this Chapter</span>
-            </h2>
-          </div>
-          <p className="text-xs text-slate-500">
-            Independent chat histories are preserved separately for this chapter.
-          </p>
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center text-xs text-slate-500">
-            Click <strong className="text-slate-700">Start Chapter Chat</strong> to begin a new conversation.
-          </div>
-        </div>
+        <section id="revision" className="bg-white border border-slate-200 rounded-2xl p-5">
+          <h2 className="font-bold">Chapter revision & practice</h2>
+          <Revision key={chapterId} chapterId={chapterId} subjectId={subjectId}/>
+        </section>
       </main>
 
       {/* Persona Selection Modal */}

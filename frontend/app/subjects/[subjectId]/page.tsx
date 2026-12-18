@@ -1,19 +1,15 @@
 "use client";
 
 import { useEffect, useState, Suspense } from "react";
+import Link from "next/link";
+import Image from "next/image";
 import { useParams, useRouter } from "next/navigation";
 import {
   ArrowLeft,
-  BookOpen,
   MessageCircle,
   Sparkles,
   Layers,
-  FileText,
   CheckCircle2,
-  ChevronRight,
-  ExternalLink,
-  Shield,
-  Compass,
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import PersonaSelectionModal from "@/components/personas/PersonaSelectionModal";
@@ -25,6 +21,7 @@ function SubjectDashboardContent() {
   const router = useRouter();
   const subjectId = (params.subjectId as string) || "history";
 
+  const [filter, setFilter] = useState("");
   const [subject, setSubject] = useState<Subject | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -40,9 +37,9 @@ function SubjectDashboardContent() {
       try {
         const data = await api.getSubject(subjectId);
         setSubject(data);
-      } catch (err: any) {
+      } catch (err: unknown) {
         console.error("Failed to load subject:", err);
-        setError(err.message || "Failed to load subject");
+        setError(err instanceof Error ? err.message : "Failed to load subject");
       } finally {
         setLoading(false);
       }
@@ -98,12 +95,12 @@ function SubjectDashboardContent() {
           </div>
           <h2 className="text-xl font-bold text-slate-900">Subject Not Found</h2>
           <p className="text-sm text-slate-600">{error || "The requested subject is not configured."}</p>
-          <a
+          <Link
             href="/"
             className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 transition-colors"
           >
             <ArrowLeft size={16} /> Return to Classroom
-          </a>
+          </Link>
         </div>
       </div>
     );
@@ -111,7 +108,6 @@ function SubjectDashboardContent() {
 
   const isHistory = subject.subject_id.toLowerCase() === "history";
   const isMaths = subject.subject_id.toLowerCase() === "mathematics";
-  const isEvs = subject.subject_id.toLowerCase() === "evs";
 
   const themeClasses = isHistory
     ? {
@@ -144,9 +140,9 @@ function SubjectDashboardContent() {
       <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 w-full flex flex-col">
         {/* Breadcrumb Bar */}
         <div className="flex items-center gap-2 text-xs font-semibold text-slate-500 mb-4">
-          <a href="/" className="hover:text-blue-600 flex items-center gap-1 transition-colors">
+          <Link href="/" className="hover:text-blue-600 flex items-center gap-1 transition-colors">
             <ArrowLeft size={14} /> Classroom Dashboard
-          </a>
+          </Link>
           <span>/</span>
           <span className="text-slate-900 font-bold">{subject.name}</span>
         </div>
@@ -161,10 +157,12 @@ function SubjectDashboardContent() {
             <div className="w-full flex justify-center">
               <div className="w-56 sm:w-64 aspect-[3/4] rounded-2xl overflow-hidden shadow-xl border-4 border-white bg-slate-200 relative group">
                 {subject.cover_image ? (
-                  <img
+                  <Image
                     src={subject.cover_image}
                     alt={`${subject.name} Textbook Cover`}
-                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-102"
+                    fill
+                    unoptimized
+                    className="object-cover transition-transform duration-300 group-hover:scale-102"
                   />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center text-5xl">
@@ -224,13 +222,13 @@ function SubjectDashboardContent() {
               </button>
 
               {isHistory && (
-                <a
+                <Link
                   href="/subjects/history/story"
                   className={`w-full py-2.5 px-4 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition-all ${themeClasses.btnSecondary}`}
                 >
                   <Sparkles size={15} />
                   <span>Launch Guided Shivaji Maharaj Story Journey</span>
-                </a>
+                </Link>
               )}
             </div>
           </div>
@@ -248,13 +246,13 @@ function SubjectDashboardContent() {
                 </p>
               </div>
               <span className="text-xs font-bold px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200">
-                100% Manifest Verified
+                Maharashtra SSC
               </span>
             </div>
 
-            {/* Scrollable Chapter List Container */}
+            <input type="search" aria-label="Search chapters" placeholder="Search by chapter name or number" className="rounded-xl px-4 py-2 bg-white border border-slate-300 text-sm" value={filter} onChange={e => setFilter(e.target.value)} />
             <div className="space-y-3 lg:max-h-[calc(100vh-180px)] lg:overflow-y-auto pr-1">
-              {subject.chapters.map((ch) => {
+              {subject.chapters.filter(ch => (ch.chapter_number + " " + ch.title).toLowerCase().includes(filter.trim().toLowerCase())).map((ch) => {
                 const chapterOverviewUrl = `/subjects/${subjectId}/chapters/${ch.chapter_id}`;
 
                 return (
@@ -269,12 +267,12 @@ function SubjectDashboardContent() {
                       </div>
 
                       <div className="flex-1 min-w-0 space-y-1">
-                        <a
+                        <Link
                           href={chapterOverviewUrl}
                           className="text-sm font-bold text-slate-900 hover:text-blue-600 transition-colors block leading-snug truncate"
                         >
                           {ch.title}
-                        </a>
+                        </Link>
 
                         <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-500 font-medium">
                           {ch.printed_book_page_start && (
@@ -291,21 +289,36 @@ function SubjectDashboardContent() {
                             </>
                           )}
                           <span>•</span>
-                          <span className="text-emerald-700 font-semibold flex items-center gap-0.5">
-                            <CheckCircle2 size={11} /> AI-Ready
-                          </span>
+                          {ch.validation_status === "faculty_upload" ? (
+                            <span className="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 font-bold border border-indigo-200 text-[10px]">
+                              Faculty Upload
+                            </span>
+                          ) : (
+                            <span className="text-emerald-700 font-semibold flex items-center gap-0.5">
+                              <CheckCircle2 size={11} /> AI-Ready
+                            </span>
+                          )}
                         </div>
                       </div>
                     </div>
 
                     {/* Quick Actions */}
                     <div className="flex items-center gap-2 self-end sm:self-center flex-shrink-0">
-                      <a
-                        href={chapterOverviewUrl}
-                        className="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors"
-                      >
-                        Overview
-                      </a>
+                      {ch.validation_status === "faculty_upload" ? (
+                        <button
+                          onClick={() => handleStartChapterChat(ch)}
+                          className="px-3 py-1.5 rounded-lg text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition-colors"
+                        >
+                          Notes
+                        </button>
+                      ) : (
+                        <Link
+                          href={chapterOverviewUrl}
+                          className="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors"
+                        >
+                          Overview
+                        </Link>
+                      )}
                       <button
                         onClick={() => handleStartChapterChat(ch)}
                         className={`px-3 py-1.5 rounded-lg text-xs font-bold shadow-2xs flex items-center gap-1 transition-all ${themeClasses.btnPrimary}`}

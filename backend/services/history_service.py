@@ -126,9 +126,11 @@ def deduplicate_citations(citations: list[HistorySourceRef]) -> list[HistorySour
 
 
 class SessionData:
-    def __init__(self, session_id: str):
+    def __init__(self, session_id: str, user_id: str = "usr_demo_student"):
         self.session_id = session_id
+        self.user_id = user_id
         self.current_lesson_id = "HIST_L01"
+        self.visited = set()
         self.current_stage_id = "L01_S1_INTRO"
         self.completed_lessons: set[str] = set()
         self.current_stage = "INTRO"
@@ -141,20 +143,128 @@ class SessionData:
         self.saved_state: Optional[dict] = None  # To restore after custom question
         self.messages: list[HistoryChatMessage] = []
 
+    def to_state_dict(self) -> dict:
+        return {
+            "user_id": self.user_id,
+            "current_lesson_id": self.current_lesson_id,
+            "current_stage_id": self.current_stage_id,
+            "completed_lessons": sorted(self.completed_lessons),
+            "current_stage": self.current_stage,
+            "narration": self.narration,
+            "choices": [c.model_dump() for c in self.choices],
+            "quiz": self.quiz.model_dump() if self.quiz else None,
+            "quiz_feedback": self.quiz_feedback,
+            "quiz_passed": self.quiz_passed,
+            "citations": [c.model_dump() for c in self.citations],
+            "visited":sorted(self.visited),
+            "saved_state": self.saved_state,
+            "messages": [m.model_dump() for m in self.messages[-40:]],
+        }
+
+    @classmethod
+    def from_state_dict(cls, session_id: str, data: dict) -> "SessionData":
+        s = cls(session_id, user_id=data.get("user_id") or "usr_demo_student")
+        s.current_lesson_id = data.get("current_lesson_id", "HIST_L01")
+        s.current_stage_id = data.get("current_stage_id", "L01_S1_INTRO")
+        s.completed_lessons = set(data.get("completed_lessons") or [])
+        s.current_stage = data.get("current_stage", "INTRO")
+        s.narration = data.get("narration", "")
+        s.choices = [ChoiceOption(**c) for c in data.get("choices") or []]
+        s.quiz = QuizCheck(**data["quiz"]) if data.get("quiz") else None
+        s.quiz_feedback = data.get("quiz_feedback")
+        s.quiz_passed = bool(data.get("quiz_passed", False))
+        s.citations = [HistorySourceRef(**c) for c in data.get("citations") or []]
+        s.visited = set(data.get("visited",[]))
+        s.saved_state = data.get("saved_state")
+        if s.saved_state:
+            saved = s.saved_state
+            saved["choices"] = [ChoiceOption.model_validate(c) for c in saved.get("choices",[])]
+            saved["citations"] = [HistorySourceRef.model_validate(c) for c in saved.get("citations",[])]
+            if saved.get("quiz"):
+                saved["quiz"] = QuizCheck.model_validate(saved["quiz"])
+        s.messages = [HistoryChatMessage(**m) for m in data.get("messages") or []]
+        return s
+
 
 _SESSIONS: dict[str, SessionData] = {}
 
 
-def get_or_create_session(session_id: Optional[str] = None) -> SessionData:
-    """Retrieve existing session or instantiate a new isolated session."""
-    if not session_id or session_id not in _SESSIONS:
-        new_id = session_id or f"hist_{uuid.uuid4().hex[:12]}"
-        sess = SessionData(new_id)
-        _SESSIONS[new_id] = sess
-        # Initialize with first lesson
-        _init_lesson_state(sess, "HIST_L01")
-        return sess
-    return _SESSIONS[session_id]
+def _persist_history_session(session: SessionData) -> None:
+    """Persist guided History session state in SQLite so progress survives backend restarts."""
+    try:
+        from datetime import datetime, timezone
+        import json
+        from backend.database.connection import get_db_connection
+        from backend.services.learning.progress_service import record_lesson_progress
+
+        now = datetime.now(timezone.utc).isoformat()
+        session.visited.add(session.current_lesson_id + "/" + session.current_stage_id)
+        state_json = json.dumps(session.to_state_dict(), ensure_ascii=False, default=lambda value: value.model_dump())
+        with get_db_connection() as conn:
+            existing = conn.execute("SELECT 1 FROM conversations WHERE conversation_id = ?", (session.session_id,)).fetchone()
+            if existing:
+                conn.execute(
+                    "UPDATE conversations SET learning_state = ?, story_stage = ?, updated_at = ? WHERE conversation_id = ?",
+                    (state_json, session.current_stage_id, now, session.session_id),
+                )
+            else:
+                conn.execute(
+                    """
+                    INSERT INTO conversations (
+                        conversation_id, user_id, school_id, board_id, standard,
+                        subject_id, chapter_id, chat_scope, persona_id, mode, language,
+                        story_stage, title, learning_state, scope_locked, is_deleted, created_at, updated_at
+                    ) VALUES (?, ?, 'school_default', 'maharashtra_ssc', 4, 'history', NULL, 'subject', 'jijamata', 'history_story', 'en', ?, ?, ?, 1, 0, ?, ?)
+                    """,
+                    (session.session_id, session.user_id, session.current_stage_id, "History Story Session", state_json, now, now),
+                )
+            conn.commit()
+        visited = [v.split("/",1)[1] for v in sorted(session.visited) if v.startswith(session.current_lesson_id+"/")]
+        pct = 100 if session.current_lesson_id in session.completed_lessons else 0
+        record_lesson_progress(
+            student_id=session.user_id,
+            subject_id="history",
+            chapter_id=session.current_lesson_id,
+            completion_pct=pct,
+            explored_moments=visited,
+            completed_objectives=[session.current_lesson_id] if pct else [],
+            last_stage=session.current_stage_id,
+        )
+    except Exception:
+        pass
+
+
+def get_or_create_session(session_id: Optional[str] = None, user_id: str = "usr_demo_student") -> SessionData:
+    """Retrieve existing session from RAM or SQLite, or instantiate a new persistent session."""
+    if session_id and session_id in _SESSIONS:
+        sess = _SESSIONS[session_id]
+        if not user_id or sess.user_id == user_id:
+            return sess
+    if session_id:
+        try:
+            import json
+            from backend.database.connection import get_db_connection
+
+            with get_db_connection() as conn:
+                row = conn.execute(
+                    "SELECT user_id, learning_state FROM conversations WHERE conversation_id = ? AND mode = 'history_story'",
+                    (session_id,),
+                ).fetchone()
+                if row and (not user_id or row["user_id"] == user_id):
+                    data = json.loads(row["learning_state"] or "{}")
+                    if data:
+                        sess = SessionData.from_state_dict(session_id, data)
+                        _SESSIONS[session_id] = sess
+                        return sess
+        except Exception:
+            pass
+
+    new_id = session_id or f"hist_{uuid.uuid4().hex[:12]}"
+    sess = SessionData(new_id, user_id=user_id)
+    _SESSIONS[new_id] = sess
+    _init_lesson_state(sess, "HIST_L01")
+    _persist_history_session(sess)
+    return sess
 
 
 # ── Persona Configuration ────────────────────────────────────────────────────
@@ -163,38 +273,21 @@ def get_or_create_session(session_id: Optional[str] = None) -> SessionData:
 def get_persona_info(lesson: LessonNode) -> tuple[str, str, str, str]:
     """
     Returns (persona_key, name, avatar_url, role_description).
-    Maps History lessons to the four approved core personas:
-      - Lessons 1, 2: Rajmata Jijabai (General History Tutor & Wise Mentor)
-      - Lessons 3, 5: Shahaji Raje Bhosale (Statesman & Historical Context Guide)
-      - Lesson 14: Subhedar Tanaji Malusare (Courageous Commander & Hero of Sinhagad)
-      - Lessons 4, 6-13, 15-18: Chhatrapati Shivaji Maharaj (Strategic Leader of Swaraj)
+    Chhatrapati Shivaji Maharaj is the primary storyteller across the curriculum.
+    For background lessons before his birth (Lessons 1-3, 5), he guides students through Maharashtra's heritage.
     """
-    if lesson.lesson_number in (3, 5):
+    if lesson.lesson_number in (1, 2, 3, 5):
         return (
-            "SHAHAJI",
-            "Shahaji Raje Bhosale",
-            "/avatars/history/shahaji_raje.svg",
-            "Statesman · Historical Context Guide"
-        )
-    if lesson.lesson_number == 14:
-        return (
-            "TANAJI",
-            "Subhedar Tanaji Malusare",
-            "/avatars/history/tanaji_malusare.svg",
-            "Courageous Commander · Hero of Sinhagad"
-        )
-    if lesson.lesson_number in (1, 2):
-        return (
-            "JIJAMATA",
-            "Rajmata Jijabai (Jijamata)",
-            "/avatars/history/jijamata.svg",
-            "Mother of Swaraj · General History Tutor & Wise Mentor"
+            "SHIVAJI",
+            "Chhatrapati Shivaji Maharaj",
+            "/avatars/shivaji-maharaj.png",
+            "Historical Storyteller & Guide of Maharashtra"
         )
     return (
         "SHIVAJI",
         "Chhatrapati Shivaji Maharaj",
-        "/avatars/history/shivaji_maharaj.svg",
-        "Strategic Leader · Founder of Swaraj"
+        "/avatars/shivaji-maharaj.png",
+        "Hero of Swaraj · Educational First-Person Storyteller"
     )
 
 
@@ -204,95 +297,54 @@ def get_persona_info(lesson: LessonNode) -> tuple[str, str, str, str]:
 def _clean_output_text(text: str) -> str:
     """Clean model generation artifacts, think tags, and accidental labels."""
     clean = re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL).strip()
+    clean = re.sub(r"\n\n(Wait|Note|Okay|Let me|In summary).*", "", clean, flags=re.DOTALL | re.IGNORECASE).strip()
     clean = re.sub(r"^(Student|Tutor|Shivaji|Assistant|User):\s*", "", clean, flags=re.IGNORECASE).strip()
     clean = re.sub(r"\n*(Would you like to (practice|learn|ask) [^?\n]+\?)\s*$", "", clean, flags=re.IGNORECASE).strip()
     return clean
 
 
-def call_llm(messages: list[dict], temperature: float = 0.3, max_tokens: int = 700) -> str:
-    """Send chat messages to local Ollama qwen3:1.7b."""
-    url = f"{settings.ollama_base_url}/api/chat"
-    payload = {
-        "model": settings.ollama_model,
-        "messages": messages,
-        "stream": False,
-        "options": {
-            "temperature": temperature,
-            "num_predict": max_tokens,
-            "num_ctx": 2048,
-        },
-    }
+def call_llm(messages: list[dict], temperature: float = 0.3, max_tokens: int = 500) -> str:
+    """Send chat messages to the configured LLM provider (Ollama or Gemini)."""
+    from backend.services.llm_provider import generate_chat_completion
     try:
-        resp = requests.post(url, json=payload, timeout=settings.ollama_timeout)
-        resp.raise_for_status()
-        data = resp.json()
-        msg = data.get("message", {})
-        raw = msg.get("content", "").strip()
-        if not raw and msg.get("thinking"):
-            th = msg.get("thinking", "")
-            if "</think>" in th:
-                raw = th.split("</think>")[-1].strip()
-            else:
-                raw = th.strip()
-        return _clean_output_text(raw)
+        return generate_chat_completion(messages, temperature=temperature, max_tokens=max_tokens)
     except Exception as e:
-        print(f"Ollama call warning: {e}")
+        print(f"LLM call warning: {e}")
         return ""
-
 
 # ── Textbook Retrieval ────────────────────────────────────────────────────────
 
 
 def retrieve_history_chunks(query: str, top_k: int = 4, lesson_num: Optional[int] = None) -> list[dict]:
-    """
-    Query the dedicated history_master ChromaDB collection.
-    Optionally filter by lesson_number if exploring a specific lesson.
-    """
-    collection = get_history_collection()
-    query_emb = embed_query(query)
+    """Query canonical HybridRetriever (FTS5 + Cosine vidyaverse_v2_cosine) for Std IV History."""
+    from backend.services.knowledge.hybrid_retriever import get_hybrid_retriever
 
-    where_filter = None
-    if lesson_num is not None and lesson_num >= 1:
-        where_filter = {"lesson_number": lesson_num}
-
-    try:
-        kwargs = {
-            "query_embeddings": [query_emb],
-            "n_results": top_k,
-            "include": ["documents", "metadatas", "distances"],
-        }
-        if where_filter:
-            kwargs["where"] = where_filter
-
-        res = collection.query(**kwargs)
-    except Exception as e:
-        print(f"ChromaDB retrieval warning: {e}")
-        try:
-            res = collection.query(
-                query_embeddings=[query_emb],
-                n_results=top_k,
-                include=["documents", "metadatas", "distances"],
-            )
-        except Exception as e2:
-            print(f"ChromaDB fallback query error: {e2}")
-            res = None
-
+    chap_id = f"history_chapter_{lesson_num:02d}" if lesson_num and lesson_num >= 1 else None
+    res = get_hybrid_retriever().retrieve(
+        query=query,
+        subject_id="history",
+        chapter_id=chap_id,
+        top_k=top_k,
+    )
     passages = []
-    if res and res.get("documents") and res["documents"][0]:
-        docs = res["documents"][0]
-        metas = res["metadatas"][0]
-        dists = res["distances"][0]
-
-        for doc, meta, dist in zip(docs, metas, dists):
-            passages.append({
-                "text": doc,
-                "pdf_page": meta.get("pdf_page", 11),
-                "book_page": meta.get("book_page", 1),
-                "lesson_title": meta.get("lesson_title", "History"),
-                "lesson_number": meta.get("lesson_number", 1),
-                "distance": dist,
-            })
-
+    for c in res.get("chunks", []):
+        md = c.get("metadata") or {}
+        phys_p = md.get("physical_page") or 11
+        prn = md.get("printed_page")
+        try:
+            book_p = int(prn) if prn else int(phys_p)
+        except Exception:
+            book_p = int(phys_p)
+        passages.append(
+            {
+                "text": c.get("content", ""),
+                "pdf_page": int(phys_p),
+                "book_page": book_p,
+                "lesson_title": md.get("chapter_title", "History"),
+                "lesson_number": int(md.get("chapter_number") or (lesson_num or 1)),
+                "distance": round(1.0 - float(c.get("cosine_sim") or 0.5), 4),
+            }
+        )
     return passages
 
 
@@ -336,33 +388,13 @@ def contextualize_history_query(question: str, persona_key: str, lesson_title: s
         ("were you", "are you", "how were you", "how strong were you", "how strong you", "did you", "can you", "who are you")
     )
 
-    target_name = "Chhatrapati Shivaji Maharaj"
-    if persona_key == "JIJAMATA":
-        target_name = "Rajmata Jijabai Jijamata"
-    elif persona_key == "SHAHAJI":
-        target_name = "Shahaji Raje Bhosale"
-    elif persona_key == "TANAJI":
-        target_name = "Subhedar Tanaji Malusare"
-
-    # Specific biographical checks: family, child, children, son, husband, wife
-    is_family_q = bool(re.search(r"\b(child|children|son|sons|family|husband|wife|mother|father|brother|elder|younger)\b", q_lower))
-    if is_family_q:
-        if persona_key == "JIJAMATA":
-            return f"Rajmata Jijabai Jijamata Shahaji Raje Bhosale Sambhaji Shivaji Maharaj children family {question}"
-        elif persona_key == "SHAHAJI":
-            return f"Shahaji Raje Bhosale Jijabai Sambhaji Shivaji Maharaj sons family {question}"
-        elif persona_key == "TANAJI":
-            return f"Subhedar Tanaji Malusare Rayaba wedding Kondhana Sinhagad {question}"
-        else:
-            return f"Chhatrapati Shivaji Maharaj Jijabai Shahaji Raje Sambhaji {question}"
-
     if is_second_person:
-        cleaned = re.sub(r"\b(you|your|yourself|yours)\b", target_name, question, flags=re.IGNORECASE)
+        cleaned = re.sub(r"\b(you|your|yourself|yours)\b", "Shivaji Maharaj", question, flags=re.IGNORECASE)
         if any(w in q_lower for w in ["strong", "strength", "brave", "courage", "powerful", "fight", "weapon"]):
-            return f"{target_name} physical training education martial skills swordsmanship wrestling warfare Pratapgad {cleaned}"
+            return f"Chhatrapati Shivaji Maharaj physical training education martial skills swordsmanship wrestling warfare Pratapgad {cleaned}"
         if any(w in q_lower for w in ["why did you", "why did u", "decision", "treaty", "escape"]):
-            return f"{target_name} strategic decision statecraft Swaraj {cleaned} {lesson_title}"
-        return f"{target_name} {cleaned} {lesson_title}"
+            return f"Chhatrapati Shivaji Maharaj strategic decision statecraft Swaraj {cleaned} {lesson_title}"
+        return f"Chhatrapati Shivaji Maharaj {cleaned} {lesson_title}"
 
     # Only append lesson_title if the question is an explicit anaphoric follow-up about the ongoing topic
     is_followup = bool(re.search(r"\b(this|that|these|those|here|why did this|what happened next|tell me more|explain more|who was he|who was she)\b", q_lower))
@@ -373,8 +405,71 @@ def contextualize_history_query(question: str, persona_key: str, lesson_title: s
     return question
 
 
-
 # ── Lesson Initialization & Progression ──────────────────────────────────────
+
+
+def _reading_stages(lesson: LessonNode) -> list[LessonStage]:
+    """Keep authored stages and extend short lessons with approved, page-linked readings."""
+    from backend.database.connection import get_db_connection
+    from backend.services.knowledge.sanitizer import sanitize_evidence_text
+
+    stages = [stage.model_copy(deep=True) for stage in lesson.stages]
+    if len(stages) >= 5:
+        return stages
+    with get_db_connection() as db:
+        rows = db.execute("""
+            SELECT t.chunk_id, t.content, t.physical_page, t.printed_page
+            FROM textbook_chunks t JOIN source_documents d ON d.source_id=t.source_id
+            WHERE t.subject_id='history' AND t.chapter_id=? AND d.approval_status='approved'
+            AND d.classroom_id IS NULL AND t.physical_page IS NOT NULL
+            ORDER BY t.physical_page,t.chunk_index
+        """, (f"history_chapter_{lesson.lesson_number:02d}",)).fetchall()
+    candidates = []
+    seen = set()
+    for row in rows:
+        text = " ".join(sanitize_evidence_text(row["content"]).split())
+        sentences = re.split(r"(?<=[.!?])\s+",text)
+        for i, sentence in enumerate(sentences):
+            if not 56 <= len(sentence) <= 220 or not re.match(r"^[A-Z].*\.$",sentence):
+                continue
+            if sentence in seen or re.search(r"_{2,}|\.{2,}|[|<>]|Exercise|Activity|Fill in|Answer the|Match the|^\s*(?:Write|Prepare|Make|Give|Draw|Collect|Find|Complete|Arrange|Explain|List|State|Name|Read|Discuss|Describe|Identify)\b|\([a-d]\)",sentence):
+                continue
+            seen.add(sentence)
+            excerpt = sentence
+            if i+1<len(sentences) and re.fullmatch(r"[A-Z][^?]{30,125}\.",sentences[i+1]) and not re.search(r"Activity|Exercise|Write |Prepare |Make |\([a-d]\)",sentences[i+1]):
+                excerpt += " " + sentences[i+1]
+                seen.add(sentences[i+1])
+            candidates.append((row,excerpt))
+            break
+    count = min(6-len(stages),len(candidates))
+    for n in range(count):
+        row, excerpt = candidates[round(n*(len(candidates)-1)/max(1,count-1))]
+        page = int(row["physical_page"])
+        book = int(row["printed_page"]) if str(row["printed_page"]).isdigit() else max(1,page-10)
+        focus = ("Identify the main event", "Look for a cause", "Consider a decision",
+                 "Trace a consequence","Connect two events","Summarise the lesson")[min(5,len(stages))]
+        prompt = ("Who is involved and what changes?", "What might explain this event?",
+                  "What choice would you make here?", "What do you predict will happen next?",
+                  "How does this connect to the opening?", "Which detail best supports your summary?")[min(5,len(stages))]
+        stages.append(LessonStage(stage_id="read_"+row["chunk_id"],title=focus,objective=focus,
+            narration=f"**{focus}**\n\n{excerpt}",pause_prompt=prompt,book_pages=(book,book),pdf_pages=(page,page)))
+    for i,stage in enumerate(stages):
+        links = []
+        if i+1<len(stages):
+            links.append(ChoiceOption(id=stages[i+1].stage_id,label="Continue · "+stages[i+1].title,type="story"))
+        if i and stage.stage_id.startswith("read_"):
+            links.append(ChoiceOption(id=stages[i-1].stage_id,label="Look back · "+stages[i-1].title,type="recap"))
+        if i+2<len(stages) and stage.stage_id.startswith("read_"):
+            links.append(ChoiceOption(id=stages[i+2].stage_id,label="Explore · "+stages[i+2].title,type="explore"))
+        if links or stage.stage_id.startswith("read_"):
+            links.extend(c for c in stage.choices if c.type not in ("next","quiz") and c.id not in {v.id for v in links})
+            stage.choices = links[:3]+[ChoiceOption(id="quiz",label="Check understanding",type="quiz")]
+    return stages
+
+
+def _stage_source(stage: LessonStage) -> list[dict]:
+    return [dict(pdf_page=stage.pdf_pages[0],book_page=stage.book_pages[0],
+                 text=stage.narration.split("\n\n")[-1])]
 
 
 def _init_lesson_state(session: SessionData, lesson_id: str):
@@ -391,7 +486,8 @@ def _init_lesson_state(session: SessionData, lesson_id: str):
     session.saved_state = None
 
     persona_key, persona_name, persona_avatar, persona_role = get_persona_info(lesson)
-    opening_passages = retrieve_lesson_opening(lesson.lesson_number)
+    lesson = lesson.model_copy(update={"stages":_reading_stages(lesson)})
+    opening_passages = _stage_source(lesson.stages[0]) if lesson.stages else retrieve_lesson_opening(lesson.lesson_number)
 
     # Use first stage if defined in curriculum map
     if lesson.stages:
@@ -467,7 +563,7 @@ def _init_lesson_state(session: SessionData, lesson_id: str):
 # ── Action Dispatcher ─────────────────────────────────────────────────────────
 
 
-def process_lesson_action(session_id: str, action: dict) -> HistorySessionState:
+def process_lesson_action(session_id: str, action: dict, user_id: str = "usr_demo_student") -> HistorySessionState:
     """
     Process interactive student choices or quiz answers:
     action: {
@@ -477,14 +573,14 @@ def process_lesson_action(session_id: str, action: dict) -> HistorySessionState:
         "lesson_id": str (optional)
     }
     """
-    session = get_or_create_session(session_id)
+    session = get_or_create_session(session_id, user_id=user_id)
     action_type = action.get("action_type", "choice")
     lesson = get_lesson(session.current_lesson_id) or get_lesson("HIST_L01")
     persona_key, persona_name, persona_avatar, persona_role = get_persona_info(lesson)
     now_ts = datetime.now().strftime("%I:%M %p")
 
     # 1. Return to ongoing lesson from a custom question
-    if action_type == "return_to_lesson" or action.get("choice_id") in ("return", "return_to_lesson"):
+    if action_type == "return_to_lesson":
         if session.saved_state:
             session.current_stage = session.saved_state.get("current_stage", "STORY")
             session.current_stage_id = session.saved_state.get("current_stage_id", session.current_stage_id)
@@ -527,7 +623,6 @@ def process_lesson_action(session_id: str, action: dict) -> HistorySessionState:
 
     # 3. Next Lesson Progression
     if action_type == "next_lesson":
-        session.completed_lessons.add(session.current_lesson_id)
         next_id = lesson.next_lesson_id or "HIST_L01"
         _init_lesson_state(session, next_id)
         return build_session_response(session)
@@ -536,6 +631,8 @@ def process_lesson_action(session_id: str, action: dict) -> HistorySessionState:
     if action_type == "quiz_answer":
         selected_idx = action.get("selected_index", 0)
         quiz = session.quiz or lesson.knowledge_check
+        if session.current_stage != "QUIZ" or type(selected_idx) is not int or not 0 <= selected_idx < len(quiz.options):
+            return build_session_response(session)
         is_correct = (selected_idx == quiz.correct_index)
 
         user_msg = HistoryChatMessage(
@@ -591,8 +688,12 @@ def process_lesson_action(session_id: str, action: dict) -> HistorySessionState:
         return build_session_response(session)
 
     # 5. Clickable Choice Progression
-    choice_id = action.get("choice_id", "story")
+    choice_id = action.get("choice_id") or "story"
+    if choice_id == "story" and session.choices and not any(c.id == choice_id for c in session.choices):
+        choice_id = session.choices[0].id
 
+    if not any(c.id == choice_id for c in session.choices):
+        return build_session_response(session)
     # Resolve choice label for user message
     user_choice_text = "Explore this topic"
     for c in session.choices:
@@ -636,23 +737,14 @@ def process_lesson_action(session_id: str, action: dict) -> HistorySessionState:
         return build_session_response(session)
 
     if choice_id == "next_lesson":
-        session.completed_lessons.add(session.current_lesson_id)
         next_id = lesson.next_lesson_id or "HIST_L01"
         _init_lesson_state(session, next_id)
         return build_session_response(session)
 
-    # 5b. Allowlisted Recommendation Action Execution
-    from backend.services.recommendation_service import ALLOWLISTED_ACTION_IDS
-    if choice_id in ALLOWLISTED_ACTION_IDS or choice_id.startswith("explore_") or choice_id.startswith("cause_") or choice_id == "deeper":
-        clean_prompt = user_choice_text
-        for pfx in ["🔍 ", "❓ ", "➡️ ", "📖 ", "🎯 ", "💡 ", "⬅️ "]:
-            if clean_prompt.startswith(pfx):
-                clean_prompt = clean_prompt[len(pfx):]
-        return handle_custom_question(session.session_id, clean_prompt)
-
     # Check if a matching stage is defined in the lesson
-    target_stage: Optional[LessonStage] = None
-    if lesson.stages:
+    lesson = lesson.model_copy(update={"stages":_reading_stages(lesson)})
+    target_stage = next((s for s in lesson.stages if s.stage_id == choice_id),None)
+    if not target_stage and lesson.stages:
         for stage in lesson.stages:
             s_id = stage.stage_id.lower()
             c_id = choice_id.lower()
@@ -675,8 +767,11 @@ def process_lesson_action(session_id: str, action: dict) -> HistorySessionState:
         else:
             target_stage = lesson.stages[1] if len(lesson.stages) > 1 else lesson.stages[0]
 
-    # Retrieve grounding context for chosen path
-    passages = retrieve_history_chunks(
+    if target_stage:
+        session.current_stage_id = target_stage.stage_id
+        session.current_stage = "STORY"
+        session.quiz_feedback = None
+    passages = _stage_source(target_stage) if target_stage else retrieve_history_chunks(
         f"{lesson.title} {choice_id} {lesson.key_concepts[0]}",
         top_k=3,
         lesson_num=lesson.lesson_number
@@ -792,7 +887,7 @@ def process_lesson_action(session_id: str, action: dict) -> HistorySessionState:
 _GREETINGS = {"hi", "hello", "hey", "good morning", "good afternoon", "how are you", "who are you"}
 
 
-def handle_custom_question(session_id: str, question: str) -> HistorySessionState:
+def handle_custom_question(session_id: str, question: str, user_id: str = "usr_demo_student") -> HistorySessionState:
     """
     Handle student's custom questions at any time without resetting their lesson progression.
     Supports 3 modes:
@@ -800,7 +895,7 @@ def handle_custom_question(session_id: str, question: str) -> HistorySessionStat
     2. Master textbook search: searches entire History.pdf with accurate, deduplicated citations
     3. General knowledge / casual chat: natural answer without false textbook citations
     """
-    session = get_or_create_session(session_id)
+    session = get_or_create_session(session_id, user_id=user_id)
     lesson = get_lesson(session.current_lesson_id) or get_lesson("HIST_L01")
     persona_key, persona_name, persona_avatar, persona_role = get_persona_info(lesson)
     now_ts = datetime.now().strftime("%I:%M %p")
@@ -831,30 +926,11 @@ def handle_custom_question(session_id: str, question: str) -> HistorySessionStat
 
     # Case 1: Casual Greeting or Chit-chat
     if any(q_lower == g or q_lower.startswith(g + " ") for g in _GREETINGS) or (len(q_lower.split()) <= 2 and q_lower in ("hi", "hello", "namaste", "bye")):
-        if persona_key == "JIJAMATA":
-            reply = (
-                "Jai Bhavani! Greetings, my dear child! I am Rajmata Jijabai (Jijamata). "
-                "I am delighted to walk this path of learning with you. You can ask me anything about our history, "
-                "our saints, and our journey towards Swaraj, or continue our lesson whenever you are ready!"
-            )
-        elif persona_key == "SHAHAJI":
-            reply = (
-                "Greetings, young learner! I am Shahaji Raje Bhosale. "
-                "Let us study the history, diplomacy, and statecraft of the Deccan together. "
-                "Ask me anything about our times or continue our lesson whenever you are ready!"
-            )
-        elif persona_key == "TANAJI":
-            reply = (
-                "Jai Bhavani! Greetings, brave friend! I am Subhedar Tanaji Malusare. "
-                "Ready to learn about our valour, our forts, and our missions for Swaraj? "
-                "Ask me anything or continue our lesson!"
-            )
-        else:
-            reply = (
-                "Jai Bhavani! Greetings, my brave young friend! I am Chhatrapati Shivaji Maharaj. "
-                "I am pleased to walk this path of history with you. You can ask me anything about our battles, "
-                "our forts, our saints, or continue our lesson whenever you are ready!"
-            )
+        reply = (
+            "Jai Bhavani! Greetings, my brave young friend! I am Chhatrapati Shivaji Maharaj. "
+            "I am pleased to walk this path of history with you. You can ask me anything about our battles, "
+            "our forts, our saints, or continue our lesson whenever you are ready!"
+        )
         session.current_stage = "CUSTOM_ANSWER"
         session.narration = reply
         session.citations = []
@@ -889,18 +965,17 @@ def handle_custom_question(session_id: str, question: str) -> HistorySessionStat
     _common_sw = {"what", "is", "was", "are", "were", "where", "when", "why", "how", "who", "whom", "did", "does", "the", "and", "our", "book", "textbook", "say", "tell", "about", "this", "that", "with", "from", "have", "been", "there", "much", "many", "some"}
     substantive_q_words = [w for w in re.findall(r"\b[a-zA-Z]{4,}\b", q_lower) if w not in _common_sw]
     is_second_person = bool(re.search(r"\b(you|your|yours|yourself|u)\b", q_lower))
-    is_family_q = bool(re.search(r"\b(child|children|son|sons|family|husband|wife|mother|father|brother|elder|younger)\b", q_lower))
 
-    if substantive_q_words and not is_second_person and not is_family_q:
+    if substantive_q_words and not is_second_person:
         all_retrieved_text = " ".join([p["text"].lower() for p in retrieved])
         keyword_match = any(w in all_retrieved_text for w in substantive_q_words)
     else:
         keyword_match = True
 
-    is_historically_relevant = (min_dist <= 0.45) and keyword_match
+    is_historically_relevant = (min_dist <= 0.185) and keyword_match
     relevant_passages = [
         p for p in retrieved
-        if p["distance"] <= 0.45 and p["lesson_number"] >= 1
+        if p["distance"] <= 0.185 and p["lesson_number"] >= 1
     ] if is_historically_relevant else []
 
     asks_textbook = any(k in q_lower for k in ["textbook", "book say", "according to book", "in our book", "lesson", "syllabus"])
@@ -911,39 +986,15 @@ def handle_custom_question(session_id: str, question: str) -> HistorySessionStat
             for p in relevant_passages
         ])
 
-        family_knowledge = ""
-        if persona_key == "JIJAMATA":
-            role_desc = "You are Rajmata Jijabai (Jijamata), wise mentor, mother of Swaraj, and General History Tutor, in an educational first-person dialogue for a school student."
-            tone_inst = "Answer the student's question with maternal warmth, clarity, reflection, and historical wisdom in the first person ('I...', 'Shivaji is my son...'). Never invent unrecorded conversations."
-            label_inst = "Do NOT prepend 'Jijamata:' or other labels."
-            family_knowledge = "My husband is Shahaji Raje Bhosale. My elder son was Sambhaji, and my younger son is Shivaji (Chhatrapati Shivaji Maharaj)."
-        elif persona_key == "SHAHAJI":
-            role_desc = "You are Shahaji Raje Bhosale, statesman and historical context guide, explaining political circumstances, alliances, and Deccan statecraft."
-            tone_inst = "Answer with calm, analytical, reflective, and precise statecraft reasoning. Explain circumstances and competing interests objectively."
-            label_inst = "Do NOT prepend 'Shahaji:' or other labels."
-            family_knowledge = "My wife is Jijabai. My sons are Sambhaji (the elder) and Shivaji Maharaj (the younger)."
-        elif persona_key == "TANAJI":
-            role_desc = "You are Subhedar Tanaji Malusare, courageous commander and hero of Sinhagad, recounting military campaigns, preparations, teamwork, and outcomes."
-            tone_inst = "Answer with energetic, practical, and courageous clarity. Break down campaigns into missions, challenges, preparations, and teamwork."
-            label_inst = "Do NOT prepend 'Tanaji:' or other labels."
-            family_knowledge = "My son is Rayaba, whose wedding I postponed to capture Kondhana for Swaraj."
-        else:
-            role_desc = "You are Chhatrapati Shivaji Maharaj, strategic leader and founder of Swaraj, in a first-person educational dialogue."
-            tone_inst = "Answer with composed, strategic, courageous, and purposeful clarity in the first person ('I...', 'Our strategic decision...')."
-            label_inst = "Do NOT prepend 'Shivaji:' or other labels."
-            family_knowledge = "My mother is Rajmata Jijabai, my father is Shahaji Raje Bhosale, and my elder brother was Sambhaji."
-
         sys_prompt = (
-            f"{role_desc}\n"
-            f"FAMILY GROUND TRUTH: {family_knowledge}\n"
+            f"You are Chhatrapati Shivaji Maharaj in a first-person educational roleplay for a Class 5 student.\n"
             f"TEXTBOOK EVIDENCE (from History.pdf):\n{context_str}\n\n"
             f"INSTRUCTIONS:\n"
-            f"- {tone_inst}\n"
-            f"- CRITICAL ROLEPLAY RULE: You are {persona_name}. NEVER say 'I am an AI assistant' or 'I don't have children/feelings'. Always speak in character in the first person.\n"
-            f"- Base your answer strictly on the facts in the textbook evidence provided.\n"
+            f"- Answer the student's question directly and courageously in the first person ('I...', 'Our brave soldiers...').\n"
+            f"- Base your answer strictly on the facts in the textbook evidence provided (for example, physical training in swordsmanship, wrestling, horse riding, and armor at Pratapgad).\n"
             f"- Never invent dates, quotes, or claims not found in the context.\n"
             f"- Keep it clear, engaging, and suitable for a 10-year-old child (2 to 4 sentences).\n"
-            f"- {label_inst}"
+            f"- Do NOT prepend 'Shivaji:' or other labels."
         )
 
         messages = [
@@ -953,17 +1004,7 @@ def handle_custom_question(session_id: str, question: str) -> HistorySessionStat
 
         ans = call_llm(messages, temperature=0.25, max_tokens=350)
         if not ans or len(ans) < 20:
-            if is_family_q:
-                if persona_key == "JIJAMATA":
-                    ans = "My husband was Shahaji Raje Bhosale. My elder son was Sambhaji, and my younger son was Shivaji (Chhatrapati Shivaji Maharaj), who founded Swaraj!"
-                elif persona_key == "SHAHAJI":
-                    ans = "My wife was Jijabai, and our sons were Sambhaji (the elder) and Shivaji Maharaj (the younger)."
-                elif persona_key == "TANAJI":
-                    ans = "My son was Rayaba, and Shivaji Maharaj was my revered leader."
-                else:
-                    ans = "My mother was Rajmata Jijabai, my father was Shahaji Raje Bhosale, and my elder brother was Sambhaji."
-            else:
-                ans = f"According to our History textbook ({relevant_passages[0]['lesson_title']}): {relevant_passages[0]['text'][:250]}..."
+            ans = f"According to our History textbook ({relevant_passages[0]['lesson_title']}): {relevant_passages[0]['text'][:250]}..."
 
         session.current_stage = "CUSTOM_ANSWER"
         session.narration = ans
@@ -977,22 +1018,11 @@ def handle_custom_question(session_id: str, question: str) -> HistorySessionStat
             )
             for p in relevant_passages
         ])
-
-        # Dynamic Follow-Up Recommendations
-        from backend.services.recommendation_service import get_recommendations_for_response
-        rec = get_recommendations_for_response(
-            query=question,
-            answer=ans,
-            subject_id="history",
-            chapter_id=session.current_lesson_id,
-            chapter_title=lesson.title,
-            persona={"persona_id": persona_key.lower()},
-            sources=relevant_passages,
-        )
         session.choices = [
-            ChoiceOption(id=a.action_id, label=a.label, type=a.action_type)
-            for a in rec.actions
-        ] + [ChoiceOption(id="return", label="⬅️ Return to Lesson", type="story")]
+            ChoiceOption(id="return", label="⬅️ Return to Story", type="story"),
+            ChoiceOption(id="deeper", label="🔍 Tell me more about this", type="explore"),
+            ChoiceOption(id="quiz", label="🎯 Try a quiz on this chapter", type="quiz"),
+        ]
 
         assistant_msg = HistoryChatMessage(
             id=f"msg_{uuid.uuid4().hex[:8]}",
@@ -1043,38 +1073,12 @@ def handle_custom_question(session_id: str, question: str) -> HistorySessionStat
         session.messages.append(assistant_msg)
         return build_session_response(session)
 
-    # Case 4: General Knowledge or Persona Question (No False Citations)
-    family_fact = ""
-    if persona_key == "JIJAMATA":
-        family_fact = (
-            "You are Rajmata Jijabai (Jijamata), mother of Chhatrapati Shivaji Maharaj.\n"
-            "Your husband was Shahaji Raje Bhosale. Your elder son was Sambhaji, and your younger son was Shivaji Maharaj (Chhatrapati Shivaji Maharaj).\n"
-            "When the student asks about your family or children, answer proudly and accurately in the first person: your elder son was Sambhaji, and your younger son was Shivaji."
-        )
-    elif persona_key == "SHAHAJI":
-        family_fact = (
-            "You are Shahaji Raje Bhosale, father of Chhatrapati Shivaji Maharaj.\n"
-            "Your wife was Jijabai, and your sons were Sambhaji (the elder) and Shivaji Maharaj (the younger)."
-        )
-    elif persona_key == "TANAJI":
-        family_fact = (
-            "You are Subhedar Tanaji Malusare, hero of Sinhagad.\n"
-            "Your son was Rayaba, and you postponed his wedding to fight at Sinhagad."
-        )
-    else:
-        family_fact = (
-            "You are Chhatrapati Shivaji Maharaj, founder of Swaraj.\n"
-            "Your mother was Rajmata Jijabai, your father was Shahaji Raje Bhosale, and your elder brother was Sambhaji."
-        )
-
+    # Case 4: General Knowledge Question (No False Citations)
     sys_prompt = (
-        f"{family_fact}\n\n"
-        f"You are speaking warmly in the FIRST PERSON as {persona_name} with a 10-year-old school student.\n"
-        "CRITICAL RULES:\n"
-        "- NEVER say 'I am an AI assistant', 'I am an AI', or 'I don't have children/feelings'. Never break character.\n"
-        "- If asked about your family, children, life, or history, answer accurately in the first person using verified historical facts.\n"
-        "- If the student is asking a general knowledge question outside history, answer warmly, simply, and accurately in 2 to 3 sentences suitable for a 10-year-old child.\n"
-        "- Do not invent textbook citations or claim this is from the history textbook."
+        "You are an encouraging and accurate educational companion for Class 5 students (about 10 years old).\n"
+        "The student is asking a general knowledge question.\n"
+        "Answer warmly, accurately, and simply in 2 to 3 sentences suitable for a 10-year-old child.\n"
+        "Do not invent textbook citations or claim this is from the history textbook."
     )
     messages = [
         {"role": "system", "content": sys_prompt},
@@ -1083,17 +1087,7 @@ def handle_custom_question(session_id: str, question: str) -> HistorySessionStat
 
     ans = call_llm(messages, temperature=0.3, max_tokens=250)
     if not ans or len(ans) < 20:
-        if is_family_q:
-            if persona_key == "JIJAMATA":
-                ans = "My husband was Shahaji Raje Bhosale. My elder son was Sambhaji, and my younger son was Shivaji (Chhatrapati Shivaji Maharaj), who grew up to establish Hindavi Swaraj!"
-            elif persona_key == "SHAHAJI":
-                ans = "My wife was Jijabai, and our sons were Sambhaji (the elder) and Shivaji Maharaj (the younger)."
-            elif persona_key == "TANAJI":
-                ans = "My son was Rayaba, and my leader was Chhatrapati Shivaji Maharaj."
-            else:
-                ans = "My mother was Rajmata Jijabai, my father was Shahaji Raje Bhosale, and my elder brother was Sambhaji."
-        else:
-            ans = "That is a fascinating question! I'm happy to help you discover new things both inside and outside our history lessons."
+        ans = "That is a fascinating question! I'm happy to help you discover new things both inside and outside our history lessons."
 
     session.current_stage = "CUSTOM_ANSWER"
     session.narration = ans
@@ -1121,12 +1115,12 @@ def handle_custom_question(session_id: str, question: str) -> HistorySessionStat
     return build_session_response(session)
 
 
-
 # ── Response Builder ──────────────────────────────────────────────────────────
 
 
 def build_session_response(session: SessionData) -> HistorySessionState:
-    """Serialize internal session state into API response schema."""
+    """Persist session to SQLite and serialize internal session state into API response schema."""
+    _persist_history_session(session)
     lesson = get_lesson(session.current_lesson_id) or get_lesson("HIST_L01")
     persona_key, persona_name, persona_avatar, persona_role = get_persona_info(lesson)
 

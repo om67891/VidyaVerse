@@ -1,210 +1,246 @@
-# Class 5 Learning Hub — Educational Chatbot POC
-
-A local, AI-powered educational tutor designed for Class 5 students. Features a Google Classroom-inspired subject dashboard, chapter navigator, and a ChatGPT-inspired conversational tutor using subtle neumorphism, strict chapter-isolated textbook RAG (`multilingual-e5-small` + ChromaDB), and local LLM generation (`qwen3:1.7b` via Ollama).
-
----
-
-## 🌟 Key Features & Improvements
-
-### 1. Generic Chapter-Aware RAG & Overview Strategy
-- **Chapter-Aware First-Class Pipeline:** Tracks selected `chapter_id`, `chapter_title`, bounded history, original student instruction, rewritten retrieval query, mode, and verified evidence metadata.
-- **Generic Chapter Overview Retrieval:** When questions request chapter overviews, summaries, main topics, or chapter importance (e.g. *"What are the 3 main topics taught in this chapter?"*, *"Why is this chapter important for us to study?"*), the pipeline combines opening outline chunks (headings, outlines) with top semantic chunks strictly from the selected chapter.
-- **Anti-Poisoning Conversation Resolution:** Anaphoric and elliptical follow-ups (*"Explain the second one"*, *"Give me 10 bullet points"*, *"Add more"*) preserve their previous subject, while queries mentioning *"this chapter"* or asking for chapter overviews/roleplays always ground in the active chapter rather than inheriting previous off-topic queries.
-- **Roleplay Grounding:** Chapter roleplays (*"Act like a scientist or researcher studying the topic of this chapter"*) adopt first-person narration grounded strictly in the selected chapter's artifacts, tools, and evidence (e.g. Neolithic tools, pottery, ancient settlements in Chapter 9), completely isolated from previous turns (such as questions about smartphones).
-
-### 2. Honest Textbook Coverage & Zero False Citations
-- **Textbook Absence Detection:** Detects whether a queried topic (e.g. smartphones, internet, social workers) is discussed in the selected chapter using substantive keyword presence and distance thresholds.
-- **Honest Answers:** Directly states that the chapter does not cover the topic, explains what the chapter actually covers, and attaches strictly **0 false citations**.
-- **Cross-Chapter Topic Isolation:** When historical sources (*"material, written, and oral sources"*) are queried on Chapter 9 (*Settled Life and Urban Civilization*), the pipeline routes to general knowledge with **0 Chapter 9 citations** because the topic is not covered in Chapter 9. On Chapter 1 (*What is History?*), it retrieves the authentic textbook passages and page citations.
-
-### 3. Factual Accuracy in General Knowledge (Generic, Zero Hardcoding)
-- **Generic Constraint Compliance:** System instructions enforce strict adherence to geographic, temporal, and categorical boundaries in the student's request.
-- **Indian Rivers Test:** For *"Name 4 famous rivers in India"*, the model reliably names genuine Indian rivers (e.g., Ganges, Brahmaputra, Indus, Cauvery/Godavari/Narmada) with zero foreign hallucinations (no Nile or Amazon) and zero textbook citations.
-- **Generic List Continuation:** *"Add more"* follow-ups provide brand-new items strictly in the same category without duplicating previous responses.
-
-### 4. Markdown Formatting Integrity
-- **Clean Numbering & Spacing:** Numbered list items are rendered on separate lines with clear spacing (`1. `, `2. `) and bold title formatting.
-- **Markdown Headings:** Headers (`### `, `## `, `# `) are parsed into styled headers without raw hash marks or broken line breaks.
-- **Minimal Output Sanitization:** Thinking tags (`<think>...</think>`), leading role labels, and repetitive catchphrases are cleanly removed without joining lines or mangling Unicode text.
-
-### 5. Google Classroom & ChatGPT-Inspired UI
-- **Light Neumorphic Aesthetic:** Slate background (`#F8FAFC`) with soft raised card shadows, gently inset inputs, and crisp educational accents (Emerald green `#10B981`, Sky blue `#0284C7`).
-- **Subject Dashboard:** 10 EVS chapters fully indexed and AI-ready; demo subjects clearly marked *"Coming soon"*.
-- **ChatGPT-Inspired Chat Interface:** Max-width viewport layout (`880px`), responsive message bubbles, sticky composer with `Enter` to send, verified textbook citation chips, and distinct mode badges.
-
----
-
-## 🏗️ Project Architecture
-
-```
-ChatBot_POC/
-├── backend/
-│   ├── config.py              # Pydantic v2 configuration & env loader
-│   ├── schemas.py             # Pydantic request/response schemas
-│   ├── main.py                # FastAPI endpoints & CORS
-│   └── services/
-│       ├── catalog.py         # PDF scanner & chapter metadata catalog
-│       ├── indexing.py        # PDF chunking (500 tokens / 50 overlap) & embedding
-│       └── rag.py             # Generic overview strategy, router, query resolver, retrieval & Ollama client
-├── frontend/
-│   ├── app/
-│   │   ├── page.tsx           # Google Classroom subject dashboard
-│   │   ├── subjects/[subjectId]/page.tsx # Chapter selection topic rows
-│   │   ├── chat/[chapterId]/page.tsx     # ChatGPT-inspired chat interface with markdown rendering
-│   │   ├── globals.css        # Light neumorphic design tokens & responsive styles
-│   │   └── layout.tsx         # Root layout with Inter font
-│   ├── lib/api.ts             # Typed API client
-│   └── types/index.ts         # Shared TypeScript definitions
-├── Environmental Studies/     # 10 Class 5 EVS chapter PDFs
-├── vectorstore/               # Persistent ChromaDB (167 chunks across 10 chapters)
-├── a.ipynb                    # Synchronized Jupyter inspection notebook (28 cells)
-├── test_poc.py                # Comprehensive regression test suite (Cases A through I)
-└── README.md                  # This documentation
-```
-
----
-
-## ⚙️ Prerequisites
-
-| Dependency | Required Version | Verification Command |
-|---|---|---|
-| **Python** | 3.12+ | `python --version` |
-| **Node.js** | 20+ (Node 22 used) | `node --version` |
-| **Ollama** | Latest | `ollama --version` |
-| **Model** | `qwen3:1.7b` | `ollama list` |
-
----
-
-## 🚀 Quick Start (Windows PowerShell)
-
-Run all commands from the repository root: `c:\Users\spyte\Desktop\ChatBot_POC`
-
-### 1. Ensure Ollama is Running with Qwen3
-In PowerShell:
-```powershell
-# Confirm Ollama service is active
-ollama list
-
-# If qwen3:1.7b is not downloaded:
-ollama pull qwen3:1.7b
-```
-
-### 2. Start the Backend API Server
-In PowerShell:
-```powershell
-.venv\Scripts\uvicorn.exe backend.main:app --reload --port 8000
-```
-- API Base URL: `http://localhost:8000`
-- Interactive Swagger Docs: `http://localhost:8000/docs`
-- Health check: `http://localhost:8000/api/health`
-
-### 3. Start the Frontend Development Server
-In a **new** PowerShell window:
-```powershell
-cd frontend
-npm run dev
-```
-- Web Application: `http://localhost:3000`
-
-### 4. Build Frontend for Production (Verification)
-```powershell
-cd frontend
-npm run build
-```
-
----
-
-## 🧪 Automated Testing & Verification
-
-Run the end-to-end regression test suite against the running backend and Ollama:
-
-```powershell
-.venv\Scripts\python.exe test_poc.py
-```
-
-### Regression Test Cases Covered (Cases A through I):
-1. **Prerequisite Check:** Backend health and Ollama connectivity (`qwen3:1.7b`).
-2. **Case A (Chapter Overview):** Ch 9 `"What are the 3 main topics taught in this chapter?"` → Answers from Chapter 9 indexed outline (metals, potter's wheel, trade & transport); zero freedom fighter / Constitution contamination; verified Chapter 9 citations.
-3. **Case B (Chapter Importance):** Ch 9 `"Why is the topic of this chapter important for us to study?"` → Grounded in settled life, tools, early civilization.
-4. **Case C (Chapter-Aware Roleplay Anti-Poisoning):** Roleplay as scientist studying Chapter 9 after asking about smartphones → Answers in first person focusing on ancient artifacts and settlements; zero mention of smartphones or internet.
-5. **Case D (Chapter Coverage & Absence):** Ch 9 `"What does this chapter say about how smartphones and the internet were invented?"` → Honestly explains absence from Chapter 9; strictly 0 citations.
-6. **Case E (General Knowledge Rivers):** `"Name 4 famous rivers in India."` → 100% genuine Indian rivers (Ganga, Brahmaputra, Indus, Cauvery); zero foreign rivers (no Nile, Amazon); 0 textbook citations.
-7. **Case F (Historical Sources Isolation):** Queries historical sources on Chapter 9 (routes to general knowledge, 0 Chapter 9 citations) vs Chapter 1 (routes to `chapter_question` with Chapter 1 citations).
-8. **Case G (Markdown Integrity):** Numbered list items on separate lines with clear spacing and bold formatting.
-9. **Case H (Strict Chapter Isolation):** Chapter 1 vs Chapter 9 retrieval isolation with zero cross-chapter pollution.
-10. **Case I (Existing Regressions):**
-    - Subtest I-1: Casual greeting (`"Hii"`) → `general_chat`, 0 citations.
-    - Subtest I-2: Chapter 1 summary → `chapter_question`, verified Chapter 1 citations.
-    - Subtest I-3: Contextual follow-up (`"Give me bullet points, at least 10."`) → `chapter_question`, at least 10 bullet items.
-    - Subtest I-4: Detailed follow-up (`"Explain black holes"` → `"Give me a detailed answer"`) → `general_knowledge`, 0 citations.
-    - Subtest I-5: List continuation (`"Add more"`) → Continues without repeating earlier items.
-    - Subtest I-6: Chapter 1 absence (`"Which social workers are mentioned in this chapter?"`) → Honest absence, 0 citations.
-    - Subtest I-7: Persona roleplay (`"Act like Shivaji Maharaj..."`) → First person, 0 fake citations.
-    - Subtest I-8: Chapter 3 Chronology (`(d) -> (b) -> (a) -> (c)`).
-    - Subtest I-9: Diagnostics endpoint verification.
-
----
-
-## 📓 Interactive Diagnostics Notebook (`a.ipynb`)
-
-`a.ipynb` provides an interactive inspection environment (28 runnable cells):
-- **Cells 1–16:** PDF text extraction, document chunking, ChromaDB collection status, and initial checks.
-- **Cell 17:** 4-Way Intent Routing verification (`general_chat`, `chapter_question`, `general_knowledge`, `chapter_plus_general`).
-- **Cell 18:** Follow-up List Resolution Test (`"Explain the second one"`).
-- **Cell 19:** Chapter 3 Chronology Verification (`(d) -> (b) -> (a) -> (c)`).
-- **Cell 20:** Developer diagnostics inspection (`get_diagnostics()`).
-- **Cell 21:** Contextual Follow-up (10 Bullet Points).
-- **Cell 22:** General Knowledge Detail Expansion (Black holes -> Detailed).
-- **Cell 23:** Continue a List without Repetition (Freedom fighters -> Add more).
-- **Cell 24:** Textbook Coverage Absence Check (Social workers -> 0 citations).
-- **Cell 25:** Educational Roleplay (Shivaji Maharaj -> First Person).
-- **Cell 26:** Chapter 9 Overview & Anti-Poisoning Check.
-- **Cell 27:** General Knowledge Factual Accuracy (Rivers in India).
-
-To open the notebook:
-```powershell
-.venv\Scripts\jupyter-lab.exe a.ipynb
-```
-
----
-
-## 📡 API Reference
-
-| Method | Endpoint | Description |
-|---|---|---|
-| `GET` | `/api/health` | Backend and Ollama status check |
-| `GET` | `/api/subjects` | All subjects with chapter count and demo status |
-| `GET` | `/api/subjects/{id}/chapters` | Chapters for a subject with indexing status |
-| `GET` | `/api/chapters/{id}` | Detailed chapter metadata |
-| `POST` | `/api/chat` | Send a chat message with chapter context and history |
-| `GET` | `/api/index/status` | Current ChromaDB vector store statistics |
-| `POST` | `/api/index` | Trigger indexing pipeline |
-| `GET` | `/api/dev/diagnostics` | Developer endpoint for retrieval inspection |
-
-### Chat Request Payload
-```json
-{
-  "chapter_id": "EVS_CH09",
-  "message": "What are the 3 main topics taught in this chapter?",
-  "history": [],
-  "mode": "study"
-}
-```
-
-### Chat Response Payload
-```json
-{
-  "answer": "The three main topics taught in this chapter are:\n\n1. **Use of metals** – How people used copper, stone, and iron tools...\n2. **Pots made on the potter’s wheel** – How pottery was made using the wheel...\n3. **Trade and transport** – How people traded goods across settlements...",
-  "sources": [
-    {
-      "chapter_title": "Settled Life and Urban Civilization",
-      "pdf_filename": "Chapter 9 - Settled Life and Urban Civilization.pdf",
-      "page_number": 1
-    }
-  ],
-  "mode": "chapter_question",
-  "retrieved_count": 5
-}
-```
-
 # VidyaVerse
+
+**A textbook companion for Maharashtra State Board students and teachers.**
+
+A student can open a chapter, ask a tutor a question, inspect the supporting page and practise the idea. A teacher can turn the same material into a reviewed assessment, grade submissions and release feedback.
+
+**8 subjects** · **112 chapters** · **English, Hindi and Marathi** · **Student and faculty portals**
+
+[Student walkthrough](#student-walkthrough) · [Faculty walkthrough](#faculty-walkthrough) · [Run locally](#run-locally) · [Architecture](#architecture) · [Verification](#verification)
+
+## Student walkthrough
+
+Each screenshot opens at its original size. The examples use demo accounts and sample coursework.
+
+### 1. Pick up where you left off
+
+The dashboard brings chapter progress, review cards and assigned work together. Open a subject to study independently or choose an assessment from your class.
+
+[![Student dashboard with study progress, review cards and coursework](reports/final/screenshots/dashboard.png)](reports/final/screenshots/dashboard.png)
+
+### 2. Find a chapter
+
+Search by chapter name, start a chapter-specific conversation or explore the whole subject. The scope controls which textbook passages the tutor can retrieve.
+
+[![Mathematics textbook cover and searchable chapter list](reports/final/screenshots/subject.png)](reports/final/screenshots/subject.png)
+
+### 3. Ask a follow-up in character
+
+Try asking Jijabai “Who were your sons?” and then “What about Sambhaji Maharaj?” The tutor should distinguish Shivaji’s elder brother from his son. Historical personas are educational roleplay. Their replies are not quotations.
+
+[![History conversation with Jijabai distinguishing the two Sambhajis](reports/final/screenshots/H02b.png)](reports/final/screenshots/H02b.png)
+
+### 4. Explore a diagram
+
+Ask “Draw angles of 45°, 90° and 120°.” Move a slider, watch the angle classification change and reset the drawing to its starting value.
+
+[![Interactive angle diagrams with separate sliders and reset buttons](reports/final/screenshots/angles.png)](reports/final/screenshots/angles.png)
+
+### 5. Check the reasoning
+
+Ask why the Pythagorean theorem needs a right angle. The worked example keeps the two side lengths fixed and changes the angle. Supported calculations run locally, and a hint request hides the final result.
+
+[![Verified calculation comparing right and non-right triangles](reports/final/screenshots/corrected-pythagoras.png)](reports/final/screenshots/corrected-pythagoras.png)
+
+### 6. Practise and return to the lesson
+
+Chapter practice saves solved questions, offers feedback and lets students save flashcards. History Story Mode adds five or six reading stages per lesson across 18 lessons. Ask a side question and return to the saved stage.
+
+[![Chapter practice with stage navigation and answer feedback](reports/final/screenshots/lesson.png)](reports/final/screenshots/lesson.png)
+
+## Faculty walkthrough
+
+### 1. Manage a classroom
+
+Create a class, manage enrolment, post announcements and check student activity. Use a separate browser profile for the student so the two sessions remain independent.
+
+[![Faculty workspace with classroom management and announcements](reports/final/screenshots/faculty.png)](reports/final/screenshots/faculty.png)
+
+### 2. Review teaching materials
+
+Assign uploaded material to the appropriate class and chapter. Approval controls whether the tutor can retrieve it. Revoke a resource when it should leave the available material.
+
+[![Faculty material upload and review workspace](reports/final/screenshots/upload.png)](reports/final/screenshots/upload.png)
+
+### 3. Review a generated question
+
+Choose a chapter and difficulty, then request a Groq draft. Check the wording, options, answer key, explanation and source page. The form blocks saving until the teacher confirms review.
+
+[![History question draft showing its source and the required teacher review](reports/final/screenshots/draft-review.png)](reports/final/screenshots/draft-review.png)
+
+### 4. Build the question bank
+
+Write questions manually or preview a JSON array of up to 50 two-option MCQs. The importer checks for invalid rows and duplicate prompts in the file and loaded bank. Review each question before saving. Editing creates a revision so past assessments retain the original wording.
+
+[![Question editor with answer choices and revision controls](reports/final/screenshots/edit.png)](reports/final/screenshots/edit.png)
+
+<details>
+<summary>Example MCQ import file</summary>
+
+Save this as `questions.json`. The correct option uses a zero-based index.
+
+```json
+[
+  {
+    "prompt_text": "What is 3 × 4?",
+    "options": ["7", "12"],
+    "correct_index": 1,
+    "marks": 2
+  }
+]
+```
+
+</details>
+
+### 5. Publish a timed assessment
+
+Select the class, choose questions, set the duration and publish a version. Chapter quizzes, unit tests and unofficial board-style practice are available. Board-style practice does not predict official examination papers.
+
+[![Assessment builder with class selection, duration and question selection](reports/final/screenshots/assessment.png)](reports/final/screenshots/assessment.png)
+
+### 6. Grade and release
+
+Inspect submitted answers, review marks, record feedback and give a reason for grading changes. Save the grades before releasing results.
+
+[![Teacher grading a submission and preparing feedback for release](reports/final/screenshots/grade.png)](reports/final/screenshots/grade.png)
+
+### 7. See the result as a student
+
+Reopen the completed assessment from the student portal. This example shows the released score of 2/2 and the teacher’s feedback.
+
+[![Student view of the released assessment score and feedback](reports/final/screenshots/released.png)](reports/final/screenshots/released.png)
+
+## Curriculum
+
+| Standard | Installed subjects |
+| --- | --- |
+| 4 | History |
+| 5 | Environmental Studies |
+| 10 | Mathematics, Science 1, Science 2, Geography, Hindi and Marathi |
+
+The interface supports subject-wide and chapter-specific tutoring. English, Hindi and Marathi replies are available, though many controls and local lesson prompts remain in English.
+
+## Run locally
+
+### Already set up
+
+From the project root in Windows PowerShell, run the following command with ports 3000 and 8000 free.
+
+```powershell
+.\scripts\start_vidyaverse.ps1
+```
+
+Open [the login page](http://127.0.0.1:3000/login). Check [backend health](http://127.0.0.1:8000/api/health) and [API documentation](http://127.0.0.1:8000/docs).
+
+| Demo portal | Username | Password |
+| --- | --- | --- |
+| Student | `student` | `Student@123` |
+| Faculty | `faculty` | `Faculty@123` |
+
+These accounts are shared demo fixtures. Keep the servers on loopback and use fictional student data.
+
+### First installation
+
+Use Windows PowerShell, Python 3.12, a current Node.js LTS release and npm. Start in the repository root. The initial install and model download require internet access.
+
+**1. Install the dependencies**
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+npm.cmd --prefix frontend ci
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+```
+
+**2. Configure the backend**
+
+Edit the root `.env` privately. Use the following settings for the demo and enter your own [Groq API key](https://console.groq.com/keys) in the empty field for online tutoring.
+
+```dotenv
+ENVIRONMENT=development
+ENABLE_DEMO_ACCOUNTS=true
+LLM_PROVIDER=groq
+GROQ_MODEL=openai/gpt-oss-120b
+GROQ_API_KEY=
+OFFLINE_STRICT_MODE=false
+```
+
+Keep credentials out of Git and frontend variables. The model was verified on Groq’s free tier during testing. Availability and quotas depend on the account. Local practice, supported calculations and diagrams can run without online generation.
+
+**3. Prepare textbook search**
+
+The application loads multilingual E5 from the local model cache. On a fresh machine, cache the model once and build the SQLite and Chroma indexes from the chapter PDFs. Skip these steps when the current index and model are already installed.
+
+```powershell
+.\.venv\Scripts\python.exe -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('intfloat/multilingual-e5-small', device='cpu')"
+.\.venv\Scripts\python.exe -c "from backend.database.migrations import apply_pending_migrations; apply_pending_migrations(); from backend.services.knowledge.ingestion import ingest_subject_chapters_v2; print(ingest_subject_chapters_v2(force=False))"
+```
+
+**4. Build and start**
+
+```powershell
+npm.cmd --prefix frontend run build
+.\scripts\start_vidyaverse.ps1
+```
+
+Rebuild after frontend changes. Restart the backend after changing `.env`. The first textbook query can take longer while E5 loads. A configured instance reports Groq ready after a successful provider request.
+
+**5. Stop the servers**
+
+```powershell
+Get-NetTCPConnection -State Listen -LocalPort 3000,8000 |
+    Select-Object LocalAddress, LocalPort, OwningProcess
+```
+
+Confirm which processes belong to VidyaVerse, then run `Stop-Process -Id <PID>` for each verified listener.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    UI[Next.js student and faculty portals] --> API[FastAPI]
+    API --> Graph[LangGraph tutor]
+    API --> Classes[Classrooms and assessments]
+    API --> Story[History lessons]
+    Graph --> Search[Scoped textbook search]
+    Search --> FTS[SQLite FTS5]
+    Search --> Vectors[Chroma and multilingual E5]
+    Graph --> Tools[Local calculations and diagram data]
+    Graph --> Groq[Groq structured answers]
+    Classes --> DB[(SQLite)]
+    Story --> DB
+    Graph --> DB
+```
+
+The conversation graph authorizes each request, routes the question, gathers relevant evidence, prepares an answer, validates the result and saves the turn. The frontend renders typed response blocks. Faculty review remains necessary for generated assessments.
+
+| Directory | Responsibility |
+| --- | --- |
+| [backend](backend/) | FastAPI routes, access checks, migrations and persistence |
+| [backend/services](backend/services/) | LangGraph, Groq gateway, retrieval, tutoring, maths and grading |
+| [frontend](frontend/) | Next.js, React, TypeScript and Tailwind CSS |
+| [subjects](subjects/) | Subject manifests and chapter material |
+| [personas](personas/) | Tutor identities and teaching profiles |
+| [scripts](scripts/) | Startup, backup and isolated testing helpers |
+| [tests](tests/) | Backend regression and acceptance checks |
+
+## Verification
+
+Run the backend suite against disposable copies of the installed data. The runner disables live Groq calls.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/phase1_test.py
+npm.cmd --prefix frontend run lint
+npm.cmd --prefix frontend run build
+```
+
+The integration run passed **34 of 34** backend tests. Focused follow-up runs covered later changes, including History stage recovery and quiz privacy. The production build completed all **16 routes**. Chrome testing covered login, textbook chat, interactive angles, question import, editing, publishing, submission, grading and result release.
+
+See the [verification report](reports/SUBMISSION_FINAL.md) for actual results, corrected mistakes and remaining gaps.
+
+### Known limits
+
+- Textbook citations identify retrieved pages. Check important facts against the source, particularly historical relationships and dates.
+- Local calculations and diagrams cover selected problem types. Complex constructions and mathematical notation still need review.
+- Speech depends on browser and device support. Scanned pages may require Tesseract, and video processing requires FFmpeg.
+- This is a local demonstration with static accounts. It is unsuitable for real student records or public deployment.

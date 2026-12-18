@@ -16,10 +16,10 @@
   <!-- Character / Educational Graphic Layer -->
   <g id="illustration">
     
-            <!-- Varkari Cap & Face -->
+            <!-- Varkari Cap &amp; Face -->
             <ellipse cx="100" cy="72" rx="24" ry="14" fill="#FAFAF9" stroke="#E7E5E4" stroke-width="1.5"/>
             <ellipse cx="100" cy="98" rx="25" ry="28" fill="#FDE68A"/>
-            <!-- Tulsi Mala & Tilak -->
+            <!-- Tulsi Mala &amp; Tilak -->
             <circle cx="100" cy="90" r="2" fill="#DC2626"/>
             <circle cx="91" cy="95" r="2" fill="#292524"/>
             <circle cx="109" cy="95" r="2" fill="#292524"/>

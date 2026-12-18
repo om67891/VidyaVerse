@@ -16,7 +16,7 @@
   <!-- Character / Educational Graphic Layer -->
   <g id="illustration">
     
-            <!-- Trowel, Stratigraphy & Ancient Pottery Sherd -->
+            <!-- Trowel, Stratigraphy &amp; Ancient Pottery Sherd -->
             <circle cx="100" cy="90" r="35" fill="#B45309" opacity="0.3"/>
             <!-- Excavation Trowel -->
             <path d="M100,55 L115,85 L100,105 L85,85 Z" fill="#CBD5E1" stroke="#475569" stroke-width="2"/>

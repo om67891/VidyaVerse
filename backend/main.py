@@ -6,12 +6,37 @@ Start with:
 """
 from __future__ import annotations
 
-from fastapi import FastAPI, HTTPException
+import sys
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+if hasattr(sys.stderr, "reconfigure"):
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+
+import hashlib
+import uuid
+from pathlib import Path
+from fastapi import Depends, FastAPI, HTTPException, Form, File, UploadFile, BackgroundTasks
 from fastapi.middleware.cors import CORSMiddleware
 
 from typing import Optional
 
 from backend.config import settings
+from backend.core.security import check_rate_limit
+from backend.database.migrations import apply_pending_migrations
+from backend.routers.assessment_router import router as assessment_router
+from backend.routers.auth_router import router as auth_router
+from backend.routers.faculty_router import router as faculty_router
+from backend.routers.knowledge_router import router as knowledge_router
+from backend.routers.learning_router import router as learning_router
+from backend.routers.media_router import router as media_router
+from backend.routers.v2_router import RenameConversationRequest, router as v2_router
+from backend.schemas_v2 import UserProfile
+from backend.services.auth_service import (
+    assert_conversation_access,
+    require_admin,
+    require_faculty,
+    require_user,
+)
 from backend.schemas import (
     ChatRequest,
     ChatResponse,
@@ -26,8 +51,15 @@ from backend.schemas import (
     SendMessageRequest,
     QuizValidateRequest,
     MathValidateRequest,
+    UploadedResourceSchema,
+    FacultyUploadResponse,
+    FacultyReindexResponse,
+    ProviderSwitchRequest,
+    LLMProvidersResponse,
 )
 from backend.repositories.conversation_repository import get_conversation_repository
+from backend.repositories.uploaded_resource_repository import get_uploaded_resource_repository
+from backend.services.faculty_ingestion_service import get_faculty_ingestion_service
 from backend.services.tutoring_service import get_tutoring_service, TutoringMessageRequest
 from backend.services.learning_map_service import get_learning_map_service
 from backend.services.glossary_service import get_glossary_service
@@ -55,9 +87,9 @@ from backend.services.history_indexing import (
 )
 
 app = FastAPI(
-    title="Class 5 Chatbot API",
-    description="Educational chatbot for Class 5 with chapter-isolated RAG",
-    version="1.0.0",
+    title="VidyaVerse Learning Hub API",
+    description="Role-secured persona tutoring, curriculum RAG, assessments, and faculty workspace API",
+    version="2.0.0",
 )
 
 app.add_middleware(
@@ -68,15 +100,21 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.include_router(auth_router)
+app.include_router(faculty_router)
+app.include_router(assessment_router)
+app.include_router(knowledge_router)
+app.include_router(learning_router)
+app.include_router(media_router)
+app.include_router(v2_router)
+
 
 @app.on_event("startup")
-async def startup_event():
-    """Preload single shared embedding model on server startup."""
-    try:
-        from backend.services.indexing import get_embedding_model
-        get_embedding_model()
-    except Exception as e:
-        print(f"[Startup Warning] Could not preload embedding model: {e}")
+async def on_startup():
+    apply_pending_migrations()
+    from backend.services.llm_provider import get_provider_status
+    status = get_provider_status()
+    print(f"[STARTUP] Active LLM Provider: {status.get('provider')} | Model: {status.get('model')} | Configured: {status.get('configured')}")
 
 
 # ── Health ─────────────────────────────────────────────────────────────────────
@@ -84,30 +122,67 @@ async def startup_event():
 
 @app.get("/api/health")
 async def health():
-    """Quick health check including Ollama availability."""
-    import requests as req
+    from backend.services.llm_provider import get_provider_status
+    status = get_provider_status()
+    return dict(status="ok", llm_provider="groq", active_model=status["model"], model=status["model"],
+                provider_configured=status["configured"], model_available=status["model_available"],
+                llm_ready=status["model_available"] is True, collection=settings.chroma_collection_name)
 
-    ollama_ok = False
-    ollama_model_ok = False
-    try:
-        r = req.get(f"{settings.ollama_base_url}/api/tags", timeout=3)
-        if r.status_code == 200:
-            ollama_ok = True
-            tags = r.json().get("models", [])
-            ollama_model_ok = any(
-                t.get("name", "").startswith(settings.ollama_model)
-                for t in tags
-            )
-    except Exception:
-        pass
 
+@app.get("/api/dev/llm-status")
+def dev_llm_status(admin: UserProfile = Depends(require_admin)):
+    """Admin-only diagnostics for LLM provider status without exposing API keys."""
+    from backend.services.llm_provider import get_provider_status
+    return get_provider_status()
+
+
+@app.get("/api/llm/providers", response_model=LLMProvidersResponse)
+def list_llm_providers(user: UserProfile = Depends(require_user)):
+    """Return all available LLM providers and their non-secret configuration status."""
+    from backend.services.llm_provider import (
+        get_active_provider,
+        get_active_model_name,
+        get_provider_status,
+        get_available_providers,
+    )
     return {
-        "status": "ok",
-        "ollama_running": ollama_ok,
-        "model_available": ollama_model_ok,
-        "model": settings.ollama_model,
-        "collection": settings.chroma_collection_name,
+        "active_provider": get_active_provider(),
+        "active_model": get_active_model_name(),
+        "provider_status": get_provider_status(),
+        "providers": get_available_providers(),
     }
+
+
+@app.get("/api/llm/usage")
+def get_llm_usage_summary(user: UserProfile = Depends(require_user)):
+    """Return non-secret daily LLM usage telemetry and demo quota reserve status."""
+    from backend.services.models.gateway import get_model_gateway
+    return get_model_gateway().get_usage_summary()
+
+
+@app.post("/api/llm/provider")
+def switch_llm_provider(req: ProviderSwitchRequest, admin: UserProfile = Depends(require_admin)):
+    from backend.services.llm_provider import (
+        set_active_provider,
+        get_active_provider,
+        get_active_model_name,
+        get_provider_status,
+        get_available_providers,
+    )
+    try:
+        set_active_provider(req.provider)
+        return {
+            "status": "success",
+            "message": f"Switched active provider to {req.provider}",
+            "active_provider": get_active_provider(),
+            "active_model": get_active_model_name(),
+            "provider_status": get_provider_status(),
+            "providers": get_available_providers(),
+        }
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to switch provider: {e}")
 
 
 # ── Subjects & Chapters ────────────────────────────────────────────────────────
@@ -147,13 +222,9 @@ async def get_chapter_detail(chapter_id: str):
 
 
 @app.get("/api/personas", response_model=list[PersonaSchema])
-async def list_personas(
-    subject_id: Optional[str] = None,
-    chapter_id: Optional[str] = None,
-    is_subject_chat: bool = False,
-):
+async def list_personas(subject_id: Optional[str] = None, chapter_id: Optional[str] = None):
     """Return registered personas from catalog, optionally filtered/prioritized by subject and chapter."""
-    return get_personas(subject_id=subject_id, chapter_id=chapter_id, is_subject_chat=is_subject_chat)
+    return get_personas(subject_id=subject_id, chapter_id=chapter_id)
 
 
 @app.get("/api/personas/{persona_id}")
@@ -170,16 +241,27 @@ async def get_persona_details(persona_id: str):
 
 
 @app.post("/api/chat", response_model=ChatResponse)
-async def chat(request: ChatRequest):
+def chat(request: ChatRequest, user: UserProfile = Depends(require_user)):
     """Process a chat message and return an AI-generated response."""
+    check_rate_limit(f"chat:{user.user_id}", settings.rate_limit_chat_per_min)
     from backend.services.rag import process_chat
-    from backend.services.persona_manager import get_persona_manager
 
     # Check if chapter is standard chapter ID or subject-level chat
     clean_chap = request.chapter_id.strip()
-    is_subject_chat = clean_chap.lower().endswith("_all") or clean_chap.lower() in ("subject", "all", "history", "mathematics", "evs")
+    is_subject_chat = clean_chap.lower().endswith("_all") or clean_chap.lower() in (
+        "subject",
+        "all",
+        "history",
+        "mathematics",
+        "evs",
+        "environmental_studies",
+        "geography",
+        "science_1",
+        "science_2",
+        "hindi",
+        "marathi",
+    )
 
-    chapter = None
     if not is_subject_chat:
         chapter = get_chapter(clean_chap)
         if chapter is None:
@@ -189,20 +271,8 @@ async def chat(request: ChatRequest):
             raise HTTPException(status_code=404, detail=f"Chapter not found: {request.chapter_id}")
         request = request.model_copy(update={"chapter_id": chapter.chapter_id})
 
-    # Strict Persona Permission Enforcement (Phase 5 / Requirement 8.4)
-    if request.persona_id:
-        req_sub = request.subject_id or (chapter.subject_id if chapter else clean_chap)
-        valid, err_detail, status_code = get_persona_manager().validate_persona_authorization(
-            persona_id=request.persona_id,
-            subject_id=req_sub,
-            chapter_id=request.chapter_id if not is_subject_chat else None,
-            is_subject_chat=is_subject_chat,
-        )
-        if not valid:
-            raise HTTPException(status_code=status_code, detail=err_detail)
-
     try:
-        return process_chat(request)
+        return process_chat(request, user=user)
     except ValueError as e:
         raise HTTPException(status_code=422, detail=str(e))
     except RuntimeError as e:
@@ -216,8 +286,8 @@ async def chat(request: ChatRequest):
 
 
 @app.post("/api/index")
-async def trigger_index(request: IndexRequest):
-    """Trigger indexing for a subject (runs synchronously — suitable for POC)."""
+def trigger_index(request: IndexRequest, admin: UserProfile = Depends(require_admin)):
+    """Admin-only indexing trigger."""
     if request.subject_id.upper() != "EVS":
         raise HTTPException(status_code=400, detail="Only EVS indexing is supported currently.")
     results = run_indexing(force=request.force)
@@ -225,7 +295,7 @@ async def trigger_index(request: IndexRequest):
 
 
 @app.get("/api/index/status", response_model=IndexStatusResponse)
-async def index_status():
+def index_status(faculty: UserProfile = Depends(require_faculty)):
     """Return current indexing status from ChromaDB."""
     collection = get_chroma_collection()
     total = collection.count()
@@ -243,18 +313,245 @@ async def index_status():
     )
 
 
+# ── Faculty PDF Upload & Resource Management ──────────────────────────────────
+
+
+@app.post("/api/faculty/upload", response_model=FacultyUploadResponse)
+async def upload_faculty_pdf(
+    background_tasks: BackgroundTasks,
+    subject_id: str = Form(...),
+    class_number: int = Form(...),
+    chapter_number: int = Form(...),
+    chapter_name: str = Form(...),
+    classroom_id: Optional[str] = Form(None),
+    board_id: str = Form("maharashtra_ssc"),
+    file: UploadFile = File(...),
+    background: bool = Form(True),
+    faculty: UserProfile = Depends(require_faculty),
+):
+    check_rate_limit(f"upload:{faculty.user_id}", settings.rate_limit_upload_per_min)
+    if classroom_id:
+        from backend.services.auth_service import assert_classroom_access
+        assert_classroom_access(faculty, classroom_id)
+    """
+    Upload and index a faculty PDF textbook, notes, or learning material.
+    Validates file format, saves safely to local storage, and runs local E5 embedding pipeline.
+    """
+    svc = get_faculty_ingestion_service()
+    repo = get_uploaded_resource_repository()
+
+    # Read binary content safely
+    try:
+        content = await file.read(settings.max_upload_size_bytes + 1)
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=f"Failed to read uploaded file: {e}")
+
+    # Validate
+    is_valid, err_msg = svc.validate_upload_request(
+        subject_id=subject_id,
+        class_number=class_number,
+        chapter_number=chapter_number,
+        chapter_name=chapter_name,
+        filename=file.filename or "document.pdf",
+        file_bytes=content,
+    )
+    if not is_valid:
+        raise HTTPException(status_code=400, detail=err_msg)
+
+    book = get_subject(subject_id)
+    if not book or book.standard != class_number or board_id != "maharashtra_ssc":
+        raise HTTPException(400, "Choose an installed subject and standard.")
+    if file.content_type != "application/pdf" or Path(file.filename or "").name != file.filename:
+        raise HTTPException(400, "Invalid PDF name or type.")
+    # Generate canonical resource_id and chapter_id
+    res_id = f"res_{uuid.uuid4().hex[:12]}"
+    chap_id = svc.generate_canonical_chapter_id(
+        subject_id=subject_id,
+        class_number=class_number,
+        chapter_number=chapter_number,
+    )
+
+    chap_id = next((ch.chapter_id for ch in book.chapters if ch.chapter_number == chapter_number), chap_id)
+    # Save to disk safely
+    try:
+        stored_path = svc.save_pdf_to_disk(
+            resource_id=res_id,
+            subject_id=subject_id,
+            class_number=class_number,
+            chapter_number=chapter_number,
+            chapter_name=chapter_name,
+            original_filename=file.filename or "document.pdf",
+            file_bytes=content,
+        )
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to save PDF to disk: {e}")
+
+    # Calculate sha256 and check duplicate in same classroom
+    file_hash = hashlib.sha256(content).hexdigest()
+    dup = repo.find_by_hash(file_hash, classroom_id=classroom_id)
+    if dup:
+        raise HTTPException(
+            status_code=409,
+            detail=f"Duplicate document already uploaded as '{dup['original_filename']}' ({dup['resource_id']}).",
+        )
+
+    # Create SQLite record with review_status='pending' (requires faculty/admin approval before student visibility)
+    resource = repo.create_resource(
+        resource_id=res_id,
+        subject_id=subject_id,
+        class_number=class_number,
+        chapter_id=chap_id,
+        chapter_number=chapter_number,
+        chapter_name=chapter_name,
+        original_filename=file.filename or "document.pdf",
+        stored_path=str(stored_path),
+        file_hash=file_hash,
+        file_size_bytes=len(content),
+        processing_status="uploaded",
+        uploaded_by=faculty.user_id,
+        classroom_id=classroom_id,
+        board_id=board_id,
+        review_status="pending",
+    )
+
+    if background:
+        # Ingest in background task
+        background_tasks.add_task(
+            svc.ingest_pdf,
+            resource_id=res_id,
+            pdf_path=stored_path,
+            subject_id=subject_id,
+            class_number=class_number,
+            chapter_id=chap_id,
+            chapter_number=chapter_number,
+            chapter_name=chapter_name,
+            original_filename=file.filename or "document.pdf",
+        )
+        return FacultyUploadResponse(
+            status="processing",
+            message="PDF uploaded successfully. Processing text extraction and generating embeddings...",
+            resource=UploadedResourceSchema(**resource),
+        )
+    else:
+        # Synchronous ingestion
+        try:
+            svc.ingest_pdf(
+                resource_id=res_id,
+                pdf_path=stored_path,
+                subject_id=subject_id,
+                class_number=class_number,
+                chapter_id=chap_id,
+                chapter_number=chapter_number,
+                chapter_name=chapter_name,
+                original_filename=file.filename or "document.pdf",
+            )
+            updated = repo.get_resource(res_id)
+            return FacultyUploadResponse(
+                status="indexed",
+                message="PDF uploaded and indexed successfully into local vector store.",
+                resource=UploadedResourceSchema(**(updated or resource)),
+            )
+        except Exception as e:
+            updated = repo.get_resource(res_id)
+            return FacultyUploadResponse(
+                status="failed",
+                message=f"Ingestion failed: {e}",
+                resource=UploadedResourceSchema(**(updated or resource)),
+            )
+
+
+@app.get("/api/faculty/uploads/{resource_id}", response_model=UploadedResourceSchema)
+def get_uploaded_resource_status(resource_id: str, faculty: UserProfile = Depends(require_faculty)):
+    """Retrieve indexing status and metadata of an uploaded resource."""
+    repo = get_uploaded_resource_repository()
+    res = repo.get_resource(resource_id)
+    if not res:
+        raise HTTPException(status_code=404, detail=f"Uploaded resource '{resource_id}' not found.")
+    if res.get("uploaded_by") != faculty.user_id and not faculty.is_admin:
+        raise HTTPException(403, "This resource belongs to another teacher.")
+    return UploadedResourceSchema(**res)
+
+
+@app.get("/api/faculty/uploads", response_model=list[UploadedResourceSchema])
+def list_uploaded_resources(
+    subject_id: Optional[str] = None,
+    class_number: Optional[int] = None,
+    status: Optional[str] = None,
+    faculty: UserProfile = Depends(require_faculty),
+):
+    """List all faculty uploaded resources with optional filtering."""
+    repo = get_uploaded_resource_repository()
+    resources = repo.list_resources(
+        subject_id=subject_id,
+        class_number=class_number,
+        status=status,
+    )
+    return [UploadedResourceSchema(**r) for r in resources if faculty.is_admin or r.get("uploaded_by") == faculty.user_id]
+
+
+@app.delete("/api/faculty/uploads/{resource_id}")
+def delete_uploaded_resource(resource_id: str, faculty: UserProfile = Depends(require_faculty)):
+    """Delete an uploaded PDF, its ChromaDB vectors, and metadata."""
+    svc = get_faculty_ingestion_service()
+    get_uploaded_resource_status(resource_id, faculty)
+    deleted = svc.delete_resource_and_vectors(resource_id)
+    if not deleted:
+        raise HTTPException(status_code=404, detail=f"Uploaded resource '{resource_id}' not found.")
+    return {"status": "deleted", "resource_id": resource_id}
+
+
+@app.post("/api/faculty/uploads/{resource_id}/reindex", response_model=FacultyReindexResponse)
+def reindex_uploaded_resource(resource_id: str, faculty: UserProfile = Depends(require_faculty)):
+    """Re-index an existing uploaded PDF safely without duplicate vectors."""
+    repo = get_uploaded_resource_repository()
+    svc = get_faculty_ingestion_service()
+
+    res = repo.get_resource(resource_id)
+    if not res:
+        raise HTTPException(status_code=404, detail=f"Uploaded resource '{resource_id}' not found.")
+
+    get_uploaded_resource_status(resource_id, faculty)
+    p = Path(res["stored_path"])
+    if not p.exists():
+        raise HTTPException(status_code=400, detail="Stored PDF file no longer exists on disk.")
+
+    try:
+        result = svc.ingest_pdf(
+            resource_id=res["resource_id"],
+            pdf_path=p,
+            subject_id=res["subject_id"],
+            class_number=res["class_number"],
+            chapter_id=res["chapter_id"],
+            chapter_number=res["chapter_number"],
+            chapter_name=res["chapter_name"],
+            original_filename=res["original_filename"],
+        )
+        return FacultyReindexResponse(
+            status="indexed",
+            message="Resource reindexed successfully.",
+            resource_id=resource_id,
+            chunk_count=result.get("chunks", 0),
+        )
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Reindexing failed: {e}")
+
+
 # ── History Prototype Endpoints ───────────────────────────────────────────────
 
 
-@app.get("/api/history/session/start", response_model=HistorySessionState)
-async def start_history_session(session_id: Optional[str] = None):
-    """Start or resume a guided interactive History session."""
-    session = get_or_create_session(session_id)
+_history_private = {"quiz":{"correct_index","explanation"},
+                    "messages":{"__all__":{"quiz":{"correct_index","explanation"}}}}
+
+
+@app.get("/api/history/session/start", response_model=HistorySessionState, response_model_exclude=_history_private)
+def start_history_session(session_id: Optional[str] = None, user: UserProfile = Depends(require_user)):
+    """Start or resume a SQLite-persisted guided interactive History session."""
+    session = get_or_create_session(session_id, user_id=user.user_id)
     return build_session_response(session)
 
 
-@app.post("/api/history/action", response_model=HistorySessionState)
-async def history_action(request: HistoryActionRequest):
+@app.post("/api/history/action", response_model=HistorySessionState, response_model_exclude=_history_private)
+def history_action(request: HistoryActionRequest, user: UserProfile = Depends(require_user)):
     """Handle student choice clicks, quiz answers, and lesson transitions."""
     return process_lesson_action(
         session_id=request.session_id,
@@ -263,30 +560,31 @@ async def history_action(request: HistoryActionRequest):
             "choice_id": request.choice_id,
             "selected_index": request.selected_index,
             "lesson_id": request.lesson_id,
-        }
+        },
+        user_id=user.user_id,
     )
 
 
-@app.post("/api/history/ask", response_model=HistorySessionState)
-async def history_ask(request: HistoryAskRequest):
+@app.post("/api/history/ask", response_model=HistorySessionState, response_model_exclude=_history_private)
+def history_ask(request: HistoryAskRequest, user: UserProfile = Depends(require_user)):
     """
     Handle custom questions at any point without erasing ongoing lesson progression.
-    Routes intelligently between guided topic, full textbook search, and general knowledge.
     """
     return handle_custom_question(
         session_id=request.session_id,
         question=request.question,
+        user_id=user.user_id,
     )
 
 
 @app.get("/api/history/map")
-async def history_learning_map():
+def history_learning_map(user: UserProfile = Depends(require_user)):
     """Return the structured 18-lesson curriculum map derived from History.pdf."""
-    return get_all_lessons()
+    return [lesson.model_dump(exclude={"knowledge_check","stages"}) for lesson in get_all_lessons()]
 
 
 @app.get("/api/history/status")
-async def history_indexing_status():
+def history_indexing_status(faculty: UserProfile = Depends(require_faculty)):
     """Return status of the dedicated history_master ChromaDB collection."""
     collection = get_history_collection()
     count = collection.count()
@@ -300,7 +598,7 @@ async def history_indexing_status():
 
 
 @app.post("/api/history/index")
-async def history_index_trigger(force: bool = False):
+def history_index_trigger(force: bool = False, admin: UserProfile = Depends(require_admin)):
     """Trigger indexing of the master History textbook."""
     result = run_history_indexing(force=force)
     return result
@@ -310,7 +608,11 @@ async def history_index_trigger(force: bool = False):
 
 
 @app.get("/api/dev/diagnostics")
-async def dev_diagnostics(chapter_id: str = "EVS_CH01", query: str = "What is history?"):
+def dev_diagnostics(
+    chapter_id: str = "EVS_CH01",
+    query: str = "What is history?",
+    admin: UserProfile = Depends(require_admin),
+):
     """
     Development-only endpoint to inspect RAG pipeline internals:
     selected chapter, indexed chunks, retrieval distances, citations, filter verification.
@@ -323,10 +625,9 @@ async def dev_diagnostics(chapter_id: str = "EVS_CH01", query: str = "What is hi
 
 
 @app.post("/api/conversations")
-async def create_conversation(req: CreateConversationRequest):
+def create_conversation(req: CreateConversationRequest, user: UserProfile = Depends(require_user)):
     """
-    Create a new persistent conversation with strictly locked persona, subject, and scope.
-    Survives server restarts via SQLite.
+    Create a new persistent conversation owned by the authenticated user with strictly locked persona, subject, and scope.
     """
     repo = get_conversation_repository()
     pm = get_persona_manager()
@@ -336,11 +637,13 @@ async def create_conversation(req: CreateConversationRequest):
     if not persona:
         raise HTTPException(status_code=400, detail=f"Persona '{req.persona_id}' is not registered.")
 
-    # Validate subject
+    # Validate subject against registered subjects catalog
     norm_sub = req.subject_id.strip().lower()
     if norm_sub in ("math", "maths"):
         norm_sub = "mathematics"
-    if norm_sub not in ("history", "mathematics", "evs"):
+    elif norm_sub == "environmental_studies":
+        norm_sub = "evs"
+    if not get_subject(norm_sub):
         raise HTTPException(status_code=400, detail=f"Invalid subject '{req.subject_id}'.")
 
     # Scope validation
@@ -353,62 +656,96 @@ async def create_conversation(req: CreateConversationRequest):
         if not req.chapter_id:
             raise HTTPException(status_code=400, detail="chapter_id is required when chat_scope is 'chapter'.")
         actual_chap_id = req.chapter_id.strip()
-    else:
-        # Subject scope strictly forces chapter_id to null
-        actual_chap_id = None
+        if persona.get("persona_type") == "historical_or_chapter_character":
+            rel = persona.get("relevant_chapter_ids") or []
+            if rel and actual_chap_id not in rel:
+                raise HTTPException(
+                    status_code=403,
+                    detail=f"Persona '{persona['persona_id']}' is not authorized for chapter '{actual_chap_id}'.",
+                )
 
+    valid, _, _ = pm.validate_persona_for_scope(req.persona_id, norm_sub, actual_chap_id)
+    chapter = get_chapter(actual_chap_id) if actual_chap_id else None
+    if not valid or (actual_chap_id and (not chapter or chapter.subject_id != norm_sub)):
+        raise HTTPException(status_code=403, detail="Invalid guide or chapter.")
     conv = repo.create_conversation(
         subject_id=norm_sub,
         chat_scope=scope,
         chapter_id=actual_chap_id,
         persona_id=persona["persona_id"],
         title=req.title,
+        user_id=user.user_id,
+        school_id=user.school_id,
+        board_id=user.board_id or "maharashtra_ssc",
+        standard=get_subject(norm_sub).standard,
+        language=user.preferred_language,
     )
     return conv
 
 
 @app.get("/api/conversations")
-async def list_conversations(
+def list_conversations(
     subject_id: Optional[str] = None,
     chat_scope: Optional[str] = None,
     chapter_id: Optional[str] = None,
     limit: int = 50,
+    user: UserProfile = Depends(require_user),
 ):
     """
-    List conversations filtered by subject, chat scope, and chapter.
-    Enforces independent history views for subject-wide vs chapter-wise chats.
+    List conversations belonging strictly to the authenticated user.
     """
     repo = get_conversation_repository()
     norm_sub = subject_id.strip().lower() if subject_id else None
     if norm_sub in ("math", "maths"):
         norm_sub = "mathematics"
+    elif norm_sub == "environmental_studies":
+        norm_sub = "evs"
 
     return repo.list_conversations(
         subject_id=norm_sub,
         chat_scope=chat_scope.strip().lower() if chat_scope else None,
         chapter_id=chapter_id.strip() if chapter_id else None,
         limit=limit,
+        user_id=user.user_id,
     )
 
 
 @app.get("/api/conversations/{conversation_id}")
-async def get_conversation(conversation_id: str):
-    """Retrieve full conversation details, stored messages, and learning progress."""
+def get_conversation(conversation_id: str, user: UserProfile = Depends(require_user)):
+    """Retrieve full conversation details, stored messages, and learning progress (ownership-checked)."""
     repo = get_conversation_repository()
     conv = repo.get_conversation(conversation_id)
     if not conv:
         raise HTTPException(status_code=404, detail=f"Conversation '{conversation_id}' not found.")
+    assert_conversation_access(user, conv)
     messages = repo.get_messages(conversation_id)
     conv["messages"] = messages
     return conv
 
 
+@app.patch("/api/conversations/{conversation_id}")
+def rename_conversation(conversation_id: str, req: RenameConversationRequest, user: UserProfile = Depends(require_user)):
+    """Rename an owned conversation."""
+    repo = get_conversation_repository()
+    conv = repo.get_conversation(conversation_id)
+    if not conv:
+        raise HTTPException(status_code=404, detail=f"Conversation '{conversation_id}' not found.")
+    assert_conversation_access(user, conv)
+    repo.update_title(conversation_id, req.title, user_id=conv["user_id"])
+    return {"status": "renamed", "conversation_id": conversation_id, "title": req.title.strip()}
+
+
 @app.post("/api/conversations/{conversation_id}/messages")
-async def send_message_to_conversation(conversation_id: str, req: SendMessageRequest):
+def send_message_to_conversation(conversation_id: str, req: SendMessageRequest, user: UserProfile = Depends(require_user)):
     """
-    Send a message or execute an interactive choice within an existing conversation.
-    Authoritative scope and persona are enforced from the database.
+    Send a message or execute an interactive choice within an existing owned conversation.
     """
+    check_rate_limit(f"chat:{user.user_id}", settings.rate_limit_chat_per_min)
+    repo = get_conversation_repository()
+    conv = repo.get_conversation(conversation_id)
+    if not conv:
+        raise HTTPException(status_code=404, detail=f"Conversation '{conversation_id}' not found.")
+    assert_conversation_access(user, conv)
     ts = get_tutoring_service()
     try:
         resp = ts.process_message(
@@ -430,12 +767,14 @@ async def send_message_to_conversation(conversation_id: str, req: SendMessageReq
 
 
 @app.delete("/api/conversations/{conversation_id}")
-async def delete_conversation(conversation_id: str):
-    """Delete a specific conversation and all associated messages."""
+def delete_conversation(conversation_id: str, user: UserProfile = Depends(require_user)):
+    """Delete a specific owned conversation."""
     repo = get_conversation_repository()
-    deleted = repo.delete_conversation(conversation_id)
-    if not deleted:
+    conv = repo.get_conversation(conversation_id)
+    if not conv:
         raise HTTPException(status_code=404, detail=f"Conversation '{conversation_id}' not found.")
+    assert_conversation_access(user, conv)
+    repo.delete_conversation(conversation_id, user_id=conv["user_id"])
     return {"status": "deleted", "conversation_id": conversation_id}
 
 

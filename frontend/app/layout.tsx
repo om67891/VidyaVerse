@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { AuthProvider } from "@/components/auth/AuthContext";
 
 export const metadata: Metadata = {
-  title: "Shivachhatrapati — Interactive History Learning Hub",
+  title: "VidyaVerse — Interactive Learning Hub",
   description:
-    "Engaging, story-driven interactive History learning prototype for primary school students, based on the complete Shivachhatrapati textbook.",
+    "Persona-driven, curriculum-grounded teaching, learning, and assessment platform for Standards 4–10.",
 };
 
 export default function RootLayout({
@@ -16,14 +17,12 @@ export default function RootLayout({
     <html lang="en">
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
-          rel="stylesheet"
-        />
+        <link rel="manifest" href="/manifest.webmanifest" />
+        <meta name="theme-color" content="#0f172a" />
       </head>
-      <body>{children}</body>
+      <body>
+        <AuthProvider>{children}</AuthProvider>
+      </body>
     </html>
   );
 }

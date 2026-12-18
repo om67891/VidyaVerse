@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import Image from "next/image";
 import {
-  BookOpen,
   ArrowRight,
   Sparkles,
   GraduationCap,
@@ -13,6 +14,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
+import { useAuth } from "@/components/auth/AuthContext";
 import { api } from "@/lib/api";
 import type { Subject } from "@/types";
 
@@ -28,19 +30,21 @@ interface RecentChat {
 }
 
 export default function ClassroomDashboard() {
+  const { user } = useAuth();
   const [subjects, setSubjects] = useState<Subject[]>([]);
   const [loading, setLoading] = useState(true);
   const [recentChats, setRecentChats] = useState<RecentChat[]>([]);
 
   useEffect(() => {
+    let active = true;
     async function loadData() {
       try {
         const subData = await api.getSubjects();
-        setSubjects(subData);
+        if (active) setSubjects(subData);
       } catch (err) {
         console.error("Failed to load subjects:", err);
       } finally {
-        setLoading(false);
+        if (active) setLoading(false);
       }
 
       // Load any existing session from localStorage
@@ -58,10 +62,13 @@ export default function ClassroomDashboard() {
             href: "/subjects/history/story",
           });
         }
-        setRecentChats(chats);
+        if (active) setRecentChats(chats);
       } catch {}
     }
-    loadData();
+    void loadData();
+    return () => {
+      active = false;
+    };
   }, []);
 
   const subjectMeta: Record<
@@ -99,6 +106,46 @@ export default function ClassroomDashboard() {
       href: "/subjects/evs",
       icon: "🏺",
     },
+    science_1: {
+      badge: "Standard X · Science & Technology Part 1",
+      colorClass: "border-cyan-200 hover:border-cyan-400 bg-cyan-50/30",
+      btnBg: "bg-cyan-700 hover:bg-cyan-800",
+      tagline: "Gravitation, periodic elements, chemical reactions, refraction & space missions.",
+      href: "/subjects/science_1",
+      icon: "⚛️",
+    },
+    science_2: {
+      badge: "Standard X · Science & Technology Part 2",
+      colorClass: "border-teal-200 hover:border-teal-400 bg-teal-50/30",
+      btnBg: "bg-teal-700 hover:bg-teal-800",
+      tagline: "Heredity, life processes, animal classification, microbiology & environmental management.",
+      href: "/subjects/science_2",
+      icon: "🧬",
+    },
+    geography: {
+      badge: "Standard X · Geography",
+      colorClass: "border-indigo-200 hover:border-indigo-400 bg-indigo-50/30",
+      btnBg: "bg-indigo-700 hover:bg-indigo-800",
+      tagline: "Comparative physiography, climate, drainage, population & tourism of India and Brazil.",
+      href: "/subjects/geography",
+      icon: "🌍",
+    },
+    marathi: {
+      badge: "Standard X · Marathi Aksharbharati",
+      colorClass: "border-orange-200 hover:border-orange-400 bg-orange-50/30",
+      btnBg: "bg-orange-700 hover:bg-orange-800",
+      tagline: "Study Maharashtra's rich poetry, prose, and grammar with guided explanations.",
+      href: "/subjects/marathi",
+      icon: "🪶",
+    },
+    hindi: {
+      badge: "Standard X · Hindi Lokbharati",
+      colorClass: "border-rose-200 hover:border-rose-400 bg-rose-50/30",
+      btnBg: "bg-rose-700 hover:bg-rose-800",
+      tagline: "Explore Lokbharati prose, poetry, idioms, and comprehension chapter by chapter.",
+      href: "/subjects/hindi",
+      icon: "🪔",
+    },
   };
 
   return (
@@ -109,16 +156,48 @@ export default function ClassroomDashboard() {
         {/* Welcome Hero Area */}
         <div className="bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 rounded-3xl p-6 sm:p-10 text-white shadow-xl relative overflow-hidden">
           <div className="absolute right-0 top-0 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="relative z-10 max-w-2xl space-y-3">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-200 text-xs font-semibold">
-              <Sparkles size={14} />
-              <span>Offline-First Educational Learning Hub</span>
+          <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+            <div className="max-w-2xl space-y-3">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-200 text-xs font-semibold">
+                <Sparkles size={14} />
+                <span>Offline-First Educational Learning Hub</span>
+              </div>
+              <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">Ready to explore?</h1>
+              <p className="text-base text-slate-200 leading-relaxed">
+                Choose a subject and continue your learning journey. Learn from authentic textbooks with interactive
+                AI guides, verified chapter citations, and step-by-step visual lessons.
+              </p>
             </div>
-            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">Ready to explore?</h1>
-            <p className="text-base text-slate-200 leading-relaxed">
-              Choose a subject and continue your learning journey. Learn from authentic textbooks with interactive
-              AI guides, verified chapter citations, and step-by-step visual lessons.
-            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 shrink-0">
+              <Link
+                href={user?.role === "student" ? "/student/dashboard" : "/login?portal=student"}
+                className="flex items-center gap-3 px-4 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 transition-all backdrop-blur-xs"
+              >
+                <div className="p-2 rounded-xl bg-blue-500/30 text-blue-200">
+                  <GraduationCap size={20} />
+                </div>
+                <div>
+                  <p className="text-sm font-bold text-white">Student Portal</p>
+                  <p className="text-[11px] text-slate-200">
+                    {user?.role === "student" ? "Open My Dashboard" : "Sign in or Demo Account"}
+                  </p>
+                </div>
+              </Link>
+              <Link
+                href={user && (user.role === "faculty" || user.role === "admin") ? "/faculty" : "/login?portal=faculty"}
+                className="flex items-center gap-3 px-4 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 transition-all backdrop-blur-xs"
+              >
+                <div className="p-2 rounded-xl bg-amber-500/30 text-amber-200">
+                  <Shield size={20} />
+                </div>
+                <div>
+                  <p className="text-sm font-bold text-white">Faculty Portal</p>
+                  <p className="text-[11px] text-slate-200">
+                    {user && (user.role === "faculty" || user.role === "admin") ? "Open Teaching Studio" : "Sign in or Demo Account"}
+                  </p>
+                </div>
+              </Link>
+            </div>
           </div>
         </div>
 
@@ -130,7 +209,7 @@ export default function ClassroomDashboard() {
               <p className="text-xs text-slate-500">Curriculum-aligned complete textbooks with verified chapter manifests</p>
             </div>
             <span className="text-xs font-semibold px-2.5 py-1 bg-slate-200 text-slate-700 rounded-lg">
-              3 Subjects Available
+              {subjects.length || 8} Subjects Available
             </span>
           </div>
 
@@ -161,10 +240,12 @@ export default function ClassroomDashboard() {
                       <div className="flex items-start gap-4">
                         <div className="w-18 h-24 rounded-lg overflow-hidden bg-slate-200 shadow-sm border border-slate-300/80 flex-shrink-0 relative">
                           {sub.cover_image ? (
-                            <img
+                            <Image
                               src={sub.cover_image}
                               alt={sub.name}
-                              className="w-full h-full object-cover"
+                              fill
+                              unoptimized
+                              className="object-cover"
                             />
                           ) : (
                             <div className="w-full h-full flex items-center justify-center text-2xl">
@@ -202,13 +283,13 @@ export default function ClassroomDashboard() {
 
                     {/* Action Button */}
                     <div className="mt-5 pt-4 border-t border-slate-200/60">
-                      <a
+                      <Link
                         href={meta.href}
                         className={`w-full py-2.5 px-4 rounded-xl text-white font-bold text-sm shadow-xs flex items-center justify-center gap-2 transition-all ${meta.btnBg}`}
                       >
                         <span>Open {sub.name}</span>
                         <ArrowRight size={16} />
-                      </a>
+                      </Link>
                     </div>
                   </div>
                 );
@@ -257,7 +338,7 @@ export default function ClassroomDashboard() {
               <MessageCircle size={28} className="mx-auto text-slate-400" />
               <p className="text-sm font-semibold text-slate-700">No active conversations yet.</p>
               <p className="text-xs text-slate-500 max-w-md mx-auto">
-                Select one of the three subjects above to start exploring lessons, chatting with historical or scientific
+                Select any subject above to start exploring lessons, chatting with historical or scientific
                 guides, and solving practice questions!
               </p>
             </div>

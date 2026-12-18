@@ -8,12 +8,25 @@ interface MathDiagramRendererProps {
   visualization: MathVisualization;
 }
 
+interface DiagramPayloadData {
+  a?: number;
+  b?: number;
+  c?: number;
+  vertex_a?: string;
+  vertex_b?: string;
+  vertex_c?: string;
+  point_a?: { x?: number; y?: number; label?: string };
+  point_b?: { x?: number; y?: number; label?: string };
+  shape?: string;
+  [key: string]: unknown;
+}
+
 export default function MathDiagramRenderer({ visualization }: MathDiagramRendererProps) {
   if (!visualization || typeof visualization !== "object") {
     return null;
   }
 
-  const { kind, type, title, caption, data = {} } = visualization;
+  const { type, title, caption, data = {} } = visualization;
 
   return (
     <div
@@ -103,18 +116,18 @@ export default function MathDiagramRenderer({ visualization }: MathDiagramRender
   );
 }
 
-function renderDiagramSvg(type: string, data: Record<string, any>) {
+function renderDiagramSvg(type: string, data: DiagramPayloadData) {
   switch (type) {
     case "right_triangle":
       return renderRightTriangle(data);
     case "similar_triangles":
-      return renderSimilarTriangles(data);
+      return renderSimilarTriangles();
     case "circle":
-      return renderCircleDiagram(data);
+      return renderCircleDiagram();
     case "coordinate_plane":
       return renderCoordinatePlane(data);
     case "trig_triangle":
-      return renderTrigTriangle(data);
+      return renderTrigTriangle();
     case "mensuration":
       return renderMensurationFigure(data);
     default:
@@ -123,7 +136,7 @@ function renderDiagramSvg(type: string, data: Record<string, any>) {
 }
 
 /* ── 1. Right Triangle (Pythagoras Theorem) ── */
-function renderRightTriangle(data: Record<string, any>) {
+function renderRightTriangle(data: DiagramPayloadData) {
   const a = data.a || 3;
   const b = data.b || 4;
   const c = data.c || 5;
@@ -182,7 +195,7 @@ function renderRightTriangle(data: Record<string, any>) {
 }
 
 /* ── 2. Similar Triangles ── */
-function renderSimilarTriangles(data: Record<string, any>) {
+function renderSimilarTriangles() {
   return (
     <svg viewBox="0 0 340 180" style={{ width: "100%", maxWidth: "360px", height: "auto" }}>
       {/* Triangle 1: ABC */}
@@ -215,7 +228,7 @@ function renderSimilarTriangles(data: Record<string, any>) {
 }
 
 /* ── 3. Circle Geometry (Radius & Tangent) ── */
-function renderCircleDiagram(data: Record<string, any>) {
+function renderCircleDiagram() {
   return (
     <svg viewBox="0 0 320 220" style={{ width: "100%", maxWidth: "340px", height: "auto" }}>
       {/* Circle center O (140, 110), radius = 60 */}
@@ -253,7 +266,7 @@ function renderCircleDiagram(data: Record<string, any>) {
 }
 
 /* ── 4. Coordinate Geometry Plane ── */
-function renderCoordinatePlane(data: Record<string, any>) {
+function renderCoordinatePlane(data: DiagramPayloadData) {
   const p1 = data.point_a || { x: 2, y: 3, label: "A(2, 3)" };
   const p2 = data.point_b || { x: 6, y: 7, label: "B(6, 7)" };
 
@@ -299,7 +312,7 @@ function renderCoordinatePlane(data: Record<string, any>) {
 }
 
 /* ── 5. Trigonometric Right Triangle ── */
-function renderTrigTriangle(data: Record<string, any>) {
+function renderTrigTriangle() {
   return (
     <svg viewBox="0 0 340 210" style={{ width: "100%", maxWidth: "360px", height: "auto" }}>
       {/* Right triangle: Right angle at B (60, 160) */}
@@ -332,7 +345,7 @@ function renderTrigTriangle(data: Record<string, any>) {
 }
 
 /* ── 6. Mensuration Solids (Cylinder, Cone, Cuboid) ── */
-function renderMensurationFigure(data: Record<string, any>) {
+function renderMensurationFigure(data: DiagramPayloadData) {
   const shape = data.shape || "cylinder";
 
   if (shape === "cone") {
