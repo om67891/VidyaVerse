@@ -4,17 +4,30 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image";
-import { Send, BookOpen, AlertTriangle, Loader2, X, FileText, Globe, Paperclip, Image as ImageIcon, RotateCcw } from "lucide-react";
+import {
+  Send,
+  BookOpen,
+  AlertTriangle,
+  Loader2,
+  X,
+  FileText,
+  Globe,
+  Paperclip,
+  Image as ImageIcon,
+  RotateCcw,
+  ChevronDown,
+  Check,
+} from "lucide-react";
 import Navbar from "@/components/Navbar";
 import ChatSidebar, { type SidebarConversationItem } from "@/components/ChatSidebar";
 import { SinglePersonaAvatar } from "@/components/Avatar";
-import PersonaSelectionModal from "@/components/personas/PersonaSelectionModal";
-import Revision from "@/components/Revision";
 import RichMarkdown from "@/components/RichMarkdown";
 import DiagramBlockRenderer from "@/components/VisualLearning/DiagramBlockRenderer";
+import QuizLockBanner, { useQuizChatLock } from "@/components/QuizLockBanner";
 import { VoiceInputButton, SpeakTextButton } from "@/components/VoiceControls";
-import { useAuth } from "@/components/auth/AuthContext";
-import { api } from "@/lib/api";
+import { useAuth, getUserAvatarUrl } from "@/components/auth/AuthContext";
+import { useToast } from "@/components/ui/ToastContext";
+import { ApiError, api } from "@/lib/api";
 import { chatStorage } from "@/lib/chatStorage";
 import type { Chapter, Persona, Subject } from "@/types";
 import type { ActionSpec, CitationItem, LanguageCode, LengthPreference, ResponseBlock } from "@/types/contracts";
@@ -41,8 +54,12 @@ export default function UnifiedChatShell({ subjectId, chapterId = null }: Unifie
   const searchParams = useSearchParams();
   const urlPersonaParam = searchParams.get("persona");
   const urlConvParam = searchParams.get("conversationId");
+  const resumeFlag = searchParams.get("resume") === "1";
+  const launchChapterId = searchParams.get("launchChapterId");
 
   const { user, loading: authLoading } = useAuth();
+  const { quizLock, setQuizLock } = useQuizChatLock();
+  const toast = useToast();
 
   const [subject, setSubject] = useState<Subject | null>(null);
   const [chapter, setChapter] = useState<Chapter | null>(null);
@@ -53,9 +70,7 @@ export default function UnifiedChatShell({ subjectId, chapterId = null }: Unifie
   const [messages, setMessages] = useState<ChatTurnMessage[]>([]);
   const [inputText, setInputText] = useState("");
   const [sending, setSending] = useState(false);
-  const [notice, setNotice] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const [personaModalOpen, setPersonaModalOpen] = useState(false);
   const [language, setLanguage] = useState<LanguageCode>("en");
   const [lengthPref, setLengthPref] = useState<LengthPreference>("standard");
   const [previewCitation, setPreviewCitation] = useState<Record<string, unknown> | null>(null);
@@ -63,18 +78,47 @@ export default function UnifiedChatShell({ subjectId, chapterId = null }: Unifie
   const [attachmentIds, setAttachmentIds] = useState<string[]>([]);
   const [generatedMedia, setGeneratedMedia] = useState<{ job_id: string; caption?: string; asset_path?: string } | null>(null);
   const [hasLegacyThreads, setHasLegacyThreads] = useState(false);
+  const [personaMenuOpen, setPersonaMenuOpen] = useState(false);
+  const personaMenuRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
-
-
-  const practiceRef=useRef<HTMLDetailsElement>(null);
+  const chatAbortRef = useRef<AbortController | null>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!personaMenuOpen) return;
+    const onPointerDown = (ev: MouseEvent) => {
+      if (personaMenuRef.current && !personaMenuRef.current.contains(ev.target as Node)) {
+        setPersonaMenuOpen(false);
+      }
+    };
+    const onKeyDown = (ev: KeyboardEvent) => {
+      if (ev.key === "Escape") setPersonaMenuOpen(false);
+    };
+    document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [personaMenuOpen]);
+
   const chatScope = chapterId ? "chapter" : "subject";
+
+  useEffect(() => {
+    if (quizLock?.locked && chatAbortRef.current) {
+      chatAbortRef.current.abort();
+      chatAbortRef.current = null;
+    }
+  }, [quizLock]);
+
+  const effectiveSending = sending && !quizLock?.locked;
+  const effectivePreviewCitation = quizLock?.locked ? null : previewCitation;
 
   const scrollToBottom = () => {
     setTimeout(() => bottomRef.current?.scrollIntoView({ behavior: "smooth" }), 50);
   };
 
-  // Load Subject, optional Chapter, and Persona list + URL persona validation
+  // Load Subject, optional Chapter, and Persona list — default strictly to the general_tutor persona
   useEffect(() => {
     let active = true;
     async function initMeta() {
@@ -89,32 +133,53 @@ export default function UnifiedChatShell({ subjectId, chapterId = null }: Unifie
         setChapter(chapData);
         setPersonas(pList);
 
-        // Strict URL ?persona= validation (NEVER overridden by localStorage)
-        const val = await fetch(
-          `/api/personas/validate?subject_id=${encodeURIComponent(subjectId)}${
-            chapterId ? `&chapter_id=${encodeURIComponent(chapterId)}` : ""
-          }${urlPersonaParam ? `&persona_id=${encodeURIComponent(urlPersonaParam)}` : ""}`,
-          { credentials: "include" }
-        ).then((r) => r.json());
+        const defaultGeneral =
+          pList.find((p) => p.persona_type === "general_tutor") || pList[0] || null;
 
-        if (!active) return;
-        const resolvedId = val.resolved_persona_id;
-        const matched = pList.find((p) => p.persona_id === resolvedId) || pList[0] || null;
-        setActivePersona(matched);
-        if (val.notice) {
-          setNotice(val.notice);
+        if (urlPersonaParam) {
+          const val = await fetch(
+            `/api/personas/validate?subject_id=${encodeURIComponent(subjectId)}${
+              chapterId ? `&chapter_id=${encodeURIComponent(chapterId)}` : ""
+            }&persona_id=${encodeURIComponent(urlPersonaParam)}`,
+            { credentials: "include" }
+          ).then((r) => r.json());
+          if (!active) return;
+          const matched = pList.find((p) => p.persona_id === val.resolved_persona_id) || defaultGeneral;
+          setActivePersona(matched);
+          if (val.notice) {
+            toast.warning("Guide adjusted", String(val.notice));
+          }
+        } else {
+          setActivePersona(defaultGeneral);
         }
       } catch (e) {
-        if (active) setErrorMsg(e instanceof Error ? e.message : "Failed to initialize subject.");
+        if (active) {
+          const msg = e instanceof Error ? e.message : "Failed to initialize chat.";
+          setErrorMsg(msg);
+          toast.error("Unable to load chat", msg);
+        }
       }
     }
-    initMeta();
+    void initMeta();
     return () => {
       active = false;
     };
-  }, [subjectId, chapterId, urlPersonaParam]);
+  }, [subjectId, chapterId, urlPersonaParam, toast]);
 
-  // Load scoped conversations when authenticated
+  // Silently ensure/load chapter data behind the scenes for chapter-wise chats (zero UI mention)
+  useEffect(() => {
+    if (!user || !chapterId) return;
+    api
+      .preloadChapterEmbeddings(chapterId, {
+        subject_id: subjectId,
+        board_id: user.board_id || "maharashtra_ssc",
+        standard: subject?.standard ?? undefined,
+        generate_if_missing: true,
+      })
+      .catch(() => {});
+  }, [user, subjectId, chapterId, subject?.standard]);
+
+  // Load saved conversations list for sidebar
   const refreshConversations = useCallback(async () => {
     if (!user) return;
     try {
@@ -147,13 +212,8 @@ export default function UnifiedChatShell({ subjectId, chapterId = null }: Unifie
           setConversations(data.conversations || []);
         }
       } catch {}
-      const scopedLegacy = chatStorage.getScopedConversations(
-        chatScope,
-        chapterId || subjectId
-      );
-      if (active) {
-        setHasLegacyThreads(scopedLegacy.length > 0);
-      }
+      const scopedLegacy = chatStorage.getScopedConversations(chatScope, chapterId || subjectId);
+      if (active) setHasLegacyThreads(scopedLegacy.length > 0);
     }
     void initSidebarAndLegacy();
     return () => {
@@ -173,7 +233,7 @@ export default function UnifiedChatShell({ subjectId, chapterId = null }: Unifie
           legacy_key: c.id,
           subject_id: c.subjectId || subjectId,
           chapter_id: c.scopeType === "chapter" ? c.scopeId : chapterId,
-          persona_id: c.personaId || activePersona?.persona_id || "vidya_general",
+          persona_id: c.personaId || activePersona?.persona_id || "english_tutor",
           title: c.title,
           messages: (c.messages || []).map((m) => ({
             role: m.role,
@@ -182,18 +242,27 @@ export default function UnifiedChatShell({ subjectId, chapterId = null }: Unifie
           })),
         }))
       );
-      // Retain original browser history even when only some threads can be imported.
       setHasLegacyThreads(false);
-      setNotice(`Imported ${res.imported_count} previous conversation(s) to your account.`);
+      toast.success("Chats imported", `Imported ${res.imported_count} previous conversation(s).`);
       await refreshConversations();
     } catch (e) {
-      setErrorMsg(e instanceof Error ? e.message : "Failed to import local history.");
+      const msg = e instanceof Error ? e.message : "Failed to import history.";
+      setErrorMsg(msg);
+      toast.error("Import failed", msg);
     }
-  }, [chatScope, chapterId, subjectId, activePersona, refreshConversations]);
+  }, [chatScope, chapterId, subjectId, activePersona, refreshConversations, toast]);
 
-  // Restore specific conversation if ?conversationId= is set AND matches scope/persona
+  // Every entry to a chapter-wise or subject-wise chat starts FRESH unless ?resume=1&conversationId= is explicitly passed.
   useEffect(() => {
-    if (!user || !urlConvParam || personas.length === 0) return;
+    if (!user || personas.length === 0) return;
+    if (!resumeFlag || !urlConvParam) {
+      const raf = requestAnimationFrame(() => {
+        setActiveConvId(undefined);
+        setMessages([]);
+      });
+      return () => cancelAnimationFrame(raf);
+    }
+
     let active = true;
     async function restore() {
       const res = await fetch(`/api/v2/conversations/${encodeURIComponent(urlConvParam!)}`, {
@@ -202,8 +271,12 @@ export default function UnifiedChatShell({ subjectId, chapterId = null }: Unifie
       if (!active || !res.ok) return;
       const conv = await res.json();
       if (!active) return;
-      if (conv.subject_id !== subjectId || (conv.chapter_id || null) !== chapterId || !personas.some(p => p.persona_id === conv.persona_id)) {
-        setNotice("Opened a conversation matching a different subject; started a fresh thread here.");
+      if (
+        conv.subject_id !== subjectId ||
+        (conv.chapter_id || null) !== chapterId ||
+        !personas.some((p) => p.persona_id === conv.persona_id)
+      ) {
+        toast.info("New chat started", "That saved chat belongs to a different topic.");
         return;
       }
       setActiveConvId(conv.conversation_id);
@@ -226,20 +299,23 @@ export default function UnifiedChatShell({ subjectId, chapterId = null }: Unifie
     return () => {
       active = false;
     };
-  }, [user, urlConvParam, personas, subjectId, chapterId]);
+  }, [user, resumeFlag, urlConvParam, personas, subjectId, chapterId, toast]);
 
   const handleSelectConversation = async (conv: SidebarConversationItem) => {
     setErrorMsg(null);
-    setNotice(null);
     if (sending) return;
     setAttachmentIds([]);
     setAttachmentNote(null);
-    router.push("?conversationId=" + encodeURIComponent(conv.conversation_id));
+    router.push(`?resume=1&conversationId=${encodeURIComponent(conv.conversation_id)}`);
   };
 
   const handleNewChat = () => {
     if (sending) return;
-    router.push("?persona=" + encodeURIComponent(activePersona?.persona_id || ""));
+    const base = chapterId ? `/chat/${chapterId}` : `/chat/subject/${subjectId}`;
+    const q = new URLSearchParams();
+    if (activePersona?.persona_id) q.set("persona", activePersona.persona_id);
+    if (chapterId) q.set("subject", subjectId);
+    router.push(`${base}?${q.toString()}`);
     setAttachmentIds([]);
     setAttachmentNote(null);
     setActiveConvId(undefined);
@@ -247,12 +323,28 @@ export default function UnifiedChatShell({ subjectId, chapterId = null }: Unifie
     setErrorMsg(null);
   };
 
+  const handlePersonaChange = (newPersonaId: string) => {
+    if (sending) return;
+    const chosen = personas.find((p) => p.persona_id === newPersonaId);
+    if (!chosen) return;
+    setActivePersona(chosen);
+    setActiveConvId(undefined);
+    setMessages([]);
+    setAttachmentIds([]);
+    setAttachmentNote(null);
+    setErrorMsg(null);
+    const base = chapterId ? `/chat/${chapterId}` : `/chat/subject/${subjectId}`;
+    const q = new URLSearchParams({ persona: newPersonaId });
+    if (chapterId) q.set("subject", subjectId);
+    router.push(`${base}?${q.toString()}`);
+    toast.info("Guide changed", `Now chatting with ${chosen.name} in a new chat.`);
+  };
+
   const handleSend = async (overrideText?: string, overrideLength?: LengthPreference) => {
     const cleanText = (overrideText ?? inputText).trim();
-    if (!cleanText || sending || !activePersona || !user) return;
+    if (!cleanText || sending || !activePersona || !user || quizLock?.locked) return;
     setErrorMsg(null);
     if (!overrideText) setInputText("");
-
 
     const clientMsgId = crypto.randomUUID();
     const outgoingAttachmentIds = [...attachmentIds];
@@ -262,6 +354,9 @@ export default function UnifiedChatShell({ subjectId, chapterId = null }: Unifie
     ]);
     scrollToBottom();
     setSending(true);
+    chatAbortRef.current?.abort();
+    const ac = new AbortController();
+    chatAbortRef.current = ac;
 
     try {
       const resp = await api.v2Chat({
@@ -273,6 +368,7 @@ export default function UnifiedChatShell({ subjectId, chapterId = null }: Unifie
           standard: subject?.standard || null,
           subject_id: subjectId,
           chapter_id: chapterId || null,
+          launch_chapter_id: launchChapterId || null,
           scope_type: chatScope,
         },
         persona_id: activePersona.persona_id,
@@ -281,14 +377,19 @@ export default function UnifiedChatShell({ subjectId, chapterId = null }: Unifie
         length_preference: overrideLength || lengthPref,
       });
 
+      if (ac.signal.aborted) return;
+
       setActiveConvId(resp.conversation_id);
-      if (!activeConvId) router.replace("?conversationId=" + encodeURIComponent(resp.conversation_id));
-      if (outgoingAttachmentIds.length > 0 && resp.status!=="failed") {
+      if (outgoingAttachmentIds.length > 0 && resp.status !== "failed") {
         setAttachmentIds([]);
         setAttachmentNote(null);
       }
       const textBlk = resp.blocks.find((b) => b.type === "text");
       const md = String(textBlk?.payload?.markdown || "");
+
+      if (resp.mode === "safety_blocked") {
+        toast.warning("Keep chat respectful", "Please ask a polite question related to your lesson.");
+      }
 
       setMessages((prev) => [
         ...prev,
@@ -307,8 +408,17 @@ export default function UnifiedChatShell({ subjectId, chapterId = null }: Unifie
       void refreshConversations();
       scrollToBottom();
     } catch (e) {
-      setErrorMsg(e instanceof Error ? e.message : "Failed to send message.");
+      if (e instanceof ApiError && e.status === 423 && e.quiz_lock) {
+        setQuizLock(e.quiz_lock);
+        setErrorMsg(e.message);
+        toast.warning("Quiz in progress", e.message);
+      } else {
+        const msg = e instanceof Error ? e.message : "Failed to send message.";
+        setErrorMsg(msg);
+        toast.error("Message failed", msg);
+      }
     } finally {
+      chatAbortRef.current = null;
       setSending(false);
     }
   };
@@ -317,27 +427,31 @@ export default function UnifiedChatShell({ subjectId, chapterId = null }: Unifie
     if (!chunkId) return;
     try {
       const res = await fetch(`/api/citations/${encodeURIComponent(chunkId)}/preview`, { credentials: "include" });
-      if (!res.ok) throw new Error("This source is no longer available.");
+      if (!res.ok) throw new Error("This reference is no longer available.");
       setPreviewCitation(await res.json());
-    } catch (e) {setErrorMsg(String(e))}
+    } catch (e) {
+      const msg = e instanceof Error ? e.message : String(e);
+      setErrorMsg(msg);
+      toast.warning("Reference unavailable", msg);
+    }
   };
 
   return (
-    <div className="h-dvh flex flex-col overflow-hidden bg-slate-50">
+    <div className="h-dvh flex flex-col overflow-hidden bg-gradient-to-b from-[#FAF7F0] via-[#FCF9F2] to-[#F4EDE0]">
       <Navbar />
 
       {!authLoading && !user ? (
         <main className="flex-1 flex items-center justify-center p-6">
-          <div className="max-w-md w-full bg-white border border-slate-200 rounded-2xl p-6 text-center space-y-4 shadow-sm">
-            <h1 className="text-xl font-bold text-slate-900">Sign In to Continue Tutoring</h1>
-            <p className="text-sm text-slate-600">
-              Your conversations, progress, and textbook citations are privately tied to your student account.
+          <div className="max-w-md w-full bg-[#FFFDF9] border border-[#E7DEC8] rounded-3xl p-7 text-center space-y-4 shadow-sm">
+            <h1 className="text-xl font-bold text-[#2A2118]">Sign In to Start Chatting</h1>
+            <p className="text-sm text-[#6E5F4E]">
+              Sign in with your student account to ask questions and save your learning progress.
             </p>
             <Link
               href="/login"
-              className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-amber-600 text-white font-semibold text-sm hover:bg-amber-700"
+              className="inline-flex items-center justify-center px-6 py-2.5 rounded-xl bg-[#B45309] text-white font-bold text-sm hover:bg-[#92400E]"
             >
-              Go to Student / Faculty Sign In
+              Sign In
             </Link>
           </div>
         </main>
@@ -357,59 +471,117 @@ export default function UnifiedChatShell({ subjectId, chapterId = null }: Unifie
               if (activeConvId === id) handleNewChat();
               void refreshConversations();
             }}
-            onChangeGuide={() => !sending && setPersonaModalOpen(true)}
             onImportLegacy={handleImportLegacy}
             hasLegacyThreads={hasLegacyThreads}
             scopeTitle={subject?.name || subjectId.toUpperCase()}
-            scopeSubtitle={chapter ? `Ch ${chapter.chapter_number}: ${chapter.title}` : "Subject-Wide Tutor"}
-            currentPersonaName={activePersona?.name || "Loading..."}
-            currentPersonaAvatar={activePersona?.avatar_url || undefined}
-            subjectId={subjectId}
+            scopeSubtitle={chapter ? `Ch ${chapter.chapter_number}: ${chapter.title}` : "Full Subject Chat"}
           />
 
-          <main className="flex-1 flex flex-col min-w-0 min-h-0 overflow-hidden bg-white">
-            {/* Sub-header with active guide, scope badge & language/length selectors */}
-            <div className="border-b border-slate-200 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 bg-slate-50/80">
-              <div className="flex items-center gap-3 min-w-0">
-                <SinglePersonaAvatar
-                  src={activePersona?.avatar_url || undefined}
-                  name={activePersona?.name || "Guide"}
-                  subjectId={subjectId}
-                  size={36}
-                />
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2">
-                    <h1 className="text-sm font-bold text-slate-900 truncate">
-                      {activePersona?.name || "Curriculum Guide"}
-                    </h1>
-                    <span className="px-2 py-0.5 text-[10px] font-bold uppercase rounded-full bg-amber-100 text-amber-900">
-                      Educational Roleplay
-                    </span>
+          <main className="flex-1 flex flex-col min-w-0 min-h-0 overflow-hidden bg-gradient-to-b from-[#FAF7F0]/70 to-[#FFFDF9]">
+            <QuizLockBanner lock={quizLock} className="mx-4 mt-3" />
+
+            {/* Top-left avatar persona dropdown + clean language/detail controls */}
+            <div className="border-b border-[#E7DEC8] px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 bg-[#FFFDF9]/90 backdrop-blur-xs relative z-20">
+              <div className="relative flex items-center gap-3 min-w-0" ref={personaMenuRef}>
+                <button
+                  type="button"
+                  id="chat-persona-select"
+                  data-testid="chat-persona-select"
+                  aria-label="Select guide persona"
+                  aria-haspopup="listbox"
+                  aria-expanded={personaMenuOpen}
+                  disabled={sending || personas.length === 0 || Boolean(quizLock?.locked)}
+                  onClick={() => setPersonaMenuOpen((open) => !open)}
+                  className="flex items-center gap-2.5 pl-1.5 pr-3 py-1.5 rounded-2xl bg-[#FAF7F0] hover:bg-[#F3EFE6] border border-[#DDD2BC] hover:border-[#D97706] transition-all cursor-pointer disabled:opacity-60 min-w-0 shadow-2xs"
+                >
+                  <SinglePersonaAvatar
+                    src={activePersona?.avatar_url || undefined}
+                    name={activePersona?.name || "Guide"}
+                    subjectId={subjectId}
+                    size={38}
+                    shape="circle"
+                  />
+                  <div className="text-left min-w-0 max-w-[200px] sm:max-w-[260px]">
+                    <div className="text-sm font-bold text-[#2A2118] truncate leading-tight">
+                      {activePersona?.name || "Select guide"}
+                    </div>
+                    <div className="text-[11px] text-[#7D6C58] truncate leading-tight">
+                      {chapter ? `Chapter ${chapter.chapter_number}: ${chapter.title}` : subject?.name || "All Chapters"}
+                    </div>
                   </div>
-                  <p className="text-xs text-slate-500 truncate">
-                    {subject?.standard ? `Std ${subject.standard} • ` : ""}
-                    {chapter ? `Chapter ${chapter.chapter_number}: ${chapter.title}` : "Full Subject Scope"}
-                  </p>
-                </div>
+                  <ChevronDown
+                    size={16}
+                    className={`text-[#8B7862] shrink-0 transition-transform ${personaMenuOpen ? "rotate-180" : ""}`}
+                  />
+                </button>
+
+                {personaMenuOpen && personas.length > 0 && (
+                  <div
+                    role="listbox"
+                    aria-label="Available guides"
+                    data-testid="chat-persona-menu"
+                    className="absolute left-0 top-full mt-2 w-72 sm:w-80 max-w-[calc(100vw-2rem)] bg-[#FFFDF9] border border-[#E7DEC8] rounded-2xl shadow-[0_14px_32px_rgba(92,64,51,0.16)] p-1.5 z-50 space-y-0.5"
+                  >
+                    {personas.map((p) => {
+                      const isSelected = p.persona_id === activePersona?.persona_id;
+                      return (
+                        <button
+                          key={p.persona_id}
+                          type="button"
+                          role="option"
+                          aria-selected={isSelected}
+                          data-testid={`persona-option-${p.persona_id}`}
+                          onClick={() => {
+                            setPersonaMenuOpen(false);
+                            if (!isSelected) handlePersonaChange(p.persona_id);
+                          }}
+                          className={`w-full flex items-center gap-3 px-2.5 py-2 rounded-xl text-left transition-colors cursor-pointer ${
+                            isSelected
+                              ? "bg-[#FEF3C7] text-[#2A2118] border border-[#FCD34D]"
+                              : "hover:bg-[#FAF7F0] text-[#2A2118] border border-transparent"
+                          }`}
+                        >
+                          <SinglePersonaAvatar
+                            src={p.avatar_url || undefined}
+                            name={p.name}
+                            subjectId={subjectId}
+                            size={40}
+                            shape="circle"
+                          />
+                          <div className="flex-1 min-w-0">
+                            <div className="text-sm font-bold text-[#2A2118] truncate leading-tight">
+                              {p.name}
+                            </div>
+                          </div>
+                          {isSelected && (
+                            <span className="w-5 h-5 rounded-full bg-[#B45309] text-white flex items-center justify-center shrink-0">
+                              <Check size={12} strokeWidth={3} />
+                            </span>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
 
               <div className="flex items-center gap-2 text-xs">
-                <Globe size={14} className="text-slate-500" />
+                <Globe size={14} className="text-[#8B7862]" />
                 <select
-                  aria-label="Tutor language"
+                  aria-label="Language"
                   value={language}
                   onChange={(e) => setLanguage(e.target.value as LanguageCode)}
-                  className="border border-slate-300 rounded-lg px-2 py-1 bg-white text-slate-700 font-medium"
+                  className="border border-[#DDD2BC] rounded-xl px-2.5 py-1.5 bg-[#FFFDF9] text-[#2A2118] font-medium"
                 >
                   <option value="en">English</option>
                   <option value="hi">Hindi (हिंदी)</option>
                   <option value="mr">Marathi (मराठी)</option>
                 </select>
                 <select
-                  aria-label="Response detail level"
+                  aria-label="Answer length"
                   value={lengthPref}
                   onChange={(e) => setLengthPref(e.target.value as LengthPreference)}
-                  className="border border-slate-300 rounded-lg px-2 py-1 bg-white text-slate-700 font-medium"
+                  className="border border-[#DDD2BC] rounded-xl px-2.5 py-1.5 bg-[#FFFDF9] text-[#2A2118] font-medium"
                 >
                   <option value="short">Short</option>
                   <option value="standard">Balanced</option>
@@ -418,37 +590,33 @@ export default function UnifiedChatShell({ subjectId, chapterId = null }: Unifie
               </div>
             </div>
 
-            {notice && (
-              <div className="bg-amber-50 border-b border-amber-200 px-4 py-2 text-xs text-amber-900 flex items-center justify-between">
-                <span>{notice}</span>
-                <button onClick={() => setNotice(null)} className="text-amber-700 hover:underline cursor-pointer">Dismiss</button>
-              </div>
-            )}
-
-            {chapterId && <details ref={practiceRef} className="bg-indigo-50 px-4 py-2 text-sm max-h-[40dvh] overflow-y-auto">
-              <summary className="cursor-pointer font-semibold text-indigo-900">Chapter revision & practice</summary>
-              <Revision key={chapterId} chapterId={chapterId} subjectId={subjectId}/>
-            </details>}
+            {/* Message timeline */}
             <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5">
               {messages.length === 0 ? (
                 <div className="max-w-xl mx-auto mt-10 text-center space-y-4">
-                  <div className="inline-flex p-3 rounded-2xl bg-amber-50 border border-amber-200">
-                    <BookOpen className="w-7 h-7 text-amber-700" />
+                  <div className="inline-flex p-4 rounded-3xl bg-[#FEF3C7] border border-[#FCD34D]/60 shadow-xs">
+                    <BookOpen className="w-7 h-7 text-[#B45309]" />
                   </div>
-                  <h2 className="text-lg font-bold text-slate-900">
-                    Learn with {activePersona?.name || "your Tutor"}
+                  <h2 className="text-xl font-extrabold text-[#2A2118]">
+                    Ask {activePersona?.name || "your Guide"}
                   </h2>
-                  <p className="text-sm text-slate-600">{activePersona?.card_summary}</p>
+                  <p className="text-sm text-[#6E5F4E] leading-relaxed">
+                    {chapter
+                      ? `Ask anything from Chapter ${chapter.chapter_number}: ${chapter.title}.`
+                      : `Ask any question from ${subject?.name || "this subject"}.`}
+                  </p>
                   <div className="flex flex-wrap justify-center gap-2 pt-2">
                     {[
-                      "What are the main topics here?",
-                      "Give me a quick hint or practice question",
-                      subjectId === "mathematics" ? "Draw a 45-degree and 90-degree angle" : "Who are the key figures in this chapter?",
+                      chapter ? "What are the main topics in this chapter?" : "What chapters are in this subject?",
+                      "Explain this simply with an example",
+                      subjectId === "mathematics"
+                        ? "Draw a 45-degree and 90-degree angle"
+                        : "Give me a quick practice question",
                     ].map((starter) => (
                       <button
                         key={starter}
                         onClick={() => handleSend(starter)}
-                        className="px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 hover:bg-amber-100 text-slate-800 border border-slate-200 transition-colors cursor-pointer"
+                        className="px-3.5 py-2 rounded-full text-xs font-semibold bg-[#FFFDF9] hover:bg-[#FEF3C7] text-[#5C4A33] hover:text-[#92400E] border border-[#E7DEC8] hover:border-[#D97706] transition-colors cursor-pointer"
                       >
                         {starter}
                       </button>
@@ -456,54 +624,61 @@ export default function UnifiedChatShell({ subjectId, chapterId = null }: Unifie
                   </div>
                 </div>
               ) : (
-                messages.map((m, idx) => (
+                messages.map((m, idx) => {
+                  const assistantPersona =
+                    personas.find((p) => p.persona_id === m.speaker_persona_id) || activePersona;
+                  return (
                   <div
                     key={m.message_id}
-                    className={`flex gap-3 ${m.role === "user" ? "justify-end" : "justify-start max-w-3xl"}`}
+                    className={`flex items-end gap-2.5 ${m.role === "user" ? "justify-end" : "justify-start max-w-3xl"}`}
                   >
                     {m.role === "assistant" && (
                       <SinglePersonaAvatar
-                        src={activePersona?.avatar_url || undefined}
-                        name={activePersona?.name || "Tutor"}
+                        src={assistantPersona?.avatar_url || undefined}
+                        name={assistantPersona?.name || "Guide"}
                         subjectId={subjectId}
-                        size={32}
+                        size={36}
+                        shape="circle"
                       />
                     )}
                     <div
                       className={`rounded-2xl px-4 py-3 text-sm ${
                         m.role === "user"
-                          ? "bg-slate-900 text-white max-w-xl"
-                          : "bg-slate-50 border border-slate-200 text-slate-800 min-w-0 flex-1"
+                          ? "bg-[#B45309] text-white max-w-xl shadow-xs"
+                          : m.mode === "safety_blocked"
+                          ? "bg-[#FFFBEB] border border-[#FCD34D] text-[#451A03] min-w-0 flex-1"
+                          : "bg-[#FFFDF9] border border-[#E7DEC8] text-[#2A2118] min-w-0 flex-1 shadow-[0_4px_14px_rgba(92,64,51,0.06)]"
                       }`}
                     >
                       {m.role === "user" ? (
-                        <p className="whitespace-pre-wrap">{m.content}</p>
+                        <p className="whitespace-pre-wrap leading-relaxed">{m.content}</p>
                       ) : (
                         <div className="space-y-3">
                           <RichMarkdown content={m.content} />
-                          <div className="flex flex-wrap items-center gap-2 pt-1">
-                            <SpeakTextButton text={m.content} language={language} />
-                            {m.mode==="general_knowledge" && m.content.length>90 && m.model_provider==="groq" && <small>General explanation</small>}
-                            {m.mode==="insufficient_evidence" && <small>Limited textbook evidence</small>}
-                            {m.content.length>160 && m.mode!=="error" && <details className="w-full text-sm">
-                              <summary className="cursor-pointer font-semibold text-indigo-800">Study slides · video unavailable</summary>
-                              {m.content.split(/\n+|(?<=[.!?।])\s+/).filter(Boolean).map((line,i)=>
-                                <div key={i} className="border-l-2 border-indigo-300 p-2 my-2"><RichMarkdown content={line}/><SpeakTextButton language={language} text={line}/></div>)}
-                            </details>}
-                          </div>
-                          {(m.blocks || []).map((b) => b.type === "quiz" && chapterId ?
-                            <Revision key={b.block_id} chapterId={chapterId} subjectId={subjectId}/> : (
-                            <DiagramBlockRenderer key={b.block_id} block={b} />
-                          ))}
+                          {m.mode !== "safety_blocked" && (
+                            <div className="flex flex-wrap items-center gap-2 pt-0.5">
+                              <SpeakTextButton
+                                text={m.content}
+                                language={language}
+                                personaId={m.speaker_persona_id || activePersona?.persona_id || null}
+                                onError={(errMsg) => toast.warning("Voice playback unavailable", errMsg)}
+                              />
+                            </div>
+                          )}
+                          {(m.blocks || [])
+                            .filter((b) => b.type !== "quiz")
+                            .map((b) => (
+                              <DiagramBlockRenderer key={b.block_id} block={b} />
+                            ))}
                           {m.citations && m.citations.length > 0 && (
-                            <div className="pt-2 border-t border-slate-200/80 flex flex-wrap gap-1.5">
+                            <div className="pt-2 border-t border-[#EFE6D5] flex flex-wrap gap-1.5">
                               {m.citations.map((cit) => (
                                 <button
                                   key={cit.evidence_id}
                                   onClick={() => openCitationPreview(cit.chunk_id)}
-                                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white border border-slate-300 text-[11px] font-medium text-slate-700 hover:bg-blue-50 hover:border-blue-300 cursor-pointer"
+                                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#F3EFE6] border border-[#DFD5C3] text-[11px] font-semibold text-[#5C4A33] hover:bg-[#FEF3C7] hover:border-[#D97706] cursor-pointer transition-colors"
                                 >
-                                  <FileText size={11} className="text-blue-600" />
+                                  <FileText size={11} className="text-[#B45309]" />
                                   {cit.chapter_title} {cit.physical_page ? `p.${cit.physical_page}` : ""}
                                 </button>
                               ))}
@@ -511,11 +686,9 @@ export default function UnifiedChatShell({ subjectId, chapterId = null }: Unifie
                           )}
                           {m.actions && m.actions.length > 0 && (
                             <div className="flex flex-wrap gap-2 pt-1">
-                              {m.actions.map((act) => {
-                                if ((act.kind==="quiz_start"||act.kind==="story_resume") && chapterId) {
-                                  return <button key={act.action_id} className="rounded-full px-3 py-2 text-xs font-semibold bg-indigo-700 text-white hover:bg-indigo-800"
-                                    onClick={()=>{const panel=practiceRef.current;if(panel){panel.open=true;panel.querySelector("summary")?.focus()}}}>{act.label}</button>
-                                }
+                              {m.actions
+                                .filter((act) => act.kind !== "quiz_start" && act.kind !== "story_resume")
+                                .map((act) => {
                                 if (act.kind === "retry") {
                                   const retryQuestion = String(
                                     act.params?.retry_text ||
@@ -527,7 +700,7 @@ export default function UnifiedChatShell({ subjectId, chapterId = null }: Unifie
                                       key={act.action_id}
                                       onClick={() => retryQuestion && handleSend(retryQuestion)}
                                       disabled={sending || !retryQuestion}
-                                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 transition-colors cursor-pointer disabled:opacity-50"
+                                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-[#FEF2F2] hover:bg-[#FEE2E2] text-[#991B1B] border border-[#FECACA] transition-colors cursor-pointer disabled:opacity-50"
                                     >
                                       <RotateCcw size={12} />
                                       {act.label || "Retry"}
@@ -543,8 +716,8 @@ export default function UnifiedChatShell({ subjectId, chapterId = null }: Unifie
                                         (act.params?.length_preference as LengthPreference) || undefined
                                       )
                                     }
-                                    disabled={sending}
-                                    className="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 transition-colors cursor-pointer disabled:opacity-50"
+                                    disabled={effectiveSending || Boolean(quizLock?.locked)}
+                                    className="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#FEF3C7]/70 hover:bg-[#FEF3C7] text-[#92400E] border border-[#FCD34D]/80 transition-colors cursor-pointer disabled:opacity-50"
                                   >
                                     {act.label}
                                   </button>
@@ -555,19 +728,29 @@ export default function UnifiedChatShell({ subjectId, chapterId = null }: Unifie
                         </div>
                       )}
                     </div>
+                    {m.role === "user" && (
+                      <SinglePersonaAvatar
+                        src={getUserAvatarUrl(user?.gender)}
+                        name={user?.display_name || "You"}
+                        subjectId="user"
+                        size={36}
+                        shape="circle"
+                      />
+                    )}
                   </div>
-                ))
+                  );
+                })
               )}
 
-              {sending && (
-                <div className="flex items-center gap-2 text-xs text-slate-500">
-                  <Loader2 className="w-4 h-4 animate-spin text-amber-600" />
-                  <span>{activePersona?.name || "Tutor"} is preparing an answer...</span>
+              {effectiveSending && (
+                <div className="flex items-center gap-2 text-xs font-medium text-[#6E5F4E]">
+                  <Loader2 className="w-4 h-4 animate-spin text-[#B45309]" />
+                  <span>{activePersona?.name || "Guide"} is writing a reply...</span>
                 </div>
               )}
 
               {errorMsg && (
-                <div role="alert" className="flex items-center gap-2 text-xs text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2">
+                <div role="alert" className="flex items-center gap-2 text-xs text-[#991B1B] bg-[#FEF2F2] border border-[#FECACA] rounded-xl px-3 py-2">
                   <AlertTriangle size={15} />
                   <span>{errorMsg}</span>
                 </div>
@@ -576,16 +759,16 @@ export default function UnifiedChatShell({ subjectId, chapterId = null }: Unifie
               <div ref={bottomRef} />
             </div>
 
-            {/* Composer with Voice STT, Worksheet Upload, and Illustrated Job */}
+            {/* Warm-themed Composer */}
             <form
               onSubmit={(e) => {
                 e.preventDefault();
-                handleSend();
+                void handleSend();
               }}
-              className="border-t border-slate-200 p-3 sm:p-4 bg-white space-y-2"
+              className="border-t border-[#E7DEC8] p-3 sm:p-4 bg-[#FFFDF9] space-y-2"
             >
               {attachmentNote && (
-                <div className="max-w-4xl mx-auto text-xs bg-indigo-50 border border-indigo-200 text-indigo-900 rounded-lg px-3 py-1.5 flex items-center justify-between">
+                <div className="max-w-4xl mx-auto text-xs bg-[#FEF3C7]/70 border border-[#FCD34D] text-[#92400E] rounded-xl px-3 py-1.5 flex items-center justify-between">
                   <span>{attachmentNote}</span>
                   <button
                     type="button"
@@ -594,28 +777,29 @@ export default function UnifiedChatShell({ subjectId, chapterId = null }: Unifie
                       setAttachmentIds([]);
                       setGeneratedMedia(null);
                     }}
-                    className="text-indigo-700 hover:underline cursor-pointer"
+                    className="text-[#92400E] font-bold hover:underline cursor-pointer"
                   >
                     Clear
                   </button>
                 </div>
               )}
               {generatedMedia?.asset_path && (
-                <div className="max-w-4xl mx-auto rounded-xl border border-slate-200 bg-slate-50 p-3 flex items-center gap-3">
-                  <Image
-                    src={generatedMedia.asset_path}
-                    alt={generatedMedia.caption || "Educational illustration"}
-                    width={120}
-                    height={90}
-                    unoptimized
-                    className="rounded-lg object-cover border border-slate-200"
-                  />
-                  <div className="text-xs text-slate-700">
-                    <p className="font-semibold">{generatedMedia.caption || "Generated Educational Illustration"}</p>
-                    <p className="text-slate-500">Job: {generatedMedia.job_id}</p>
+                <div className="max-w-4xl mx-auto rounded-2xl border border-[#E7DEC8] bg-[#FAF7F0] p-3 flex items-center gap-3">
+                  <div className="w-28 aspect-[4/3] relative rounded-xl overflow-hidden border border-[#E7DEC8] shrink-0">
+                    <Image
+                      src={generatedMedia.asset_path}
+                      alt={generatedMedia.caption || "Educational illustration"}
+                      fill
+                      unoptimized
+                      className="object-cover"
+                    />
                   </div>
+                  <p className="text-xs font-semibold text-[#2A2118]">
+                    {generatedMedia.caption || "Educational Illustration"}
+                  </p>
                 </div>
               )}
+
               <div className="flex items-center gap-2 max-w-4xl mx-auto">
                 <input
                   ref={fileInputRef}
@@ -636,12 +820,14 @@ export default function UnifiedChatShell({ subjectId, chapterId = null }: Unifie
                       setAttachmentIds((prev) => [...prev, res.attachment_id]);
                       if (res.extracted_text) {
                         setInputText((prev) => `${prev ? prev + "\n" : ""}[Worksheet]: ${res.extracted_text.slice(0, 300)}`);
-                        setAttachmentNote(`Attached ${f.name} (${res.attachment_id})`);
+                        setAttachmentNote(`Attached ${f.name}`);
                       } else {
                         setAttachmentNote(res.uncertainty_note || `Attached ${f.name}`);
                       }
                     } catch (err) {
-                      setErrorMsg(err instanceof Error ? err.message : "Worksheet upload failed.");
+                      const msg = err instanceof Error ? err.message : "Upload failed.";
+                      setErrorMsg(msg);
+                      toast.error("Upload failed", msg);
                     } finally {
                       e.target.value = "";
                     }
@@ -649,24 +835,29 @@ export default function UnifiedChatShell({ subjectId, chapterId = null }: Unifie
                 />
                 <button
                   type="button"
+                  disabled={Boolean(quizLock?.locked)}
                   onClick={() => fileInputRef.current?.click()}
-                  aria-label="Upload worksheet or image"
-                  title="Attach worksheet image or PDF"
-                  className="p-2.5 rounded-xl border border-slate-300 bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer"
+                  aria-label="Attach worksheet or image"
+                  title="Attach worksheet or image"
+                  className="min-h-[42px] w-[42px] flex items-center justify-center rounded-xl border border-[#DDD2BC] bg-[#F3EFE6] hover:bg-[#EAE2D2] text-[#5C4A33] cursor-pointer disabled:opacity-50"
                 >
                   <Paperclip size={16} />
                 </button>
                 <VoiceInputButton
                   language={language}
-                  onTranscript={(txt) => setInputText((prev) => (prev ? `${prev} ${txt}` : txt))}
-                  onError={(m) => setErrorMsg(m)}
+                  onTranscript={(txt) => !quizLock?.locked && setInputText((prev) => (prev ? `${prev} ${txt}` : txt))}
+                  onError={(m) => {
+                    setErrorMsg(m);
+                    toast.warning("Voice input", m);
+                  }}
                 />
                 <button
                   type="button"
-                  title="Generate educational illustration job"
-                  aria-label="Generate educational illustration"
+                  disabled={Boolean(quizLock?.locked)}
+                  title="Create illustration"
+                  aria-label="Create illustration"
                   onClick={async () => {
-                    const topic = inputText.trim() || chapter?.title || subject?.name || "Science concept";
+                    const topic = inputText.trim() || chapter?.title || subject?.name || "Lesson concept";
                     try {
                       const job = await api.request<{
                         job_id: string;
@@ -680,16 +871,18 @@ export default function UnifiedChatShell({ subjectId, chapterId = null }: Unifie
                       });
                       if (job.status === "completed") {
                         setGeneratedMedia({ job_id: job.job_id, caption: job.caption, asset_path: job.asset_path });
-                        setAttachmentNote(`Illustration ready: ${job.caption || job.job_id}`);
+                        setAttachmentNote(`Illustration ready: ${job.caption || topic}`);
                       } else {
                         setGeneratedMedia(null);
-                        setAttachmentNote(`Illustration job (${job.status}): ${job.error_message || "Unavailable"}`);
+                        toast.warning("Illustration unavailable", job.error_message || "Please try again later.");
                       }
                     } catch (err) {
-                      setErrorMsg(err instanceof Error ? err.message : "Media job failed.");
+                      const msg = err instanceof Error ? err.message : "Could not generate illustration.";
+                      setErrorMsg(msg);
+                      toast.error("Illustration failed", msg);
                     }
                   }}
-                  className="p-2.5 rounded-xl border border-slate-300 bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer"
+                  className="min-h-[42px] w-[42px] flex items-center justify-center rounded-xl border border-[#DDD2BC] bg-[#F3EFE6] hover:bg-[#EAE2D2] text-[#5C4A33] cursor-pointer disabled:opacity-50"
                 >
                   <ImageIcon size={16} />
                 </button>
@@ -697,13 +890,20 @@ export default function UnifiedChatShell({ subjectId, chapterId = null }: Unifie
                   type="text"
                   value={inputText}
                   onChange={(e) => setInputText(e.target.value)}
-                  placeholder={`Ask ${activePersona?.name || "your tutor"} anything about ${chapter ? chapter.title : subject?.name || subjectId}...`}
-                  disabled={!activePersona} aria-label="Ask your tutor" className="min-w-0 flex-1 border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500"
+                  placeholder={
+                    quizLock?.locked
+                      ? "Finish your quiz to use chat again"
+                      : `Ask ${activePersona?.name || "your guide"} a question...`
+                  }
+                  disabled={!activePersona || Boolean(quizLock?.locked)}
+                  aria-label="Ask your guide"
+                  className="min-w-0 min-h-[42px] flex-1 bg-[#FAF7F0] border border-[#DDD2BC] rounded-xl px-4 py-2 text-sm text-[#2A2118] placeholder:text-[#9A8A75] focus:outline-none focus:ring-2 focus:ring-[#B45309]/30 focus:border-[#B45309] disabled:bg-[#F3EFE6] disabled:text-[#9A8A75]"
                 />
                 <button
-                  aria-label="Send" type="submit"
-                  disabled={sending || !activePersona || !inputText.trim()}
-                  className="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold flex items-center gap-1.5 disabled:opacity-50 cursor-pointer"
+                  aria-label="Send"
+                  type="submit"
+                  disabled={effectiveSending || !activePersona || !inputText.trim() || Boolean(quizLock?.locked)}
+                  className="min-h-[42px] px-4 rounded-xl bg-[#B45309] hover:bg-[#92400E] text-white text-sm font-bold flex items-center gap-1.5 disabled:opacity-50 cursor-pointer shadow-xs transition-colors"
                 >
                   <Send size={15} />
                   <span className="hidden sm:inline">Send</span>
@@ -714,46 +914,29 @@ export default function UnifiedChatShell({ subjectId, chapterId = null }: Unifie
         </div>
       )}
 
-      {/* Switch Guide Modal (switching persona creates a NEW conversation, preserving old one) */}
-      <PersonaSelectionModal
-        isOpen={personaModalOpen}
-        onClose={() => setPersonaModalOpen(false)}
-        subjectId={subjectId}
-        subjectName={subject?.name || subjectId}
-        chapterId={chapterId || undefined}
-        chapterTitle={chapter?.title}
-        onSelectPersona={(pid) => {
-          setPersonaModalOpen(false);
-          setAttachmentIds([]);
-          setAttachmentNote(null);
-          const base = chapterId ? `/chat/${chapterId}` : `/chat/subject/${subjectId}`;
-          router.push(`${base}?persona=${encodeURIComponent(pid)}`);
-          // Explicitly reset conversation so new persona opens a clean conversation without mutating old one
-          setActiveConvId(undefined);
-          setMessages([]);
-          const chosen = personas.find((p) => p.persona_id === pid);
-          if (chosen) setActivePersona(chosen);
-        }}
-      />
-
-      {/* Citation Snippet Preview Modal */}
-      {previewCitation && (
-        <div className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-lg w-full p-5 shadow-xl space-y-3 border border-slate-200">
+      {/* Citation Reference Modal */}
+      {effectivePreviewCitation && (
+        <div className="fixed inset-0 z-50 bg-[#2A2118]/50 flex items-center justify-center p-4">
+          <div className="bg-[#FFFDF9] rounded-2xl max-w-lg w-full p-5 shadow-xl space-y-3 border border-[#E7DEC8]">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-bold text-slate-900">
-                {String(previewCitation.chapter_title || "Textbook Reference")}
+              <h3 className="text-sm font-bold text-[#2A2118]">
+                {String(effectivePreviewCitation.chapter_title || "Textbook Reference")}
               </h3>
-              <button type="button" aria-label="Close citation preview" onClick={() => setPreviewCitation(null)} className="text-slate-500 hover:text-slate-900 cursor-pointer">
+              <button
+                type="button"
+                aria-label="Close reference"
+                onClick={() => setPreviewCitation(null)}
+                className="text-[#6E5F4E] hover:text-[#2A2118] cursor-pointer"
+              >
                 <X size={18} />
               </button>
             </div>
-            <div className="text-xs text-slate-500">
-              Std {String(previewCitation.standard || "")} • Physical Page {String(previewCitation.physical_page || "?")}
-              {previewCitation.printed_page ? ` • Printed Page ${String(previewCitation.printed_page)}` : ""}
+            <div className="text-xs text-[#7D6C58]">
+              Page {String(effectivePreviewCitation.physical_page || "?")}
+              {effectivePreviewCitation.printed_page ? ` · Book p.${String(effectivePreviewCitation.printed_page)}` : ""}
             </div>
-            <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-800 whitespace-pre-wrap max-h-64 overflow-y-auto">
-              {String(previewCitation.snippet || "")}
+            <div className="bg-[#FAF7F0] border border-[#E7DEC8] rounded-xl p-3.5 text-xs text-[#2A2118] whitespace-pre-wrap max-h-64 overflow-y-auto leading-relaxed">
+              {String(effectivePreviewCitation.snippet || "")}
             </div>
           </div>
         </div>

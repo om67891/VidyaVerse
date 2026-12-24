@@ -1,8 +1,14 @@
 "use client";
 
-import React, { useState, useRef, useEffect } from "react";
-import { Mic, MicOff, Volume2, Square } from "lucide-react";
+import React, { useState, useRef, useEffect, useCallback } from "react";
+import { Mic, MicOff, Volume2, Square, Loader2 } from "lucide-react";
 import type { LanguageCode } from "@/types/contracts";
+import {
+  clearActiveTtsStopper,
+  fetchVakyamAudio,
+  registerActiveTtsStopper,
+  type VakyamPlayback,
+} from "@/lib/vakyamTts";
 
 const SPEECH_LANG_MAP: Record<LanguageCode, string> = {
   en: "en-IN",
@@ -99,36 +105,103 @@ export function VoiceInputButton({
   );
 }
 
-export function SpeakTextButton({ text, language }: { text: string; language: LanguageCode }) {
-  const [speaking, setSpeaking] = useState(false);
+export function SpeakTextButton({
+  text,
+  language,
+  personaId,
+  onError,
+}: {
+  text: string;
+  language: LanguageCode;
+  personaId?: string | null;
+  onError?: (msg: string) => void;
+}) {
+  const [status, setStatus] = useState<"idle" | "loading" | "playing">("idle");
+  const playbackRef = useRef<VakyamPlayback | null>(null);
+  const abortRef = useRef<AbortController | null>(null);
+  const ownerRef = useRef<object>({});
 
-  const toggleSpeak = () => {
-    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
-    const synth = window.speechSynthesis;
-    if (speaking) {
-      synth.cancel();
-      setSpeaking(false);
+  const stopPlayback = useCallback(() => {
+    if (abortRef.current) {
+      abortRef.current.abort();
+      abortRef.current = null;
+    }
+    if (playbackRef.current) {
+      playbackRef.current.dispose();
+      playbackRef.current = null;
+    }
+    setStatus("idle");
+    clearActiveTtsStopper(ownerRef.current);
+  }, []);
+
+  useEffect(() => () => stopPlayback(), [stopPlayback]);
+
+  const toggleSpeak = async () => {
+    if (status === "playing" || status === "loading") {
+      stopPlayback();
       return;
     }
-    synth.cancel();
-    const clean = text.replace(/[#*`_>\[\]]/g, " ").slice(0, 1200);
-    const utt = new SpeechSynthesisUtterance(clean);
-    utt.lang = SPEECH_LANG_MAP[language] || "en-IN";
-    utt.onend = () => setSpeaking(false);
-    utt.onerror = () => setSpeaking(false);
-    setSpeaking(true);
-    synth.speak(utt);
+
+    stopPlayback();
+    registerActiveTtsStopper(ownerRef.current, stopPlayback);
+    const ac = new AbortController();
+    abortRef.current = ac;
+    setStatus("loading");
+
+    try {
+      const playback = await fetchVakyamAudio({
+        text,
+        personaId,
+        language,
+        signal: ac.signal,
+      });
+      if (ac.signal.aborted) {
+        playback.dispose();
+        return;
+      }
+      playbackRef.current = playback;
+      playback.audio.onended = () => stopPlayback();
+      playback.audio.onerror = () => {
+        stopPlayback();
+        onError?.("Could not play Vakyam AI audio in this browser.");
+      };
+      setStatus("playing");
+      await playback.audio.play();
+    } catch (err) {
+      if (ac.signal.aborted) return;
+      stopPlayback();
+      onError?.(err instanceof Error ? err.message : "Vakyam AI TTS failed.");
+    } finally {
+      if (abortRef.current === ac) abortRef.current = null;
+    }
   };
 
   return (
     <button
       type="button"
-      onClick={toggleSpeak}
-      aria-label={speaking ? "Stop reading aloud" : "Listen to response"}
-      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white border border-slate-300 text-[11px] font-medium text-slate-700 hover:bg-slate-100 cursor-pointer"
+      onClick={() => void toggleSpeak()}
+      aria-label={
+        status === "playing"
+          ? "Stop reading aloud"
+          : status === "loading"
+          ? "Cancel audio loading"
+          : "Listen to response"
+      }
+      data-testid="tts-listen-button"
+      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-[11px] font-semibold cursor-pointer transition-colors ${
+        status === "playing"
+          ? "bg-[#FEF3C7] border-[#D97706] text-[#92400E]"
+          : "bg-[#FFFDF9] border-[#E7DEC8] text-[#5C4A33] hover:bg-[#FAF7F0] hover:border-[#D97706]"
+      }`}
     >
-      {speaking ? <Square size={11} className="text-rose-600" /> : <Volume2 size={11} className="text-indigo-600" />}
-      {speaking ? "Stop" : "Listen"}
+      {status === "loading" ? (
+        <Loader2 size={11} className="animate-spin text-[#B45309]" />
+      ) : status === "playing" ? (
+        <Square size={11} className="text-[#B45309]" />
+      ) : (
+        <Volume2 size={11} className="text-[#B45309]" />
+      )}
+      {status === "loading" ? "Loading…" : status === "playing" ? "Stop" : "Listen"}
     </button>
   );
 }

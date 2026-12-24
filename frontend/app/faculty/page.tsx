@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { Users, Calendar, BarChart3, Megaphone, Sparkles, UploadCloud, FileCheck2, Download, UserPlus } from "lucide-react";
 import Navbar from "@/components/Navbar";
+import FacultyStd4Panel from "@/components/std4/FacultyStd4Panel";
 import { useAuth } from "@/components/auth/AuthContext";
 import { api } from "@/lib/api";
 
@@ -45,7 +46,7 @@ export default function FacultyPortalPage() {
         const list = (res.classrooms || []) as unknown as Classroom[];
         setClassrooms(list);
         if (list.length > 0) {
-          const preferred = list.find((c) => c.classroom_id === "cls_demo_std10") || list[0];
+          const preferred = list.find((c) => c.classroom_id === "cls_demo_std4") || list.find((c) => c.classroom_id === "cls_demo_std10") || list[0];
           setSelectedCls((prev) => prev || preferred.classroom_id);
         }
       })
@@ -163,6 +164,8 @@ export default function FacultyPortalPage() {
             {statusMsg}
           </div>
         )}
+
+        <FacultyStd4Panel classroomId={selectedCls} />
 
         {/* Analytics Overview + Roster */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">

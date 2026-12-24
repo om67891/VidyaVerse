@@ -14,7 +14,34 @@ import type {
   AuthSessionResponse,
   CanonicalChatRequest,
   CanonicalChatResponse,
+  ChapterContextStatus,
+  GenderCode,
+  Std4ChapterExperienceResponse,
+  Std4FacultyProgressResponse,
+  Std4Progress,
+  Std4QuizAttempt,
+  Std4QuizLock,
+  Std4QuizResult,
 } from "@/types/contracts";
+
+export class ApiError extends Error {
+  status: number;
+  data: Record<string, unknown> | null;
+  quiz_lock?: Std4QuizLock | null;
+
+  constructor(
+    message: string,
+    status: number,
+    data: Record<string, unknown> | null = null,
+    quizLock: Std4QuizLock | null = null
+  ) {
+    super(message);
+    this.name = "ApiError";
+    this.status = status;
+    this.data = data;
+    this.quiz_lock = quizLock;
+  }
+}
 
 const BASE_URL =
   typeof window !== "undefined"
@@ -63,12 +90,22 @@ async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
     headers,
   });
   if (!res.ok) {
-    let detail = `HTTP ${res.status}`;
+    let detailMsg = `HTTP ${res.status}`;
+    let parsedData: Record<string, unknown> | null = null;
+    let quizLock: Std4QuizLock | null = null;
     try {
       const body = await res.json();
-      detail = body.detail ?? detail;
+      if (body && typeof body.detail === "object" && body.detail !== null) {
+        parsedData = body.detail as Record<string, unknown>;
+        detailMsg = String(parsedData.message || detailMsg);
+        if (parsedData.quiz_lock) {
+          quizLock = parsedData.quiz_lock as Std4QuizLock;
+        }
+      } else if (body?.detail) {
+        detailMsg = String(body.detail);
+      }
     } catch {}
-    throw new Error(detail);
+    throw new ApiError(detailMsg, res.status, parsedData, quizLock);
   }
   return res.json();
 }
@@ -307,11 +344,34 @@ export const api = {
   async login(
     username: string,
     password: string,
-    portal: "student" | "faculty"
+    portal: "student" | "faculty",
+    gender?: GenderCode | null
   ): Promise<AuthSessionResponse> {
+    const body: Record<string, unknown> = { username, password, portal };
+    if (gender === "male" || gender === "female") {
+      body.gender = gender;
+    }
     const res = await apiFetch<AuthSessionResponse>("/api/auth/login", {
       method: "POST",
-      body: JSON.stringify({ username, password, portal }),
+      body: JSON.stringify(body),
+    });
+    if (res.csrf_token) setCsrfTokenCache(res.csrf_token);
+    return res;
+  },
+
+  async register(payload: {
+    username: string;
+    display_name: string;
+    password: string;
+    gender: GenderCode;
+    standard?: number;
+  }): Promise<AuthSessionResponse> {
+    const res = await apiFetch<AuthSessionResponse>("/api/auth/register", {
+      method: "POST",
+      body: JSON.stringify({
+        ...payload,
+        standard: payload.standard ?? 4,
+      }),
     });
     if (res.csrf_token) setCsrfTokenCache(res.csrf_token);
     return res;
@@ -365,6 +425,31 @@ export const api = {
     });
   },
 
+  getCanonicalSubjectPersona(subjectId: string): Promise<{
+    subject_id: string;
+    persona_id: string;
+    display_name: string;
+    short_description: string;
+  }> {
+    return apiFetch(`/api/v2/subjects/${encodeURIComponent(subjectId)}/canonical-persona`);
+  },
+
+  preloadChapterEmbeddings(
+    chapterId: string,
+    payload: {
+      subject_id?: string;
+      board_id?: string;
+      standard?: number | null;
+      force_reload?: boolean;
+      generate_if_missing?: boolean;
+    }
+  ): Promise<ChapterContextStatus> {
+    return apiFetch(`/api/v2/chapters/${encodeURIComponent(chapterId)}/preload`, {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  },
+
   importLegacyConversations(
     threads: Array<{
       legacy_key: string;
@@ -378,6 +463,182 @@ export const api = {
     return apiFetch("/api/v2/conversations/import-legacy", {
       method: "POST",
       body: JSON.stringify({ threads }),
+    });
+  },
+
+  // ── Standard IV Syllabus, Slides, Video Tracking, Quiz Lock & Analytics ────
+
+  getStd4Subjects(): Promise<{
+    standard: number;
+    board_id: string;
+    medium: string;
+    subjects: Array<
+      Subject & {
+        total_chapters: number;
+        indexed_chapters: number;
+        completed_chapters: number;
+        readiness_status: string;
+      }
+    >;
+  }> {
+    return apiFetch("/api/std4/subjects");
+  },
+
+  getChapterExperience(
+    subjectId: string,
+    chapterId: string
+  ): Promise<Std4ChapterExperienceResponse> {
+    return apiFetch(
+      `/api/std4/subjects/${encodeURIComponent(subjectId)}/chapters/${encodeURIComponent(chapterId)}/experience`
+    );
+  },
+
+  recordSlideView(
+    chapterId: string,
+    payload: {
+      subject_id: string;
+      slide_number: number;
+      active_seconds_delta?: number;
+      deck_version?: number;
+      client_event_id?: string;
+    }
+  ): Promise<{ progress: Std4Progress; quiz_lock: Std4QuizLock }> {
+    return apiFetch(`/api/std4/chapters/${encodeURIComponent(chapterId)}/slides/view`, {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  },
+
+  trackChapterVideo(
+    chapterId: string,
+    payload: {
+      subject_id: string;
+      video_id: string;
+      delta_seconds: number;
+      position_seconds: number;
+      is_replay?: boolean;
+      client_event_id?: string;
+    }
+  ): Promise<{
+    watched_seconds: number;
+    replay_seconds: number;
+    watched_hms: string;
+    last_position_seconds: number;
+  }> {
+    return apiFetch(`/api/std4/chapters/${encodeURIComponent(chapterId)}/video/track`, {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  },
+
+  reportBrokenVideo(
+    chapterId: string,
+    subjectId: string,
+    reason = "embed_error"
+  ): Promise<{ swapped: boolean; new_video_id?: string; review_status: string }> {
+    return apiFetch(`/api/std4/chapters/${encodeURIComponent(chapterId)}/video/report-broken`, {
+      method: "POST",
+      body: JSON.stringify({ subject_id: subjectId, reason }),
+    });
+  },
+
+  startChapterQuiz(
+    chapterId: string,
+    subjectId: string
+  ): Promise<{ attempt: Std4QuizAttempt; quiz_lock: Std4QuizLock }> {
+    return apiFetch(`/api/std4/chapters/${encodeURIComponent(chapterId)}/quiz/start`, {
+      method: "POST",
+      body: JSON.stringify({ subject_id: subjectId }),
+    });
+  },
+
+  saveQuizAnswer(
+    attemptId: string,
+    questionIndex: number,
+    selectedIndex: number
+  ): Promise<{ attempt_id: string; answers: Record<string, number>; answered_count: number }> {
+    return apiFetch(`/api/std4/quiz-attempts/${encodeURIComponent(attemptId)}/answer`, {
+      method: "POST",
+      body: JSON.stringify({ question_index: questionIndex, selected_index: selectedIndex }),
+    });
+  },
+
+  submitChapterQuiz(
+    attemptId: string,
+    answers?: Record<string, number>,
+    idempotencyKey?: string
+  ): Promise<Std4QuizResult> {
+    return apiFetch(`/api/std4/quiz-attempts/${encodeURIComponent(attemptId)}/submit`, {
+      method: "POST",
+      body: JSON.stringify({ answers, idempotency_key: idempotencyKey }),
+    });
+  },
+
+  getChatLock(): Promise<Std4QuizLock> {
+    return apiFetch("/api/student/chat-lock");
+  },
+
+  openWholeBookHistoryThread(launchChapterId?: string): Promise<{
+    conversation_id: string;
+    subject_id: string;
+    persona_id: string;
+    title: string;
+    reused: boolean;
+  }> {
+    return apiFetch("/api/std4/history/whole-book-thread", {
+      method: "POST",
+      body: JSON.stringify({ launch_chapter_id: launchChapterId || null }),
+    });
+  },
+
+  getFacultyStd4Progress(params?: {
+    classroom_id?: string;
+    student_id?: string;
+    subject_id?: string;
+    chapter_id?: string;
+    completion_status?: string;
+  }): Promise<Std4FacultyProgressResponse> {
+    const q = new URLSearchParams();
+    if (params?.classroom_id) q.set("classroom_id", params.classroom_id);
+    if (params?.student_id) q.set("student_id", params.student_id);
+    if (params?.subject_id) q.set("subject_id", params.subject_id);
+    if (params?.chapter_id) q.set("chapter_id", params.chapter_id);
+    if (params?.completion_status) q.set("completion_status", params.completion_status);
+    const qs = q.toString();
+    return apiFetch(`/api/faculty/std4/progress${qs ? `?${qs}` : ""}`);
+  },
+
+  getFacultyStd4Videos(subjectId?: string, onlyUnresolved = false): Promise<{ videos: Array<Record<string, unknown>>; total: number; api_configured?: boolean }> {
+    const q = new URLSearchParams();
+    if (subjectId) q.set("subject_id", subjectId);
+    if (onlyUnresolved) q.set("only_unresolved", "true");
+    const qs = q.toString();
+    return apiFetch(`/api/faculty/std4/videos${qs ? `?${qs}` : ""}`);
+  },
+
+  searchFacultyStd4Videos(subjectId: string, chapterId: string, query?: string): Promise<{ api_configured: boolean; candidates: Array<Record<string, unknown>>; message?: string }> {
+    const q = new URLSearchParams({ subject_id: subjectId, chapter_id: chapterId });
+    if (query) q.set("q", query);
+    return apiFetch(`/api/faculty/std4/videos/search?${q.toString()}`);
+  },
+
+  saveFacultyStd4Video(
+    chapterId: string,
+    payload: {
+      subject_id: string;
+      youtube_video_id: string;
+      review_status?: string;
+      made_for_kids?: string;
+      title?: string;
+      channel_title?: string;
+      educator_notes?: string;
+      fallback_video_id?: string;
+      verify_with_api?: boolean;
+    }
+  ): Promise<{ video: Record<string, unknown> }> {
+    return apiFetch(`/api/faculty/std4/videos/${encodeURIComponent(chapterId)}`, {
+      method: "POST",
+      body: JSON.stringify(payload),
     });
   },
 };

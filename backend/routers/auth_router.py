@@ -7,11 +7,12 @@ from pydantic import BaseModel, Field
 from backend.config import settings
 from backend.core.security import hash_password, record_audit_log, verify_password
 from backend.database.connection import get_db_connection
-from backend.schemas_v2 import AuthSessionResponse, LoginRequest, UserProfile
+from backend.schemas_v2 import AuthSessionResponse, GenderCode, LoginRequest, RegisterRequest, UserProfile
 from backend.services.auth_service import (
     authenticate_user,
     get_optional_auth,
     provision_user,
+    register_student,
     require_admin,
     require_user,
     revoke_session_by_token,
@@ -30,6 +31,7 @@ class CreateUserRequest(BaseModel):
     board_id: str = "maharashtra_ssc"
     classroom_id: str | None = None
     preferred_language: str = "en"
+    gender: GenderCode | None = None
 
 
 class ChangePasswordRequest(BaseModel):
@@ -42,17 +44,7 @@ class AdminResetPasswordRequest(BaseModel):
     new_password: str = Field(..., min_length=8, max_length=256)
 
 
-@router.post("/login", response_model=AuthSessionResponse)
-def login(payload: LoginRequest, request: Request, response: Response) -> AuthSessionResponse:
-    client_ip = request.client.host if request.client else "local"
-    ua = request.headers.get("User-Agent", "")
-    user, raw_tok, csrf_tok, expires_at = authenticate_user(
-        username=payload.username,
-        password=payload.password,
-        portal=payload.portal,
-        client_ip=client_ip,
-        user_agent=ua,
-    )
+def _set_auth_cookies(response: Response, raw_tok: str, csrf_tok: str) -> None:
     max_age = settings.auth_session_ttl_hours * 3600
     response.set_cookie(
         key=settings.auth_cookie_name,
@@ -72,6 +64,44 @@ def login(payload: LoginRequest, request: Request, response: Response) -> AuthSe
         max_age=max_age,
         path="/",
     )
+
+
+@router.post("/login", response_model=AuthSessionResponse)
+def login(payload: LoginRequest, request: Request, response: Response) -> AuthSessionResponse:
+    client_ip = request.client.host if request.client else "local"
+    ua = request.headers.get("User-Agent", "")
+    user, raw_tok, csrf_tok, expires_at = authenticate_user(
+        username=payload.username,
+        password=payload.password,
+        portal=payload.portal,
+        gender=payload.gender,
+        client_ip=client_ip,
+        user_agent=ua,
+    )
+    _set_auth_cookies(response, raw_tok, csrf_tok)
+    return AuthSessionResponse(
+        authenticated=True,
+        user=user,
+        csrf_token=csrf_tok,
+        expires_at=expires_at,
+    )
+
+
+@router.post("/register", response_model=AuthSessionResponse)
+def register(payload: RegisterRequest, request: Request, response: Response) -> AuthSessionResponse:
+    client_ip = request.client.host if request.client else "local"
+    ua = request.headers.get("User-Agent", "")
+    user, raw_tok, csrf_tok, expires_at = register_student(
+        username=payload.username,
+        display_name=payload.display_name,
+        password=payload.password,
+        gender=payload.gender,
+        standard=payload.standard,
+        preferred_language=payload.preferred_language,
+        client_ip=client_ip,
+        user_agent=ua,
+    )
+    _set_auth_cookies(response, raw_tok, csrf_tok)
     return AuthSessionResponse(
         authenticated=True,
         user=user,
@@ -119,6 +149,7 @@ def admin_create_user(
         board_id=payload.board_id,
         classroom_id=payload.classroom_id,
         preferred_language=payload.preferred_language,
+        gender=payload.gender,
     )
 
 

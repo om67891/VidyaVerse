@@ -3,13 +3,31 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { api } from "@/lib/api";
-import type { UserProfile } from "@/types/contracts";
+import type { GenderCode, UserProfile } from "@/types/contracts";
+
+export function getUserAvatarUrl(gender?: GenderCode | null): string {
+  return gender === "female"
+    ? "/avatars/vidyaverse/female-user.png"
+    : "/avatars/vidyaverse/male-user.png";
+}
 
 interface AuthContextValue {
   user: UserProfile | null;
   loading: boolean;
   refreshSession: () => Promise<void>;
-  login: (username: string, password: string, portal: "student" | "faculty") => Promise<UserProfile>;
+  login: (
+    username: string,
+    password: string,
+    portal: "student" | "faculty",
+    gender?: GenderCode | null
+  ) => Promise<UserProfile>;
+  register: (payload: {
+    username: string;
+    display_name: string;
+    password: string;
+    gender: GenderCode;
+    standard?: number;
+  }) => Promise<UserProfile>;
   logout: () => Promise<void>;
 }
 
@@ -49,10 +67,33 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const login = useCallback(
-    async (username: string, password: string, portal: "student" | "faculty") => {
-      const res = await api.login(username, password, portal);
+    async (
+      username: string,
+      password: string,
+      portal: "student" | "faculty",
+      gender?: GenderCode | null
+    ) => {
+      const res = await api.login(username, password, portal, gender);
       if (!res.authenticated || !res.user) {
         throw new Error("Sign-in failed.");
+      }
+      setUser(res.user);
+      return res.user;
+    },
+    []
+  );
+
+  const register = useCallback(
+    async (payload: {
+      username: string;
+      display_name: string;
+      password: string;
+      gender: GenderCode;
+      standard?: number;
+    }) => {
+      const res = await api.register(payload);
+      if (!res.authenticated || !res.user) {
+        throw new Error("Registration failed.");
       }
       setUser(res.user);
       return res.user;
@@ -70,7 +111,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   return (
-    <AuthContext.Provider value={{ user, loading, refreshSession, login, logout }}>
+    <AuthContext.Provider value={{ user, loading, refreshSession, login, register, logout }}>
       <React.Suspense fallback={<p className="p-6">Opening VidyaVerse…</p>}><PortalGuard user={user} loading={loading}>{children}</PortalGuard></React.Suspense>
     </AuthContext.Provider>
   );

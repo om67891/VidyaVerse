@@ -9,18 +9,99 @@ from backend.schemas_v2 import LanguageCode, LengthPreference, ScopeSpec, TaskPl
 _GREETINGS = {"hi", "hello", "hey", "namaste", "good morning", "good evening", "how are you", "who are you"}
 
 
-def _detect_language(text: str, requested: LanguageCode = "en") -> LanguageCode:
-    target = re.search(r"\b(?:translate|answer|reply|explain) (?:\w+ ){0,5}(?:into|in|to) (english|marathi|hindi)\b",text,re.I)
+_MARATHI_WORDS = {
+    "आहे", "आहेत", "नाही", "नाहीत", "होता", "होती", "होते", "झाला", "झाली", "झाले",
+    "कुठे", "कोठे", "कधी", "कसे", "काय", "कोण", "कोणाला", "कोणाचा", "कोणाची", "कोणाचे",
+    "तुम्ही", "आपण", "माझा", "माझी", "माझे", "सांगा", "सांगाल", "पाहिजे", "धडा", "धड्याचा",
+    "शब्दार्थ", "सोप्या", "मराठी", "महाराजांचा", "महाराजांची", "महाराजांचे", "यांचा", "यांची",
+    "किल्ल्यावर", "जन्माविषयी", "विषयी", "तिथे", "येथे", "माहिती", "छत्रपती",
+}
+_HINDI_WORDS = {
+    "कहाँ", "कहां", "कब", "क्यों", "कैसे", "क्या", "कौन", "किसका", "किसकी", "किसने",
+    "है", "हैं", "था", "थी", "थे", "हुआ", "हुई", "हुए", "बताओ", "बताइए", "समझाइए",
+    "का", "की", "के", "में", "से", "पर", "को", "मेरा", "मेरी", "मेरे", "आप", "तुम",
+    "हिंदी", "हिन्दी", "बारे", "जन्म", "कहाँ", "महाराज",
+}
+_ROMAN_MARATHI = {
+    "kuthe", "kothe", "kadhi", "zala", "zali", "zale", "jhala", "jhali", "aahe", "ahe", "aahet",
+    "hota", "hoti", "hote", "sanga", "sangal", "kaay", "kay", "kase", "kasa", "tumhi", "amhi",
+    "maza", "majha", "maharajancha", "maharajanchi", "maharajanche", "janma", "shivnerivar",
+}
+_ROMAN_HINDI = {
+    "kahan", "kaha", "kahaan", "kab", "kyun", "kyon", "kaise", "kaun", "kya", "batao",
+    "bataiye", "btao", "hai", "hain", "tha", "thi", "hua", "hui", "huye", "samjhao",
+    "janm", "mera", "meri", "mere", "baare", "bare", "ki", "ke", "ka",
+}
+_ENGLISH_CUES = {
+    "the", "is", "are", "was", "were", "a", "an", "and", "of", "for", "with", "from", "at",
+    "where", "when", "what", "who", "why", "how", "which", "explain", "describe", "tell",
+    "born", "birth", "fort", "capital", "solve", "chapter", "swaraj", "lesson", "mother",
+    "father", "oath", "temple", "write", "summary", "please",
+}
+
+
+def _detect_single_text_language(text: str) -> Optional[LanguageCode]:
+    raw = (text or "").strip()
+    if not raw:
+        return None
+    target = re.search(r"\b(?:translate|answer|reply|explain) (?:\w+ ){0,5}(?:into|in|to) (english|marathi|hindi)\b", raw, re.I)
     if target:
-        return {"english":"en","marathi":"mr","hindi":"hi"}[target[1].lower()]
-    if requested in ("hi", "mr"):
-        return requested
-    if re.search(r"[\u0900-\u097F]", text or ""):
-        # Heuristic Marathi markers vs Hindi
-        if any(w in text for w in ("आहे", "तुम्ही", "माझे", "छत्रपती", "काय", "कसे", "सांगा", "धड्याचा", "शब्दार्थ", "सोप्या")):
+        return {"english": "en", "marathi": "mr", "hindi": "hi"}[target[1].lower()]
+
+    if re.search(r"[\u0900-\u097F]", raw):
+        tokens = re.findall(r"[\u0900-\u097F]+", raw)
+        mr_score = 2 if "\u0933" in raw else 0
+        hi_score = 0
+        for tok in tokens:
+            if tok in _MARATHI_WORDS:
+                mr_score += 2
+            elif tok.endswith(("चा", "ची", "चे", "च्या", "मध्ये", "विषयी", "मुळे", "ला", "नी")):
+                mr_score += 1
+            if tok in _HINDI_WORDS:
+                # "जन्म" / "महाराज" can appear in both; give lighter weight to shared nouns
+                hi_score += 1 if tok in ("जन्म", "महाराज") else 2
+        if mr_score > hi_score:
             return "mr"
+        if hi_score > 0:
+            return "hi"
         return "hi"
-    return requested or "en"
+
+    latin_words = re.findall(r"[a-z']+", raw.lower())
+    low_str = raw.lower()
+    mr_rom = sum(2 for w in latin_words if w in _ROMAN_MARATHI)
+    hi_rom = sum(2 for w in latin_words if w in _ROMAN_HINDI)
+    if re.search(r"\b(maharajancha|janma kuthe|kothe zala)\b", low_str):
+        mr_rom += 3
+    if re.search(r"\b(maharaj ka|hua tha|hui thi|woh the|ye the|janm kahan|ke ba?re)\b", low_str):
+        hi_rom += 3
+    en_hits = sum(2 for w in latin_words if w in _ENGLISH_CUES)
+
+    if mr_rom > hi_rom and mr_rom > en_hits:
+        return "mr"
+    if hi_rom > mr_rom and hi_rom > en_hits:
+        return "hi"
+
+    if en_hits > 0 or len(latin_words) >= 2:
+        return "en"
+    return None
+
+
+def _detect_language(
+    text: str,
+    requested: LanguageCode = "en",
+    recent_messages: Optional[list[dict[str, Any]]] = None,
+) -> LanguageCode:
+    explicit = _detect_single_text_language(text)
+    if explicit:
+        return explicit
+
+    # Ambiguous message (e.g., "ok", "?", "more"): use last clear message language in thread
+    for msg in reversed(recent_messages or []):
+        prev = _detect_single_text_language(str(msg.get("content") or ""))
+        if prev:
+            return prev
+
+    return requested if requested in ("en", "hi", "mr") else "en"
 
 
 def _detect_length(text: str, pref: LengthPreference) -> LengthPreference:
@@ -90,7 +171,7 @@ def build_task_plan(
 ) -> tuple[TaskPlan, str]:
     ql = (text or "").strip().lower()
     clean_words = re.sub(r"[^\w\s]", "", ql).split()
-    eff_lang = _detect_language(text, language)
+    eff_lang = _detect_language(text, language, recent_messages=recent_messages)
     eff_len = _detect_length(text, length_preference)
     standalone_q, ref_entities = resolve_standalone_query(text, recent_messages, persona_name=persona_name)
 

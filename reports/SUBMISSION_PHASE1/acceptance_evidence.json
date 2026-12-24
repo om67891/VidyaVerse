@@ -1,0 +1,200 @@
+{
+  "records": [
+    {
+      "id": "H01",
+      "persona": "jijamata",
+      "scope": "subject",
+      "citations_count": 2,
+      "matched_keywords": [
+        "Shivaji",
+        "Sambhaji Shahaji Bhosale"
+      ],
+      "visual_blocks": [],
+      "layer": "hybrid_rag_plus_entity_graph",
+      "status": "PASS"
+    },
+    {
+      "id": "H02",
+      "persona": "jijamata",
+      "scope": "subject",
+      "citations_count": 3,
+      "matched_keywords": [
+        "Chhatrapati Sambhaji Maharaj"
+      ],
+      "visual_blocks": [],
+      "layer": "hybrid_rag_plus_entity_graph",
+      "status": "PASS"
+    },
+    {
+      "id": "H04",
+      "persona": "shivaji_maharaj",
+      "scope": "subject",
+      "citations_count": 5,
+      "matched_keywords": [
+        "Jijabai",
+        "Soyarabai"
+      ],
+      "visual_blocks": [],
+      "layer": "hybrid_rag_plus_entity_graph",
+      "status": "PASS"
+    },
+    {
+      "id": "H06",
+      "persona": "jijamata",
+      "scope": "history_chapter_02",
+      "citations_count": 4,
+      "matched_keywords": [
+        "Sant"
+      ],
+      "visual_blocks": [],
+      "layer": "hybrid_rag_plus_entity_graph",
+      "status": "PASS"
+    },
+    {
+      "id": "H07",
+      "persona": "shahaji_raje",
+      "scope": "history_chapter_03",
+      "citations_count": 3,
+      "matched_keywords": [
+        "Bhonsale"
+      ],
+      "visual_blocks": [],
+      "layer": "hybrid_rag_plus_entity_graph",
+      "status": "PASS"
+    },
+    {
+      "id": "H08",
+      "persona": "shivaji_maharaj",
+      "scope": "history_chapter_06",
+      "citations_count": 3,
+      "matched_keywords": [
+        "Swaraj",
+        "Raireshwar"
+      ],
+      "visual_blocks": [],
+      "layer": "hybrid_rag_plus_entity_graph",
+      "status": "PASS"
+    },
+    {
+      "id": "H09",
+      "persona": "tanaji_malusare",
+      "scope": "history_chapter_14",
+      "citations_count": 2,
+      "matched_keywords": [
+        "Kondhana"
+      ],
+      "visual_blocks": [],
+      "layer": "hybrid_rag_plus_entity_graph",
+      "status": "PASS"
+    },
+    {
+      "id": "H10",
+      "persona": "shivaji_maharaj",
+      "scope": "subject",
+      "citations_count": 5,
+      "matched_keywords": [
+        "Purandar",
+        "1665"
+      ],
+      "visual_blocks": [
+        "timeline"
+      ],
+      "layer": "hybrid_rag_plus_entity_graph",
+      "status": "PASS"
+    },
+    {
+      "id": "H11",
+      "visual_blocks": [
+        "family_tree"
+      ],
+      "layer": "visual_builder",
+      "status": "PASS"
+    },
+    {
+      "id": "H12",
+      "status": "PASS",
+      "note": "No fabricated smartphone citations in Std IV History"
+    },
+    {
+      "id": "M02",
+      "expected": "1.5",
+      "actual": "1.5",
+      "visual_blocks": [],
+      "layer": "sympy_math_solver",
+      "status": "PASS"
+    },
+    {
+      "id": "M03",
+      "expected": "5",
+      "actual": "5",
+      "visual_blocks": [
+        "right_triangle"
+      ],
+      "layer": "sympy_math_solver",
+      "status": "PASS"
+    },
+    {
+      "id": "M04",
+      "expected": "12",
+      "actual": "12",
+      "visual_blocks": [
+        "right_triangle"
+      ],
+      "layer": "sympy_math_solver",
+      "status": "PASS"
+    },
+    {
+      "id": "M08",
+      "expected": "5",
+      "actual": "5",
+      "visual_blocks": [
+        "coordinate_plot"
+      ],
+      "layer": "sympy_math_solver",
+      "status": "PASS"
+    },
+    {
+      "id": "M09",
+      "expected": "1/2",
+      "actual": "1/2",
+      "visual_blocks": [
+        "trig_triangle"
+      ],
+      "layer": "sympy_math_solver",
+      "status": "PASS"
+    },
+    {
+      "id": "M10",
+      "expected": "198",
+      "actual": "198",
+      "visual_blocks": [],
+      "layer": "sympy_math_solver",
+      "status": "PASS"
+    },
+    {
+      "id": "M11",
+      "expected": "0.75 (75%); 56",
+      "actual": "0.75 (75%); 56",
+      "visual_blocks": [
+        "fraction_bar"
+      ],
+      "layer": "sympy_math_solver",
+      "status": "PASS"
+    },
+    {
+      "id": "M06",
+      "angles": [
+        45,
+        90,
+        120
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "M07",
+      "visual": "circle_tangent",
+      "status": "PASS"
+    }
+  ],
+  "groq_configured": true
+}

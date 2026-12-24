@@ -210,8 +210,42 @@ def get_student_dashboard_summary(student_id: str) -> dict[str, Any]:
             (student_id, student_id),
         ).fetchall()
 
+        learning_rows = conn.execute(
+            """
+            SELECT subject_id, chapter_id, completion_pct, quiz_unlocked, completed, last_score, attempt_count, last_slide_number, last_activity_at
+            FROM chapter_learning_state
+            WHERE student_id = ?
+            """,
+            (student_id,),
+        ).fetchall()
+
+    state_map = {r["chapter_id"]: dict(r) for r in learning_rows}
+    subjects_payload = []
+    for s in get_all_subjects():
+        total_ch = len(s.chapters)
+        indexed_ch = sum(1 for c in s.chapters if c.indexed)
+        completed_ch = sum(1 for c in s.chapters if state_map.get(c.chapter_id, {}).get("completed"))
+        avg_pct = round(
+            sum(float(state_map.get(c.chapter_id, {}).get("completion_pct", 0.0)) for c in s.chapters) / total_ch,
+            1,
+        ) if total_ch else 0.0
+        subjects_payload.append(
+            {
+                "subject_id": s.subject_id,
+                "name": s.name,
+                "cover_image": s.cover_image,
+                "standard": s.standard,
+                "textbook_title": s.textbook_title,
+                "chapters_count": total_ch,
+                "indexed_chapters": indexed_ch,
+                "completed_chapters": completed_ch,
+                "overall_pct": avg_pct,
+                "readiness_status": "ready" if total_ch and indexed_ch == total_ch else ("partial" if indexed_ch > 0 else "not_indexed"),
+            }
+        )
+
     return {
-        "subjects": [{"subject_id": s.subject_id, "name": s.name, "cover_image": s.cover_image, "standard": s.standard, "chapters_count": len(s.chapters)} for s in get_all_subjects()],
+        "subjects": subjects_payload,
         "recent_conversations": [dict(r) for r in recent_convs],
         "lesson_progress": [dict(r) for r in progress_rows],
         "objective_mastery": [dict(r) for r in mastery_rows],

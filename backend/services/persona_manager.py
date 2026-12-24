@@ -30,14 +30,28 @@ PERSONA_ALIASES: dict[str, str] = {
 
 DEFAULT_GENERAL_TUTORS: dict[str, str] = {
     "history": "jijamata",
-    "mathematics": "aryabhata",
-    "evs": "prakriti_guide",
-    "geography": "geography_guide",
-    "science_1": "science1_tutor",
-    "science_2": "science2_tutor",
-    "hindi": "hindi_tutor",
+    "mathematics": "maths_guide",
+    "english": "english_tutor",
+    "evs1": "evs1_guide",
+    "evs": "evs1_guide",
     "marathi": "marathi_tutor",
 }
+
+ALLOWED_PERSONA_AVATARS: dict[str, str] = {
+    # History (5 avatars from Vidya-Verse-Avatars/)
+    "jijamata": "/avatars/vidyaverse/jijau.png",
+    "shivaji_maharaj": "/avatars/vidyaverse/shivaji-maharaj.png",
+    "shahaji_raje": "/avatars/vidyaverse/shahaji-maharaj.png",
+    "tanaji_malusare": "/avatars/vidyaverse/tanhaji-malusare.png",
+    "baji_prabhu_deshpande": "/avatars/vidyaverse/baji-prabhu-deshpande.png",
+    # Remaining subjects (1 avatar each from Vidya-Verse-Avatars/)
+    "english_tutor": "/avatars/vidyaverse/english-balbharati-guide.png",
+    "marathi_tutor": "/avatars/vidyaverse/marathi-balbharati-guide.png",
+    "evs1_guide": "/avatars/vidyaverse/evs-balbharati-guide.png",
+    "maths_guide": "/avatars/vidyaverse/maths-balbharati-guide.png",
+}
+
+HISTORY_CHAPTER_IDS: list[str] = [f"history_chapter_{i:02d}" for i in range(1, 19)]
 
 
 class PersonaManager:
@@ -102,9 +116,73 @@ class PersonaManager:
                     except Exception as exc:
                         print(f"[PersonaManager] Error loading {profile_path}: {exc}")
 
-        # Merge approved custom/discovered personas stored in SQLite
+        # Register Standard IV guides matching Vidya-Verse-Avatars/
+        self.personas["english_tutor"] = {
+            **self.personas.get("english_tutor", {}),
+            "persona_id": "english_tutor",
+            "display_name": "English Balbharati Guide",
+            "subject_id": "english",
+            "persona_type": "general_tutor",
+            "short_description": "Friendly Standard IV English reading, poems, and grammar mentor.",
+            "avatar_path": ALLOWED_PERSONA_AVATARS["english_tutor"],
+            "expertise_topics": ["Stories", "Poems", "Grammar", "Vocabulary"],
+            "enabled": True,
+        }
+        self.personas["evs1_guide"] = {
+            **self.personas.get("evs1_guide", {}),
+            "persona_id": "evs1_guide",
+            "display_name": "EVS Balbharati Guide",
+            "subject_id": "evs1",
+            "persona_type": "general_tutor",
+            "short_description": "Curious Standard IV nature, water, science, and community guide.",
+            "avatar_path": ALLOWED_PERSONA_AVATARS["evs1_guide"],
+            "expertise_topics": ["Living World", "Water", "Air", "Maps", "Community"],
+            "enabled": True,
+        }
+        self.personas["marathi_tutor"] = {
+            **self.personas.get("marathi_tutor", {}),
+            "persona_id": "marathi_tutor",
+            "display_name": "Marathi Balbharati Guide",
+            "subject_id": "marathi",
+            "persona_type": "general_tutor",
+            "short_description": "Friendly Standard IV Marathi Sulabhbharati reading, poems, and grammar guide.",
+            "avatar_path": ALLOWED_PERSONA_AVATARS["marathi_tutor"],
+            "expertise_topics": ["पाठ", "कविता", "व्याकरण", "शब्दार्थ"],
+            "enabled": True,
+        }
+        self.personas["maths_guide"] = {
+            "persona_id": "maths_guide",
+            "display_name": "Maths Balbharati Guide",
+            "subject_id": "mathematics",
+            "persona_type": "general_tutor",
+            "short_description": "Friendly Standard IV Mathematics guide for numbers, operations, fractions, and geometry.",
+            "avatar_path": ALLOWED_PERSONA_AVATARS["maths_guide"],
+            "expertise_topics": ["Numbers", "Operations", "Fractions", "Geometry", "Measurement"],
+            "enabled": True,
+        }
+
+        # Apply strict Vidya-Verse-Avatars allow-list and authorize all 5 History guides across all History chapters
+        self._enforce_avatar_allowlist()
+
+        # Sync allowed personas with SQLite (without letting stale rows restore removed personas/avatars)
         self._load_db_approved_and_sync()
+        self._enforce_avatar_allowlist()
         print(f"[PersonaManager] Loaded {len(self.personas)} canonical personas successfully.")
+
+    def _enforce_avatar_allowlist(self) -> None:
+        self.personas = {
+            pid: prof
+            for pid, prof in self.personas.items()
+            if pid in ALLOWED_PERSONA_AVATARS
+        }
+        for pid, avatar_url in ALLOWED_PERSONA_AVATARS.items():
+            if pid not in self.personas:
+                continue
+            prof = self.personas[pid]
+            prof["avatar_path"] = avatar_url
+            prof["enabled"] = True
+            if canonical_subject_id_for_api(prof.get("subject_id", "")) == "history":
+                prof["relevant_chapter_ids"] = list(HISTORY_CHAPTER_IDS)
 
     def _load_db_approved_and_sync(self) -> None:
         now = datetime.now(timezone.utc).isoformat()
@@ -114,31 +192,22 @@ class PersonaManager:
                 if "persona_profiles" not in tables:
                     return
 
-                # Load custom approved profiles from DB that aren't already on disk
-                rows = conn.execute(
-                    "SELECT persona_id, profile_json, approval_status FROM persona_profiles"
-                ).fetchall()
-                db_disabled: set[str] = set()
-                for r in rows:
-                    if r["approval_status"] == "rejected":
-                        db_disabled.add(r["persona_id"])
-                        self.personas.pop(r["persona_id"], None)
-                    elif r["approval_status"] == "approved" and r["persona_id"] not in self.personas:
-                        try:
-                            prof = json.loads(r["profile_json"])
-                            self.personas[r["persona_id"]] = prof
-                        except Exception:
-                            pass
-
-                # Sync filesystem canonical personas into DB
+                # Sync strictly the allowed canonical personas into DB with updated avatars & names
                 for pid, prof in self.personas.items():
-                    if pid in db_disabled:
-                        continue
                     conn.execute(
                         """
-                        INSERT OR IGNORE INTO persona_profiles
+                        INSERT INTO persona_profiles
                         (persona_id, subject_id, display_name, persona_type, short_description, avatar_path, approval_status, version, profile_json, updated_at)
                         VALUES (?, ?, ?, ?, ?, ?, 'approved', 1, ?, ?)
+                        ON CONFLICT(persona_id) DO UPDATE SET
+                            subject_id = excluded.subject_id,
+                            display_name = excluded.display_name,
+                            persona_type = excluded.persona_type,
+                            short_description = excluded.short_description,
+                            avatar_path = excluded.avatar_path,
+                            approval_status = 'approved',
+                            profile_json = excluded.profile_json,
+                            updated_at = excluded.updated_at
                         """,
                         (
                             pid,
@@ -201,7 +270,7 @@ class PersonaManager:
             return False, default_p or {}, f"Persona '{persona_id}' is not registered; using subject guide instead."
 
         p_sub = canonical_subject_id_for_api(p.get("subject_id", ""))
-        if p_sub != api_sub:
+        if not (api_sub == "evs1" and p_sub in ("evs", "evs1")) and p_sub != api_sub:
             return False, default_p or p, f"Persona '{p['display_name']}' belongs to {p_sub}, not {api_sub}."
 
         ptype = p.get("persona_type", "")
@@ -238,7 +307,7 @@ class PersonaManager:
             if not p.get("enabled", True):
                 continue
             p_sub = canonical_subject_id_for_api(p.get("subject_id", ""))
-            if target_sub and p_sub != target_sub:
+            if target_sub and not (target_sub == "evs1" and p_sub in ("evs", "evs1")) and p_sub != target_sub:
                 continue
             results.append(p)
 

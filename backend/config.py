@@ -41,6 +41,20 @@ class Settings(BaseSettings):
     database_path: Path = PROJECT_ROOT / "data" / "vidyaverse.db"
     media_dir: Path = PROJECT_ROOT / "data" / "media"
     versioned_vectorstore_path: Path = PROJECT_ROOT / "vectorstore" / "v2_cosine"
+    std4_textbooks_dir: Path = PROJECT_ROOT / "data" / "textbooks" / "standard-4"
+    std4_manifest_path: Path = PROJECT_ROOT / "data" / "textbooks" / "standard-4" / "manifest.json"
+
+    # ── YouTube Data API v3 (Server-Side Video Verification Only) ──────────
+    youtube_api_key: str = ""
+    youtube_timeout: int = 15
+
+    # ── Vakyam AI Text-to-Speech (Server-Side TTS Only) ────────────────────
+    vakyam_api_key: str = ""
+    vakyam_base_url: str = "https://api.vakyam.ai"
+    vakyam_model_id: str = "raaga-v1"
+    vakyam_male_voice: str = "Vikram"
+    vakyam_female_voice: str = "Archana"
+    vakyam_timeout: int = 30
 
     # ── Embedding & Reranker models ────────────────────────────────────────
     embedding_model_name: str = "intfloat/multilingual-e5-small"

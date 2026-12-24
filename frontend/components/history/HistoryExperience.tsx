@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
+import { useCallback, useEffect, useState, useRef } from "react";
 import Link from "next/link";
 import {
   BookOpen,
@@ -16,8 +16,15 @@ import {
   ChevronRight,
   Award,
   Sparkles,
+  Loader2,
 } from "lucide-react";
 import { api } from "@/lib/api";
+import {
+  clearActiveTtsStopper,
+  fetchVakyamAudio,
+  registerActiveTtsStopper,
+  type VakyamPlayback,
+} from "@/lib/vakyamTts";
 import type { HistorySessionState, LessonNode, HistoryChatMessage } from "@/types";
 
 export default function HistoryChatbotApp() {
@@ -29,10 +36,14 @@ export default function HistoryChatbotApp() {
   const [selectedQuizOption, setSelectedQuizOption] = useState<number | null>(null);
   const [expandedCitationKey, setExpandedCitationKey] = useState<string | null>(null);
   const [speakingMsgId, setSpeakingMsgId] = useState<string | null>(null);
+  const [loadingMsgId, setLoadingMsgId] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const ttsPlaybackRef = useRef<VakyamPlayback | null>(null);
+  const ttsAbortRef = useRef<AbortController | null>(null);
+  const ttsOwnerRef = useRef<object>({});
 
   // Initialize or resume session
   useEffect(() => {
@@ -67,27 +78,64 @@ export default function HistoryChatbotApp() {
     }
   };
 
-  // Text-to-speech reading
-  const toggleSpeech = (msgId: string, text: string) => {
-    if (!window.speechSynthesis) return;
+  const stopSpeech = useCallback(() => {
+    if (ttsAbortRef.current) {
+      ttsAbortRef.current.abort();
+      ttsAbortRef.current = null;
+    }
+    if (ttsPlaybackRef.current) {
+      ttsPlaybackRef.current.dispose();
+      ttsPlaybackRef.current = null;
+    }
+    setSpeakingMsgId(null);
+    setLoadingMsgId(null);
+    clearActiveTtsStopper(ttsOwnerRef.current);
+  }, []);
 
-    if (speakingMsgId === msgId) {
-      window.speechSynthesis.cancel();
-      setSpeakingMsgId(null);
-    } else {
-      window.speechSynthesis.cancel();
-      const cleanText = text
-        .replace(/\*\*/g, "")
-        .replace(/#/g, "")
-        .replace(/\[.*?\]/g, "");
+  useEffect(() => () => stopSpeech(), [stopSpeech]);
 
-      const utterance = new SpeechSynthesisUtterance(cleanText);
-      utterance.rate = 0.95;
-      utterance.pitch = 1.0;
-      utterance.onend = () => setSpeakingMsgId(null);
-      utterance.onerror = () => setSpeakingMsgId(null);
-      window.speechSynthesis.speak(utterance);
+  // Text-to-speech reading strictly via Vakyam AI
+  const toggleSpeech = async (msgId: string, text: string, personaHint?: string | null) => {
+    if (speakingMsgId === msgId || loadingMsgId === msgId) {
+      stopSpeech();
+      return;
+    }
+    stopSpeech();
+    registerActiveTtsStopper(ttsOwnerRef.current, stopSpeech);
+    setErrorMsg(null);
+
+    const hint = (personaHint || "").toLowerCase();
+    const resolvedPersona = hint.includes("jij") ? "jijamata" : "shivaji_maharaj";
+    const ac = new AbortController();
+    ttsAbortRef.current = ac;
+    setLoadingMsgId(msgId);
+
+    try {
+      const playback = await fetchVakyamAudio({
+        text,
+        personaId: resolvedPersona,
+        language: "en",
+        signal: ac.signal,
+      });
+      if (ac.signal.aborted) {
+        playback.dispose();
+        return;
+      }
+      ttsPlaybackRef.current = playback;
+      playback.audio.onended = () => stopSpeech();
+      playback.audio.onerror = () => {
+        stopSpeech();
+        setErrorMsg("Could not play Vakyam AI audio in this browser.");
+      };
+      setLoadingMsgId(null);
       setSpeakingMsgId(msgId);
+      await playback.audio.play();
+    } catch (err) {
+      if (ac.signal.aborted) return;
+      stopSpeech();
+      setErrorMsg(err instanceof Error ? err.message : "Vakyam AI TTS failed.");
+    } finally {
+      if (ttsAbortRef.current === ac) ttsAbortRef.current = null;
     }
   };
 
@@ -547,11 +595,16 @@ export default function HistoryChatbotApp() {
                   {isAssistant && (
                     <div className="mt-2.5 pt-2 border-t border-[#F3EFE6] flex items-center justify-between text-xs text-[#786C5E]">
                       <button
-                        onClick={() => toggleSpeech(msg.id, msg.content)}
-                        className="inline-flex items-center gap-1 text-[11px] font-medium text-[#786C5E] hover:text-[#B45309] transition-colors"
+                        onClick={() => void toggleSpeech(msg.id, msg.content, msg.persona_name || msg.persona)}
+                        className="inline-flex items-center gap-1 text-[11px] font-medium text-[#786C5E] hover:text-[#B45309] transition-colors cursor-pointer"
                         title={speakingMsgId === msg.id ? "Mute reading" : "Read message aloud"}
                       >
-                        {speakingMsgId === msg.id ? (
+                        {loadingMsgId === msg.id ? (
+                          <>
+                            <Loader2 className="w-3.5 h-3.5 animate-spin text-[#B45309]" />
+                            <span className="text-[#B45309] font-semibold">Loading…</span>
+                          </>
+                        ) : speakingMsgId === msg.id ? (
                           <>
                             <VolumeX className="w-3.5 h-3.5 text-[#B45309]" />
                             <span className="text-[#B45309] font-semibold">Mute</span>

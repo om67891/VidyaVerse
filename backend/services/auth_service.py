@@ -21,6 +21,8 @@ from backend.schemas_v2 import UserProfile
 
 
 def _row_to_user_profile(row: Any) -> UserProfile:
+    raw_gender = row["gender"] if "gender" in row.keys() else None
+    valid_gender = raw_gender if raw_gender in ("male", "female") else None
     return UserProfile(
         user_id=row["user_id"],
         username=row["username"],
@@ -30,15 +32,52 @@ def _row_to_user_profile(row: Any) -> UserProfile:
         standard=row["standard"],
         board_id=row["board_id"],
         preferred_language=row["preferred_language"] or "en",
+        gender=valid_gender,
         is_admin=bool(row["is_admin"]),
         is_active=bool(row["is_active"]),
     )
+
+
+def _issue_session(
+    conn: Any,
+    user_id: str,
+    portal: str,
+    client_ip: str = "",
+    user_agent: str = "",
+) -> tuple[str, str, str, str]:
+    raw_token = generate_token(32)
+    csrf_token = generate_token(24)
+    token_h = hash_token(raw_token)
+    now_dt = datetime.now(timezone.utc)
+    expires_dt = now_dt + timedelta(hours=settings.auth_session_ttl_hours)
+    session_id = f"sess_{uuid.uuid4().hex[:16]}"
+    conn.execute(
+        """
+        INSERT INTO auth_sessions
+        (session_id, token_hash, csrf_token, user_id, portal, expires_at, revoked, user_agent, ip_address, created_at, last_seen_at)
+        VALUES (?, ?, ?, ?, ?, ?, 0, ?, ?, ?, ?)
+        """,
+        (
+            session_id,
+            token_h,
+            csrf_token,
+            user_id,
+            portal,
+            expires_dt.isoformat(),
+            (user_agent or "")[:200],
+            client_ip[:64],
+            now_dt.isoformat(),
+            now_dt.isoformat(),
+        ),
+    )
+    return session_id, raw_token, csrf_token, expires_dt.isoformat()
 
 
 def authenticate_user(
     username: str,
     password: str,
     portal: str,
+    gender: str | None = None,
     client_ip: str = "",
     user_agent: str = "",
 ) -> tuple[UserProfile, str, str, str]:
@@ -69,35 +108,99 @@ def authenticate_user(
                 detail="Student accounts must sign in using Student Login.",
             )
 
-        raw_token = generate_token(32)
-        csrf_token = generate_token(24)
-        token_h = hash_token(raw_token)
-        now_dt = datetime.now(timezone.utc)
-        expires_dt = now_dt + timedelta(hours=settings.auth_session_ttl_hours)
-        session_id = f"sess_{uuid.uuid4().hex[:16]}"
-        conn.execute(
-            """
-            INSERT INTO auth_sessions
-            (session_id, token_hash, csrf_token, user_id, portal, expires_at, revoked, user_agent, ip_address, created_at, last_seen_at)
-            VALUES (?, ?, ?, ?, ?, ?, 0, ?, ?, ?, ?)
-            """,
-            (
-                session_id,
-                token_h,
-                csrf_token,
-                row["user_id"],
-                portal,
-                expires_dt.isoformat(),
-                (user_agent or "")[:200],
-                client_ip[:64],
-                now_dt.isoformat(),
-                now_dt.isoformat(),
-            ),
+        now_iso = datetime.now(timezone.utc).isoformat()
+        if gender in ("male", "female"):
+            conn.execute(
+                "UPDATE users SET gender = ?, updated_at = ? WHERE user_id = ?",
+                (gender, now_iso, row["user_id"]),
+            )
+            row = conn.execute("SELECT * FROM users WHERE user_id = ?", (row["user_id"],)).fetchone()
+
+        session_id, raw_token, csrf_token, expires_at = _issue_session(
+            conn, row["user_id"], portal, client_ip=client_ip, user_agent=user_agent
         )
         conn.commit()
         user = _row_to_user_profile(row)
         record_audit_log(user.user_id, "login", "auth", session_id, "success", {"portal": portal})
-        return user, raw_token, csrf_token, expires_dt.isoformat()
+        return user, raw_token, csrf_token, expires_at
+
+
+def register_student(
+    username: str,
+    display_name: str,
+    password: str,
+    gender: str,
+    standard: int = 4,
+    preferred_language: str = "en",
+    client_ip: str = "",
+    user_agent: str = "",
+) -> tuple[UserProfile, str, str, str]:
+    """Public student self-registration capturing required gender for chat avatar selection."""
+    clean_u = (username or "").strip().lower()
+    clean_name = (display_name or "").strip()
+    check_rate_limit(f"register:{client_ip or 'local'}:{clean_u}", settings.rate_limit_login_per_min)
+
+    if len(clean_u) < 3:
+        raise HTTPException(status_code=400, detail="Username must be at least 3 characters.")
+    if len(clean_name) < 2:
+        raise HTTPException(status_code=400, detail="Full name must be at least 2 characters.")
+    if len(password) < 8:
+        raise HTTPException(status_code=400, detail="Password must be at least 8 characters.")
+    if gender not in ("male", "female"):
+        raise HTTPException(status_code=400, detail="Please select male or female.")
+    if standard not in (4,):
+        standard = 4
+
+    uid = f"usr_{uuid.uuid4().hex[:10]}"
+    now_iso = datetime.now(timezone.utc).isoformat()
+    pw_hash = hash_password(password)
+    school_id = "school_default"
+    board_id = "maharashtra_ssc"
+
+    with get_db_connection() as conn:
+        exists = conn.execute("SELECT 1 FROM users WHERE lower(username) = ?", (clean_u,)).fetchone()
+        if exists:
+            raise HTTPException(status_code=409, detail="Username is already taken. Please choose another.")
+
+        school_row = conn.execute("SELECT school_id FROM schools WHERE school_id = ? LIMIT 1", (school_id,)).fetchone()
+        if not school_row:
+            any_school = conn.execute("SELECT school_id FROM schools LIMIT 1").fetchone()
+            if any_school:
+                school_id = any_school["school_id"]
+
+        conn.execute(
+            """
+            INSERT INTO users
+            (user_id, school_id, username, display_name, role, password_hash, standard, board_id, preferred_language, gender, is_admin, is_active, created_by, created_at, updated_at)
+            VALUES (?, ?, ?, ?, 'student', ?, ?, ?, ?, ?, 0, 1, 'self_register', ?, ?)
+            """,
+            (uid, school_id, clean_u, clean_name, pw_hash, standard, board_id, preferred_language, gender, now_iso, now_iso),
+        )
+
+        # Enroll in active Standard IV classroom if present so subjects/tests/announcements work out of the box
+        cls_row = conn.execute(
+            """
+            SELECT classroom_id FROM classrooms
+            WHERE school_id = ? AND is_active = 1 AND standard = ?
+            ORDER BY CASE WHEN classroom_id = 'cls_demo_std4' THEN 0 ELSE 1 END, created_at ASC
+            LIMIT 1
+            """,
+            (school_id, standard),
+        ).fetchone()
+        if cls_row:
+            conn.execute(
+                "INSERT OR IGNORE INTO classroom_enrollments (enrollment_id, classroom_id, student_id, enrolled_at) VALUES (?, ?, ?, ?)",
+                (f"enr_{uuid.uuid4().hex[:10]}", cls_row["classroom_id"], uid, now_iso),
+            )
+
+        row = conn.execute("SELECT * FROM users WHERE user_id = ?", (uid,)).fetchone()
+        session_id, raw_token, csrf_token, expires_at = _issue_session(
+            conn, uid, "student", client_ip=client_ip, user_agent=user_agent
+        )
+        conn.commit()
+        user = _row_to_user_profile(row)
+        record_audit_log(uid, "register_student", "auth", session_id, "success", {"gender": gender, "standard": standard})
+        return user, raw_token, csrf_token, expires_at
 
 
 def get_session_context(raw_token: str) -> tuple[UserProfile, dict[str, Any]] | None:
@@ -110,7 +213,7 @@ def get_session_context(raw_token: str) -> tuple[UserProfile, dict[str, Any]] | 
             """
             SELECT s.session_id, s.csrf_token, s.portal, s.expires_at, s.revoked, s.last_seen_at,
                    u.user_id, u.school_id, u.username, u.display_name, u.role, u.standard,
-                   u.board_id, u.preferred_language, u.is_admin, u.is_active
+                   u.board_id, u.preferred_language, u.gender, u.is_admin, u.is_active
             FROM auth_sessions s
             JOIN users u ON u.user_id = s.user_id
             WHERE s.token_hash = ? AND s.revoked = 0 AND u.is_active = 1
@@ -246,6 +349,7 @@ def provision_user(
     board_id: str = "maharashtra_ssc",
     classroom_id: str | None = None,
     preferred_language: str = "en",
+    gender: str | None = None,
 ) -> UserProfile:
     if not (actor.is_admin or actor.role == "admin"):
         raise HTTPException(status_code=403, detail="Only administrators can provision user accounts.")
@@ -256,6 +360,7 @@ def provision_user(
         raise HTTPException(status_code=400, detail="Username must be at least 3 characters.")
     if len(password) < 8:
         raise HTTPException(status_code=400, detail="Password must be at least 8 characters.")
+    valid_gender = gender if gender in ("male", "female") else None
     uid = f"usr_{uuid.uuid4().hex[:10]}"
     now = datetime.now(timezone.utc).isoformat()
     is_adm = 1 if role == "admin" else 0
@@ -266,10 +371,10 @@ def provision_user(
             raise HTTPException(status_code=409, detail="Username already exists.")
         conn.execute(
             """
-            INSERT INTO users (user_id, school_id, username, display_name, role, password_hash, standard, board_id, preferred_language, is_admin, is_active, created_by, created_at, updated_at)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?, ?)
+            INSERT INTO users (user_id, school_id, username, display_name, role, password_hash, standard, board_id, preferred_language, gender, is_admin, is_active, created_by, created_at, updated_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?, ?)
             """,
-            (uid, actor.school_id, clean_u, display_name.strip(), role, pw_hash, standard, board_id, preferred_language, is_adm, actor.user_id, now, now),
+            (uid, actor.school_id, clean_u, display_name.strip(), role, pw_hash, standard, board_id, preferred_language, valid_gender, is_adm, actor.user_id, now, now),
         )
         if classroom_id:
             cls_row = conn.execute("SELECT school_id FROM classrooms WHERE classroom_id = ?", (classroom_id,)).fetchone()
@@ -296,6 +401,7 @@ def provision_user(
         standard=standard,
         board_id=board_id,
         preferred_language=preferred_language,  # type: ignore[arg-type]
+        gender=valid_gender,  # type: ignore[arg-type]
         is_admin=bool(is_adm),
         is_active=True,
     )

@@ -29,6 +29,8 @@ from backend.routers.faculty_router import router as faculty_router
 from backend.routers.knowledge_router import router as knowledge_router
 from backend.routers.learning_router import router as learning_router
 from backend.routers.media_router import router as media_router
+from backend.routers.standard4_router import router as standard4_router
+from backend.routers.tts_router import router as tts_router
 from backend.routers.v2_router import RenameConversationRequest, router as v2_router
 from backend.schemas_v2 import UserProfile
 from backend.services.auth_service import (
@@ -106,6 +108,8 @@ app.include_router(assessment_router)
 app.include_router(knowledge_router)
 app.include_router(learning_router)
 app.include_router(media_router)
+app.include_router(standard4_router)
+app.include_router(tts_router)
 app.include_router(v2_router)
 
 
@@ -244,6 +248,10 @@ async def get_persona_details(persona_id: str):
 def chat(request: ChatRequest, user: UserProfile = Depends(require_user)):
     """Process a chat message and return an AI-generated response."""
     check_rate_limit(f"chat:{user.user_id}", settings.rate_limit_chat_per_min)
+    from backend.services.standard4.quiz_lock_service import get_active_quiz_lock
+    lock = get_active_quiz_lock(user.user_id)
+    if lock:
+        raise HTTPException(status_code=423, detail={"message": lock["message"], "quiz_lock": lock})
     from backend.services.rag import process_chat
 
     # Check if chapter is standard chapter ID or subject-level chat
@@ -570,6 +578,10 @@ def history_ask(request: HistoryAskRequest, user: UserProfile = Depends(require_
     """
     Handle custom questions at any point without erasing ongoing lesson progression.
     """
+    from backend.services.standard4.quiz_lock_service import get_active_quiz_lock
+    lock = get_active_quiz_lock(user.user_id)
+    if lock:
+        raise HTTPException(status_code=423, detail={"message": lock["message"], "quiz_lock": lock})
     return handle_custom_question(
         session_id=request.session_id,
         question=request.question,

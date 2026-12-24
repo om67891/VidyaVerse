@@ -110,19 +110,41 @@ export function SinglePersonaAvatar({
   name,
   subjectId,
   size = 36,
+  shape = "rounded",
 }: {
   src?: string;
   name?: string;
   subjectId?: string;
   size?: number;
+  shape?: "rounded" | "circle";
 }) {
   const [error, setError] = useState(false);
-  const sub = (subjectId || (src?.includes("mathematics") ? "mathematics" : src?.includes("evs") ? "evs" : "history")).toLowerCase();
+  const sub = (
+    subjectId ||
+    (src?.includes("math")
+      ? "mathematics"
+      : src?.includes("evs")
+      ? "evs1"
+      : src?.includes("english")
+      ? "english"
+      : src?.includes("marathi")
+      ? "marathi"
+      : src?.includes("user")
+      ? "user"
+      : "history")
+  ).toLowerCase();
   const theme = sub.includes("math")
-    ? { border: "#2563EB", bg: "#EFF6FF", icon: "📐" }
+    ? { border: "#B45309", bg: "#FEF3C7", icon: "📐" }
     : sub.includes("evs")
-    ? { border: "#059669", bg: "#ECFDF5", icon: "🌿" }
-    : { border: "#D97706", bg: "#FFFBEB", icon: "📜" };
+    ? { border: "#0F766E", bg: "#F0FDFA", icon: "🌿" }
+    : sub.includes("english")
+    ? { border: "#92400E", bg: "#FFFBEB", icon: "📘" }
+    : sub.includes("marathi")
+    ? { border: "#C2410C", bg: "#FFF7ED", icon: "📕" }
+    : sub === "user"
+    ? { border: "#D97706", bg: "#FFFDF9", icon: "👤" }
+    : { border: "#B45309", bg: "#FFFBEB", icon: "📜" };
+  const radius = shape === "circle" ? "9999px" : "10px";
 
   if (src && !error) {
     return (
@@ -130,7 +152,7 @@ export function SinglePersonaAvatar({
         style={{
           width: `${size}px`,
           height: `${size}px`,
-          borderRadius: "10px",
+          borderRadius: radius,
           overflow: "hidden",
           border: `1.5px solid ${theme.border}`,
           flexShrink: 0,
@@ -142,7 +164,7 @@ export function SinglePersonaAvatar({
           src={src}
           alt={name || "Persona Avatar"}
           onError={() => setError(true)}
-          style={{ width: "100%", height: "100%", objectFit: "cover" }}
+          style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top" }}
         />
       </div>
     );
@@ -153,7 +175,7 @@ export function SinglePersonaAvatar({
       style={{
         width: `${size}px`,
         height: `${size}px`,
-        borderRadius: "10px",
+        borderRadius: radius,
         border: `1.5px solid ${theme.border}`,
         background: theme.bg,
         display: "flex",

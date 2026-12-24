@@ -1,251 +1,291 @@
 "use client";
 
-import { useEffect, useState, Suspense } from "react";
+import { useCallback, useEffect, useState, Suspense } from "react";
 import Link from "next/link";
-import { useParams, useRouter } from "next/navigation";
-import {
-  ArrowLeft,
-  MessageCircle,
-  CheckCircle2,
-  Lightbulb,
-
-} from "lucide-react";
-import Revision from "@/components/Revision";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
+import { ArrowLeft, MessageCircle } from "lucide-react";
 import Navbar from "@/components/Navbar";
+import QuizLockBanner, { notifyQuizLockChanged, useQuizChatLock } from "@/components/QuizLockBanner";
+import SlideDeckExperience from "@/components/std4/SlideDeckExperience";
+import VideoPlayerSection from "@/components/std4/VideoPlayerSection";
 import PersonaSelectionModal from "@/components/personas/PersonaSelectionModal";
-import { api } from "@/lib/api";
-import type { Subject, Chapter } from "@/types";
+import { useAuth } from "@/components/auth/AuthContext";
+import { ApiError, api } from "@/lib/api";
+import type {
+  Std4ChapterExperienceResponse,
+  Std4QuizAttempt,
+} from "@/types/contracts";
 
-function ChapterOverviewContent() {
+function ChapterExperienceContent() {
   const params = useParams();
   const router = useRouter();
-  const subjectId = (params.subjectId as string) || "history";
+  const searchParams = useSearchParams();
+  const rawSubjectId = (params.subjectId as string) || "history";
+  const subjectId =
+    rawSubjectId.toLowerCase() === "evs" || rawSubjectId.toLowerCase() === "environmental_studies"
+      ? "evs1"
+      : rawSubjectId;
   const chapterId = (params.chapterId as string) || "";
+  const quizParam = searchParams.get("quiz");
 
-  const [subject, setSubject] = useState<Subject | null>(null);
-  const [chapter, setChapter] = useState<Chapter | null>(null);
+  const { user, loading: authLoading } = useAuth();
+  const { quizLock, setQuizLock } = useQuizChatLock();
+
+  const [exp, setExp] = useState<Std4ChapterExperienceResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-
-  // Persona Modal State
+  const [activeAttempt, setActiveAttempt] = useState<Std4QuizAttempt | null>(null);
+  const [quizError, setQuizError] = useState<string | null>(null);
+  const [stopSpeechTick, setStopSpeechTick] = useState(0);
   const [personaModalOpen, setPersonaModalOpen] = useState(false);
 
+  const handleBeforeVideoPlay = useCallback(() => {
+    setStopSpeechTick((t) => t + 1);
+  }, []);
+
+  const handleProgressUpdated = useCallback((prog: Std4ChapterExperienceResponse["progress"]) => {
+    setExp((prev) => (prev ? { ...prev, progress: prog } : prev));
+  }, []);
+
   useEffect(() => {
-    async function loadData() {
-      setLoading(true);
-      setError(null);
-      try {
-        const [subData, chData] = await Promise.all([
-          api.getSubject(subjectId),
-          api.getChapter(chapterId),
-        ]);
-        setSubject(subData);
-        setChapter(chData);
-      } catch (err: unknown) {
-        console.error("Failed to load chapter overview:", err);
-        setError(err instanceof Error ? err.message : "Failed to load chapter data");
-      } finally {
-        setLoading(false);
+    if (authLoading || !user || !chapterId) return;
+    let active = true;
+    api
+      .getChapterExperience(subjectId, chapterId)
+      .then(async (data) => {
+        if (!active) return;
+        setExp(data);
+        setError(null);
+        if (data.active_quiz_attempt) {
+          setActiveAttempt(data.active_quiz_attempt);
+        } else if (
+          quizParam === "active" &&
+          data.quiz_lock?.locked &&
+          data.quiz_lock.chapter_id === data.chapter.chapter_id
+        ) {
+          const started = await api.startChapterQuiz(data.chapter.chapter_id, data.subject.subject_id);
+          if (active) setActiveAttempt(started.attempt);
+        }
+      })
+      .catch((err) => {
+        if (active) {
+          setError(err instanceof Error ? err.message : "Could not load Standard IV chapter experience.");
+        }
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [authLoading, user, subjectId, chapterId, quizParam]);
+
+  const handleStartOrResumeQuiz = async () => {
+    if (!exp) return;
+    setQuizError(null);
+    setStopSpeechTick((t) => t + 1);
+    try {
+      const res = await api.startChapterQuiz(exp.chapter.chapter_id, exp.subject.subject_id);
+      setActiveAttempt(res.attempt);
+      if (res.quiz_lock?.locked) {
+        setQuizLock(res.quiz_lock);
+        notifyQuizLockChanged(res.quiz_lock);
+      }
+    } catch (err) {
+      setQuizError(err instanceof Error ? err.message : "Could not start test yet.");
+    }
+  };
+
+  const handleAskWholeBookHistory = async () => {
+    if (!exp || quizLock?.locked) return;
+    try {
+      const conv = await api.openWholeBookHistoryThread(exp.chapter.chapter_id);
+      router.push(
+        `/chat/subject/history?persona=${encodeURIComponent(conv.persona_id || "shivaji_maharaj")}&conversationId=${encodeURIComponent(conv.conversation_id)}&launchChapterId=${encodeURIComponent(exp.chapter.chapter_id)}`
+      );
+    } catch (err) {
+      if (err instanceof ApiError && err.status === 423 && err.quiz_lock) {
+        setQuizLock(err.quiz_lock);
+      } else {
+        setQuizError(err instanceof Error ? err.message : "Could not open chat.");
       }
     }
-    if (chapterId) loadData();
-  }, [subjectId, chapterId]);
-
-  const handleStartChat = () => {
-    setPersonaModalOpen(true);
   };
 
-  const handlePersonaSelected = (personaId: string) => {
-    router.push(`/chat/${chapterId}?persona=${personaId}&subject=${subjectId}`);
-  };
+  if (!authLoading && !user) {
+    return (
+      <div className="min-h-screen bg-gradient-to-b from-[#FAF7F0] to-[#F3ECE0] flex flex-col font-sans">
+        <Navbar />
+        <main className="flex-1 flex items-center justify-center p-6">
+          <div className="max-w-md w-full bg-[#FFFDF9]/90 rounded-3xl p-7 text-center space-y-4 shadow-lg">
+            <h1 className="text-xl font-bold text-[#2A2118]">Sign In Required</h1>
+            <p className="text-sm text-[#6E5F4E]">
+              Sign in with your student account to explore slides, listen aloud, and take chapter tests.
+            </p>
+            <Link href="/login" className="inline-block px-6 py-2.5 rounded-full bg-[#B45309] text-white text-sm font-semibold">
+              Sign In
+            </Link>
+          </div>
+        </main>
+      </div>
+    );
+  }
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-50 flex flex-col font-sans">
+      <div className="min-h-screen bg-gradient-to-b from-[#FAF7F0] to-[#F3ECE0] flex flex-col font-sans">
         <Navbar />
         <div className="flex-1 flex items-center justify-center p-8">
           <div className="text-center space-y-3">
-            <div className="w-10 h-10 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto" />
-            <p className="text-sm font-semibold text-slate-600">Loading Chapter Overview...</p>
+            <div className="w-10 h-10 border-4 border-[#B45309] border-t-transparent rounded-full animate-spin mx-auto" />
+            <p className="text-sm font-semibold text-[#6E5F4E]">Loading Interactive Slides...</p>
           </div>
         </div>
       </div>
     );
   }
 
-  if (error || !chapter || !subject) {
+  if (error || !exp) {
     return (
-      <div className="min-h-screen bg-slate-50 flex flex-col font-sans">
+      <div className="min-h-screen bg-gradient-to-b from-[#FAF7F0] to-[#F3ECE0] flex flex-col font-sans">
         <Navbar />
         <div className="flex-1 max-w-xl mx-auto px-4 py-16 text-center space-y-4">
-          <div className="w-16 h-16 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mx-auto text-2xl font-bold">
-            ⚠️
-          </div>
-          <h2 className="text-xl font-bold text-slate-900">Chapter Not Found</h2>
-          <p className="text-sm text-slate-600">{error || "Could not resolve chapter metadata."}</p>
+          <h2 className="text-xl font-bold text-[#2A2118]">Chapter Not Found</h2>
+          <p className="text-sm text-[#6E5F4E]">{error || "Could not resolve chapter metadata."}</p>
           <Link
             href={`/subjects/${subjectId}`}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#B45309] text-white font-semibold text-sm hover:bg-[#92400E]"
           >
-            <ArrowLeft size={16} /> Return to {subject?.name || "Subject"}
+            <ArrowLeft size={16} /> Return to Subject
           </Link>
         </div>
       </div>
     );
   }
 
-  const isHistory = subject.subject_id.toLowerCase() === "history";
-  const isMaths = subject.subject_id.toLowerCase() === "mathematics";
+  const isHistory = exp.subject.subject_id === "history";
+  const effectiveLock = quizLock?.locked ? quizLock : exp.quiz_lock?.locked ? exp.quiz_lock : null;
+  const lockedOnAnotherChapter =
+    Boolean(effectiveLock?.locked) && effectiveLock?.chapter_id !== exp.chapter.chapter_id;
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col font-sans">
+    <div className="min-h-screen bg-gradient-to-b from-[#FAF7F0] via-[#FCF9F2] to-[#F4EDE0] flex flex-col font-sans">
       <Navbar />
 
-      <main className="flex-1 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 w-full space-y-6">
-        {/* Breadcrumb Navigation */}
-        <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
-          <Link href="/" className="hover:text-blue-600 transition-colors">Classroom</Link>
-          <span>/</span>
-          <Link href={`/subjects/${subjectId}`} className="hover:text-blue-600 transition-colors">{subject.name}</Link>
-          <span>/</span>
-          <span className="text-slate-900 font-bold truncate">Chapter {chapter.chapter_number}</span>
-        </div>
-
-        {/* Chapter Header Banner */}
-        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-xs space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2">
-              <span className="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200">
-                Chapter {chapter.chapter_number}
-              </span>
-              <span className="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700">
-                Standard {subject.standard}
-              </span>
+      <main className="flex-1 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 w-full space-y-7">
+        {/* Unified Warm Header Strip */}
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="space-y-1">
+            <div className="flex items-center gap-2 text-xs font-semibold text-[#7D6C58]">
+              <Link href="/student/dashboard" className="hover:text-[#B45309] transition-colors">
+                Dashboard
+              </Link>
+              <span>/</span>
+              <Link href={`/subjects/${exp.subject.subject_id}`} className="hover:text-[#B45309] transition-colors">
+                {exp.subject.name}
+              </Link>
+              <span>/</span>
+              <span className="text-[#2A2118] font-bold">Chapter {exp.chapter.chapter_number}</span>
             </div>
-
-            <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
-              {chapter.printed_book_page_start && (
-                <span>Textbook Book pp. {chapter.printed_book_page_start}–{chapter.printed_book_page_end}</span>
-              )}
-              {chapter.source_pdf_page_start_1based && (
-                <>
-                  <span>•</span>
-                  <span>Physical PDF pp. {chapter.source_pdf_page_start_1based}–{chapter.source_pdf_page_end_1based}</span>
-                </>
-              )}
-            </div>
-          </div>
-
-          <div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-              {chapter.title}
+            <h1 className="text-xl sm:text-2xl font-black text-[#2A2118] tracking-tight">
+              {exp.chapter.title}
             </h1>
-            <p className="text-sm font-medium text-slate-600 mt-1">
-              From textbook: <span className="italic">{subject.textbook_title}</span> ({subject.textbook_part})
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5">
+            {isHistory ? (
+              <button
+                type="button"
+                disabled={Boolean(effectiveLock?.locked)}
+                onClick={handleAskWholeBookHistory}
+                className="py-2 px-5 rounded-full font-bold text-xs sm:text-sm bg-[#B45309] hover:bg-[#92400E] text-white shadow-xs flex items-center gap-1.5 cursor-pointer disabled:opacity-45 transition-all"
+              >
+                <MessageCircle size={15} />
+                <span>Ask about any History chapter</span>
+              </button>
+            ) : (
+              <button
+                type="button"
+                disabled={Boolean(effectiveLock?.locked)}
+                onClick={() => setPersonaModalOpen(true)}
+                className="py-2 px-5 rounded-full font-bold text-xs sm:text-sm bg-[#B45309] hover:bg-[#92400E] text-white shadow-xs flex items-center gap-1.5 cursor-pointer disabled:opacity-45 transition-all"
+              >
+                <MessageCircle size={15} />
+                <span>Ask Chapter Tutor</span>
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Only show QuizLockBanner when locked on a different chapter (avoids harsh duplicate bar over the active quiz itself) */}
+        {lockedOnAnotherChapter && <QuizLockBanner lock={effectiveLock} />}
+
+        {/* Smooth Transparent Carousel -> Quiz -> Celebration Stage */}
+        {exp.deck ? (
+          <SlideDeckExperience
+            subjectId={exp.subject.subject_id}
+            chapterId={exp.chapter.chapter_id}
+            chapterTitle={exp.chapter.title}
+            deck={exp.deck}
+            initialProgress={exp.progress}
+            stopSpeechSignal={stopSpeechTick}
+            activeAttempt={activeAttempt}
+            lastQuizResult={exp.last_quiz_result}
+            quizError={quizError}
+            onProgressUpdated={handleProgressUpdated}
+            onStartQuiz={handleStartOrResumeQuiz}
+            onQuizCompleted={(graded) => {
+              setQuizLock(null);
+              setActiveAttempt(null);
+              setExp((prev) =>
+                prev
+                  ? {
+                      ...prev,
+                      last_quiz_result: graded,
+                      quiz_lock: { locked: false },
+                      progress: {
+                        ...prev.progress,
+                        completion_pct: 100,
+                        completed: true,
+                        last_score: graded.score,
+                      },
+                    }
+                  : prev
+              );
+            }}
+          />
+        ) : (
+          <section className="rounded-3xl bg-[#FFFDF9]/75 backdrop-blur-sm p-6 space-y-2">
+            <h2 className="text-lg font-extrabold text-[#2A2118]">
+              Chapter Study Guide ({exp.subject.name})
+            </h2>
+            <p className="text-sm text-[#6E5F4E]">
+              Interactive 10-slide carousels and tests are currently active for{" "}
+              <strong>History (EVS 2)</strong> only. Use <strong>Ask Chapter Tutor</strong> above anytime!
             </p>
-          </div>
+          </section>
+        )}
 
-          {/* Primary Action Button */}
-          <div className="pt-2 flex flex-wrap items-center gap-3">
-            <button
-              onClick={handleStartChat}
-              className="py-3 px-6 rounded-xl font-bold text-sm bg-blue-600 hover:bg-blue-700 text-white shadow-xs flex items-center gap-2 transition-all"
-            >
-              <MessageCircle size={18} />
-              <span>Start Chapter Chat</span>
-            </button>
-            <Link
-              href={`/subjects/${subjectId}`}
-              className="py-3 px-5 rounded-xl font-semibold text-sm bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors"
-            >
-              Back to Chapter Explorer
-            </Link>
-          </div>
-        </div>
-
-        {/* Visual Topic Diagram / Illustration Card */}
-        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xs space-y-4">
-          <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-            <Lightbulb size={20} className="text-amber-500" />
-            <span>Visual Concept & Learning Overview</span>
-          </h2>
-
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-            {/* Visual Graphic */}
-            <div className="md:col-span-5 bg-slate-50 rounded-2xl p-6 border border-slate-200/80 flex items-center justify-center min-h-[220px]">
-              {isMaths ? (
-                /* Programmatic SVG diagram for Mathematics */
-                <svg viewBox="0 0 200 160" className="w-48 h-40 text-blue-600">
-                  <polygon points="30,130 170,130 30,30" fill="none" stroke="currentColor" strokeWidth="3" />
-                  <rect x="30" y="115" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" />
-                  <text x="18" y="85" fontSize="11" fontWeight="bold" fill="#1E293B">a</text>
-                  <text x="100" y="146" fontSize="11" fontWeight="bold" fill="#1E293B">b</text>
-                  <text x="108" y="75" fontSize="11" fontWeight="bold" fill="#2563EB">c</text>
-                  <text x="65" y="25" fontSize="10" fontStyle="italic" fill="#64748B">a² + b² = c²</text>
-                </svg>
-              ) : isHistory ? (
-                /* History illustration preview */
-                <div className="text-center space-y-2">
-                  <div className="w-16 h-16 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center text-3xl mx-auto shadow-2xs">
-                    ⚔️
-                  </div>
-                  <p className="text-xs font-bold text-amber-900">Historical Scene & Swaraj Fort</p>
-                  <p className="text-[11px] text-slate-500">First-person narration with Chhatrapati Shivaji Maharaj</p>
-                </div>
-              ) : (
-                /* Subject icon card */
-                <div className="text-center space-y-2">
-                  <div className="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-3xl mx-auto shadow-2xs">
-                    {subject.icon || "📚"}
-                  </div>
-                  <p className="text-xs font-bold text-slate-900">{subject.name} · Standard {subject.standard}</p>
-                  <p className="text-[11px] text-slate-500">{chapter.title}</p>
-                </div>
-              )}
-            </div>
-
-            {/* Core Objectives */}
-            <div className="md:col-span-7 space-y-3">
-              <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500">Chapter Learning Objectives</h3>
-              <ul className="space-y-2 text-xs text-slate-700">
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 size={15} className="text-emerald-600 flex-shrink-0 mt-0.5" />
-                  <span>Study official textbook concepts with page-isolated citations and verified summaries.</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 size={15} className="text-emerald-600 flex-shrink-0 mt-0.5" />
-                  <span>Interact with dedicated domain guides and subject mentors tailored to this chapter.</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 size={15} className="text-emerald-600 flex-shrink-0 mt-0.5" />
-                  <span>Practice textbook knowledge checks and problem-solving exercises grounded in original source material.</span>
-                </li>
-              </ul>
-
-              <div className="pt-2">
-                <span className="text-[11px] text-slate-500 font-medium">
-                  Verified PDF source: <code className="px-1.5 py-0.5 rounded bg-slate-100 text-slate-800 font-mono text-[10px]">{chapter.pdf_filename || "chapter.pdf"}</code>
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <section id="revision" className="bg-white border border-slate-200 rounded-2xl p-5">
-          <h2 className="font-bold">Chapter revision & practice</h2>
-          <Revision key={chapterId} chapterId={chapterId} subjectId={subjectId}/>
-        </section>
+        {/* Harmonized Optional Video Section */}
+        <VideoPlayerSection
+          key={exp.chapter.chapter_id}
+          subjectId={exp.subject.subject_id}
+          chapterId={exp.chapter.chapter_id}
+          initialVideo={exp.video}
+          onBeforePlay={handleBeforeVideoPlay}
+        />
       </main>
 
-      {/* Persona Selection Modal */}
       <PersonaSelectionModal
         isOpen={personaModalOpen}
         onClose={() => setPersonaModalOpen(false)}
-        subjectId={subject.subject_id}
-        subjectName={subject.name}
-        chapterId={chapter.chapter_id}
-        chapterTitle={chapter.title}
-        onSelectPersona={handlePersonaSelected}
+        subjectId={exp.subject.subject_id}
+        subjectName={exp.subject.name}
+        chapterId={exp.chapter.chapter_id}
+        chapterTitle={exp.chapter.title}
+        onSelectPersona={(pid) => {
+          router.push(`/chat/${exp.chapter.chapter_id}?persona=${pid}&subject=${exp.subject.subject_id}`);
+        }}
       />
     </div>
   );
@@ -253,8 +293,8 @@ function ChapterOverviewContent() {
 
 export default function ChapterOverviewPage() {
   return (
-    <Suspense fallback={<div className="p-8 text-center text-slate-500">Loading Chapter Overview...</div>}>
-      <ChapterOverviewContent />
+    <Suspense fallback={<div className="p-8 text-center text-[#6E5F4E]">Loading Interactive Slides...</div>}>
+      <ChapterExperienceContent />
     </Suspense>
   );
 }

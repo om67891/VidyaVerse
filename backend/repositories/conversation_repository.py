@@ -66,6 +66,7 @@ class ConversationRepository:
         standard: Optional[int] = None,
         mode: str = "chat",
         language: str = "en",
+        launch_chapter_id: Optional[str] = None,
     ) -> dict[str, Any]:
         self._ensure_schema()
         conv_id = f"conv_{uuid.uuid4().hex[:12]}"
@@ -80,8 +81,8 @@ class ConversationRepository:
                 INSERT INTO conversations (
                     conversation_id, user_id, school_id, classroom_id, board_id, standard,
                     subject_id, chapter_id, chat_scope, persona_id, mode, language,
-                    title, learning_state, scope_locked, is_deleted, created_at, updated_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, 0, ?, ?)
+                    title, learning_state, launch_chapter_id, scope_locked, is_deleted, created_at, updated_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, 0, ?, ?)
                 """,
                 (
                     conv_id,
@@ -98,6 +99,7 @@ class ConversationRepository:
                     language,
                     effective_title,
                     state_json,
+                    launch_chapter_id,
                     now,
                     now,
                 ),
@@ -198,6 +200,8 @@ class ConversationRepository:
         tokens_in: Optional[int] = None,
         tokens_out: Optional[int] = None,
         blocks: Optional[list[dict[str, Any]]] = None,
+        originating_chapter_id: Optional[str] = None,
+        subject_id: Optional[str] = None,
     ) -> dict[str, Any]:
         self._ensure_schema()
         now = _utcnow()
@@ -221,8 +225,9 @@ class ConversationRepository:
                     message_id, conversation_id, role, content, response_format, response_mode,
                     citations, suggested_actions, created_at, metadata,
                     client_message_id, speaker_persona_id, mode, status, error_code,
-                    model_provider, model_id, latency_ms, tokens_in, tokens_out, is_deleted
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0)
+                    model_provider, model_id, latency_ms, tokens_in, tokens_out,
+                    originating_chapter_id, subject_id, is_deleted
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0)
                 """,
                 (
                     msg_id,
@@ -245,6 +250,8 @@ class ConversationRepository:
                     latency_ms,
                     tokens_in,
                     tokens_out,
+                    originating_chapter_id,
+                    subject_id,
                 ),
             )
 

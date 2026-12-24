@@ -14,11 +14,13 @@ ResponseMode = Literal[
     "verified_math",
     "insufficient_evidence",
     "guided_story",
+    "safety_blocked",
     "outage_fallback",
     "error",
 ]
 LanguageCode = Literal["en", "hi", "mr"]
 LengthPreference = Literal["short", "standard", "detailed"]
+GenderCode = Literal["male", "female"]
 
 
 class UserProfile(BaseModel):
@@ -30,6 +32,7 @@ class UserProfile(BaseModel):
     standard: int | None = None
     board_id: str | None = None
     preferred_language: LanguageCode = "en"
+    gender: GenderCode | None = None
     is_admin: bool = False
     is_active: bool = True
 
@@ -38,6 +41,16 @@ class LoginRequest(BaseModel):
     username: str = Field(..., min_length=1, max_length=120)
     password: str = Field(..., min_length=1, max_length=256)
     portal: Literal["student", "faculty"] = "student"
+    gender: GenderCode | None = None
+
+
+class RegisterRequest(BaseModel):
+    username: str = Field(..., min_length=3, max_length=120)
+    display_name: str = Field(..., min_length=2, max_length=160)
+    password: str = Field(..., min_length=8, max_length=256)
+    gender: GenderCode
+    standard: int = 4
+    preferred_language: LanguageCode = "en"
 
 
 class AuthSessionResponse(BaseModel):
@@ -53,6 +66,7 @@ class ScopeSpec(BaseModel):
     subject_id: str
     chapter_id: str | None = None
     topic_id: str | None = None
+    launch_chapter_id: str | None = None
     scope_type: ScopeType = "subject"
 
 
@@ -158,3 +172,4 @@ class CanonicalChatResponse(BaseModel):
     model_provider: str | None = None
     model_id: str | None = None
     latency_ms: int | None = None
+    chapter_context: dict[str, Any] | None = None

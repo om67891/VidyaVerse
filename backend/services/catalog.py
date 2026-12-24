@@ -164,6 +164,8 @@ def normalize_subject_key(subject_key: str) -> str:
     norm = (subject_key or "").lower().strip()
     if norm in ("math", "maths"):
         return "mathematics"
+    if norm in ("evs1", "evs_1", "evs-1"):
+        return "evs1"
     if norm in ("evs", "environmental studies", "environmental_studies"):
         return "environmental_studies"
     if norm in ("science1", "science-1", "sci1", "science_1"):
@@ -175,6 +177,8 @@ def normalize_subject_key(subject_key: str) -> str:
 
 def canonical_subject_id_for_api(subject_key: str) -> str:
     norm = normalize_subject_key(subject_key)
+    if norm == "evs1":
+        return "evs1"
     if norm == "environmental_studies":
         return "evs"
     return norm
@@ -313,7 +317,12 @@ def load_subject_from_manifest(subject_key: str) -> Optional[SubjectSchema]:
     )
 
 
-def get_all_subjects() -> list[SubjectSchema]:
+def get_all_subjects(include_legacy: bool = False) -> list[SubjectSchema]:
+    if not include_legacy and settings.std4_manifest_path.exists():
+        from backend.services.standard4.catalog_std4 import get_std4_subjects
+        std4 = get_std4_subjects()
+        if std4:
+            return std4
     subjects: list[SubjectSchema] = []
     for k in ALL_SUBJECT_KEYS:
         sub = load_subject_from_manifest(k)
@@ -323,6 +332,18 @@ def get_all_subjects() -> list[SubjectSchema]:
 
 
 def get_subject(subject_id: str) -> Optional[SubjectSchema]:
+    if settings.std4_manifest_path.exists():
+        from backend.services.standard4.catalog_std4 import get_std4_subject, normalize_std4_subject_key
+        norm4 = normalize_std4_subject_key(subject_id)
+        if (subject_id or "").strip().lower() != "evs" and norm4 in ("english", "marathi", "mathematics", "evs1", "history"):
+            sub4 = get_std4_subject(norm4)
+            if sub4 is not None:
+                return sub4
+        # Allow explicit alias fallback for legacy /subjects/environmental_studies -> evs1 when Std IV is active
+        if (subject_id or "").strip().lower() in ("environmental_studies", "environmental studies"):
+            sub4 = get_std4_subject("evs1")
+            if sub4 is not None:
+                return sub4
     return load_subject_from_manifest(subject_id)
 
 
@@ -331,6 +352,11 @@ get_subject_by_id = get_subject
 
 def get_chapter(chapter_id: str) -> Optional[ChapterSchema]:
     clean_id = (chapter_id or "").strip()
+    if settings.std4_manifest_path.exists() and not clean_id.upper().startswith("EVS_CH"):
+        from backend.services.standard4.catalog_std4 import get_std4_chapter
+        ch4 = get_std4_chapter(clean_id)
+        if ch4 is not None:
+            return ch4
     if clean_id.upper().startswith("EVS_CH"):
         try:
             num = int(clean_id.upper().replace("EVS_CH", ""))
@@ -352,7 +378,7 @@ def get_chapter(chapter_id: str) -> Optional[ChapterSchema]:
         except ValueError:
             pass
 
-    for subject in get_all_subjects():
+    for subject in get_all_subjects(include_legacy=True):
         for ch in subject.chapters:
             if ch.chapter_id.lower() == clean_id.lower():
                 return ch

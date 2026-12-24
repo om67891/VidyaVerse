@@ -7,11 +7,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from backend.database.connection import init_connection, get_db_path
-from . import m001_product_foundation, m002_prototype_demo_seed
+from . import m001_product_foundation, m002_prototype_demo_seed, m003_standard4_syllabus, m004_user_gender
 
 logger = logging.getLogger(__name__)
 
-MIGRATIONS = [m001_product_foundation, m002_prototype_demo_seed]
+MIGRATIONS = [m001_product_foundation, m002_prototype_demo_seed, m003_standard4_syllabus, m004_user_gender]
 
 
 def ensure_migrations_table(conn: sqlite3.Connection) -> None:

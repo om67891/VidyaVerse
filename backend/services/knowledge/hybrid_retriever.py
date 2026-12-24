@@ -11,6 +11,7 @@ from backend.core.security import sanitize_log_text
 from backend.database.connection import get_db_connection
 from backend.schemas_v2 import CitationItem
 from backend.services.catalog import canonical_subject_id_for_api
+from backend.services.knowledge.chapter_context_cache import get_chapter_embedding_cache
 from backend.services.knowledge.entity_graph import lookup_entity_facts
 from backend.services.knowledge.ingestion import V2_CHROMA_COLLECTION, get_v2_cosine_collection
 from backend.services.knowledge.sanitizer import sanitize_evidence_text
@@ -62,6 +63,42 @@ def _cosine_sim_from_distance(distance: float, space: str = "cosine") -> float:
     return max(0.0, min(1.0, 1.0 - distance))
 
 
+def _expand_crosslingual_query(query: str, subject_id: str) -> str:
+    """Enrich Hindi/Marathi/Romanized queries with textbook-language keywords for accurate hybrid retrieval."""
+    q = (query or "").strip()
+    ql = q.lower()
+    extras: list[str] = []
+
+    if subject_id in ("history", "evs1", "english", "mathematics"):
+        term_map = {
+            ("शिवाजी", "शिवराय", "shivaji"): "Shivaji Maharaj",
+            ("जन्म", "janm", "janma", "born", "birth"): "born birth birthplace Shivneri 1630",
+            ("जीजाबाई", "जिजामाता", "jijabai", "jijamata"): "Jijabai Jijamata mother",
+            ("शहाजी", "shahaji"): "Shahaji Raje father",
+            ("किल्ला", "दुर्ग", "गड", "killa"): "fort hill",
+            ("शिवनेरी", "shivneri"): "Shivneri fort birth",
+            ("रायगड", "raigad"): "Raigad coronation capital",
+            ("तोरणा", "torana"): "Torana fort",
+            ("प्रतापगड", "pratapgad"): "Pratapgad Afzalkhan",
+            ("पुरंदर", "purandar"): "Purandar treaty Murarbaji",
+            ("स्वराज्य", "swarajya", "swaraj"): "Swaraj Raireshwar oath",
+            ("तानाजी", "tanaji"): "Tanaji Malusare Kondhana Sinhagad",
+            ("बाजीप्रभू", "बाजी प्रभू", "baji prabhu"): "Baji Prabhu Pavankhind Ghodkhind",
+            ("अफझलखान", "अफजल", "afzal"): "Afzalkhan Pratapgad",
+            ("शायिस्तेखान", "शाहिस्तेखान", "shaista"): "Shaistakhan Lal Mahal",
+            ("आग्रा", "agra"): "Agra Aurangzeb escape",
+            ("संत", "तुकाराम", "ज्ञानेश्वर", "नामदेव", "एकनाथ", "रामदास"): "saints Tukaram Dnyaneshwar Namdeo Eknath Ramdas",
+            ("राज्याभिषेक", "coronation"): "coronation Raigad 1674",
+            ("पाणी", "water"): "water rain river conservation",
+            ("प्राणी", "animal", "वनस्पती", "plant"): "animals plants habitat",
+        }
+        for keys, en_add in term_map.items():
+            if any(k in q or k in ql for k in keys):
+                extras.append(en_add)
+
+    return f"{q} {' '.join(extras)}".strip() if extras else q
+
+
 class HybridRetriever:
     def retrieve(
         self,
@@ -74,59 +111,101 @@ class HybridRetriever:
         persona_id: Optional[str] = None,
         top_k: int = 6,
         user_id: Optional[str] = None,
+        use_full_chapter_context: bool = False,
+        max_chapter_context_chars: int = 12000,
     ) -> dict[str, Any]:
         """
         Execute scope-isolated FTS5 + Cosine Vector RRF retrieval over approved textbook & faculty sources.
-        Returns: {chunks, citations, entity_facts, evidence_sufficient, used_overview, used_relaxed_retry}
+        When `chapter_id` is set, loads ALL approved embeddings for that chapter via ChapterEmbeddingCache
+        and computes exact vectorized cosine similarity across 100% of chapter chunks (no HNSW misses).
+        Returns: {chunks, citations, entity_facts, evidence_sufficient, used_overview, used_relaxed_retry, chapter_embedding_stats}
         """
         api_sub = canonical_subject_id_for_api(subject_id)
         exact_chapter = chapter_id.strip() if chapter_id else None
         is_overview = _is_overview_query(query)
+        search_query = _expand_crosslingual_query(query, api_sub)
 
-        # ── 1. Vector retrieval (vidyaverse_v2_cosine) ─────────────────────
+        # ── 1. Vector retrieval (exact full-chapter cache vs subject-wide HNSW) ─
         vec_hits: dict[str, dict[str, Any]] = {}
         vec_order: list[str] = []
         vector_error: Optional[str] = None
         fts_error: Optional[str] = None
+        chapter_stats: Optional[dict[str, Any]] = None
+        chapter_bundle = None
         try:
             from backend.services.retrieval_service import embed_query_e5
 
-            q_vec = embed_query_e5(query)
-            where_clauses: list[dict[str, Any]] = [
-                {"subject_id": api_sub},
-                {"approval_status": "approved"},
-            ]
-            if exact_chapter:
-                where_clauses.append({"chapter_id": exact_chapter})
-            if board_id:
-                where_clauses.append({"board_id": board_id})
-            if standard is not None:
-                where_clauses.append({"standard": int(standard)})
+            q_vec = embed_query_e5(search_query)
 
-            where_filter: dict[str, Any] = where_clauses[0] if len(where_clauses) == 1 else {"$and": where_clauses}
-            coll = get_v2_cosine_collection()
-            if coll.count() > 0:
-                res = coll.query(
-                    query_embeddings=[q_vec],
-                    n_results=max(top_k * 3, 12),
-                    where=where_filter,
-                    include=["documents", "metadatas", "distances"],
+            if exact_chapter:
+                ch_cache = get_chapter_embedding_cache()
+                chapter_bundle, cache_hit = ch_cache.get_or_load_chapter_embeddings(
+                    subject_id=api_sub,
+                    chapter_id=exact_chapter,
+                    board_id=board_id,
+                    standard=standard,
                 )
-                ids = (res.get("ids") or [[]])[0]
-                docs = (res.get("documents") or [[]])[0]
-                metas = (res.get("metadatas") or [[]])[0]
-                dists = (res.get("distances") or [[]])[0]
-                for cid, doc, md, dist in zip(ids, docs, metas, dists):
-                    sim = _cosine_sim_from_distance(float(dist), "cosine")
+                scored = ch_cache.score_all_embeddings(chapter_bundle, q_vec)
+                for rank_i, (idx, sim) in enumerate(scored, 1):
+                    cid = chapter_bundle.chunk_ids[idx]
                     vec_hits[cid] = {
                         "chunk_id": cid,
-                        "content": sanitize_evidence_text(doc or ""),
-                        "metadata": md or {},
+                        "content": chapter_bundle.documents[idx],
+                        "metadata": dict(chapter_bundle.metadatas[idx]),
                         "cosine_sim": round(sim, 4),
                         "fts_rank": None,
-                        "vec_rank": len(vec_order) + 1,
+                        "vec_rank": rank_i,
                     }
                     vec_order.append(cid)
+                # Ensure SQL-only chunks without vector rows still stay visible in chapter scope
+                if len(chapter_bundle.chunk_ids) > len(scored):
+                    seen_vec = set(vec_hits.keys())
+                    for idx, cid in enumerate(chapter_bundle.chunk_ids):
+                        if cid not in seen_vec:
+                            vec_hits[cid] = {
+                                "chunk_id": cid,
+                                "content": chapter_bundle.documents[idx],
+                                "metadata": dict(chapter_bundle.metadatas[idx]),
+                                "cosine_sim": 0.0,
+                                "fts_rank": None,
+                                "vec_rank": None,
+                            }
+                chapter_stats = chapter_bundle.status_dict(cache_hit=cache_hit)
+                chapter_stats["scored_embeddings"] = len(scored)
+            else:
+                where_clauses: list[dict[str, Any]] = [
+                    {"subject_id": api_sub},
+                    {"approval_status": "approved"},
+                ]
+                if board_id:
+                    where_clauses.append({"board_id": board_id})
+                if standard is not None:
+                    where_clauses.append({"standard": int(standard)})
+
+                where_filter: dict[str, Any] = where_clauses[0] if len(where_clauses) == 1 else {"$and": where_clauses}
+                coll = get_v2_cosine_collection()
+                if coll.count() > 0:
+                    res = coll.query(
+                        query_embeddings=[q_vec],
+                        n_results=max(top_k * 3, 12),
+                        where=where_filter,
+                        include=["documents", "metadatas", "distances"],
+                    )
+                    ids = (res.get("ids") or [[]])[0]
+                    docs = (res.get("documents") or [[]])[0]
+                    metas = (res.get("metadatas") or [[]])[0]
+                    dists = (res.get("distances") or [[]])[0]
+                    for cid, doc, md, dist in zip(ids, docs, metas, dists):
+                        sim = _cosine_sim_from_distance(float(dist), "cosine")
+                        vec_hits[cid] = {
+                            "chunk_id": cid,
+                            "content": sanitize_evidence_text(doc or ""),
+                            "metadata": md or {},
+                            "cosine_sim": round(sim, 4),
+                            "fts_rank": None,
+                            "vec_rank": len(vec_order) + 1,
+                        }
+                        vec_order.append(cid)
         except Exception as exc:
             vector_error = sanitize_log_text(f"{type(exc).__name__}: {exc}")
             _logger.warning("HybridRetriever vector retrieval degraded: %s", vector_error)
@@ -134,7 +213,7 @@ class HybridRetriever:
         # ── 2. SQLite FTS5 lexical search ──────────────────────────────────
         fts_hits: dict[str, dict[str, Any]] = {}
         fts_order: list[str] = []
-        fts_q = _fts_safe_query(query)
+        fts_q = _fts_safe_query(search_query)
         if fts_q:
             with get_db_connection() as conn:
                 sql = """
@@ -163,6 +242,9 @@ class HybridRetriever:
                 try:
                     for idx, r in enumerate(conn.execute(sql, tuple(params)).fetchall(), 1):
                         cid = r["chunk_id"]
+                        # When a strict chapter bundle is loaded, ignore duplicate unembedded mirror rows
+                        if chapter_bundle is not None and cid not in chapter_bundle.id_to_index:
+                            continue
                         md = json.loads(r["metadata_json"]) if r["metadata_json"] else {}
                         fts_hits[cid] = {
                             "chunk_id": cid,
@@ -251,6 +333,11 @@ class HybridRetriever:
 
         # ── 4. Reciprocal Rank Fusion (RRF) ────────────────────────────────
         all_ids = set(vec_hits.keys()) | set(fts_hits.keys())
+        specific_terms = [
+            t.lower()
+            for t in re.findall(r"[A-Za-z0-9]{4,}", search_query)
+            if t.lower() not in {"shivaji", "maharaj", "where", "when", "what", "which", "about", "explain", "describe", "temple"}
+        ]
         fused: list[dict[str, Any]] = []
         k_rrf = 60.0
         for cid in all_ids:
@@ -259,11 +346,26 @@ class HybridRetriever:
             fr = fts_hits[cid]["fts_rank"] if cid in fts_hits else base.get("fts_rank")
             rrf_score = (1.0 / (k_rrf + vr) if vr else 0.0) + (1.0 / (k_rrf + fr) if fr else 0.0)
             sim = float(base.get("cosine_sim") or 0.0)
-            # Small bonus when vector cosine similarity is strong
-            base["rrf_score"] = round(rrf_score + 0.015 * sim, 6)
+            c_low = (base.get("content") or "").lower()
+            term_hits = sum(1 for t in specific_terms if t in c_low)
+            base["rrf_score"] = round(rrf_score + 0.015 * sim + 0.008 * min(term_hits, 5), 6)
             fused.append(base)
 
         fused.sort(key=lambda x: x["rrf_score"], reverse=True)
+
+        # Deduplicate duplicate mirror rows across (chapter_id, physical_page, chunk_index) in dynamic mode
+        if not exact_chapter and fused:
+            deduped: list[dict[str, Any]] = []
+            seen_slots: set[tuple[Any, Any, Any]] = set()
+            for item in fused:
+                md = item.get("metadata") or {}
+                slot = (md.get("chapter_id"), md.get("physical_page"), md.get("chunk_index"))
+                if slot[0] is not None and slot[1] is not None and slot in seen_slots:
+                    continue
+                if slot[0] is not None and slot[1] is not None:
+                    seen_slots.add(slot)
+                deduped.append(item)
+            fused = deduped
 
         # ── 5. Overview coverage retrieval if summarizing chapter/subject ──
         if is_overview:
@@ -300,7 +402,7 @@ class HybridRetriever:
         top_sim = max((float(x.get("cosine_sim") or 0.0) for x in fused), default=0.0)
         if not is_overview and (not fused or (top_sim < settings.rag_min_cosine_similarity and not fts_order)):
             # Retry once with broader substring LIKE match in textbook_chunks (non-authoritative fallback)
-            tokens = [t for t in re.findall(r"[\w\u0900-\u097F]{4,}", query or "") if t.lower() not in {"what", "explain", "about", "tell"}]
+            tokens = [t for t in re.findall(r"[\w\u0900-\u097F]{4,}", search_query or "") if t.lower() not in {"what", "explain", "about", "tell", "born", "birth"}]
             if tokens:
                 used_relaxed = True
                 with get_db_connection() as conn:
@@ -328,14 +430,30 @@ class HybridRetriever:
                                 }
                             )
 
-        selected = fused[:top_k]
-        # Filter out genuinely weak unrelated vector matches unless FTS or overview matched
-        if not is_overview:
-            selected = [
-                item
-                for item in selected
-                if float(item.get("cosine_sim") or 0.0) >= 0.45 or item.get("fts_rank") is not None or used_relaxed
-            ]
+        if exact_chapter and use_full_chapter_context:
+            # In strict chapter-wise chat mode, include ALL ranked chapter chunks up to safe prompt char budget.
+            selected = []
+            used_chars = 0
+            max_chunks = max(top_k, 28)
+            for item in fused:
+                if len(selected) >= max_chunks:
+                    break
+                c_txt = item.get("content") or ""
+                c_len = len(c_txt)
+                # Always keep the top-ranked chunk even if slightly large; otherwise enforce budget cleanly.
+                if selected and (used_chars + c_len) > max_chapter_context_chars:
+                    continue
+                selected.append(item)
+                used_chars += c_len
+        else:
+            selected = fused[:top_k]
+            # Filter out genuinely weak unrelated vector matches unless FTS or overview matched
+            if not is_overview:
+                selected = [
+                    item
+                    for item in selected
+                    if float(item.get("cosine_sim") or 0.0) >= 0.45 or item.get("fts_rank") is not None or used_relaxed
+                ]
 
         # Check vector hits against current SQL permissions, including revoked documents.
         allowed = []
@@ -398,6 +516,39 @@ class HybridRetriever:
         elif vector_error and fts_error and not selected:
             retrieval_error = f"{vector_error}; {fts_error}"
 
+        if chapter_stats is not None:
+            chapter_stats["retrieval_mode"] = "chapter_full"
+            chapter_stats["used_chunks"] = len(selected)
+            chapter_stats["full_chapter_context"] = bool(use_full_chapter_context)
+            chapter_stats["faculty_chunk_count"] = sum(
+                1 for item in selected if (item.get("metadata") or {}).get("source_type") == "faculty_approved"
+            )
+            chapter_stats["matched_chapters"] = [exact_chapter] if exact_chapter else []
+        elif not exact_chapter:
+            matched_chs = sorted(
+                {
+                    str((item.get("metadata") or {}).get("chapter_id"))
+                    for item in selected
+                    if (item.get("metadata") or {}).get("chapter_id")
+                }
+            )
+            chapter_stats = {
+                "loaded": bool(selected),
+                "retrieval_mode": "dynamic_question",
+                "action": "dynamic_query",
+                "subject_id": api_sub,
+                "chapter_id": None,
+                "board_id": board_id or "maharashtra_ssc",
+                "standard": standard,
+                "used_chunks": len(selected),
+                "matched_chapters": matched_chs,
+                "faculty_chunk_count": sum(
+                    1 for item in selected if (item.get("metadata") or {}).get("source_type") == "faculty_approved"
+                ),
+                "strict_chapter_isolation": False,
+                "full_chapter_context": False,
+            }
+
         evidence_ok = bool(selected or entity_facts)
         return {
             "chunks": selected,
@@ -410,6 +561,7 @@ class HybridRetriever:
             "vector_error": vector_error,
             "fts_error": fts_error,
             "retrieval_error": retrieval_error,
+            "chapter_embedding_stats": chapter_stats,
         }
 
 

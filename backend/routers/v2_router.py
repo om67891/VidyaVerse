@@ -22,8 +22,12 @@ from backend.schemas_v2 import (
 )
 from backend.services.auth_service import assert_conversation_access, require_student
 from backend.services.catalog import get_subject
+from backend.services.knowledge.chapter_context_cache import (
+    ensure_chapter_embeddings_from_pdf,
+    get_chapter_embedding_cache,
+)
 from backend.services.models.gateway import get_model_gateway
-from backend.services.orchestrator import get_orchestrator
+from backend.services.orchestrator import QuizLockError, get_orchestrator
 from backend.services.persona_manager import get_persona_manager
 
 router = APIRouter(prefix="/api/v2", tags=["Canonical v2"])
@@ -50,6 +54,8 @@ def _normalize_subject_id(raw: str) -> str:
     s = (raw or "").strip().lower()
     if s in ("math", "maths"):
         return "mathematics"
+    if s in ("evs1", "evs_1", "evs-1"):
+        return "evs1"
     if s in ("environmental_studies", "evs"):
         return "evs"
     return s
@@ -90,7 +96,122 @@ def v2_get_conversation(
         raise HTTPException(status_code=404, detail="Conversation not found.")
     assert_conversation_access(user, conv)
     conv["messages"] = repo.get_messages(conversation_id)
+    if conv.get("chapter_id"):
+        try:
+            subj_obj = get_subject(conv["subject_id"])
+            bundle, cache_hit = get_chapter_embedding_cache().get_or_load_chapter_embeddings(
+                subject_id=conv["subject_id"],
+                chapter_id=conv["chapter_id"],
+                board_id=conv.get("board_id") or "maharashtra_ssc",
+                standard=subj_obj.standard if subj_obj else None,
+            )
+            conv["chapter_context"] = bundle.status_dict(cache_hit=cache_hit)
+        except Exception:
+            conv["chapter_context"] = None
     return conv
+
+
+class PreloadChapterRequest(BaseModel):
+    subject_id: Optional[str] = None
+    board_id: Optional[str] = "maharashtra_ssc"
+    standard: Optional[int] = None
+    force_reload: bool = False
+    generate_if_missing: bool = True
+
+
+def _canonical_shared_persona_id(subject_id: str) -> str:
+    """Single canonical general_tutor persona shared by both chapter-wise and global subject chats."""
+    sub = _normalize_subject_id(subject_id)
+    dp = get_persona_manager().get_default_persona_for_subject(sub)
+    return str((dp or {}).get("persona_id") or "english_tutor")
+
+
+@router.get("/subjects/{subject_id}/canonical-persona")
+def v2_get_canonical_subject_persona(
+    subject_id: str,
+    user: UserProfile = Depends(require_student),
+) -> dict[str, Any]:
+    """Return the shared persona definition used by both chapter and dynamic subject chatbots."""
+    sub = _normalize_subject_id(subject_id)
+    subj_obj = get_subject(sub)
+    if not subj_obj:
+        raise HTTPException(status_code=404, detail=f"Subject not found: {subject_id}")
+    pid = _canonical_shared_persona_id(sub)
+    persona = get_persona_manager().get_persona(pid) or {}
+    return {
+        "subject_id": sub,
+        "persona_id": pid,
+        "display_name": persona.get("display_name", pid),
+        "short_description": persona.get("short_description", ""),
+    }
+
+
+@router.post("/chapters/{chapter_id}/preload")
+def v2_preload_chapter_embeddings(
+    chapter_id: str,
+    payload: PreloadChapterRequest,
+    user: UserProfile = Depends(require_student),
+) -> dict[str, Any]:
+    """
+    Ensure embeddings for ONE entire chapter:
+    - If embeddings already exist in ChromaDB, ONLY loads them into cache (`action='loaded'`).
+    - If missing and `generate_if_missing=True`, generates embeddings strictly from that chapter's PDF (`action='generated'`).
+    """
+    chapter = get_chapter(chapter_id.strip())
+    if not chapter:
+        raise HTTPException(status_code=404, detail=f"Chapter not found: {chapter_id}")
+    sub_id = _normalize_subject_id(chapter.subject_id)
+    if payload.subject_id and _normalize_subject_id(payload.subject_id) != sub_id:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Chapter '{chapter.chapter_id}' does not belong to subject '{payload.subject_id}'.",
+        )
+    subj_obj = get_subject(sub_id)
+    if not subj_obj:
+        raise HTTPException(status_code=404, detail=f"Subject not found: {sub_id}")
+    if payload.board_id and payload.board_id != "maharashtra_ssc":
+        raise HTTPException(status_code=403, detail="Unsupported board.")
+    if payload.standard is not None and int(payload.standard) != int(subj_obj.standard):
+        raise HTTPException(status_code=403, detail="Standard mismatch for requested chapter.")
+
+    try:
+        if payload.force_reload:
+            get_chapter_embedding_cache().invalidate_chapter(sub_id, chapter.chapter_id)
+        _, status = ensure_chapter_embeddings_from_pdf(
+            subject_id=sub_id,
+            chapter_id=chapter.chapter_id,
+            board_id=payload.board_id or "maharashtra_ssc",
+            standard=subj_obj.standard,
+            generate_if_missing=payload.generate_if_missing,
+        )
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc))
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc))
+
+    # Also count any approved classroom-scoped faculty resources for this student & chapter
+    with get_db_connection() as conn:
+        fac_res_count = int(
+            conn.execute(
+                """
+                SELECT COUNT(*)
+                FROM uploaded_resources ur
+                JOIN classroom_enrollments ce ON ce.classroom_id = ur.classroom_id
+                WHERE ce.student_id = ?
+                  AND ur.subject_id = ?
+                  AND ur.chapter_id = ?
+                  AND ur.processing_status = 'indexed'
+                  AND COALESCE(ur.review_status, 'pending') = 'approved'
+                """,
+                (user.user_id, sub_id, chapter.chapter_id),
+            ).fetchone()[0]
+        )
+
+    status["faculty_chunk_count"] = fac_res_count
+    status["chapter_title"] = chapter.title
+    status["subject_name"] = subj_obj.name
+    status["canonical_persona_id"] = _canonical_shared_persona_id(sub_id)
+    return status
 
 
 @router.patch("/conversations/{conversation_id}")
@@ -153,7 +274,7 @@ def v2_import_legacy_conversations(
             chapter = get_chapter(thread.chapter_id) if thread.chapter_id else None
             if not approved or (thread.chapter_id and (not chapter or chapter.subject_id != sub)):
                 continue
-            pid = persona["persona_id"] if persona else "aryabhata"
+            pid = persona["persona_id"] if persona else "maths_guide"
 
             conv = repo.create_conversation(
                 subject_id=sub,
@@ -195,10 +316,12 @@ def v2_chat(
     check_rate_limit(f"chat:{user.user_id}", settings.rate_limit_chat_per_min)
     try:
         return get_orchestrator().process_turn(req=req, user=user)
+    except QuizLockError as exc:
+        raise HTTPException(423, detail={"message": str(exc), "quiz_lock": exc.lock_info})
     except BlockingIOError as exc:
         raise HTTPException(409, detail=str(exc))
     except PermissionError as exc:
-        raise HTTPException(status_code=403, detail=str(exc))
+        raise HTTPException(403, detail=str(exc))
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc))
 
@@ -213,6 +336,8 @@ def v2_chat_stream(
     check_rate_limit(f"chat:{user.user_id}", settings.rate_limit_chat_per_min)
     try:
         result = get_orchestrator().process_turn(req=req, user=user)
+    except QuizLockError as exc:
+        raise HTTPException(423, detail={"message": str(exc), "quiz_lock": exc.lock_info})
     except BlockingIOError as exc:
         raise HTTPException(409, detail=str(exc))
     except PermissionError as exc:

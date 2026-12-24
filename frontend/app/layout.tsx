@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { AuthProvider } from "@/components/auth/AuthContext";
+import { ToastProvider } from "@/components/ui/ToastContext";
+import { AppShell } from "@/components/GlobalSidebar";
 
 export const metadata: Metadata = {
   title: "VidyaVerse — Interactive Learning Hub",
@@ -18,10 +20,14 @@ export default function RootLayout({
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="manifest" href="/manifest.webmanifest" />
-        <meta name="theme-color" content="#0f172a" />
+        <meta name="theme-color" content="#B45309" />
       </head>
-      <body>
-        <AuthProvider>{children}</AuthProvider>
+      <body className="bg-[#FAF7F0] text-[#2A2118]">
+        <ToastProvider>
+          <AuthProvider>
+            <AppShell>{children}</AppShell>
+          </AuthProvider>
+        </ToastProvider>
       </body>
     </html>
   );
