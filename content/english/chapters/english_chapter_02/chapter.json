@@ -1,0 +1,325 @@
+{
+  "schema_version": "1.0",
+  "subject_id": "english",
+  "chapter_id": "english_chapter_02",
+  "number": 2,
+  "title": "1.2 Babbling Art",
+  "printed_pages": "3-4",
+  "learning_objective": "Follow step-by-step instructions safely, observe natural patterns, understand colour mixing, and practice giving a short welcome speech.",
+  "scene_count": 6,
+  "quiz_count": 10,
+  "review_status": "needs_review",
+  "scenes": [
+    {
+      "scene_id": "english_chapter_02_s01",
+      "chapter_id": "english_chapter_02",
+      "order": 1,
+      "title": "Patterns in Nature",
+      "visual_type": "eng_theme_card",
+      "visual_data": {
+        "badge": "Get Curious",
+        "heading": "Look at Nature's Designs",
+        "points": [
+          "Pond ripples spreading out in rings",
+          "Wood grain lines inside a branch",
+          "Swirling river currents",
+          "Soft floating cloud wisps"
+        ],
+        "palette": "sky"
+      },
+      "alt_text": "Patterns in Nature",
+      "narration_en": "Art isn't just about brushes—nature paints beautiful patterns everywhere around us! Notice the rings of pond ripples, wavy wood grain, river currents, and soft cloud wisps. Babbling Art uses soapy bubbles to surprise us with creative patterns right on paper!",
+      "narration_hi": "प्रकृति हमें हर तरफ सुंदर पैटर्न दिखाती है—तालाब की लहरें, लकड़ी की रेखाएँ, नदी का बहाव और बादलों की लकीरें। 'बैबलिंग आर्ट' में हम रंगीन बुलबुलों से कागज़ पर अनोखे पैटर्न बनाते हैं!",
+      "captions": [
+        {
+          "beat_id": "english_chapter_02_s01_b01",
+          "order": 1,
+          "text": "Art isn't just about brushes—nature paints beautiful patterns everywhere around us!",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "english_chapter_02_s01_b02",
+          "order": 2,
+          "text": "Notice the rings of pond ripples, wavy wood grain, river currents, and soft cloud wisps.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "english_chapter_02_s01_b03",
+          "order": 3,
+          "text": "Babbling Art uses soapy bubbles to surprise us with creative patterns right on paper!",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 18,
+      "review_status": "needs_review"
+    },
+    {
+      "scene_id": "english_chapter_02_s02",
+      "chapter_id": "english_chapter_02",
+      "order": 2,
+      "title": "What You Need (Materials)",
+      "visual_type": "eng_vocab_cards",
+      "visual_data": {
+        "words": [
+          {
+            "word": "A4 paper",
+            "pronounce": "ay-FOUR PAY-per",
+            "meaning": "clean white drawing sheet",
+            "example": "Place A4 paper flat on the table."
+          },
+          {
+            "word": "bubble solution",
+            "pronounce": "BUB-ul suh-LOO-shun",
+            "meaning": "water mixed with liquid soap",
+            "example": "Stir gently so soap makes bubbles."
+          },
+          {
+            "word": "straw",
+            "pronounce": "STRAW",
+            "meaning": "tube to blow air gently (never drink!)",
+            "example": "Blow outward softly to lift colourful bubbles."
+          }
+        ]
+      },
+      "alt_text": "What You Need (Materials)",
+      "narration_en": "Gather simple supplies: white A4 paper, bowls, water, liquid soap, food or poster colours, and straws. Safety reminder: always blow outward gently through the straw—never sip soapy water! Cover the table lightly so you can enjoy mixing colours without worry.",
+      "narration_hi": "सामान इकट्ठा करें: सफेद कागज़, कटोरियाँ, पानी, तरल साबुन, रंग और स्ट्रॉ। सुरक्षा नियम याद रखें—स्ट्रॉ से हमेशा हल्के से बाहर फूँकें, साबुन का पानी कभी न पिएँ!",
+      "captions": [
+        {
+          "beat_id": "english_chapter_02_s02_b01",
+          "order": 1,
+          "text": "Gather simple supplies: white A4 paper, bowls, water, liquid soap, food or poster colours, and straws.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "english_chapter_02_s02_b02",
+          "order": 2,
+          "text": "Safety reminder: always blow outward gently through the straw—never sip soapy water!",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "english_chapter_02_s02_b03",
+          "order": 3,
+          "text": "Cover the table lightly so you can enjoy mixing colours without worry.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 18,
+      "review_status": "needs_review"
+    },
+    {
+      "scene_id": "english_chapter_02_s03",
+      "chapter_id": "english_chapter_02",
+      "order": 3,
+      "title": "Six Easy Steps",
+      "visual_type": "eng_comprehension",
+      "visual_data": {
+        "prompts": [
+          {
+            "q": "Steps 1–3",
+            "a": "Mix water + soap in bowls, stir in different colours, then gently blow bubbles with a straw."
+          },
+          {
+            "q": "Steps 4–6",
+            "a": "Touch paper softly onto bubbles to pop prints, repeat with new colours, and let dry."
+          }
+        ]
+      },
+      "alt_text": "Six Easy Steps",
+      "narration_en": "First, mix water and liquid soap, add your favourite colour, and stir well. Blow gently with a straw until bright bubbles rise above the bowl's rim. Rest the paper softly onto the bubbles—pop! Repeat with new colours and let dry.",
+      "narration_hi": "पहले पानी और साबुन में रंग घोलें और स्ट्रॉ से हल्के से बुलबुले बनाएँ। फिर कागज़ को धीरे से बुलबुलों पर रखें—फूटते ही सुंदर छाप बन जाएगी! अलग रंग दोहराएँ और सुखाएँ।",
+      "captions": [
+        {
+          "beat_id": "english_chapter_02_s03_b01",
+          "order": 1,
+          "text": "First, mix water and liquid soap, add your favourite colour, and stir well.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "english_chapter_02_s03_b02",
+          "order": 2,
+          "text": "Blow gently with a straw until bright bubbles rise above the bowl's rim.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "english_chapter_02_s03_b03",
+          "order": 3,
+          "text": "Rest the paper softly onto the bubbles—pop! Repeat with new colours and let dry.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 18,
+      "review_status": "needs_review"
+    },
+    {
+      "scene_id": "english_chapter_02_s04",
+      "chapter_id": "english_chapter_02",
+      "order": 4,
+      "title": "Science Meets Colour Mixing",
+      "visual_type": "eng_colour_mix",
+      "visual_data": {
+        "left": {
+          "label": "Blue",
+          "color": "#3b82f6"
+        },
+        "right": {
+          "label": "Pink",
+          "color": "#ec4899"
+        },
+        "result": {
+          "label": "Purple",
+          "color": "#a855f7"
+        },
+        "caption": "When bubbles overlap and dry, colours blend like magic—just like science!"
+      },
+      "alt_text": "Science Meets Colour Mixing",
+      "narration_en": "Babbling Art blends science with creativity! When coloured soap bubbles overlap on paper, they mix to form fresh new shades. Try mixing blue and pink bubbles to discover joyful purple patterns!",
+      "narration_hi": "बैबलिंग आर्ट विज्ञान और रचनात्मकता का संगम है। जब नीले और गुलाबी रंग के बुलबुले आपस में मिलते हैं, तो जादुई बैंगनी रंग उभर आता है!",
+      "captions": [
+        {
+          "beat_id": "english_chapter_02_s04_b01",
+          "order": 1,
+          "text": "Babbling Art blends science with creativity!",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "english_chapter_02_s04_b02",
+          "order": 2,
+          "text": "When coloured soap bubbles overlap on paper, they mix to form fresh new shades.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "english_chapter_02_s04_b03",
+          "order": 3,
+          "text": "Try mixing blue and pink bubbles to discover joyful purple patterns!",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 14,
+      "review_status": "needs_review"
+    },
+    {
+      "scene_id": "english_chapter_02_s05",
+      "chapter_id": "english_chapter_02",
+      "order": 5,
+      "title": "Make a Bubble Garden",
+      "visual_type": "eng_theme_card",
+      "visual_data": {
+        "badge": "Do It Yourself",
+        "heading": "Turn Prints into Art",
+        "points": [
+          "Once dry, use a black sketch pen to outline circles into flowers, butterflies, or trees.",
+          "Every artwork is unique—there are NO rigid rules!",
+          "Describe your picture in 2 short lines."
+        ],
+        "palette": "green"
+      },
+      "alt_text": "Make a Bubble Garden",
+      "narration_en": "After the bubble prints dry, take a black sketch pen and outline your favourite shapes. Round circles can bloom into garden flowers, fluttering butterflies, or tall leafy trees! Remember the big lesson: small bubbles make beauty, just like small ideas make great art.",
+      "narration_hi": "कागज़ सूख जाने पर काले स्केच पेन से बुलबुलों के आकार पर फूल, तितलियाँ या पेड़ बनाएँ। याद रखें—छोटे बुलबुले भी सुंदर कला बनाते हैं, ठीक आपके छोटे विचारों की तरह!",
+      "captions": [
+        {
+          "beat_id": "english_chapter_02_s05_b01",
+          "order": 1,
+          "text": "After the bubble prints dry, take a black sketch pen and outline your favourite shapes.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "english_chapter_02_s05_b02",
+          "order": 2,
+          "text": "Round circles can bloom into garden flowers, fluttering butterflies, or tall leafy trees!",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "english_chapter_02_s05_b03",
+          "order": 3,
+          "text": "Remember the big lesson: small bubbles make beauty, just like small ideas make great art.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 20,
+      "review_status": "needs_review"
+    },
+    {
+      "scene_id": "english_chapter_02_s06",
+      "chapter_id": "english_chapter_02",
+      "order": 6,
+      "title": "Speaking Skill: Welcome Speech",
+      "visual_type": "eng_grammar_bank",
+      "visual_data": {
+        "columns": [
+          {
+            "title": "Opening",
+            "words": [
+              "Good morning everyone!",
+              "Respected teachers & friends"
+            ]
+          },
+          {
+            "title": "Purpose",
+            "words": [
+              "Welcome to our Art & Craft show",
+              "See our Babbling Art Gallery"
+            ]
+          },
+          {
+            "title": "Closing",
+            "words": [
+              "Enjoy the colours!",
+              "Thank you all"
+            ]
+          }
+        ]
+      },
+      "alt_text": "Speaking Skill: Welcome Speech",
+      "narration_en": "Practise giving a warm, polite welcome speech for a school Art and Craft show! Start with a cheerful greeting, share what guests will see, and close with a warm thank you. Speak slowly, smile clearly, and enjoy sharing your creative gallery.",
+      "narration_hi": "विद्यालय की कला प्रदर्शनी के लिए विनम्र स्वागत भाषण का अभ्यास करें—मधुर अभिवादन से शुरू करें, प्रदर्शनी के बारे में बताएँ और अंत में सबको धन्यवाद कहें।",
+      "captions": [
+        {
+          "beat_id": "english_chapter_02_s06_b01",
+          "order": 1,
+          "text": "Practise giving a warm, polite welcome speech for a school Art and Craft show!",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "english_chapter_02_s06_b02",
+          "order": 2,
+          "text": "Start with a cheerful greeting, share what guests will see, and close with a warm thank you.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "english_chapter_02_s06_b03",
+          "order": 3,
+          "text": "Speak slowly, smile clearly, and enjoy sharing your creative gallery.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 19,
+      "review_status": "needs_review"
+    }
+  ]
+}

@@ -1,63 +1,7 @@
 {
   "schema_version": "1.0",
-  "artwork_missing_count": 165,
+  "artwork_missing_count": 158,
   "artwork_missing": [
-    {
-      "scene_id": "history_chapter_02_s01",
-      "chapter_id": "history_chapter_02",
-      "title": "A society in need of kindness",
-      "prompt_file": "content/history/prompts/history_chapter_02_s01.txt",
-      "reason": "BLOCKED_CAPACITY",
-      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
-    },
-    {
-      "scene_id": "history_chapter_02_s02",
-      "chapter_id": "history_chapter_02",
-      "title": "Chakradhar Swami",
-      "prompt_file": "content/history/prompts/history_chapter_02_s02.txt",
-      "reason": "BLOCKED_CAPACITY",
-      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
-    },
-    {
-      "scene_id": "history_chapter_02_s03",
-      "chapter_id": "history_chapter_02",
-      "title": "Sant Namdeo",
-      "prompt_file": "content/history/prompts/history_chapter_02_s03.txt",
-      "reason": "BLOCKED_CAPACITY",
-      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
-    },
-    {
-      "scene_id": "history_chapter_02_s04",
-      "chapter_id": "history_chapter_02",
-      "title": "Namdeo beyond Maharashtra",
-      "prompt_file": "content/history/prompts/history_chapter_02_s04.txt",
-      "reason": "BLOCKED_CAPACITY",
-      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
-    },
-    {
-      "scene_id": "history_chapter_02_s05",
-      "chapter_id": "history_chapter_02",
-      "title": "Dnyaneshwar and his siblings",
-      "prompt_file": "content/history/prompts/history_chapter_02_s05.txt",
-      "reason": "BLOCKED_CAPACITY",
-      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
-    },
-    {
-      "scene_id": "history_chapter_02_s06",
-      "chapter_id": "history_chapter_02",
-      "title": "Learning through Marathi",
-      "prompt_file": "content/history/prompts/history_chapter_02_s06.txt",
-      "reason": "BLOCKED_CAPACITY",
-      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
-    },
-    {
-      "scene_id": "history_chapter_02_s07",
-      "chapter_id": "history_chapter_02",
-      "title": "Sant Eknath",
-      "prompt_file": "content/history/prompts/history_chapter_02_s07.txt",
-      "reason": "BLOCKED_CAPACITY",
-      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
-    },
     {
       "scene_id": "history_chapter_02_s08",
       "chapter_id": "history_chapter_02",
@@ -1345,8 +1289,432 @@
     "history_chapter_17",
     "history_chapter_18"
   ],
-  "youtube_videos_pending_count": 18,
+  "youtube_videos_pending_count": 108,
   "youtube_videos": [
+    {
+      "chapter_id": "english_chapter_01",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "english_chapter_02",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "english_chapter_03",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "english_chapter_04",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "english_chapter_05",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "english_chapter_06",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "english_chapter_07",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "english_chapter_08",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "english_chapter_09",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "english_chapter_10",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "english_chapter_11",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "english_chapter_12",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "english_chapter_13",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "english_chapter_14",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "english_chapter_15",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "english_chapter_16",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "english_chapter_17",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "english_chapter_18",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "english_chapter_19",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "english_chapter_20",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "english_chapter_21",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "english_chapter_22",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "english_chapter_23",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "english_chapter_24",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "english_chapter_25",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "english_chapter_26",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "english_chapter_27",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "english_chapter_28",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "english_chapter_29",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "english_chapter_30",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "english_chapter_31",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "english_chapter_32",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "english_chapter_33",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "english_chapter_34",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "english_chapter_35",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "english_chapter_36",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "english_chapter_37",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "english_chapter_38",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "english_chapter_39",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "english_chapter_40",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "evs1_chapter_01",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "evs1_chapter_02",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "evs1_chapter_03",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "evs1_chapter_04",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "evs1_chapter_05",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "evs1_chapter_06",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "evs1_chapter_07",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "evs1_chapter_08",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "evs1_chapter_09",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "evs1_chapter_10",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "evs1_chapter_11",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "evs1_chapter_12",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "evs1_chapter_13",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
     {
       "chapter_id": "history_chapter_01",
       "status": "PENDING_TEACHER_SELECTION",
@@ -1485,6 +1853,302 @@
     },
     {
       "chapter_id": "history_chapter_18",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "marathi_chapter_01",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "marathi_chapter_02",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "marathi_chapter_03",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "marathi_chapter_04",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "marathi_chapter_05",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "marathi_chapter_06",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "marathi_chapter_07",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "marathi_chapter_08",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "marathi_chapter_09",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "marathi_chapter_10",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "marathi_chapter_11",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "marathi_chapter_12",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "marathi_chapter_13",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "marathi_chapter_14",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "marathi_chapter_15",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "marathi_chapter_16",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "marathi_chapter_17",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "marathi_chapter_18",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "marathi_chapter_19",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "marathi_chapter_20",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "marathi_chapter_21",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "marathi_chapter_22",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "marathi_chapter_23",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "mathematics_chapter_01",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "mathematics_chapter_02",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "mathematics_chapter_03",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "mathematics_chapter_04",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "mathematics_chapter_05",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "mathematics_chapter_06",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "mathematics_chapter_07",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "mathematics_chapter_08",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "mathematics_chapter_09",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "mathematics_chapter_10",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "mathematics_chapter_11",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "mathematics_chapter_12",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "mathematics_chapter_13",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "mathematics_chapter_14",
       "status": "PENDING_TEACHER_SELECTION",
       "youtube_video_id": null,
       "made_for_kids": "unknown",

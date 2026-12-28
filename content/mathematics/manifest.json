@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "subject_id": "mathematics",
+  "standard": 4,
+  "total_chapters": 2,
+  "total_scenes": 12,
+  "total_mcqs": 20,
+  "chapters": [
+    {
+      "chapter_id": "mathematics_chapter_01",
+      "number": 1,
+      "title": "Playing with Numbers",
+      "printed_pages": "1-17",
+      "scene_count": 6,
+      "quiz_count": 10,
+      "review_status": "needs_review"
+    },
+    {
+      "chapter_id": "mathematics_chapter_02",
+      "number": 2,
+      "title": "Fun with Shapes",
+      "printed_pages": "18-26",
+      "scene_count": 6,
+      "quiz_count": 10,
+      "review_status": "needs_review"
+    }
+  ]
+}

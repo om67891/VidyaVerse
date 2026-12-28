@@ -1,0 +1,336 @@
+{
+  "schema_version": "1.0",
+  "subject_id": "mathematics",
+  "chapter_id": "mathematics_chapter_01",
+  "number": 1,
+  "title": "Playing with Numbers",
+  "printed_pages": "1-17",
+  "learning_objective": "Understand four-digit numbers, place value, expanded form, comparison, ordering, even/odd numbers, and India's history of zero.",
+  "scene_count": 6,
+  "quiz_count": 10,
+  "review_status": "needs_review",
+  "scenes": [
+    {
+      "scene_id": "mathematics_chapter_01_s01",
+      "chapter_id": "mathematics_chapter_01",
+      "order": 1,
+      "title": "From 999 to One Thousand",
+      "visual_type": "math_place_value",
+      "visual_data": {
+        "thousands": 1,
+        "hundreds": 0,
+        "tens": 0,
+        "units": 0,
+        "equation": "999 + 1 = 1,000",
+        "highlight": "9H + 9T + 9U + 1U = 10 Hundreds = 1 Thousand"
+      },
+      "alt_text": "From 999 to One Thousand",
+      "narration_en": "999 is the largest three-digit number you can write. When we add just 1 more unit to 999, we get a brand-new four-digit number: 1,000! Ten hundreds, one hundred tens, and one thousand units all equal One Thousand.",
+      "narration_hi": "999 तीन अंकों की सबसे बड़ी संख्या है। जब हम 999 में 1 जोड़ते हैं, तो हमें चार अंकों की नई संख्या 1,000 (एक हज़ार) मिलती है। दस सैकड़े या सौ दहाइयाँ मिलकर एक हज़ार बनते हैं।",
+      "captions": [
+        {
+          "beat_id": "mathematics_chapter_01_s01_b01",
+          "order": 1,
+          "text": "999 is the largest three-digit number you can write.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "mathematics_chapter_01_s01_b02",
+          "order": 2,
+          "text": "When we add just 1 more unit to 999, we get a brand-new four-digit number: 1,000!",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "mathematics_chapter_01_s01_b03",
+          "order": 3,
+          "text": "Ten hundreds, one hundred tens, and one thousand units all equal One Thousand.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 17,
+      "review_status": "needs_review"
+    },
+    {
+      "scene_id": "mathematics_chapter_01_s02",
+      "chapter_id": "mathematics_chapter_01",
+      "order": 2,
+      "title": "Reading Four-Digit Numbers",
+      "visual_type": "math_place_value",
+      "visual_data": {
+        "thousands": 4,
+        "hundreds": 1,
+        "tens": 2,
+        "units": 9,
+        "equation": "4,129 = Four thousand one hundred twenty-nine",
+        "examples": [
+          "1,010 (One thousand ten)",
+          "2,003 (Two thousand three)",
+          "4,129 (Four thousand one hundred twenty-nine)"
+        ]
+      },
+      "alt_text": "Reading Four-Digit Numbers",
+      "narration_en": "A four-digit number has four places: Thousands, Hundreds, Tens, and Units. In 4,129, we read the thousands first: four thousand, one hundred twenty-nine. Remember: putting 0 in front of digits like 0,819 gives a three-digit number, not four!",
+      "narration_hi": "चार अंकों की संख्या में चार स्थान होते हैं—हज़ार, सैकड़ा, दहाई और इकाई। 4,129 को हम पढ़ते हैं: चार हज़ार एक सौ उनतीस। ध्यान रहे, 0819 तीन अंकों की संख्या है, चार अंकों की नहीं।",
+      "captions": [
+        {
+          "beat_id": "mathematics_chapter_01_s02_b01",
+          "order": 1,
+          "text": "A four-digit number has four places: Thousands, Hundreds, Tens, and Units.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "mathematics_chapter_01_s02_b02",
+          "order": 2,
+          "text": "In 4,129, we read the thousands first: four thousand, one hundred twenty-nine.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "mathematics_chapter_01_s02_b03",
+          "order": 3,
+          "text": "Remember: putting 0 in front of digits like 0,819 gives a three-digit number, not four!",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 17,
+      "review_status": "needs_review"
+    },
+    {
+      "scene_id": "mathematics_chapter_01_s03",
+      "chapter_id": "mathematics_chapter_01",
+      "order": 3,
+      "title": "Expanded Form & Zero's Job",
+      "visual_type": "math_expanded_form",
+      "visual_data": {
+        "number": 7456,
+        "parts": [
+          {
+            "place": "Th",
+            "digit": 7,
+            "value": 7000
+          },
+          {
+            "place": "H",
+            "digit": 4,
+            "value": 400
+          },
+          {
+            "place": "T",
+            "digit": 5,
+            "value": 50
+          },
+          {
+            "place": "U",
+            "digit": 6,
+            "value": 6
+          }
+        ],
+        "zero_example": "4,089 = 4000 + 0 + 80 + 9"
+      },
+      "alt_text": "Expanded Form & Zero's Job",
+      "narration_en": "Expanded form splits a number into the value of each digit. So 7,456 equals 7,000 plus 400 plus 50 plus 6. In any number like 4,089, the place value of 0 is always zero—yet it holds the hundreds seat!",
+      "narration_hi": "विस्तारित रूप किसी संख्या के हर अंक का स्थानीय मान दिखाता है। 7,456 का विस्तारित रूप है 7000 + 400 + 50 + 6। 4,089 में शून्य का स्थानीय मान शून्य ही रहता है, पर वह सैकड़े के स्थान को सुरक्षित रखता है।",
+      "captions": [
+        {
+          "beat_id": "mathematics_chapter_01_s03_b01",
+          "order": 1,
+          "text": "Expanded form splits a number into the value of each digit.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "mathematics_chapter_01_s03_b02",
+          "order": 2,
+          "text": "So 7,456 equals 7,000 plus 400 plus 50 plus 6.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "mathematics_chapter_01_s03_b03",
+          "order": 3,
+          "text": "In any number like 4,089, the place value of 0 is always zero—yet it holds the hundreds seat!",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 18,
+      "review_status": "needs_review"
+    },
+    {
+      "scene_id": "mathematics_chapter_01_s04",
+      "chapter_id": "mathematics_chapter_01",
+      "order": 4,
+      "title": "Comparing on a Number Line",
+      "visual_type": "math_number_line",
+      "visual_data": {
+        "min": 6350,
+        "max": 6420,
+        "step": 10,
+        "points": [
+          {
+            "value": 6381,
+            "label": "6,381"
+          },
+          {
+            "value": 6391,
+            "label": "6,391"
+          }
+        ],
+        "comparison": "6,381 < 6,391"
+      },
+      "alt_text": "Comparing on a Number Line",
+      "narration_en": "To compare two four-digit numbers, check the thousands digit first, then hundreds, then tens. Both 6,381 and 6,391 share 6 thousands and 3 hundreds. Because 8 tens is smaller than 9 tens, we write 6,381 is less than 6,391.",
+      "narration_hi": "दो चार-अंकीय संख्याओं की तुलना करते समय पहले हज़ार, फिर सैकड़ा, फिर दहाई देखें। 6,381 और 6,391 दोनों में 6 हज़ार और 3 सैकड़ा समान हैं। 8 दहाई, 9 दहाई से छोटा है, इसलिए 6,381 < 6,391।",
+      "captions": [
+        {
+          "beat_id": "mathematics_chapter_01_s04_b01",
+          "order": 1,
+          "text": "To compare two four-digit numbers, check the thousands digit first, then hundreds, then tens.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "mathematics_chapter_01_s04_b02",
+          "order": 2,
+          "text": "Both 6,381 and 6,391 share 6 thousands and 3 hundreds.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "mathematics_chapter_01_s04_b03",
+          "order": 3,
+          "text": "Because 8 tens is smaller than 9 tens, we write 6,381 is less than 6,391.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 18,
+      "review_status": "needs_review"
+    },
+    {
+      "scene_id": "mathematics_chapter_01_s05",
+      "chapter_id": "mathematics_chapter_01",
+      "order": 5,
+      "title": "Ascending & Descending Heights",
+      "visual_type": "math_bar_compare",
+      "visual_data": {
+        "unit": "m",
+        "title": "Maharashtra Peak Altitudes",
+        "items": [
+          {
+            "label": "Naneghat",
+            "value": 860
+          },
+          {
+            "label": "Panhala",
+            "value": 1100
+          },
+          {
+            "label": "Rajgad",
+            "value": 1395
+          },
+          {
+            "label": "Salher",
+            "value": 1567
+          },
+          {
+            "label": "Kalsubai",
+            "value": 1646
+          }
+        ]
+      },
+      "alt_text": "Ascending & Descending Heights",
+      "narration_en": "Ascending order climbs upward from smallest to greatest: Naneghat 860 m up to Kalsubai 1,646 m. Descending order steps downward from greatest to smallest: Kalsubai down to Naneghat. Sorting real heights and prices helps us compare data cleanly!",
+      "narration_hi": "आरोही क्रम में संख्याएँ छोटी से बड़ी की ओर बढ़ती हैं—नाणेघाट 860 मीटर से कलसूबाई 1,646 मीटर तक। अवरोही क्रम में हम बड़ी से छोटी संख्या की ओर उतरते हैं।",
+      "captions": [
+        {
+          "beat_id": "mathematics_chapter_01_s05_b01",
+          "order": 1,
+          "text": "Ascending order climbs upward from smallest to greatest: Naneghat 860 m up to Kalsubai 1,646 m.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "mathematics_chapter_01_s05_b02",
+          "order": 2,
+          "text": "Descending order steps downward from greatest to smallest: Kalsubai down to Naneghat.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "mathematics_chapter_01_s05_b03",
+          "order": 3,
+          "text": "Sorting real heights and prices helps us compare data cleanly!",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 17,
+      "review_status": "needs_review"
+    },
+    {
+      "scene_id": "mathematics_chapter_01_s06",
+      "chapter_id": "mathematics_chapter_01",
+      "order": 6,
+      "title": "Even, Odd & the 1089 Trick",
+      "visual_type": "math_even_odd_trick",
+      "visual_data": {
+        "even": [
+          4,
+          6,
+          8
+        ],
+        "odd": [
+          5,
+          7,
+          9
+        ],
+        "trick_steps": [
+          "Pick 3 digits: 7, 5, 6",
+          "Greatest − Smallest: 765 − 567 = 198",
+          "Reverse & add: 198 + 891 = 1,089!"
+        ],
+        "history_note": "Aryabhata (499 CE) & Brahmagupta (628 CE) pioneered zero and decimal place value in India."
+      },
+      "alt_text": "Even, Odd & the 1089 Trick",
+      "narration_en": "Numbers ending in 0, 2, 4, 6, or 8 are even—they make exact pairs with zero left over. Numbers ending in 1, 3, 5, 7, or 9 are odd—one is always left over when paired. Try the 1089 puzzle, and remember: Indian scholars Aryabhata and Brahmagupta gave the world zero!",
+      "narration_hi": "जिन संख्याओं के इकाई स्थान पर 0, 2, 4, 6 या 8 हो, वे सम संख्याएँ हैं। जिन पर 1, 3, 5, 7 या 9 हो, वे विषम संख्याएँ हैं। भारत के आर्यभट्ट (499 ई.) और ब्रह्मगुप्त (628 ई.) ने शून्य और दशमलव प्रणाली को विश्व तक पहुँचाया।",
+      "captions": [
+        {
+          "beat_id": "mathematics_chapter_01_s06_b01",
+          "order": 1,
+          "text": "Numbers ending in 0, 2, 4, 6, or 8 are even—they make exact pairs with zero left over.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "mathematics_chapter_01_s06_b02",
+          "order": 2,
+          "text": "Numbers ending in 1, 3, 5, 7, or 9 are odd—one is always left over when paired.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "mathematics_chapter_01_s06_b03",
+          "order": 3,
+          "text": "Try the 1089 puzzle, and remember: Indian scholars Aryabhata and Brahmagupta gave the world zero!",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 23,
+      "review_status": "needs_review"
+    }
+  ]
+}

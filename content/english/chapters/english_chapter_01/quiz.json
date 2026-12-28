@@ -1,0 +1,318 @@
+{
+  "schema_version": "1.0",
+  "chapter_id": "english_chapter_01",
+  "visibility": "SERVER_ONLY_ANSWER_KEYS",
+  "question_count": 10,
+  "questions": [
+    {
+      "id": "english_chapter_01_q01",
+      "question_number": 1,
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "When does a rainbow appear in the sky?",
+      "question": "When does a rainbow appear in the sky?",
+      "options": [
+        {
+          "id": "english_chapter_01_q01_o1",
+          "text": "Without any light"
+        },
+        {
+          "id": "english_chapter_01_q01_o2",
+          "text": "Only at midnight"
+        },
+        {
+          "id": "english_chapter_01_q01_o3",
+          "text": "When sunlight passes through raindrops"
+        },
+        {
+          "id": "english_chapter_01_q01_o4",
+          "text": "Inside a dark cupboard"
+        }
+      ],
+      "correct_option_id": "english_chapter_01_q01_o3",
+      "correct_index": 2,
+      "explanation": "A rainbow forms when sunlight passes through raindrops.",
+      "feedback": "A rainbow forms when sunlight passes through raindrops.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "english_chapter_01_q02",
+      "question_number": 2,
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "How many colours are in a rainbow?",
+      "question": "How many colours are in a rainbow?",
+      "options": [
+        {
+          "id": "english_chapter_01_q02_o1",
+          "text": "Twelve"
+        },
+        {
+          "id": "english_chapter_01_q02_o2",
+          "text": "Seven"
+        },
+        {
+          "id": "english_chapter_01_q02_o3",
+          "text": "Three"
+        },
+        {
+          "id": "english_chapter_01_q02_o4",
+          "text": "Two"
+        }
+      ],
+      "correct_option_id": "english_chapter_01_q02_o2",
+      "correct_index": 1,
+      "explanation": "A rainbow has seven colours (VIBGYOR).",
+      "feedback": "A rainbow has seven colours (VIBGYOR).",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "english_chapter_01_q03",
+      "question_number": 3,
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "What does the word 'peeps' mean in the poem?",
+      "question": "What does the word 'peeps' mean in the poem?",
+      "options": [
+        {
+          "id": "english_chapter_01_q03_o1",
+          "text": "Sleeps deeply"
+        },
+        {
+          "id": "english_chapter_01_q03_o2",
+          "text": "Looks out"
+        },
+        {
+          "id": "english_chapter_01_q03_o3",
+          "text": "Sings loudly"
+        },
+        {
+          "id": "english_chapter_01_q03_o4",
+          "text": "Runs away"
+        }
+      ],
+      "correct_option_id": "english_chapter_01_q03_o2",
+      "correct_index": 1,
+      "explanation": "'Peeps' matches 'looks out' in Exercise 4 (p. 2).",
+      "feedback": "'Peeps' matches 'looks out' in Exercise 4 (p. 2).",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "english_chapter_01_q04",
+      "question_number": 4,
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "What does the word 'glow' mean?",
+      "question": "What does the word 'glow' mean?",
+      "options": [
+        {
+          "id": "english_chapter_01_q04_o1",
+          "text": "Shine"
+        },
+        {
+          "id": "english_chapter_01_q04_o2",
+          "text": "Hide"
+        },
+        {
+          "id": "english_chapter_01_q04_o3",
+          "text": "Fall"
+        },
+        {
+          "id": "english_chapter_01_q04_o4",
+          "text": "Break"
+        }
+      ],
+      "correct_option_id": "english_chapter_01_q04_o1",
+      "correct_index": 0,
+      "explanation": "'Glow' matches 'shine'.",
+      "feedback": "'Glow' matches 'shine'.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "english_chapter_01_q05",
+      "question_number": 5,
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "What does 'fresh' mean in the poem?",
+      "question": "What does 'fresh' mean in the poem?",
+      "options": [
+        {
+          "id": "english_chapter_01_q05_o1",
+          "text": "Dry and dusty"
+        },
+        {
+          "id": "english_chapter_01_q05_o2",
+          "text": "Heavy and old"
+        },
+        {
+          "id": "english_chapter_01_q05_o3",
+          "text": "Clean and new"
+        },
+        {
+          "id": "english_chapter_01_q05_o4",
+          "text": "Noisy and dark"
+        }
+      ],
+      "correct_option_id": "english_chapter_01_q05_o3",
+      "correct_index": 2,
+      "explanation": "'Fresh' means clean and new.",
+      "feedback": "'Fresh' means clean and new.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "english_chapter_01_q06",
+      "question_number": 6,
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "Which word rhymes with 'go'?",
+      "question": "Which word rhymes with 'go'?",
+      "options": [
+        {
+          "id": "english_chapter_01_q06_o1",
+          "text": "glow"
+        },
+        {
+          "id": "english_chapter_01_q06_o2",
+          "text": "rain"
+        },
+        {
+          "id": "english_chapter_01_q06_o3",
+          "text": "sky"
+        },
+        {
+          "id": "english_chapter_01_q06_o4",
+          "text": "leaves"
+        }
+      ],
+      "correct_option_id": "english_chapter_01_q06_o1",
+      "correct_index": 0,
+      "explanation": "'go' and 'glow' share the ending '-oh' sound.",
+      "feedback": "'go' and 'glow' share the ending '-oh' sound.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "english_chapter_01_q07",
+      "question_number": 7,
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "Which word is an ACTION word (verb)?",
+      "question": "Which word is an ACTION word (verb)?",
+      "options": [
+        {
+          "id": "english_chapter_01_q07_o1",
+          "text": "dance"
+        },
+        {
+          "id": "english_chapter_01_q07_o2",
+          "text": "silver"
+        },
+        {
+          "id": "english_chapter_01_q07_o3",
+          "text": "clouds"
+        },
+        {
+          "id": "english_chapter_01_q07_o4",
+          "text": "rainbow"
+        }
+      ],
+      "correct_option_id": "english_chapter_01_q07_o1",
+      "correct_index": 0,
+      "explanation": "'dance' tells an action; rainbow/clouds are naming words and silver is describing.",
+      "feedback": "'dance' tells an action; rainbow/clouds are naming words and silver is describing.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "english_chapter_01_q08",
+      "question_number": 8,
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "Which word is a DESCRIBING word (adjective)?",
+      "question": "Which word is a DESCRIBING word (adjective)?",
+      "options": [
+        {
+          "id": "english_chapter_01_q08_o1",
+          "text": "roads"
+        },
+        {
+          "id": "english_chapter_01_q08_o2",
+          "text": "sun"
+        },
+        {
+          "id": "english_chapter_01_q08_o3",
+          "text": "play"
+        },
+        {
+          "id": "english_chapter_01_q08_o4",
+          "text": "bright"
+        }
+      ],
+      "correct_option_id": "english_chapter_01_q08_o4",
+      "correct_index": 3,
+      "explanation": "'bright' describes how something looks.",
+      "feedback": "'bright' describes how something looks.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "english_chapter_01_q09",
+      "question_number": 9,
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "Who peeps out after the rain stops?",
+      "question": "Who peeps out after the rain stops?",
+      "options": [
+        {
+          "id": "english_chapter_01_q09_o1",
+          "text": "The sun"
+        },
+        {
+          "id": "english_chapter_01_q09_o2",
+          "text": "A kite"
+        },
+        {
+          "id": "english_chapter_01_q09_o3",
+          "text": "The moon"
+        },
+        {
+          "id": "english_chapter_01_q09_o4",
+          "text": "A train"
+        }
+      ],
+      "correct_option_id": "english_chapter_01_q09_o1",
+      "correct_index": 0,
+      "explanation": "After the rain says it will go, the sun peeps out and glows.",
+      "feedback": "After the rain says it will go, the sun peeps out and glows.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "english_chapter_01_q10",
+      "question_number": 10,
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "What does the poet mean by 'leaves look new'?",
+      "question": "What does the poet mean by 'leaves look new'?",
+      "options": [
+        {
+          "id": "english_chapter_01_q10_o1",
+          "text": "They turned into plastic"
+        },
+        {
+          "id": "english_chapter_01_q10_o2",
+          "text": "They fell in winter"
+        },
+        {
+          "id": "english_chapter_01_q10_o3",
+          "text": "They disappeared"
+        },
+        {
+          "id": "english_chapter_01_q10_o4",
+          "text": "Rain washed them clean and bright"
+        }
+      ],
+      "correct_option_id": "english_chapter_01_q10_o4",
+      "correct_index": 3,
+      "explanation": "Rain washes away dust so leaves look fresh, clean, and shiny.",
+      "feedback": "Rain washes away dust so leaves look fresh, clean, and shiny.",
+      "review_status": "needs_review"
+    }
+  ]
+}

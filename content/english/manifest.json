@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "subject_id": "english",
+  "standard": 4,
+  "total_chapters": 2,
+  "total_scenes": 12,
+  "total_mcqs": 20,
+  "chapters": [
+    {
+      "chapter_id": "english_chapter_01",
+      "number": 1,
+      "title": "1.1 Rainbow after Rain",
+      "printed_pages": "1-2",
+      "scene_count": 6,
+      "quiz_count": 10,
+      "review_status": "needs_review"
+    },
+    {
+      "chapter_id": "english_chapter_02",
+      "number": 2,
+      "title": "1.2 Babbling Art",
+      "printed_pages": "3-4",
+      "scene_count": 6,
+      "quiz_count": 10,
+      "review_status": "needs_review"
+    }
+  ]
+}

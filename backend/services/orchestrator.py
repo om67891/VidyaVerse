@@ -63,10 +63,14 @@ def _validate_and_clean_citations(
     citations: list[CitationItem],
     intent: str,
 ) -> list[CitationItem]:
-    """Keep only verified retrieved citations; return [] for pure greetings."""
+    """Keep only verified retrieved citations; return [] for pure greetings.
+
+    If the model omitted inline [EV_n] markers on a factual answer (e.g., G09),
+    recover ONLY citations whose snippet genuinely supports >=2 distinct content
+    terms present in the answer (never blindly attach unrelated top chunks).
+    """
     if intent == "greeting" or not citations:
         return []
-    # Keep top distinct verified citations up to 4
     valid_ids = {c.evidence_id for c in citations}
     cleaned: list[CitationItem] = []
     for c in citations:
@@ -76,6 +80,30 @@ def _validate_and_clean_citations(
                 valid_ids.remove(c.evidence_id)
         if len(cleaned) >= 4:
             break
+    if not cleaned and answer_text.strip():
+        _stop = {
+            "that", "this", "with", "from", "were", "have", "been", "into", "about",
+            "their", "there", "which", "when", "where", "while", "after", "before",
+            "because", "could", "would", "should", "young", "place", "given", "does",
+            "shivaji", "maharaj", "swaraj", "history", "textbook", "chapter", "answer",
+            "cannot", "confirm", "outside", "sorry", "hello", "help",
+        }
+        ans_terms = {
+            t.lower()
+            for t in re.findall(r"[A-Za-z0-9\u0900-\u097F]{4,}", answer_text)
+            if t.lower() not in _stop
+        }
+        scored: list[tuple[int, CitationItem]] = []
+        for c in citations:
+            if not (c.physical_page and c.chunk_id and c.snippet):
+                continue
+            snip_low = c.snippet.lower()
+            hits = sum(1 for tok in ans_terms if tok in snip_low)
+            if hits >= 2:
+                scored.append((hits, c))
+        scored.sort(key=lambda x: (-x[0], -(x[1].score or 0.0)))
+        for _, c in scored[:2]:
+            cleaned.append(c)
     return cleaned
 
 

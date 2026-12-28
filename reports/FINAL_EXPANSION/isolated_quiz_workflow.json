@@ -1,0 +1,74 @@
+{
+  "summary": {
+    "total": 13,
+    "passed": 13,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "check": "faculty_login",
+      "status": "PASS",
+      "detail": "status=200 {\"authenticated\":true,\"user\":{\"user_id\":\"usr_demo_faculty\",\"username\":\"faculty\",\"display_name\":\"Demo Faculty (Prof. Josh"
+    },
+    {
+      "check": "student_login",
+      "status": "PASS",
+      "detail": "status=200 {\"authenticated\":true,\"user\":{\"user_id\":\"usr_demo_student\",\"username\":\"student\",\"display_name\":\"Demo Student (Std IV)\",\""
+    },
+    {
+      "check": "quiz_locked_before_approval",
+      "status": "PASS",
+      "detail": "reviewed=False"
+    },
+    {
+      "check": "all_6_scenes_marked_done",
+      "status": "PASS",
+      "detail": "done=6/6"
+    },
+    {
+      "check": "fixture_teacher_approval",
+      "status": "PASS",
+      "detail": "{'reviewed': True}"
+    },
+    {
+      "check": "quiz_start_ok",
+      "status": "PASS",
+      "detail": "status=200 {\"attempt\":{\"attempt_id\":\"cqa_96987daa7013\",\"subject_id\":\"mathematics\",\"chapter_id\":\"mathematics_chapter_01\",\"deck_version\":1,\"status\":\"in_progress\",\"resumed\":f"
+    },
+    {
+      "check": "quiz_10_questions_no_answer_leak",
+      "status": "PASS",
+      "detail": "count=10"
+    },
+    {
+      "check": "chat_locked_423_during_quiz",
+      "status": "PASS",
+      "detail": "status=423"
+    },
+    {
+      "check": "autosave_10_answers",
+      "status": "PASS",
+      "detail": "saved=10"
+    },
+    {
+      "check": "quiz_submit_ok",
+      "status": "PASS",
+      "detail": "status=200 {\"attempt_id\":\"cqa_96987daa7013\",\"subject_id\":\"mathematics\",\"chapter_id\":\"mathematics_chapter_01\",\"deck_version\":1,\"status\":\"submitted\",\"score\":10,\"max_score\":1"
+    },
+    {
+      "check": "exact_grading_10_of_10",
+      "status": "PASS",
+      "detail": "score=10 max=10"
+    },
+    {
+      "check": "chat_unlocked_after_submit",
+      "status": "PASS",
+      "detail": "{'locked': False}"
+    },
+    {
+      "check": "db_persisted_attempt",
+      "status": "PASS",
+      "detail": "{'status': 'submitted', 'score': 10.0, 'max_score': 10.0}"
+    }
+  ]
+}

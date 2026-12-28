@@ -1,0 +1,81 @@
+{
+  "summary": {
+    "total": 14,
+    "passed": 14,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "check": "student_login_dashboard",
+      "status": "PASS",
+      "detail": "http://127.0.0.1:3000/student/dashboard"
+    },
+    {
+      "check": "history_ch2_new_native_art",
+      "status": "PASS",
+      "detail": "img=http://127.0.0.1:3000/lesson-assets/history/history_chapter_02/scene_01.webp audio=True"
+    },
+    {
+      "check": "history_ch18_legacy_badge",
+      "status": "PASS",
+      "detail": "legacy_pill_count=1"
+    },
+    {
+      "check": "history_ch1_scene1_of_6",
+      "status": "PASS",
+      "detail": "Scene 1 of 6 visible"
+    },
+    {
+      "check": "math_ch1_place_value_and_audio",
+      "status": "PASS",
+      "detail": "sv=True audio=True"
+    },
+    {
+      "check": "math_ch1_peak_bar_interactive",
+      "status": "PASS",
+      "detail": "bar toggle clicked"
+    },
+    {
+      "check": "math_ch2_angle_explorer_interactive",
+      "status": "PASS",
+      "detail": "acute=True obtuse=True"
+    },
+    {
+      "check": "math_ch2_3d_euler_table",
+      "status": "PASS",
+      "detail": "rows=4"
+    },
+    {
+      "check": "english_ch1_vocab_and_audio",
+      "status": "PASS",
+      "detail": "vocab_cards=3 audio=True"
+    },
+    {
+      "check": "english_ch2_colour_mix",
+      "status": "PASS",
+      "detail": "Blue + Pink = Purple rendered"
+    },
+    {
+      "check": "marathi_pdf_intact",
+      "status": "PASS",
+      "detail": "PDF iframe rendered"
+    },
+    {
+      "check": "mobile_math_no_overflow",
+      "status": "PASS",
+      "detail": "overflow=False"
+    },
+    {
+      "check": "faculty_login_workspace",
+      "status": "PASS",
+      "detail": "http://127.0.0.1:3000/faculty"
+    },
+    {
+      "check": "faculty_header_contrast_checked",
+      "status": "PASS",
+      "detail": "[{\"text\": \"\", \"color\": \"rgb(232, 238, 247)\", \"bg\": \"rgb(17, 30, 48)\"}, {\"text\": \"1\", \"color\": \"rgb(232, 238, 247)\", \"bg\": \"rgb(17, 30, 48)\"}, {\"text\": \"Sign Out\", \"color\": \"rgb(232, 238, 247)\", \"bg\": \"rgb(17, 30, 48)\"}]"
+    }
+  ],
+  "console_errors": [],
+  "server_5xx": []
+}

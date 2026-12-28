@@ -1,0 +1,318 @@
+{
+  "schema_version": "1.0",
+  "chapter_id": "mathematics_chapter_02",
+  "visibility": "SERVER_ONLY_ANSWER_KEYS",
+  "question_count": 10,
+  "questions": [
+    {
+      "id": "mathematics_chapter_02_q01",
+      "question_number": 1,
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "What is a squared corner angle called?",
+      "question": "What is a squared corner angle called?",
+      "options": [
+        {
+          "id": "mathematics_chapter_02_q01_o1",
+          "text": "Right angle"
+        },
+        {
+          "id": "mathematics_chapter_02_q01_o2",
+          "text": "Obtuse angle"
+        },
+        {
+          "id": "mathematics_chapter_02_q01_o3",
+          "text": "Round angle"
+        },
+        {
+          "id": "mathematics_chapter_02_q01_o4",
+          "text": "Acute angle"
+        }
+      ],
+      "correct_option_id": "mathematics_chapter_02_q01_o1",
+      "correct_index": 0,
+      "explanation": "A squared corner (90°) is a right angle.",
+      "feedback": "A squared corner (90°) is a right angle.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "mathematics_chapter_02_q02",
+      "question_number": 2,
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "An angle smaller than a squared corner is called:",
+      "question": "An angle smaller than a squared corner is called:",
+      "options": [
+        {
+          "id": "mathematics_chapter_02_q02_o1",
+          "text": "Right angle"
+        },
+        {
+          "id": "mathematics_chapter_02_q02_o2",
+          "text": "Obtuse angle"
+        },
+        {
+          "id": "mathematics_chapter_02_q02_o3",
+          "text": "Square angle"
+        },
+        {
+          "id": "mathematics_chapter_02_q02_o4",
+          "text": "Acute angle"
+        }
+      ],
+      "correct_option_id": "mathematics_chapter_02_q02_o4",
+      "correct_index": 3,
+      "explanation": "An acute angle measures less than a right angle.",
+      "feedback": "An acute angle measures less than a right angle.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "mathematics_chapter_02_q03",
+      "question_number": 3,
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "An angle wider than a squared corner is called:",
+      "question": "An angle wider than a squared corner is called:",
+      "options": [
+        {
+          "id": "mathematics_chapter_02_q03_o1",
+          "text": "Flat side"
+        },
+        {
+          "id": "mathematics_chapter_02_q03_o2",
+          "text": "Acute angle"
+        },
+        {
+          "id": "mathematics_chapter_02_q03_o3",
+          "text": "Right angle"
+        },
+        {
+          "id": "mathematics_chapter_02_q03_o4",
+          "text": "Obtuse angle"
+        }
+      ],
+      "correct_option_id": "mathematics_chapter_02_q03_o4",
+      "correct_index": 3,
+      "explanation": "An obtuse angle is greater than a right angle.",
+      "feedback": "An obtuse angle is greater than a right angle.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "mathematics_chapter_02_q04",
+      "question_number": 4,
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "How many vertices, sides, and angles does a triangle have?",
+      "question": "How many vertices, sides, and angles does a triangle have?",
+      "options": [
+        {
+          "id": "mathematics_chapter_02_q04_o1",
+          "text": "3 vertices, 4 sides, 3 angles"
+        },
+        {
+          "id": "mathematics_chapter_02_q04_o2",
+          "text": "4 vertices, 4 sides, 4 angles"
+        },
+        {
+          "id": "mathematics_chapter_02_q04_o3",
+          "text": "3 vertices, 3 sides, 3 angles"
+        },
+        {
+          "id": "mathematics_chapter_02_q04_o4",
+          "text": "2 vertices, 3 sides, 2 angles"
+        }
+      ],
+      "correct_option_id": "mathematics_chapter_02_q04_o3",
+      "correct_index": 2,
+      "explanation": "A triangle always has 3 vertices, 3 sides, and 3 angles.",
+      "feedback": "A triangle always has 3 vertices, 3 sides, and 3 angles.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "mathematics_chapter_02_q05",
+      "question_number": 5,
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "Which statement is TRUE about a rectangle?",
+      "question": "Which statement is TRUE about a rectangle?",
+      "options": [
+        {
+          "id": "mathematics_chapter_02_q05_o1",
+          "text": "Opposite sides are equal and all 4 angles are right angles"
+        },
+        {
+          "id": "mathematics_chapter_02_q05_o2",
+          "text": "All 4 sides must always be unequal"
+        },
+        {
+          "id": "mathematics_chapter_02_q05_o3",
+          "text": "It has only 3 vertices"
+        },
+        {
+          "id": "mathematics_chapter_02_q05_o4",
+          "text": "It has no right angles"
+        }
+      ],
+      "correct_option_id": "mathematics_chapter_02_q05_o1",
+      "correct_index": 0,
+      "explanation": "A rectangle has 4 right angles and equal opposite sides.",
+      "feedback": "A rectangle has 4 right angles and equal opposite sides.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "mathematics_chapter_02_q06",
+      "question_number": 6,
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "What makes a square special compared to a general rectangle?",
+      "question": "What makes a square special compared to a general rectangle?",
+      "options": [
+        {
+          "id": "mathematics_chapter_02_q06_o1",
+          "text": "All four sides are equal in length"
+        },
+        {
+          "id": "mathematics_chapter_02_q06_o2",
+          "text": "It has five corners"
+        },
+        {
+          "id": "mathematics_chapter_02_q06_o3",
+          "text": "It has no angles"
+        },
+        {
+          "id": "mathematics_chapter_02_q06_o4",
+          "text": "It has curved edges"
+        }
+      ],
+      "correct_option_id": "mathematics_chapter_02_q06_o1",
+      "correct_index": 0,
+      "explanation": "A square has all 4 sides equal and all 4 angles as right angles.",
+      "feedback": "A square has all 4 sides equal and all 4 angles as right angles.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "mathematics_chapter_02_q07",
+      "question_number": 7,
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "What shape are the vertical side faces of every prism?",
+      "question": "What shape are the vertical side faces of every prism?",
+      "options": [
+        {
+          "id": "mathematics_chapter_02_q07_o1",
+          "text": "Rectangles"
+        },
+        {
+          "id": "mathematics_chapter_02_q07_o2",
+          "text": "Triangles meeting at one point"
+        },
+        {
+          "id": "mathematics_chapter_02_q07_o3",
+          "text": "Stars"
+        },
+        {
+          "id": "mathematics_chapter_02_q07_o4",
+          "text": "Circles"
+        }
+      ],
+      "correct_option_id": "mathematics_chapter_02_q07_o1",
+      "correct_index": 0,
+      "explanation": "Prisms have identical top & bottom faces with rectangular vertical faces.",
+      "feedback": "Prisms have identical top & bottom faces with rectangular vertical faces.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "mathematics_chapter_02_q08",
+      "question_number": 8,
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "What shape are the vertical side faces of every pyramid?",
+      "question": "What shape are the vertical side faces of every pyramid?",
+      "options": [
+        {
+          "id": "mathematics_chapter_02_q08_o1",
+          "text": "Squares with parallel tops"
+        },
+        {
+          "id": "mathematics_chapter_02_q08_o2",
+          "text": "Triangles meeting at a single top point"
+        },
+        {
+          "id": "mathematics_chapter_02_q08_o3",
+          "text": "Pentagons"
+        },
+        {
+          "id": "mathematics_chapter_02_q08_o4",
+          "text": "Rectangles"
+        }
+      ],
+      "correct_option_id": "mathematics_chapter_02_q08_o2",
+      "correct_index": 1,
+      "explanation": "Pyramids have triangular side faces meeting at one apex.",
+      "feedback": "Pyramids have triangular side faces meeting at one apex.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "mathematics_chapter_02_q09",
+      "question_number": 9,
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "How many faces, edges, and vertices does a cube have?",
+      "question": "How many faces, edges, and vertices does a cube have?",
+      "options": [
+        {
+          "id": "mathematics_chapter_02_q09_o1",
+          "text": "6 faces, 12 edges, 8 vertices"
+        },
+        {
+          "id": "mathematics_chapter_02_q09_o2",
+          "text": "5 faces, 9 edges, 6 vertices"
+        },
+        {
+          "id": "mathematics_chapter_02_q09_o3",
+          "text": "8 faces, 6 edges, 12 vertices"
+        },
+        {
+          "id": "mathematics_chapter_02_q09_o4",
+          "text": "4 faces, 6 edges, 4 vertices"
+        }
+      ],
+      "correct_option_id": "mathematics_chapter_02_q09_o1",
+      "correct_index": 0,
+      "explanation": "A cube (square prism) has 6 faces, 12 edges, and 8 vertices.",
+      "feedback": "A cube (square prism) has 6 faces, 12 edges, and 8 vertices.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "mathematics_chapter_02_q10",
+      "question_number": 10,
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "What do we call circles that share the exact same center with different sizes?",
+      "question": "What do we call circles that share the exact same center with different sizes?",
+      "options": [
+        {
+          "id": "mathematics_chapter_02_q10_o1",
+          "text": "Parallel triangles"
+        },
+        {
+          "id": "mathematics_chapter_02_q10_o2",
+          "text": "Obtuse rings"
+        },
+        {
+          "id": "mathematics_chapter_02_q10_o3",
+          "text": "Square prisms"
+        },
+        {
+          "id": "mathematics_chapter_02_q10_o4",
+          "text": "Concentric circles"
+        }
+      ],
+      "correct_option_id": "mathematics_chapter_02_q10_o4",
+      "correct_index": 3,
+      "explanation": "Circles sharing one center with different radii are concentric circles.",
+      "feedback": "Circles sharing one center with different radii are concentric circles.",
+      "review_status": "needs_review"
+    }
+  ]
+}

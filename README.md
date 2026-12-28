@@ -8,7 +8,7 @@
 
 **VidyaVerse** is a chapter-first, textbook-grounded educational AI platform built as a **Standard IV Maharashtra State Board (Balbharati) prototype**. It transforms static school textbooks into an interactive dark-navy and gold learning library combining an illustrated, beat-synchronized **History story player**, **locked persona-driven AI tutoring**, an independent **Global AI assistant**, **hybrid multilingual RAG with page-level citations**, **server-authoritative assessments**, and a **Faculty review workspace**.
 
-> **Honest Pilot Status:** Engineering and local runtime flows are verified on `http://127.0.0.1:3000` (frontend) and `http://127.0.0.1:8000` (backend). Media and classroom approval gates remain partially complete (`6/171` new native 16:9 History scene illustrations, `171/171` English narration tracks generated locally, `0/171` Hindi audio tracks due to missing local `hi-IN` TTS voice, `0/18` approved YouTube IDs, `0/18` teacher editorial approvals). See [Current Limitations & Future Scope](#10-current-limitations-and-future-scope) for full details.
+> **Honest Pilot Status:** Engineering, RAG v2 (`44/44`), generalized multimedia lessons (History `Ch 1–18`, Mathematics `Ch 1–2`, English `Ch 1–2`), and real-browser verification (`14/14` PASS) are verified locally on `http://127.0.0.1:3000` (frontend) and `http://127.0.0.1:8000` (backend). Media and classroom approval gates remain partially complete (`13/171` new native 16:9 History scene illustrations, `195/195` EN-IN narration tracks generated locally across History/Math/English, `0/195` Hindi audio tracks due to missing local `hi-IN` TTS voice, `0/18` approved YouTube IDs, `0/22` teacher editorial approvals). See [Current Limitations & Future Scope](#10-current-limitations-and-future-scope) for full details.
 
 ---
 
@@ -44,6 +44,15 @@ Provides a cohesive textbook library across all five Standard IV subjects (**108
 Built around a single generation-token playback state machine (`loading → ready / autoplay_blocked → playing ↔ paused → advancing → story_finished; media_error → read_mode`) with **auto-advance enabled by default**, exact beat-synchronized English captions derived from `HTMLMediaElement.currentTime` and `timing_en.cues`, `0.75×–1.5×` pitch-preserved playback speed, seekbar, fullscreen, expandable EN/HI transcript drawer, horizontal-only thumbnail scrolling, and an honestly disabled `HI audio (pending)` option until genuine Hindi audio is available.
 
 ![History Chapter 1 illustrated story player with compact lower-left caption, Ask History button, auto-play enabled, and seekbar](docs/screenshots/history-story-player.png)
+
+### Generalized Interactive Multimedia Learning (Mathematics & English Ch 1–2)
+The same shared `<Reader />` multimedia player adapts seamlessly by subject and scene type without duplicating player logic. **Mathematics** renders deterministic interactive SVG/React diagrams (Place Value, Expanded Form, Number Line, Maharashtra Peak Altitudes bar comparison, Even/Odd & 1,089 trick, interactive **Angle Explorer** slider, 2D Shapes, 3D Euler Table `V + F − E = 2`, Prism vs Pyramid, Concentric Circles). **English** delivers original child-friendly Theme Cards, Vocabulary & Pronunciation cards, Rhyming Pairs, Grammar Banks, revealable Comprehension Checks, and Colour Mixing science. Marathi and EVS 1 remain intact as PDF readers.
+
+![Mathematics Chapter 2 interactive Angle Explorer showing 125-degree obtuse angle with slider, presets, EN audio, and captions](docs/screenshots/math-interactive.png)
+
+![English Chapter 1 Vocabulary and Pronunciation cards inside the shared multimedia player with EN audio and Ask English tutor button](docs/screenshots/english-multimedia.png)
+
+![History Chapter 2 newly generated native 16:9 hand-painted storybook illustrations (scenes 1-7) inside the cinematic player](docs/screenshots/history-ch2-illustrated.png)
 
 ### Honest Partial-Content Fallback State
 Chapters awaiting new native 16:9 illustrations clearly display a neutral **`ILLUSTRATION PENDING · READING MODE`** stage (and older `/learning/` pilot strips carry an explicit **`Legacy draft art`** pill). Missing artwork never blocks narration playback, transcript reading, or progress tracking, and is never counted toward new production art.
@@ -260,17 +269,17 @@ All tests were executed against the actual repository on `2026-12-28` (mutations
 
 | Suite / Check | Result | Status |
 | --- | --- | --- |
-| Content build idempotency (`scripts/build_history_part1.py`) | 18 ch, 171 scenes, 180 non-cloze MCQs; identical SHA-256 across consecutive runs | **PASS** |
-| EN-IN narration WAV validation (`data/narration/*.en.wav`) | `171/171` valid `16 kHz` mono PCM (`67.0` min, `513` cues, `0` errors) | **PASS** |
+| Content QA (`content/{history,mathematics,english}`) | `22` multimedia chapters (`18` History, `2` Math, `2` English), **`220/220` valid non-cloze MCQs**, `0` issues | **PASS** |
+| EN-IN narration WAV validation (`data/narration/*.en.wav`) | **`195/195`** valid `16 kHz` mono PCM (`171` History + `12` Math + `12` English, `0` errors) | **PASS** |
 | TypeScript & ESLint (`frontend/`) | `tsc --noEmit`: `0` errors · `eslint`: `0` errors, `0` warnings | **PASS** |
-| Next.js production build | `19/19` static routes prerendered in `1.2s` | **PASS** |
+| Next.js production build | `19/19` static routes prerendered cleanly | **PASS** |
 | Reader API & privacy smoke (`scripts/smoke_test_reader.py`) | **`20/20`** (auth, traversal guard, zero key/prompt leakage, WAV stream, grading) | **PASS** |
-| Part 2 reader checks (`last_visit`, `image_kind`, review counts) | 5 subjects, 108 chapters, dynamic visit switching, wrong-subject `404` | **PASS** |
-| Baseline RAG probes (Part 1 `rag_probes.json`) | **`44/44`** (`36/36` EN+HI + `8/8` negative/integrity checks) | **PASS** |
-| Strengthened RAG v2 (`rag_probes_v2.json`) | **`41/44`** (`8/8` negative/fixture/injection incl. `N06`/`N08`; `33/36` compound multi-fact; 3 top-6 ranking misses logged) | **PARTIAL** |
-| Live Groq audit (`groq_checks_v2.json`, `openai/gpt-oss-120b`) | `4` transport PASS (`3` cited PASS, `1` uncited `G09` `FAIL_UNCITED`), `8` `BLOCKED_QUOTA`, `0` transport FAIL | **PARTIAL / BLOCKED** |
-| Real Chromium Playwright E2E (`verify_part2_browser.py`) | **`18/20`** assertions PASS, **`0` console errors**, **`0` failed HTTP requests** (`2` mismatches = durable server-side resume jumping to saved Scenes 6 & 15) | **PASS** |
-| Mobile responsiveness (`390×844`) | `scrollWidth = 390`, `innerWidth = 390` (zero horizontal overflow) | **PASS** |
+| Isolated-DB full chapter quiz workflow (`mathematics_chapter_01`) | **`13/13`** (locked pre-approval, fixture teacher review, HTTP `423` chat lock, autosave, `10/10` grading, DB persist, unlock; `production.db` untouched) | **PASS** |
+| Strengthened RAG v2 (`rag_probes_v2.json`) | **`44/44`** (`36/36` compound EN+HI + `8/8` negative/adversarial, **`0` failed**) | **PASS** |
+| `G09` citation recovery unit tests (`orchestrator.py`) | Recovered `EV_1 (p. 51)` when inline marker omitted; OOS `[]`; greeting `[]` | **PASS** |
+| Spaced live Groq checks (`groq_checks_v2.json`, `openai/gpt-oss-120b`) | **`5` grounded PASS** (`G01, G02, G03, G07, G11`), `7` `BLOCKED_QUOTA` (`QUOTA_EXHAUSTED`), `0` transport FAIL | **PARTIAL / BLOCKED** |
+| Chrome Playwright E2E (`reports/FINAL_EXPANSION/browser_verification.json`) | **`14/14` PASS**, **`0` console errors**, **`0` server 5xx** (fresh scenes, Ch 2 art, Ch 18 legacy pill, Math/English interactivity, Faculty contrast, mobile) | **PASS** |
+| Mobile responsiveness (`390×844`) | Zero horizontal overflow on interactive Math Ch 2 & History Ch 1 | **PASS** |
 
 ---
 
@@ -278,12 +287,12 @@ All tests were executed against the actual repository on `2026-12-28` (mutations
 
 This repository represents a **local technical demo-ready pilot**, not yet a fully illustrated or teacher-approved classroom release:
 
-1. **Scene Artwork (`6/171` new native 16:9):** Chapter 1 (`s01..s06`, `1344×756` WebP + thumbs) is complete and committed. The remaining **`165/171`** scenes are blocked by upstream `gemini-nano-banana-3` server capacity (`HTTP 503 UNAVAILABLE`). All 171 structured prompts are archived in `content/history/prompts/` for resumable generation.
-2. **Hindi Narration Audio (`0/171` audio, `171/171` scripts ready):** Natural Unicode Devanagari scripts are complete for all 171 scenes, but no local `hi-IN` TTS voice is installed and `VAKYAM_API_KEY` is unset. Per policy, English speech is never substituted for Hindi; the player honestly disables `HI audio (pending)`.
-3. **Excluded Large Local Assets:** `data/narration/` (`171` EN-IN WAV files, `~122.7 MiB` total, max `1.2 MiB`/file), `data/production.db`, `data/std4_vectors/`, `data/raw_artwork/`, and `data/backups/` are excluded via `.gitignore` (`data/`). Use `scripts/narrate_en_in_winrt.ps1` to regenerate EN narration locally.
-4. **Teacher Approvals & YouTube Mapping:** `0/18` chapters approved in `reader_reviews` and `0/18` approved YouTube video IDs (`YOUTUBE_API_KEY` unset; `tracking_allowed=0` while `made_for_kids='unknown'`).
-5. **Groq Free-Tier Quota & RAG Ranking Polish:** Burst requests hit Groq TPM/RPM `QUOTA_EXHAUSTED`; 3 compound queries (`P02_HI`, `P06_EN`, `P17_HI`) had the page present but second-fact chunk just outside `top_k=6`.
-6. **Security & Outer Chrome Polish:** Rotate any previously disclosed `.env` keys before external deployment; minor dark-theme contrast polish remains on the outer Faculty Workspace active sidebar pill and Sign Out button.
+1. **Scene Artwork (`13/171` new native 16:9):** Chapter 1 (`s01..s06`) and Chapter 2 (`s01..s07`, `1344×756` WebP + thumbs, `0` duplicates) are complete and committed. The remaining **`158/171`** scenes are blocked by upstream `gemini-nano-banana-3` quota exhaustion (`HTTP 429 RESOURCE_EXHAUSTED`, resets in ~27 min). All 171 structured prompts remain archived in `content/history/prompts/` for resumable generation.
+2. **Hindi Narration Audio (`0/195` audio, `195/195` scripts ready):** Natural Unicode Devanagari scripts are complete across History (171), Math Ch 1–2 (12), and English Ch 1–2 (12), but no local `hi-IN` TTS voice is installed and `VAKYAM_API_KEY` is unset. English speech is never substituted for Hindi; the player honestly disables `HI audio (pending)`.
+3. **Excluded Large Local Assets:** `data/narration/` (`195` EN-IN WAV files kept out of Git; Playwright's bundled `ffmpeg` lacks audio encoders), `data/production.db`, `data/std4_vectors/`, `data/raw_artwork/`, and `data/backups/` are excluded via `.gitignore` (`data/`). Use `scripts/narrate_en_in_winrt.ps1` (`-ContentRoot content\history|mathematics|english`) to regenerate EN narration locally.
+4. **Teacher Approvals & YouTube Mapping:** `0/22` chapters approved in `reader_reviews` and `0/18` approved YouTube video IDs (`YOUTUBE_API_KEY` unset; `tracking_allowed=0` while `made_for_kids='unknown'`).
+5. **Groq Free-Tier Quota:** Spaced burst checks passed `5/12` grounded calls (`G01, G02, G03, G07, G11`) while `7/12` hit `QUOTA_EXHAUSTED`. Re-run `scripts/run_curated_groq_checks.py` once TPM resets.
+6. **Security:** Rotate any previously disclosed `.env` keys before external deployment.
 
 ---
 

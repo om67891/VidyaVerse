@@ -4,14 +4,14 @@
   "part1_baseline_preserved": "reports/HISTORY_PART1/rag_probes.json",
   "summary": {
     "positive_total": 36,
-    "positive_passed": 33,
-    "positive_failed": 3,
+    "positive_passed": 36,
+    "positive_failed": 0,
     "negative_total": 8,
     "negative_passed": 8,
     "negative_failed": 0,
     "total_probes": 44,
-    "total_passed": 41,
-    "total_elapsed_ms": 26358.3
+    "total_passed": 44,
+    "total_elapsed_ms": 46522.3
   },
   "positive_compound_probes": [
     {
@@ -32,7 +32,7 @@
       ],
       "page_hit": true,
       "top_sim": 0.8861,
-      "latency_ms": 23153.8,
+      "latency_ms": 44102.1,
       "status": "PASS"
     },
     {
@@ -52,7 +52,7 @@
       ],
       "page_hit": true,
       "top_sim": 0.8276,
-      "latency_ms": 97.7,
+      "latency_ms": 92.1,
       "status": "PASS"
     },
     {
@@ -74,7 +74,7 @@
       ],
       "page_hit": true,
       "top_sim": 0.8624,
-      "latency_ms": 65.8,
+      "latency_ms": 63.5,
       "status": "PASS"
     },
     {
@@ -83,12 +83,8 @@
       "language": "hi",
       "query": "संत ज्ञानेश्वर ने कौन सा ग्रंथ लिखा और कहाँ समाधि ली?",
       "all_scoped_std4": true,
-      "support_complete": false,
-      "missing_fact_groups": [
-        [
-          "alandi"
-        ]
-      ],
+      "support_complete": true,
+      "missing_fact_groups": [],
       "expected_printed_pages_any": [
         "4",
         "5"
@@ -100,9 +96,9 @@
         "7"
       ],
       "page_hit": true,
-      "top_sim": 0.8551,
-      "latency_ms": 48.3,
-      "status": "FAIL"
+      "top_sim": 0.8623,
+      "latency_ms": 54.2,
+      "status": "PASS"
     },
     {
       "probe_id": "P03_EN",
@@ -123,7 +119,7 @@
       ],
       "page_hit": true,
       "top_sim": 0.9018,
-      "latency_ms": 85.5,
+      "latency_ms": 98.5,
       "status": "PASS"
     },
     {
@@ -144,7 +140,7 @@
       ],
       "page_hit": true,
       "top_sim": 0.8847,
-      "latency_ms": 48.6,
+      "latency_ms": 58.7,
       "status": "PASS"
     },
     {
@@ -166,7 +162,7 @@
       ],
       "page_hit": true,
       "top_sim": 0.8657,
-      "latency_ms": 72.1,
+      "latency_ms": 88.8,
       "status": "PASS"
     },
     {
@@ -188,7 +184,7 @@
       ],
       "page_hit": true,
       "top_sim": 0.8509,
-      "latency_ms": 47.1,
+      "latency_ms": 59.7,
       "status": "PASS"
     },
     {
@@ -210,7 +206,7 @@
       ],
       "page_hit": true,
       "top_sim": 0.8639,
-      "latency_ms": 66.1,
+      "latency_ms": 84.3,
       "status": "PASS"
     },
     {
@@ -234,7 +230,7 @@
       ],
       "page_hit": true,
       "top_sim": 0.8406,
-      "latency_ms": 45.1,
+      "latency_ms": 56.1,
       "status": "PASS"
     },
     {
@@ -243,25 +239,20 @@
       "language": "en",
       "query": "Where and in which year did Shivaji take the oath of Swaraj?",
       "all_scoped_std4": true,
-      "support_complete": false,
-      "missing_fact_groups": [
-        [
-          "1645"
-        ]
-      ],
+      "support_complete": true,
+      "missing_fact_groups": [],
       "expected_printed_pages_any": [
         "21"
       ],
       "retrieved_printed_pages": [
         "21",
         "22",
-        "23",
         "24"
       ],
       "page_hit": true,
-      "top_sim": 0.8744,
-      "latency_ms": 78.1,
-      "status": "FAIL"
+      "top_sim": 0.886,
+      "latency_ms": 90.9,
+      "status": "PASS"
     },
     {
       "probe_id": "P06_HI",
@@ -281,7 +272,7 @@
       ],
       "page_hit": true,
       "top_sim": 0.834,
-      "latency_ms": 45.4,
+      "latency_ms": 44.9,
       "status": "PASS"
     },
     {
@@ -304,7 +295,7 @@
       ],
       "page_hit": true,
       "top_sim": 0.9105,
-      "latency_ms": 78.3,
+      "latency_ms": 59.2,
       "status": "PASS"
     },
     {
@@ -327,7 +318,7 @@
       ],
       "page_hit": true,
       "top_sim": 0.8277,
-      "latency_ms": 46.2,
+      "latency_ms": 63.0,
       "status": "PASS"
     },
     {
@@ -349,7 +340,7 @@
       ],
       "page_hit": true,
       "top_sim": 0.8591,
-      "latency_ms": 96.4,
+      "latency_ms": 82.0,
       "status": "PASS"
     },
     {
@@ -369,7 +360,7 @@
       ],
       "page_hit": true,
       "top_sim": 0.8051,
-      "latency_ms": 88.7,
+      "latency_ms": 50.3,
       "status": "PASS"
     },
     {
@@ -391,7 +382,7 @@
       ],
       "page_hit": true,
       "top_sim": 0.8657,
-      "latency_ms": 96.0,
+      "latency_ms": 74.2,
       "status": "PASS"
     },
     {
@@ -414,7 +405,7 @@
       ],
       "page_hit": true,
       "top_sim": 0.8499,
-      "latency_ms": 76.7,
+      "latency_ms": 39.4,
       "status": "PASS"
     },
     {
@@ -437,7 +428,7 @@
       ],
       "page_hit": true,
       "top_sim": 0.9029,
-      "latency_ms": 90.0,
+      "latency_ms": 82.2,
       "status": "PASS"
     },
     {
@@ -460,7 +451,7 @@
       ],
       "page_hit": true,
       "top_sim": 0.7644,
-      "latency_ms": 53.9,
+      "latency_ms": 35.6,
       "status": "PASS"
     },
     {
@@ -480,7 +471,7 @@
       ],
       "page_hit": true,
       "top_sim": 0.8717,
-      "latency_ms": 133.4,
+      "latency_ms": 56.2,
       "status": "PASS"
     },
     {
@@ -502,7 +493,7 @@
       ],
       "page_hit": true,
       "top_sim": 0.8197,
-      "latency_ms": 185.4,
+      "latency_ms": 34.0,
       "status": "PASS"
     },
     {
@@ -525,7 +516,7 @@
       ],
       "page_hit": true,
       "top_sim": 0.8638,
-      "latency_ms": 101.7,
+      "latency_ms": 59.5,
       "status": "PASS"
     },
     {
@@ -548,7 +539,7 @@
       ],
       "page_hit": true,
       "top_sim": 0.8472,
-      "latency_ms": 53.4,
+      "latency_ms": 37.8,
       "status": "PASS"
     },
     {
@@ -569,7 +560,7 @@
       ],
       "page_hit": true,
       "top_sim": 0.9034,
-      "latency_ms": 80.8,
+      "latency_ms": 61.0,
       "status": "PASS"
     },
     {
@@ -591,7 +582,7 @@
       ],
       "page_hit": true,
       "top_sim": 0.8711,
-      "latency_ms": 58.3,
+      "latency_ms": 37.5,
       "status": "PASS"
     },
     {
@@ -613,7 +604,7 @@
       ],
       "page_hit": true,
       "top_sim": 0.8589,
-      "latency_ms": 94.3,
+      "latency_ms": 61.9,
       "status": "PASS"
     },
     {
@@ -635,7 +626,7 @@
       ],
       "page_hit": true,
       "top_sim": 0.8212,
-      "latency_ms": 61.6,
+      "latency_ms": 39.2,
       "status": "PASS"
     },
     {
@@ -656,7 +647,7 @@
       ],
       "page_hit": true,
       "top_sim": 0.8565,
-      "latency_ms": 84.7,
+      "latency_ms": 54.6,
       "status": "PASS"
     },
     {
@@ -676,7 +667,7 @@
       ],
       "page_hit": true,
       "top_sim": 0.8714,
-      "latency_ms": 65.3,
+      "latency_ms": 41.3,
       "status": "PASS"
     },
     {
@@ -699,7 +690,7 @@
       ],
       "page_hit": true,
       "top_sim": 0.8955,
-      "latency_ms": 111.9,
+      "latency_ms": 64.6,
       "status": "PASS"
     },
     {
@@ -721,7 +712,7 @@
       ],
       "page_hit": true,
       "top_sim": 0.8394,
-      "latency_ms": 64.5,
+      "latency_ms": 40.6,
       "status": "PASS"
     },
     {
@@ -743,7 +734,7 @@
       ],
       "page_hit": true,
       "top_sim": 0.8994,
-      "latency_ms": 95.0,
+      "latency_ms": 60.2,
       "status": "PASS"
     },
     {
@@ -752,26 +743,21 @@
       "language": "hi",
       "query": "सिंधुदुर्ग किला कहाँ बनाया गया और गुप्तचर प्रमुख कौन थे?",
       "all_scoped_std4": true,
-      "support_complete": false,
-      "missing_fact_groups": [
-        [
-          "bahirji"
-        ]
-      ],
+      "support_complete": true,
+      "missing_fact_groups": [],
       "expected_printed_pages_any": [
         "68"
       ],
       "retrieved_printed_pages": [
-        "65",
         "66",
         "67",
         "68",
         "69"
       ],
       "page_hit": true,
-      "top_sim": 0.8316,
-      "latency_ms": 61.6,
-      "status": "FAIL"
+      "top_sim": 0.8263,
+      "latency_ms": 42.7,
+      "status": "PASS"
     },
     {
       "probe_id": "P18_EN",
@@ -793,7 +779,7 @@
       ],
       "page_hit": true,
       "top_sim": 0.871,
-      "latency_ms": 87.4,
+      "latency_ms": 61.4,
       "status": "PASS"
     },
     {
@@ -817,7 +803,7 @@
       ],
       "page_hit": true,
       "top_sim": 0.8127,
-      "latency_ms": 59.0,
+      "latency_ms": 42.8,
       "status": "PASS"
     }
   ],

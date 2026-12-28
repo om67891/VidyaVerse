@@ -88,6 +88,8 @@ def main() -> None:
     ok_count = 0
     err_count = 0
     for gid, ch_id, persona_id, lang, question in CHECKS:
+        if results:
+            time.sleep(6.0)  # polite spacing to avoid Groq free-tier TPM 429
         t0 = time.perf_counter()
         try:
             req = CanonicalChatRequest(

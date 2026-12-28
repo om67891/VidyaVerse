@@ -1,0 +1,318 @@
+{
+  "schema_version": "1.0",
+  "chapter_id": "mathematics_chapter_01",
+  "visibility": "SERVER_ONLY_ANSWER_KEYS",
+  "question_count": 10,
+  "questions": [
+    {
+      "id": "mathematics_chapter_01_q01",
+      "question_number": 1,
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "What number do you get when you add 1 to 999?",
+      "question": "What number do you get when you add 1 to 999?",
+      "options": [
+        {
+          "id": "mathematics_chapter_01_q01_o1",
+          "text": "1,000"
+        },
+        {
+          "id": "mathematics_chapter_01_q01_o2",
+          "text": "1,001"
+        },
+        {
+          "id": "mathematics_chapter_01_q01_o3",
+          "text": "998"
+        },
+        {
+          "id": "mathematics_chapter_01_q01_o4",
+          "text": "100"
+        }
+      ],
+      "correct_option_id": "mathematics_chapter_01_q01_o1",
+      "correct_index": 0,
+      "explanation": "999 + 1 = 1,000 (the smallest four-digit number).",
+      "feedback": "999 + 1 = 1,000 (the smallest four-digit number).",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "mathematics_chapter_01_q02",
+      "question_number": 2,
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "Which is the largest four-digit number?",
+      "question": "Which is the largest four-digit number?",
+      "options": [
+        {
+          "id": "mathematics_chapter_01_q02_o1",
+          "text": "9,990"
+        },
+        {
+          "id": "mathematics_chapter_01_q02_o2",
+          "text": "9,000"
+        },
+        {
+          "id": "mathematics_chapter_01_q02_o3",
+          "text": "9,999"
+        },
+        {
+          "id": "mathematics_chapter_01_q02_o4",
+          "text": "1,000"
+        }
+      ],
+      "correct_option_id": "mathematics_chapter_01_q02_o3",
+      "correct_index": 2,
+      "explanation": "9,999 is the greatest four-digit number.",
+      "feedback": "9,999 is the greatest four-digit number.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "mathematics_chapter_01_q03",
+      "question_number": 3,
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "What is the expanded form of 7,456?",
+      "question": "What is the expanded form of 7,456?",
+      "options": [
+        {
+          "id": "mathematics_chapter_01_q03_o1",
+          "text": "7000 + 400 + 50 + 6"
+        },
+        {
+          "id": "mathematics_chapter_01_q03_o2",
+          "text": "7000 + 40 + 50 + 6"
+        },
+        {
+          "id": "mathematics_chapter_01_q03_o3",
+          "text": "700 + 40 + 56"
+        },
+        {
+          "id": "mathematics_chapter_01_q03_o4",
+          "text": "7000 + 450 + 60"
+        }
+      ],
+      "correct_option_id": "mathematics_chapter_01_q03_o1",
+      "correct_index": 0,
+      "explanation": "7 Th = 7000, 4 H = 400, 5 T = 50, 6 U = 6.",
+      "feedback": "7 Th = 7000, 4 H = 400, 5 T = 50, 6 U = 6.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "mathematics_chapter_01_q04",
+      "question_number": 4,
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "What is the place value of 0 in 4,089?",
+      "question": "What is the place value of 0 in 4,089?",
+      "options": [
+        {
+          "id": "mathematics_chapter_01_q04_o1",
+          "text": "400"
+        },
+        {
+          "id": "mathematics_chapter_01_q04_o2",
+          "text": "80"
+        },
+        {
+          "id": "mathematics_chapter_01_q04_o3",
+          "text": "0"
+        },
+        {
+          "id": "mathematics_chapter_01_q04_o4",
+          "text": "100"
+        }
+      ],
+      "correct_option_id": "mathematics_chapter_01_q04_o3",
+      "correct_index": 2,
+      "explanation": "In any place of any number, the place value of 0 is always 0.",
+      "feedback": "In any place of any number, the place value of 0 is always 0.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "mathematics_chapter_01_q05",
+      "question_number": 5,
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "Which sign correctly compares 6,381 and 6,391?",
+      "question": "Which sign correctly compares 6,381 and 6,391?",
+      "options": [
+        {
+          "id": "mathematics_chapter_01_q05_o1",
+          "text": "6,381 = 6,391"
+        },
+        {
+          "id": "mathematics_chapter_01_q05_o2",
+          "text": "6,381 < 6,391"
+        },
+        {
+          "id": "mathematics_chapter_01_q05_o3",
+          "text": "None of these"
+        },
+        {
+          "id": "mathematics_chapter_01_q05_o4",
+          "text": "6,381 > 6,391"
+        }
+      ],
+      "correct_option_id": "mathematics_chapter_01_q05_o2",
+      "correct_index": 1,
+      "explanation": "Thousands (6) and hundreds (3) match; 8 tens < 9 tens, so 6,381 < 6,391.",
+      "feedback": "Thousands (6) and hundreds (3) match; 8 tens < 9 tens, so 6,381 < 6,391.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "mathematics_chapter_01_q06",
+      "question_number": 6,
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "Which is the smallest four-digit number you can form using 6, 0, 4, 5 once each?",
+      "question": "Which is the smallest four-digit number you can form using 6, 0, 4, 5 once each?",
+      "options": [
+        {
+          "id": "mathematics_chapter_01_q06_o1",
+          "text": "4,056"
+        },
+        {
+          "id": "mathematics_chapter_01_q06_o2",
+          "text": "4,560"
+        },
+        {
+          "id": "mathematics_chapter_01_q06_o3",
+          "text": "0,456"
+        },
+        {
+          "id": "mathematics_chapter_01_q06_o4",
+          "text": "6,540"
+        }
+      ],
+      "correct_option_id": "mathematics_chapter_01_q06_o1",
+      "correct_index": 0,
+      "explanation": "0 cannot start a four-digit number (0456 is three digits), so 4,056 is smallest.",
+      "feedback": "0 cannot start a four-digit number (0456 is three digits), so 4,056 is smallest.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "mathematics_chapter_01_q07",
+      "question_number": 7,
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "Which number equals 2 Thousands + 3 Hundreds + 0 Tens + 5 Units?",
+      "question": "Which number equals 2 Thousands + 3 Hundreds + 0 Tens + 5 Units?",
+      "options": [
+        {
+          "id": "mathematics_chapter_01_q07_o1",
+          "text": "2,035"
+        },
+        {
+          "id": "mathematics_chapter_01_q07_o2",
+          "text": "2,350"
+        },
+        {
+          "id": "mathematics_chapter_01_q07_o3",
+          "text": "235"
+        },
+        {
+          "id": "mathematics_chapter_01_q07_o4",
+          "text": "2,305"
+        }
+      ],
+      "correct_option_id": "mathematics_chapter_01_q07_o4",
+      "correct_index": 3,
+      "explanation": "Zero holds the tens place: 2000 + 300 + 0 + 5 = 2,305.",
+      "feedback": "Zero holds the tens place: 2000 + 300 + 0 + 5 = 2,305.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "mathematics_chapter_01_q08",
+      "question_number": 8,
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "Which peak altitude is highest in the textbook table: Naneghat (860 m), Panhala (1,100 m), Rajgad (1,395 m), Kalsubai (1,646 m)?",
+      "question": "Which peak altitude is highest in the textbook table: Naneghat (860 m), Panhala (1,100 m), Rajgad (1,395 m), Kalsubai (1,646 m)?",
+      "options": [
+        {
+          "id": "mathematics_chapter_01_q08_o1",
+          "text": "Panhala (1,100 m)"
+        },
+        {
+          "id": "mathematics_chapter_01_q08_o2",
+          "text": "Naneghat (860 m)"
+        },
+        {
+          "id": "mathematics_chapter_01_q08_o3",
+          "text": "Rajgad (1,395 m)"
+        },
+        {
+          "id": "mathematics_chapter_01_q08_o4",
+          "text": "Kalsubai (1,646 m)"
+        }
+      ],
+      "correct_option_id": "mathematics_chapter_01_q08_o4",
+      "correct_index": 3,
+      "explanation": "1,646 m is greater than 1,395 m, 1,100 m, and 860 m.",
+      "feedback": "1,646 m is greater than 1,395 m, 1,100 m, and 860 m.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "mathematics_chapter_01_q09",
+      "question_number": 9,
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "Which of these numbers is an odd number?",
+      "question": "Which of these numbers is an odd number?",
+      "options": [
+        {
+          "id": "mathematics_chapter_01_q09_o1",
+          "text": "6"
+        },
+        {
+          "id": "mathematics_chapter_01_q09_o2",
+          "text": "9"
+        },
+        {
+          "id": "mathematics_chapter_01_q09_o3",
+          "text": "4"
+        },
+        {
+          "id": "mathematics_chapter_01_q09_o4",
+          "text": "8"
+        }
+      ],
+      "correct_option_id": "mathematics_chapter_01_q09_o2",
+      "correct_index": 1,
+      "explanation": "9 leaves remainder 1 when divided by 2 (4 pairs with 1 left over).",
+      "feedback": "9 leaves remainder 1 when divided by 2 (4 pairs with 1 left over).",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "mathematics_chapter_01_q10",
+      "question_number": 10,
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "In the textbook 3-digit puzzle (765 − 567 = 198; 198 + 891 = ?), what answer appears every time?",
+      "question": "In the textbook 3-digit puzzle (765 − 567 = 198; 198 + 891 = ?), what answer appears every time?",
+      "options": [
+        {
+          "id": "mathematics_chapter_01_q10_o1",
+          "text": "1,000"
+        },
+        {
+          "id": "mathematics_chapter_01_q10_o2",
+          "text": "1,089"
+        },
+        {
+          "id": "mathematics_chapter_01_q10_o3",
+          "text": "1,234"
+        },
+        {
+          "id": "mathematics_chapter_01_q10_o4",
+          "text": "999"
+        }
+      ],
+      "correct_option_id": "mathematics_chapter_01_q10_o2",
+      "correct_index": 1,
+      "explanation": "198 + 891 = 1,089!",
+      "feedback": "198 + 891 = 1,089!",
+      "review_status": "needs_review"
+    }
+  ]
+}

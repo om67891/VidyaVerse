@@ -9,7 +9,7 @@ import Tutor from "./Tutor";
 import Reader from "./SlideDeckExperience";
 import QuizLockBanner, { useQuizChatLock } from "@/components/QuizLockBanner";
 
-type Chapter = { id: string; number: number; title: string; ready: boolean; pct: number; thumb: string | null };
+type Chapter = { id: string; number: number; title: string; ready: boolean; illustrated?: boolean; pct: number; thumb: string | null };
 type Subject = { id: string; title: string; pct: number; chapters: Chapter[] };
 type LastVisit = { subject_id: string; chapter_id: string; title: string; number: number; pct: number; last_activity_at: string };
 type Library = { subjects: Subject[]; last: string | null; last_visit?: LastVisit | null };
@@ -223,8 +223,8 @@ export function LibraryPage({ view }: { view: "home" | "subjects" | "detail" | "
             {name}　 /　 Chapter {ch.number}
           </Link>
           <h1>{ch.title}</h1>
-          {sub.id === "history" ? (
-            <Reader key={ch.id} cid={ch.id} />
+          {ch.illustrated ? (
+            <Reader key={ch.id} cid={ch.id} subject={sub.id} />
           ) : (
             <>
               <div className="row">
@@ -235,7 +235,7 @@ export function LibraryPage({ view }: { view: "home" | "subjects" | "detail" | "
                   Ask {name}
                 </button>
               </div>
-              <small>Textbook reading · Illustrated edition not yet planned for this subject</small>
+              <small>Textbook reading · Illustrated edition not yet planned for this chapter</small>
               {ch.ready && <iframe title={ch.title} className="pdf" src={"/api/reader/book/" + sub.id + "/" + ch.id} />}
             </>
           )}
@@ -266,8 +266,8 @@ export function LibraryPage({ view }: { view: "home" | "subjects" | "detail" | "
                 ? "Completed"
                 : c.pct > 0
                 ? `${c.pct}% in progress`
-                : sub.id === "history"
-                ? "Illustrated story · Not started"
+                : c.illustrated
+                ? (sub.id === "history" ? "Illustrated story · Not started" : "Interactive lesson · Not started")
                 : "Textbook available";
               return (
                 <Link key={c.id} className={"chapter " + (c.id === lv?.chapter_id ? "current" : "")} href={pathFor(sub.id, c.id)}>

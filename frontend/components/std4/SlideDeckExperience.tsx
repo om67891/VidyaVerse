@@ -3,8 +3,9 @@ import { useState, useContext, useRef, useEffect, useCallback } from "react";
 import { Play, Pause, RotateCcw, ChevronLeft, ChevronRight, Maximize, ClosedCaption, MessagesSquare, Check, Trophy, Volume2 } from "lucide-react";
 import Image from "next/image";
 import { api } from "@/lib/api";
-import { ChatContext, useFetch } from "./Learning";
+import { ChatContext, useFetch, nameOf } from "./Learning";
 import ChapterQuizRunner from "./ChapterQuizRunner";
+import SubjectVisuals from "./SubjectVisuals";
 import type { Std4QuizAttempt } from "@/types/contracts";
 import { notifyQuizLockChanged } from "@/components/QuizLockBanner";
 
@@ -19,8 +20,10 @@ type Scene = {
   narration_hi?: string | null;
   alt_text?: string | null;
   image: string | null;
-  image_kind?: "new_native" | "legacy_draft" | "pending";
+  image_kind?: "new_native" | "legacy_draft" | "interactive_visual" | "pending";
   thumb: string | null;
+  visual_type?: string | null;
+  visual_data?: Record<string, unknown> | null;
   audio: string | null;
   timing_en?: Timing | null;
   audio_hi?: AudioHi | null;
@@ -29,6 +32,7 @@ type Scene = {
 };
 type Lesson = {
   id: string;
+  subject_id?: string;
   version: string;
   pages: string;
   objective: string;
@@ -49,10 +53,10 @@ function fmtTime(sec: number): string {
   return `${m}:${String(s).padStart(2, "0")}`;
 }
 
-export default function Reader({ cid }: { cid: string }) {
+export default function Reader({ cid, subject = "history" }: { cid: string; subject?: string }) {
   const { data, error } = useFetch<Lesson>("/api/reader/lesson/" + cid);
   return data ? (
-    <Player key={cid + ":" + data.version} book={data} />
+    <Player key={cid + ":" + data.version} book={data} defaultSubject={subject} />
   ) : error ? (
     <p role="alert">
       {error} <button onClick={() => location.reload()}>Retry</button>
@@ -62,7 +66,9 @@ export default function Reader({ cid }: { cid: string }) {
   );
 }
 
-function Player({ book }: { book: Lesson }) {
+function Player({ book, defaultSubject = "history" }: { book: Lesson; defaultSubject?: string }) {
+  const bookSubject = book.subject_id || defaultSubject || "history";
+  const subjectLabel = nameOf(bookSubject);
   const url = "/api/reader/lesson/" + book.id;
   const { subject, open } = useContext(ChatContext);
   const [state, setState] = useState<Progress>(book.progress);
@@ -308,7 +314,7 @@ function Player({ book }: { book: Lesson }) {
     setQuizLoading(true);
     try {
       await saveQueueRef.current;
-      const result = await api.startChapterQuiz(book.id, "history");
+      const result = await api.startChapterQuiz(book.id, bookSubject);
       setAttempt(result.attempt);
       notifyQuizLockChanged(result.quiz_lock);
     } catch (err) {
@@ -348,7 +354,8 @@ function Player({ book }: { book: Lesson }) {
 
   const displayDurSec = durSec > 0 ? durSec : scene.timing_en?.duration_ms ? scene.timing_en.duration_ms / 1000 : 0;
   const nextScene = book.scenes[i + 1];
-  const imgUrl = scene.image && !brokenImg[scene.id] ? scene.image : null;
+  const hasVisual = Boolean(scene.visual_type && scene.visual_data);
+  const imgUrl = !hasVisual && scene.image && !brokenImg[scene.id] ? scene.image : null;
   const isLegacyArt = Boolean(imgUrl) && scene.image_kind === "legacy_draft";
   const activeCaption = beatIdx >= 0 && scene.captions[beatIdx] ? scene.captions[beatIdx] : scene.captions[0] || scene.text;
   const activeToken = genRef.current;
@@ -389,9 +396,13 @@ function Player({ book }: { book: Lesson }) {
             </button>
           </div>
         )}
-        <div className={"stage " + (!imgUrl ? "textmode" : "")}>
+        <div className={"stage " + (hasVisual ? "visualmode " : !imgUrl ? "textmode" : "")}>
           {isLegacyArt && <span className="legacy-pill">Legacy draft art</span>}
-          {imgUrl ? (
+          {hasVisual ? (
+            <div className="sv-stage-wrap">
+              <SubjectVisuals type={scene.visual_type!} data={scene.visual_data!} title={scene.title} />
+            </div>
+          ) : imgUrl ? (
             <Image
               unoptimized
               width={1344}
@@ -407,7 +418,7 @@ function Player({ book }: { book: Lesson }) {
               <p>{activeCaption}</p>
             </div>
           )}
-          {cc && imgUrl && (
+          {cc && (imgUrl || hasVisual) && (
             <div className="caption" aria-live="polite">
               <strong>
                 Scene {i + 1} · {scene.title}
@@ -421,10 +432,10 @@ function Player({ book }: { book: Lesson }) {
               pauseAudio(playing);
               setVideoOpen(false);
               if (document.fullscreenElement) void document.exitFullscreen();
-              open("history", book.id);
+              open(bookSubject, book.id);
             }}
           >
-            <MessagesSquare size={16} /> Ask History
+            <MessagesSquare size={16} /> Ask {subjectLabel}
           </button>
         </div>
 
@@ -685,7 +696,7 @@ function Player({ book }: { book: Lesson }) {
           <p>
             <small>{book.objective}</small>
           </p>
-          <a href={"/api/reader/book/history/" + book.id} target="_blank" rel="noreferrer">
+          <a href={`/api/reader/book/${bookSubject}/${book.id}`} target="_blank" rel="noreferrer">
             Open textbook · printed pages {book.pages}
           </a>
         </details>

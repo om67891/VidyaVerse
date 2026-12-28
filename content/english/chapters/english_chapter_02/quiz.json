@@ -1,0 +1,318 @@
+{
+  "schema_version": "1.0",
+  "chapter_id": "english_chapter_02",
+  "visibility": "SERVER_ONLY_ANSWER_KEYS",
+  "question_count": 10,
+  "questions": [
+    {
+      "id": "english_chapter_02_q01",
+      "question_number": 1,
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "What is 'Babbling Art' made using?",
+      "question": "What is 'Babbling Art' made using?",
+      "options": [
+        {
+          "id": "english_chapter_02_q01_o1",
+          "text": "Heavy metal stones"
+        },
+        {
+          "id": "english_chapter_02_q01_o2",
+          "text": "Coloured soap bubbles popped onto paper"
+        },
+        {
+          "id": "english_chapter_02_q01_o3",
+          "text": "Digital printers only"
+        },
+        {
+          "id": "english_chapter_02_q01_o4",
+          "text": "Broken glass pieces"
+        }
+      ],
+      "correct_option_id": "english_chapter_02_q01_o2",
+      "correct_index": 1,
+      "explanation": "Babbling Art prints patterns by gently popping coloured soap bubbles on paper.",
+      "feedback": "Babbling Art prints patterns by gently popping coloured soap bubbles on paper.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "english_chapter_02_q02",
+      "question_number": 2,
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "Which two fields does Babbling Art blend together?",
+      "question": "Which two fields does Babbling Art blend together?",
+      "options": [
+        {
+          "id": "english_chapter_02_q02_o1",
+          "text": "Swimming and driving"
+        },
+        {
+          "id": "english_chapter_02_q02_o2",
+          "text": "Cooking and cycling"
+        },
+        {
+          "id": "english_chapter_02_q02_o3",
+          "text": "Science and creativity"
+        },
+        {
+          "id": "english_chapter_02_q02_o4",
+          "text": "History and cricket"
+        }
+      ],
+      "correct_option_id": "english_chapter_02_q02_o3",
+      "correct_index": 2,
+      "explanation": "Printed p. 3 describes Babbling Art as a blend of science and creativity.",
+      "feedback": "Printed p. 3 describes Babbling Art as a blend of science and creativity.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "english_chapter_02_q03",
+      "question_number": 3,
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "Which of these is a nature pattern listed in 'Let's be curious'?",
+      "question": "Which of these is a nature pattern listed in 'Let's be curious'?",
+      "options": [
+        {
+          "id": "english_chapter_02_q03_o1",
+          "text": "Plastic chairs"
+        },
+        {
+          "id": "english_chapter_02_q03_o2",
+          "text": "Car tyres"
+        },
+        {
+          "id": "english_chapter_02_q03_o3",
+          "text": "Pond ripples"
+        },
+        {
+          "id": "english_chapter_02_q03_o4",
+          "text": "Pencil boxes"
+        }
+      ],
+      "correct_option_id": "english_chapter_02_q03_o3",
+      "correct_index": 2,
+      "explanation": "Textbook p. 3 lists pond ripples, wood grain, river currents, and cloud wisps.",
+      "feedback": "Textbook p. 3 lists pond ripples, wood grain, river currents, and cloud wisps.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "english_chapter_02_q04",
+      "question_number": 4,
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "What colour do you get when blue and pink mix (from the textbook example)?",
+      "question": "What colour do you get when blue and pink mix (from the textbook example)?",
+      "options": [
+        {
+          "id": "english_chapter_02_q04_o1",
+          "text": "Black"
+        },
+        {
+          "id": "english_chapter_02_q04_o2",
+          "text": "Orange"
+        },
+        {
+          "id": "english_chapter_02_q04_o3",
+          "text": "Purple"
+        },
+        {
+          "id": "english_chapter_02_q04_o4",
+          "text": "Yellow"
+        }
+      ],
+      "correct_option_id": "english_chapter_02_q04_o3",
+      "correct_index": 2,
+      "explanation": "Textbook p. 4 gives the example: 'I mixed blue and pink to make purple!'",
+      "feedback": "Textbook p. 4 gives the example: 'I mixed blue and pink to make purple!'",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "english_chapter_02_q05",
+      "question_number": 5,
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "What important safety rule should you follow with the straw?",
+      "question": "What important safety rule should you follow with the straw?",
+      "options": [
+        {
+          "id": "english_chapter_02_q05_o1",
+          "text": "Share straws carelessly"
+        },
+        {
+          "id": "english_chapter_02_q05_o2",
+          "text": "Run while blowing"
+        },
+        {
+          "id": "english_chapter_02_q05_o3",
+          "text": "Blow outward gently; never drink soapy water"
+        },
+        {
+          "id": "english_chapter_02_q05_o4",
+          "text": "Drink the coloured bowl"
+        }
+      ],
+      "correct_option_id": "english_chapter_02_q05_o3",
+      "correct_index": 2,
+      "explanation": "Blow gently outward to make bubbles; never sip liquid soap.",
+      "feedback": "Blow gently outward to make bubbles; never sip liquid soap.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "english_chapter_02_q06",
+      "question_number": 6,
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "Which item helps outline dried bubble shapes into flowers or butterflies?",
+      "question": "Which item helps outline dried bubble shapes into flowers or butterflies?",
+      "options": [
+        {
+          "id": "english_chapter_02_q06_o1",
+          "text": "A black sketch pen"
+        },
+        {
+          "id": "english_chapter_02_q06_o2",
+          "text": "A spoon of sugar"
+        },
+        {
+          "id": "english_chapter_02_q06_o3",
+          "text": "Wet chalk dust"
+        },
+        {
+          "id": "english_chapter_02_q06_o4",
+          "text": "A pair of scissors only"
+        }
+      ],
+      "correct_option_id": "english_chapter_02_q06_o1",
+      "correct_index": 0,
+      "explanation": "Textbook p. 4 instructs outlining dried shapes with a black sketch pen.",
+      "feedback": "Textbook p. 4 instructs outlining dried shapes with a black sketch pen.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "english_chapter_02_q07",
+      "question_number": 7,
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "What makes the best part of Babbling Art according to the text?",
+      "question": "What makes the best part of Babbling Art according to the text?",
+      "options": [
+        {
+          "id": "english_chapter_02_q07_o1",
+          "text": "There are no strict rules and every artwork is unique"
+        },
+        {
+          "id": "english_chapter_02_q07_o2",
+          "text": "Every student must copy one picture"
+        },
+        {
+          "id": "english_chapter_02_q07_o3",
+          "text": "You must finish in 5 seconds"
+        },
+        {
+          "id": "english_chapter_02_q07_o4",
+          "text": "Only one colour is allowed"
+        }
+      ],
+      "correct_option_id": "english_chapter_02_q07_o1",
+      "correct_index": 0,
+      "explanation": "Every artwork is unique and joyful because there are no rigid rules.",
+      "feedback": "Every artwork is unique and joyful because there are no rigid rules.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "english_chapter_02_q08",
+      "question_number": 8,
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "What lesson does Babbling Art teach us?",
+      "question": "What lesson does Babbling Art teach us?",
+      "options": [
+        {
+          "id": "english_chapter_02_q08_o1",
+          "text": "Art is too hard for children"
+        },
+        {
+          "id": "english_chapter_02_q08_o2",
+          "text": "Never mix two colours"
+        },
+        {
+          "id": "english_chapter_02_q08_o3",
+          "text": "Only giant paintings matter"
+        },
+        {
+          "id": "english_chapter_02_q08_o4",
+          "text": "Small bubbles and small ideas can create wonderful beauty"
+        }
+      ],
+      "correct_option_id": "english_chapter_02_q08_o4",
+      "correct_index": 3,
+      "explanation": "Even small bubbles create beauty just like our small ideas create wonderful art.",
+      "feedback": "Even small bubbles create beauty just like our small ideas create wonderful art.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "english_chapter_02_q09",
+      "question_number": 9,
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "What should you do right after the paper touches the bubbles?",
+      "question": "What should you do right after the paper touches the bubbles?",
+      "options": [
+        {
+          "id": "english_chapter_02_q09_o1",
+          "text": "Wash it immediately under a tap"
+        },
+        {
+          "id": "english_chapter_02_q09_o2",
+          "text": "Let the paper dry to see the bubble prints"
+        },
+        {
+          "id": "english_chapter_02_q09_o3",
+          "text": "Fold it while soaking wet"
+        },
+        {
+          "id": "english_chapter_02_q09_o4",
+          "text": "Tear it into strips"
+        }
+      ],
+      "correct_option_id": "english_chapter_02_q09_o2",
+      "correct_index": 1,
+      "explanation": "Letting the paper dry reveals the colorful bubble prints cleanly.",
+      "feedback": "Letting the paper dry reveals the colorful bubble prints cleanly.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "english_chapter_02_q10",
+      "question_number": 10,
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "Which phrase is a polite opening for an Art & Craft welcome speech?",
+      "question": "Which phrase is a polite opening for an Art & Craft welcome speech?",
+      "options": [
+        {
+          "id": "english_chapter_02_q10_o1",
+          "text": "Be quiet and sit down right now."
+        },
+        {
+          "id": "english_chapter_02_q10_o2",
+          "text": "Close the door quickly."
+        },
+        {
+          "id": "english_chapter_02_q10_o3",
+          "text": "Why did you come here?"
+        },
+        {
+          "id": "english_chapter_02_q10_o4",
+          "text": "Good morning, respected teachers and dear friends!"
+        }
+      ],
+      "correct_option_id": "english_chapter_02_q10_o4",
+      "correct_index": 3,
+      "explanation": "A polite welcome speech begins with a respectful, warm greeting.",
+      "feedback": "A polite welcome speech begins with a respectful, warm greeting.",
+      "review_status": "needs_review"
+    }
+  ]
+}

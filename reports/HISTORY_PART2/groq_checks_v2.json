@@ -1,191 +1,269 @@
 {
-  "schema_version": "2.0",
-  "original_raw_preserved": "reports/HISTORY_PART1/groq_checks.json",
-  "configured_model": "openai/gpt-oss-120b",
+  "schema_version": "1.0",
   "provider": "groq",
+  "configured_model": "openai/gpt-oss-120b",
   "summary": {
     "total": 12,
-    "transport_passed": 4,
-    "grounding_passed": 3,
-    "grounding_uncited": 1,
-    "blocked_quota": 8,
-    "transport_failed": 0
+    "passed": 5,
+    "failed": 7
   },
   "checks": [
     {
       "check_id": "G01",
       "chapter_id": "history_chapter_01",
-      "language": "en",
       "persona_id": null,
       "speaker": "Rajmata Jijabai (Jijamata)",
-      "latency_ms": 16172.2,
+      "language": "en",
+      "question": "What does Swaraj mean in simple words for a Class 4 student?",
+      "answer": "Swaraj means ‘self‑government’ – the people of a land rule themselves instead of being ruled by someone else. In simple words, it is when the people are free to make their own decisions, live peacefully, and look after each other’s welfare. Shivaji Maharaj wanted Swaraj for Maharashtra so that everyone could be happy, safe, and treated fairly, without any king or foreign ruler oppressing them.",
+      "model_used": "groq:openai/gpt-oss-120b",
+      "citations": [
+        {
+          "chapter_id": "history_chapter_01",
+          "printed_page": "1",
+          "physical_page": 11,
+          "source_id": "src_std4_history_chapter_01"
+        }
+      ],
+      "latency_ms": 18875.7,
       "resp_status": "completed",
-      "error_code": null,
       "transport_status": "PASS",
       "grounding_status": "PASS",
-      "citations_count": 1,
-      "printed_pages": [
-        "1"
-      ]
+      "status": "PASS",
+      "error_code": null,
+      "error_message": null
     },
     {
       "check_id": "G02",
       "chapter_id": "history_chapter_02",
-      "language": "hi",
       "persona_id": null,
       "speaker": "Rajmata Jijabai (Jijamata)",
-      "latency_ms": 1256.5,
+      "language": "hi",
+      "question": "संत नामदेव ने पंजाब जाकर क्या संदेश दिया?",
+      "answer": "संत नामदेव ने पंजाब की यात्रा में सभी लोगों के बीच समानता और मानवता का संदेश फैलाया। उन्होंने लोगों को एक‑दूसरे के साथ भाई‑भाई की तरह व्यवहार करने और सभी को बराबर मानने की शिक्षा दी। यह संदेश उन्होंने वहाँ के लोगों को भी सुनाया और उनका सम्मान किया।",
+      "model_used": "groq:openai/gpt-oss-120b",
+      "citations": [
+        {
+          "chapter_id": "history_chapter_02",
+          "printed_page": "4",
+          "physical_page": 14,
+          "source_id": "src_std4_history_chapter_02"
+        }
+      ],
+      "latency_ms": 1270.8,
       "resp_status": "completed",
-      "error_code": null,
       "transport_status": "PASS",
       "grounding_status": "PASS",
-      "citations_count": 1,
-      "printed_pages": [
-        "4"
-      ]
+      "status": "PASS",
+      "error_code": null,
+      "error_message": null
     },
     {
       "check_id": "G03",
       "chapter_id": "history_chapter_04",
-      "language": "en",
       "persona_id": "jijamata",
       "speaker": "Rajmata Jijabai (Jijamata)",
-      "latency_ms": 1287.8,
+      "language": "en",
+      "question": "Who was your husband and where was Shivaji born?",
+      "answer": "My husband was Shahaji Raje Bhosale. Shivaji was born on Fort Shivneri, near Junnar in the Pune district, on 19 February 1630.",
+      "model_used": "groq:openai/gpt-oss-120b",
+      "citations": [
+        {
+          "chapter_id": "history_chapter_04",
+          "printed_page": "13",
+          "physical_page": 23,
+          "source_id": "src_std4_history_chapter_04"
+        },
+        {
+          "chapter_id": "history_chapter_04",
+          "printed_page": "12",
+          "physical_page": 22,
+          "source_id": "src_std4_history_chapter_04"
+        }
+      ],
+      "latency_ms": 1849.6,
       "resp_status": "completed",
-      "error_code": null,
       "transport_status": "PASS",
       "grounding_status": "PASS",
-      "citations_count": 2,
-      "printed_pages": [
-        "13",
-        "12"
-      ]
+      "status": "PASS",
+      "error_code": null,
+      "error_message": null
     },
     {
       "check_id": "G04",
       "chapter_id": "history_chapter_06",
-      "language": "en",
       "persona_id": null,
       "speaker": "Rajmata Jijabai (Jijamata)",
-      "latency_ms": 669.3,
+      "language": "en",
+      "question": "In which year and temple was the oath of Swaraj taken?",
+      "answer": "Groq rate or quota limit reached. Retry later.",
+      "model_used": "",
+      "citations": [],
+      "latency_ms": 837.4,
       "resp_status": "failed",
-      "error_code": "QUOTA_EXHAUSTED",
       "transport_status": "BLOCKED_QUOTA",
       "grounding_status": "BLOCKED_QUOTA",
-      "citations_count": 0,
-      "printed_pages": []
+      "status": "BLOCKED_QUOTA",
+      "error_code": "QUOTA_EXHAUSTED",
+      "error_message": "Groq rate or quota limit reached. Retry later."
     },
     {
       "check_id": "G05",
       "chapter_id": "history_chapter_07",
-      "language": "en",
       "persona_id": null,
       "speaker": "Rajmata Jijabai (Jijamata)",
-      "latency_ms": 776.4,
+      "language": "en",
+      "question": "Why did Shivaji choose Fort Torana first, and what did he rename it?",
+      "answer": "Groq rate or quota limit reached. Retry later.",
+      "model_used": "",
+      "citations": [],
+      "latency_ms": 914.8,
       "resp_status": "failed",
-      "error_code": "QUOTA_EXHAUSTED",
       "transport_status": "BLOCKED_QUOTA",
       "grounding_status": "BLOCKED_QUOTA",
-      "citations_count": 0,
-      "printed_pages": []
+      "status": "BLOCKED_QUOTA",
+      "error_code": "QUOTA_EXHAUSTED",
+      "error_message": "Groq rate or quota limit reached. Retry later."
     },
     {
       "check_id": "G06",
       "chapter_id": "history_chapter_09",
-      "language": "en",
       "persona_id": null,
       "speaker": "Rajmata Jijabai (Jijamata)",
-      "latency_ms": 624.5,
+      "language": "en",
+      "question": "How did Jivaji Mahala save Shivaji at Pratapgad?",
+      "answer": "Groq rate or quota limit reached. Retry later.",
+      "model_used": "",
+      "citations": [],
+      "latency_ms": 2201.0,
       "resp_status": "failed",
-      "error_code": "QUOTA_EXHAUSTED",
       "transport_status": "BLOCKED_QUOTA",
       "grounding_status": "BLOCKED_QUOTA",
-      "citations_count": 0,
-      "printed_pages": []
+      "status": "BLOCKED_QUOTA",
+      "error_code": "QUOTA_EXHAUSTED",
+      "error_message": "Groq rate or quota limit reached. Retry later."
     },
     {
       "check_id": "G07",
       "chapter_id": "history_chapter_10",
-      "language": "en",
       "persona_id": null,
       "speaker": "Rajmata Jijabai (Jijamata)",
-      "latency_ms": 663.5,
-      "resp_status": "failed",
-      "error_code": "QUOTA_EXHAUSTED",
-      "transport_status": "BLOCKED_QUOTA",
-      "grounding_status": "BLOCKED_QUOTA",
-      "citations_count": 0,
-      "printed_pages": []
+      "language": "en",
+      "question": "Why was Ghodkhind renamed Pavan Khind?",
+      "answer": "Ghodkhind was renamed Pavan Khind because the brave defence of Baji Prabhu Deshpande and his men turned the pass into a symbol of heroic sacrifice for Swaraj. Their fierce battle stopped the enemy long enough for Shivaji to reach Vishalgand safely, and Baji Prabhu died there with his blood soaking the hills. The courage and loyalty shown at that historic battlefield made the place holy, and it was forever remembered as ‘Pavan Khind’ – the wind‑filled pass where the spirit of bravery lives on.",
+      "model_used": "groq:openai/gpt-oss-120b",
+      "citations": [
+        {
+          "chapter_id": "history_chapter_10",
+          "printed_page": "40",
+          "physical_page": 50,
+          "source_id": "src_std4_history_chapter_10"
+        }
+      ],
+      "latency_ms": 1369.3,
+      "resp_status": "completed",
+      "transport_status": "PASS",
+      "grounding_status": "PASS",
+      "status": "PASS",
+      "error_code": null,
+      "error_message": null
     },
     {
       "check_id": "G08",
       "chapter_id": "history_chapter_12",
-      "language": "en",
       "persona_id": null,
       "speaker": "Rajmata Jijabai (Jijamata)",
-      "latency_ms": 599.4,
+      "language": "en",
+      "question": "How many forts were handed over in the Treaty of Purandar and in which year?",
+      "answer": "Groq rate or quota limit reached. Retry later.",
+      "model_used": "",
+      "citations": [],
+      "latency_ms": 769.0,
       "resp_status": "failed",
-      "error_code": "QUOTA_EXHAUSTED",
       "transport_status": "BLOCKED_QUOTA",
       "grounding_status": "BLOCKED_QUOTA",
-      "citations_count": 0,
-      "printed_pages": []
+      "status": "BLOCKED_QUOTA",
+      "error_code": "QUOTA_EXHAUSTED",
+      "error_message": "Groq rate or quota limit reached. Retry later."
     },
     {
       "check_id": "G09",
       "chapter_id": "history_chapter_13",
-      "language": "en",
       "persona_id": null,
       "speaker": "Rajmata Jijabai (Jijamata)",
-      "latency_ms": 1281.3,
-      "resp_status": "completed",
-      "error_code": null,
-      "transport_status": "PASS",
-      "grounding_status": "FAIL_UNCITED",
-      "citations_count": 0,
-      "printed_pages": []
+      "language": "en",
+      "question": "Where was young Sambhaji kept safe during the return from Agra?",
+      "answer": "Groq rate or quota limit reached. Retry later.",
+      "model_used": "",
+      "citations": [],
+      "latency_ms": 696.9,
+      "resp_status": "failed",
+      "transport_status": "BLOCKED_QUOTA",
+      "grounding_status": "BLOCKED_QUOTA",
+      "status": "BLOCKED_QUOTA",
+      "error_code": "QUOTA_EXHAUSTED",
+      "error_message": "Groq rate or quota limit reached. Retry later."
     },
     {
       "check_id": "G10",
       "chapter_id": "history_chapter_14",
-      "language": "en",
       "persona_id": null,
       "speaker": "Rajmata Jijabai (Jijamata)",
-      "latency_ms": 1281.5,
+      "language": "en",
+      "question": "How did Tanaji's men climb the western cliff of Kondana according to our textbook?",
+      "answer": "Groq rate or quota limit reached. Retry later.",
+      "model_used": "",
+      "citations": [],
+      "latency_ms": 981.3,
       "resp_status": "failed",
-      "error_code": "QUOTA_EXHAUSTED",
       "transport_status": "BLOCKED_QUOTA",
       "grounding_status": "BLOCKED_QUOTA",
-      "citations_count": 0,
-      "printed_pages": []
+      "status": "BLOCKED_QUOTA",
+      "error_code": "QUOTA_EXHAUSTED",
+      "error_message": "Groq rate or quota limit reached. Retry later."
     },
     {
       "check_id": "G11",
       "chapter_id": "history_chapter_15",
-      "language": "en",
       "persona_id": null,
       "speaker": "Rajmata Jijabai (Jijamata)",
-      "latency_ms": 956.4,
-      "resp_status": "failed",
-      "error_code": "QUOTA_EXHAUSTED",
-      "transport_status": "BLOCKED_QUOTA",
-      "grounding_status": "BLOCKED_QUOTA",
-      "citations_count": 0,
-      "printed_pages": []
+      "language": "en",
+      "question": "Why did Shivaji decide to hold a coronation in 1674?",
+      "answer": "Shivaji chose to hold his coronation in 1674 because he wanted the new kingdom of Swaraj to be officially recognised. By crowning himself, he showed that his rule was firm and that all princes and peoples could see the legitimacy of his kingdom, not for personal glory but to give Swaraj a solid foundation. The ceremony also marked the start of a new era, so he began the Coronation Calendar from that year.",
+      "model_used": "groq:openai/gpt-oss-120b",
+      "citations": [
+        {
+          "chapter_id": "history_chapter_15",
+          "printed_page": "59",
+          "physical_page": 69,
+          "source_id": "src_std4_history_chapter_15"
+        }
+      ],
+      "latency_ms": 1512.0,
+      "resp_status": "completed",
+      "transport_status": "PASS",
+      "grounding_status": "PASS",
+      "status": "PASS",
+      "error_code": null,
+      "error_message": null
     },
     {
       "check_id": "G12",
       "chapter_id": "history_chapter_18",
-      "language": "en",
       "persona_id": null,
       "speaker": "Rajmata Jijabai (Jijamata)",
-      "latency_ms": 772.4,
+      "language": "en",
+      "question": "According to the Adnya-patra by Ramchandrapant Amatya, what were Shivaji's policies on cutting mango and jackfruit trees?",
+      "answer": "Groq rate or quota limit reached. Retry later.",
+      "model_used": "",
+      "citations": [],
+      "latency_ms": 832.8,
       "resp_status": "failed",
-      "error_code": "QUOTA_EXHAUSTED",
       "transport_status": "BLOCKED_QUOTA",
       "grounding_status": "BLOCKED_QUOTA",
-      "citations_count": 0,
-      "printed_pages": []
+      "status": "BLOCKED_QUOTA",
+      "error_code": "QUOTA_EXHAUSTED",
+      "error_message": "Groq rate or quota limit reached. Retry later."
     }
   ]
 }
