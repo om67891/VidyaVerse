@@ -1,0 +1,67 @@
+{
+  "scene_id": "history_chapter_04_s02",
+  "chapter_id": "history_chapter_04",
+  "order": 2,
+  "title": "Fort Shivneri",
+  "printed_pages": "12",
+  "evidence_ids": [
+    "EV_04_12"
+  ],
+  "objective_ids": [
+    "h04_o2",
+    "h04_o4"
+  ],
+  "character_ids": [],
+  "alt_text": "Fort Shivneri rising on steep basalt cliffs near Junnar with strong stone walls and arched gate.",
+  "narration_en": "Shahaji Raje chose Fort Shivneri near Junnar in Pune district. Shivneri stood on steep cliffs with strong walls and massive gates. A trusted relative named Vijayraj commanded the fort and welcomed Jijabai safely.",
+  "narration_hi": "शहाजी राजे ने पुणे ज़िले में जुन्नर के पास शिवनेरी किले को चुना। शिवनेरी ऊँची खड़ी चट्टानों, मज़बूत दीवारों और बड़े दरवाज़ों वाला सुरक्षित किला था। किले के प्रमुख उनके संबंधी विजयराज ने जिजाबाई को पूरी सुरक्षा दी।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_04_s02_b01",
+      "order": 1,
+      "text": "Shahaji Raje chose Fort Shivneri near Junnar in Pune district.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_04_s02_b02",
+      "order": 2,
+      "text": "Shivneri stood on steep cliffs with strong walls and massive gates.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_04_s02_b03",
+      "order": 3,
+      "text": "A trusted relative named Vijayraj commanded the fort and welcomed Jijabai safely.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 15,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_04_s02.en",
+      "duration_ms": 18877
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_04_s02.txt"
+}

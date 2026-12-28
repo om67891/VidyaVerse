@@ -1,0 +1,69 @@
+{
+  "scene_id": "history_chapter_09_s08",
+  "chapter_id": "history_chapter_09",
+  "order": 8,
+  "title": "The fateful meeting",
+  "printed_pages": "35",
+  "evidence_ids": [
+    "EV_09_35"
+  ],
+  "objective_ids": [
+    "h09_o8"
+  ],
+  "character_ids": [
+    "shivaji_adult",
+    "afzalkhan"
+  ],
+  "alt_text": "Tense respectful standoff moment inside the sunlit shamiana pavilion before the struggle, kept non-graphic.",
+  "narration_en": "Afzalkhan smiled and offered a friendly embrace, hiding his plan to strike Shivaji. As the Khan gripped him and attacked, the hidden coat of mail saved Shivaji's life. Alert and prepared, Shivaji swiftly defended himself and ended the Khan's threat.",
+  "narration_hi": "अफ़ज़लखान ने मित्रता का दिखावा करते हुए गले मिलने का आमंत्रण दिया, लेकिन उसके मन में धोखा था। जैसे ही खान ने वार करने की कोशिश की, पोशाक के भीतर पहने कवच ने शिवाजी की जान बचा ली। पूरी तरह सतर्क शिवाजी ने तुरंत अपना बचाव किया और इस खतरे को समाप्त कर दिया।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_09_s08_b01",
+      "order": 1,
+      "text": "Afzalkhan smiled and offered a friendly embrace, hiding his plan to strike Shivaji.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_09_s08_b02",
+      "order": 2,
+      "text": "As the Khan gripped him and attacked, the hidden coat of mail saved Shivaji's life.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_09_s08_b03",
+      "order": 3,
+      "text": "Alert and prepared, Shivaji swiftly defended himself and ended the Khan's threat.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 18,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_09_s08.en",
+      "duration_ms": 22145
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_09_s08.txt"
+}

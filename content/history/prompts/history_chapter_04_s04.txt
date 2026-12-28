@@ -1,0 +1,18 @@
+SCENE_ID: history_chapter_04_s04
+CHAPTER: 04 — Shivaji's Childhood (printed pp. 13)
+SCENE_TITLE: Meet his parents
+PALETTE: Sunlit Shivneri, nurturing amber interiors, playful green courtyard.
+
+STYLE:
+Original hand-painted 2D animated storybook illustration inspired by warm gouache and watercolor textures, natural human proportions, expressive respectful faces, detailed 17th-century Maharashtrian basalt forts and tiled-roof villages, soft painterly lighting. 16:9 widescreen, NO text/logos/watermarks/baked-in captions, lower-left third reserved as calm low-detail caption safe area.
+
+CHARACTER_REFERENCES:
+- Jijabai (Young Mother): Dignified traditional nine-yard Maharashtrian cotton/silk saree in deep maroon/cream with modest gold border, bindi, calm warm expression.
+- Shahaji Raje Bhosale: Dignified Deccan sardar angarkha in muted indigo/cream, tall Maratha turban with gold trim, neat moustache/beard.
+- Shivaji (Boy, age 7-12): Warm ivory cotton angarkha, small saffron-gold turban/pagadi, dhoti, bright curious eyes.
+
+VISUAL_PROMPT:
+Respectful family portrait inside a sunlit fort veranda: Jijabai in maroon saree, Shahaji Raje in muted indigo angarkha, and smiling young child Shivaji in ivory angarkha; amber light; calm lower-left paving; no text.
+
+NEGATIVE_CONSTRAINTS:
+No text, letters, numbers, Devanagari script, banners with words, logos, watermarks, UI boxes, borders, graphic blood/violence, or modern objects.

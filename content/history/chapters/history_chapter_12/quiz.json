@@ -1,0 +1,359 @@
+{
+  "schema_version": "1.0",
+  "chapter_id": "history_chapter_12",
+  "visibility": "SERVER_ONLY_ANSWER_KEYS",
+  "question_count": 10,
+  "questions": [
+    {
+      "id": "history_chapter_12_q01",
+      "question_number": 1,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h12_o1"
+      ],
+      "evidence_ids": [
+        "EV_12_45"
+      ],
+      "prompt": "Why was Surat an important target in Shivaji's northern campaign?",
+      "options": [
+        {
+          "id": "history_chapter_12_q01_o1",
+          "text": "It was Shivaji's birthplace"
+        },
+        {
+          "id": "history_chapter_12_q01_o2",
+          "text": "It was a great and wealthy center of trade in the Moghul empire"
+        },
+        {
+          "id": "history_chapter_12_q01_o3",
+          "text": "It was the capital of Bijapur"
+        },
+        {
+          "id": "history_chapter_12_q01_o4",
+          "text": "It had no merchants"
+        }
+      ],
+      "correct_option_id": "history_chapter_12_q01_o2",
+      "correct_index": 1,
+      "explanation": "Surat was one of the richest trade centers of the Moghul empire.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_12_q02",
+      "question_number": 2,
+      "type": "mcq",
+      "difficulty": "medium",
+      "objective_ids": [
+        "h12_o1"
+      ],
+      "evidence_ids": [
+        "EV_12_45"
+      ],
+      "prompt": "Which ethical rule did Shivaji uphold during the raid on Surat?",
+      "options": [
+        {
+          "id": "history_chapter_12_q02_o1",
+          "text": "He destroyed libraries"
+        },
+        {
+          "id": "history_chapter_12_q02_o2",
+          "text": "He closed all rivers"
+        },
+        {
+          "id": "history_chapter_12_q02_o3",
+          "text": "He spared churches and mosques and respected women"
+        },
+        {
+          "id": "history_chapter_12_q02_o4",
+          "text": "He harmed innocent travelers"
+        }
+      ],
+      "correct_option_id": "history_chapter_12_q02_o3",
+      "correct_index": 2,
+      "explanation": "Printed p. 45 highlights that Shivaji spared churches and mosques and showed no disrespect to women.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_12_q03",
+      "question_number": 3,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h12_o2"
+      ],
+      "evidence_ids": [
+        "EV_12_45"
+      ],
+      "prompt": "Who led the huge Moghul campaign sent against Shivaji after Surat?",
+      "options": [
+        {
+          "id": "history_chapter_12_q03_o1",
+          "text": "Afzalkhan and Fazalkhan"
+        },
+        {
+          "id": "history_chapter_12_q03_o2",
+          "text": "Siddi Jauhar"
+        },
+        {
+          "id": "history_chapter_12_q03_o3",
+          "text": "Chandrarao Morey"
+        },
+        {
+          "id": "history_chapter_12_q03_o4",
+          "text": "Mirza Raje Jaising (assisted by Dilerkhan)"
+        }
+      ],
+      "correct_option_id": "history_chapter_12_q03_o4",
+      "correct_index": 3,
+      "explanation": "Aurangzeb ordered Mirza Raje Jaising, assisted by Sardar Dilerkhan, to humble Shivaji.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_12_q04",
+      "question_number": 4,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h12_o3"
+      ],
+      "evidence_ids": [
+        "EV_12_45",
+        "EV_12_46"
+      ],
+      "prompt": "In which year did Shahaji Raje pass away accidentally during a hunt?",
+      "options": [
+        {
+          "id": "history_chapter_12_q04_o1",
+          "text": "1674"
+        },
+        {
+          "id": "history_chapter_12_q04_o2",
+          "text": "1664"
+        },
+        {
+          "id": "history_chapter_12_q04_o3",
+          "text": "1630"
+        },
+        {
+          "id": "history_chapter_12_q04_o4",
+          "text": "1680"
+        }
+      ],
+      "correct_option_id": "history_chapter_12_q04_o2",
+      "correct_index": 1,
+      "explanation": "Immediately after Surat in 1664 AD, Shivaji learned of Shahaji Raje's accidental death while hunting.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_12_q05",
+      "question_number": 5,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h12_o4"
+      ],
+      "evidence_ids": [
+        "EV_12_46"
+      ],
+      "prompt": "Who was the brave commander in charge of defending Fort Purandar?",
+      "options": [
+        {
+          "id": "history_chapter_12_q05_o1",
+          "text": "Yesaji Kank"
+        },
+        {
+          "id": "history_chapter_12_q05_o2",
+          "text": "Murarbaji Deshpande"
+        },
+        {
+          "id": "history_chapter_12_q05_o3",
+          "text": "Baji Prabhu Deshpande"
+        },
+        {
+          "id": "history_chapter_12_q05_o4",
+          "text": "Tanaji Malusare"
+        }
+      ],
+      "correct_option_id": "history_chapter_12_q05_o2",
+      "correct_index": 1,
+      "explanation": "Murarbaji was in charge of Purandar during Dilerkhan's siege.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_12_q06",
+      "question_number": 6,
+      "type": "mcq",
+      "difficulty": "medium",
+      "objective_ids": [
+        "h12_o5"
+      ],
+      "evidence_ids": [
+        "EV_12_46"
+      ],
+      "prompt": "How did Murarbaji reply when Dilerkhan offered him safety and a Jagir?",
+      "options": [
+        {
+          "id": "history_chapter_12_q06_o1",
+          "text": "He handed over Rajgad"
+        },
+        {
+          "id": "history_chapter_12_q06_o2",
+          "text": "He fled to Goa"
+        },
+        {
+          "id": "history_chapter_12_q06_o3",
+          "text": "He accepted the Jagir immediately"
+        },
+        {
+          "id": "history_chapter_12_q06_o4",
+          "text": "He refused loyally, saying he served Shivaji Maharaj"
+        }
+      ],
+      "correct_option_id": "history_chapter_12_q06_o4",
+      "correct_index": 3,
+      "explanation": "Murarbaji answered firmly that they were loyal servants of Shivaji Maharaj and wanted no Jagir from the Emperor.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_12_q07",
+      "question_number": 7,
+      "type": "mcq",
+      "difficulty": "medium",
+      "objective_ids": [
+        "h12_o6"
+      ],
+      "evidence_ids": [
+        "EV_12_47"
+      ],
+      "prompt": "Why did Shivaji choose to negotiate the Treaty of Purandar?",
+      "options": [
+        {
+          "id": "history_chapter_12_q07_o1",
+          "text": "To travel abroad forever"
+        },
+        {
+          "id": "history_chapter_12_q07_o2",
+          "text": "To avoid losing more brave lives and devastating the people's land"
+        },
+        {
+          "id": "history_chapter_12_q07_o3",
+          "text": "Because he had no loyal soldiers left"
+        },
+        {
+          "id": "history_chapter_12_q07_o4",
+          "text": "Because Jijabai ordered him to retire"
+        }
+      ],
+      "correct_option_id": "history_chapter_12_q07_o2",
+      "correct_index": 1,
+      "explanation": "Though forts could hold out, Shivaji was unwilling to pay the price of losing his men and causing misery to people.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_12_q08",
+      "question_number": 8,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h12_o7"
+      ],
+      "evidence_ids": [
+        "EV_12_48"
+      ],
+      "prompt": "In which year was the Treaty of Purandar signed?",
+      "options": [
+        {
+          "id": "history_chapter_12_q08_o1",
+          "text": "1665"
+        },
+        {
+          "id": "history_chapter_12_q08_o2",
+          "text": "1674"
+        },
+        {
+          "id": "history_chapter_12_q08_o3",
+          "text": "1645"
+        },
+        {
+          "id": "history_chapter_12_q08_o4",
+          "text": "1670"
+        }
+      ],
+      "correct_option_id": "history_chapter_12_q08_o1",
+      "correct_index": 0,
+      "explanation": "The Treaty of Purandar was signed in 1665.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_12_q09",
+      "question_number": 9,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h12_o7"
+      ],
+      "evidence_ids": [
+        "EV_12_48"
+      ],
+      "prompt": "How many forts were handed over under the Treaty of Purandar?",
+      "options": [
+        {
+          "id": "history_chapter_12_q09_o1",
+          "text": "Twenty-three forts"
+        },
+        {
+          "id": "history_chapter_12_q09_o2",
+          "text": "Twelve forts"
+        },
+        {
+          "id": "history_chapter_12_q09_o3",
+          "text": "Five forts"
+        },
+        {
+          "id": "history_chapter_12_q09_o4",
+          "text": "Fifty forts"
+        }
+      ],
+      "correct_option_id": "history_chapter_12_q09_o1",
+      "correct_index": 0,
+      "explanation": "Shivaji agreed to hand over 23 forts and territory yielding four lakh Hons in revenue.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_12_q10",
+      "question_number": 10,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h12_o8"
+      ],
+      "evidence_ids": [
+        "EV_12_48"
+      ],
+      "prompt": "Where did Mirza Raje Jaising suggest Shivaji travel after the treaty?",
+      "options": [
+        {
+          "id": "history_chapter_12_q10_o1",
+          "text": "Golconda, to meet Kutubshah"
+        },
+        {
+          "id": "history_chapter_12_q10_o2",
+          "text": "Bijapur, to meet Adilshah"
+        },
+        {
+          "id": "history_chapter_12_q10_o3",
+          "text": "Varanasi, to meet Gagabhatt"
+        },
+        {
+          "id": "history_chapter_12_q10_o4",
+          "text": "Agra, to meet Emperor Aurangzeb"
+        }
+      ],
+      "correct_option_id": "history_chapter_12_q10_o4",
+      "correct_index": 3,
+      "explanation": "Jaising suggested Shivaji go to Agra to meet Aurangzeb and guaranteed his safe return.",
+      "review_status": "needs_review"
+    }
+  ]
+}

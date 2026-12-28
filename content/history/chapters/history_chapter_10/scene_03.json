@@ -1,0 +1,69 @@
+{
+  "scene_id": "history_chapter_10_s03",
+  "chapter_id": "history_chapter_10",
+  "order": 3,
+  "title": "Shiva Kashid's great courage",
+  "printed_pages": "37-38",
+  "evidence_ids": [
+    "EV_10_37",
+    "EV_10_38"
+  ],
+  "objective_ids": [
+    "h10_o3"
+  ],
+  "character_ids": [
+    "shiva_kashid"
+  ],
+  "alt_text": "Brave Shiva Kashid stepping calmly out into torchlight in the rain to keep the enemy distracted.",
+  "narration_en": "Shiva Kashid left through the main Raj-dindi gate, knowing the guards would capture him. Believing they had caught Shivaji, the besieging camp celebrated while the real Shivaji slipped safely away. Even when his disguise was revealed, Shiva Kashid's selfless sacrifice became immortal in history.",
+  "narration_hi": "शिवा काशिद जानबूझकर राजडिंडी द्वार से बाहर निकले ताकि शत्रु उन्हें शिवाजी समझकर पकड़ ले। घेरे के सैनिक उन्हें असली शिवाजी समझकर खुशियाँ मनाते रहे और तब तक शिवाजी सुरक्षित दूर निकल गए। सच सामने आने पर शिवा काशिद ने स्वराज्य के लिए अपने प्राणों का अमर बलिदान दिया।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_10_s03_b01",
+      "order": 1,
+      "text": "Shiva Kashid left through the main Raj-dindi gate, knowing the guards would capture him.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_10_s03_b02",
+      "order": 2,
+      "text": "Believing they had caught Shivaji, the besieging camp celebrated while the real Shivaji slipped safely away.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_10_s03_b03",
+      "order": 3,
+      "text": "Even when his disguise was revealed, Shiva Kashid's selfless sacrifice became immortal in history.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 20,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_10_s03.en",
+      "duration_ms": 24375
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_10_s03.txt"
+}

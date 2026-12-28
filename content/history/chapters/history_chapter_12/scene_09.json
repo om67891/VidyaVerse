@@ -1,0 +1,69 @@
+{
+  "scene_id": "history_chapter_12_s09",
+  "chapter_id": "history_chapter_12",
+  "order": 9,
+  "title": "Terms of the Treaty of Purandar",
+  "printed_pages": "48",
+  "evidence_ids": [
+    "EV_12_48"
+  ],
+  "objective_ids": [
+    "h12_o7"
+  ],
+  "character_ids": [
+    "shivaji_adult",
+    "mirza_raja_jaising"
+  ],
+  "alt_text": "A wax-sealed treaty scroll beside a small brass lamp and wooden chest resting on a low council desk.",
+  "narration_en": "In 1665, the famous Treaty of Purandar was signed. Shivaji agreed to hand over twenty-three forts and territory yielding four lakh Hons in revenue. It was a hard sacrifice, yet it kept Swaraj alive to grow strong again.",
+  "narration_hi": "सन् 1665 में ऐतिहासिक 'पुरंदर की संधि' पर हस्ताक्षर हुए। इसके अनुसार शिवाजी को तेईस किले और चार लाख होन आय वाला प्रदेश मुगलों को सौंपना पड़ा। यह कठिन फैसला था, पर इसी समझदारी ने स्वराज्य को सुरक्षित बचाए रखा।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_12_s09_b01",
+      "order": 1,
+      "text": "In 1665, the famous Treaty of Purandar was signed.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_12_s09_b02",
+      "order": 2,
+      "text": "Shivaji agreed to hand over twenty-three forts and territory yielding four lakh Hons in revenue.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_12_s09_b03",
+      "order": 3,
+      "text": "It was a hard sacrifice, yet it kept Swaraj alive to grow strong again.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 17,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_12_s09.en",
+      "duration_ms": 23246
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_12_s09.txt"
+}

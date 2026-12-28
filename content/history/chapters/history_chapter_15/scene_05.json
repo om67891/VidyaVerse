@@ -1,0 +1,69 @@
+{
+  "scene_id": "history_chapter_15_s05",
+  "chapter_id": "history_chapter_15",
+  "order": 5,
+  "title": "A mother's dream comes true",
+  "printed_pages": "59",
+  "evidence_ids": [
+    "EV_15_59"
+  ],
+  "objective_ids": [
+    "h15_o5"
+  ],
+  "character_ids": [
+    "shivaji_adult",
+    "jijabai_elder"
+  ],
+  "alt_text": "Newly crowned Shivaji Maharaj bowing tenderly at the feet of silver-haired smiling Jijamata with tears of joy.",
+  "narration_en": "Right after the sacred ablution, Shivaji stood up and bowed straight before his mother, Jijamata. Holding him warmly close, Jijamata's eyes filled with tears of quiet fulfillment. Thirty long years of courage, lessons, and dreams had finally come true.",
+  "narration_hi": "अभिषेक के तुरंत बाद शिवाजी उठे और उन्होंने सीधे अपनी माता जिजाबाई के चरण छुए। माँसाहेब ने उन्हें स्नेह से गले लगा लिया और उनकी आँखों में आनंद के आँसू छलक उठे। तीस वर्षों की उनकी तपस्या और स्वप्न आज साकार हो गया था।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_15_s05_b01",
+      "order": 1,
+      "text": "Right after the sacred ablution, Shivaji stood up and bowed straight before his mother, Jijamata.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_15_s05_b02",
+      "order": 2,
+      "text": "Holding him warmly close, Jijamata's eyes filled with tears of quiet fulfillment.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_15_s05_b03",
+      "order": 3,
+      "text": "Thirty long years of courage, lessons, and dreams had finally come true.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 18,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_15_s05.en",
+      "duration_ms": 23212
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_15_s05.txt"
+}

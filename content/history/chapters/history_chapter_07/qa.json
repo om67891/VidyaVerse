@@ -1,0 +1,16 @@
+{
+  "chapter_id": "history_chapter_07",
+  "scene_count_expected": 9,
+  "scene_count_actual": 9,
+  "quiz_count": 10,
+  "en_scripts_complete": true,
+  "hi_scripts_complete": true,
+  "art_ready": 0,
+  "art_missing": 9,
+  "audio_en_ready": 9,
+  "audio_hi_ready": 0,
+  "audio_hi_status": "blocked_no_hindi_voice",
+  "video_status": "PENDING_TEACHER_SELECTION",
+  "teacher_review_status": "needs_review",
+  "issues": []
+}

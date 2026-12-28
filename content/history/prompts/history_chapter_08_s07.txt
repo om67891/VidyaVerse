@@ -1,0 +1,16 @@
+SCENE_ID: history_chapter_08_s07
+CHAPTER: 08 — Defeat of Internal Enemies (printed pp. 30)
+SCENE_TITLE: A watchtower on Bhorpya hill
+PALETTE: Deep emerald jungle green, misty shadows, rugged basalt grey, warm ochre clearing light.
+
+STYLE:
+Original hand-painted 2D animated storybook illustration inspired by warm gouache and watercolor textures, natural human proportions, expressive respectful faces, detailed 17th-century Maharashtrian basalt forts and tiled-roof villages, soft painterly lighting. 16:9 widescreen, NO text/logos/watermarks/baked-in captions, lower-left third reserved as calm low-detail caption safe area.
+
+CHARACTER_REFERENCES:
+- (Environment / non-named group scene)
+
+VISUAL_PROMPT:
+Golden late-afternoon view of a freshly fortified hill fort inspired by Pratapgad crowning the forested peak of Bhorpya hill above the Javali valleys; misty Sahyadri ranges behind; calm lower-left foliage shadow; no text.
+
+NEGATIVE_CONSTRAINTS:
+No text, letters, numbers, Devanagari script, banners with words, logos, watermarks, UI boxes, borders, graphic blood/violence, or modern objects.

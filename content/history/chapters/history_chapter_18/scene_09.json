@@ -1,0 +1,66 @@
+{
+  "scene_id": "history_chapter_18_s09",
+  "chapter_id": "history_chapter_18",
+  "order": 9,
+  "title": "Markets, Jijapur, and local salt",
+  "printed_pages": "74",
+  "evidence_ids": [
+    "EV_18_74"
+  ],
+  "objective_ids": [
+    "h18_o6"
+  ],
+  "character_ids": [],
+  "alt_text": "Clean cheerful village market street with white salt mounds, earthen pots, cloth stalls, and happy families.",
+  "narration_en": "Special markets opened on Raigad and at Khed Shivapur—and Jijabai founded the Jijapur peth at Pashan! Shivaji put higher taxes on foreign Portuguese salt and lower taxes on salt produced inside Swaraj. That smart rule made local goods affordable and boosted jobs across Maharashtra.",
+  "narration_hi": "रायगड और खेड शिवापूर में विशेष बाज़ार बनाए गए तथा माँसाहेब जिजाबाई के आदेश से पाषाण में 'जिजापूर' पेठ बसी। शिवाजी ने पुर्तगाली नमक पर अधिक कर और स्वराज्य के नमक पर कम कर लगाया। इससे स्थानीय नमक सस्ता हुआ और स्वराज्य के व्यापारियों व लोगों को लाभ मिला।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_18_s09_b01",
+      "order": 1,
+      "text": "Special markets opened on Raigad and at Khed Shivapur—and Jijabai founded the Jijapur peth at Pashan!",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_18_s09_b02",
+      "order": 2,
+      "text": "Shivaji put higher taxes on foreign Portuguese salt and lower taxes on salt produced inside Swaraj.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_18_s09_b03",
+      "order": 3,
+      "text": "That smart rule made local goods affordable and boosted jobs across Maharashtra.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 20,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_18_s09.en",
+      "duration_ms": 25491
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_18_s09.txt"
+}

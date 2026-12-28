@@ -1,0 +1,600 @@
+{
+  "schema_version": "1.0",
+  "chapter_id": "history_chapter_13",
+  "number": 13,
+  "title": "Shivaji gives the slip to the Emperor",
+  "printed_pages": "50-52",
+  "physical_pages": "60-62",
+  "visual_palette": "Agra marble cream, warm courtyard sandstone, dusk slate shadows, bright amber escape lanterns.",
+  "editorial_focus": "Emphasize calm wit, dignity, loyalty of Hiroji Farjand and Madari Mehetar, and clearly distinguish young Sambhaji (son of Shivaji).",
+  "objectives": [
+    {
+      "id": "h13_o1",
+      "label": "Entrusting Swaraj to Jijabai before Agra"
+    },
+    {
+      "id": "h13_o2",
+      "label": "Insult at Aurangzeb's 50th birthday court"
+    },
+    {
+      "id": "h13_o3",
+      "label": "House arrest and betrayal"
+    },
+    {
+      "id": "h13_o4",
+      "label": "Hiroji Farjand and Madari Mehetar"
+    },
+    {
+      "id": "h13_o5",
+      "label": "Illness plan and sweet baskets"
+    },
+    {
+      "id": "h13_o6",
+      "label": "Escape in baskets and Sambhaji safe at Mathura"
+    },
+    {
+      "id": "h13_o7",
+      "label": "Return to Rajgad in 1666"
+    }
+  ],
+  "scene_count": 8,
+  "quiz_count": 10,
+  "review_status": "needs_review",
+  "scenes": [
+    {
+      "scene_id": "history_chapter_13_s01",
+      "chapter_id": "history_chapter_13",
+      "order": 1,
+      "title": "Leaving Swaraj in safe hands",
+      "printed_pages": "50",
+      "evidence_ids": [
+        "EV_13_50"
+      ],
+      "objective_ids": [
+        "h13_o1"
+      ],
+      "character_ids": [
+        "shivaji_adult",
+        "jijabai_mature",
+        "sambhaji_child"
+      ],
+      "alt_text": "Adult Shivaji and young son Sambhaji seeking Jijabai's blessing at Rajgad before journeying north to Agra.",
+      "narration_en": "Trusting Jaising's assurance, Shivaji prepared for the long journey north to Agra. Before leaving, he placed all of Swaraj under the wise care of his mother, Jijabai. Taking her blessing, he travelled with his young son Sambhaji and a few trusted companions.",
+      "narration_hi": "जयसिंह के भरोसे पर शिवाजी आगरा की लंबी यात्रा के लिए तैयार हुए। निकलने से पहले उन्होंने स्वराज्य की सारी व्यवस्था अपनी माता जिजाबाई के सुरक्षित हाथों में सौंप दी। उनका आशीर्वाद लेकर वे अपने छोटे पुत्र संभाजी राजे और कुछ विश्वस्त साथियों के साथ उत्तर की ओर रवाना हुए।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_13_s01_b01",
+          "order": 1,
+          "text": "Trusting Jaising's assurance, Shivaji prepared for the long journey north to Agra.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_13_s01_b02",
+          "order": 2,
+          "text": "Before leaving, he placed all of Swaraj under the wise care of his mother, Jijabai.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_13_s01_b03",
+          "order": 3,
+          "text": "Taking her blessing, he travelled with his young son Sambhaji and a few trusted companions.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 19,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_13_s01.en",
+          "duration_ms": 23037
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_13_s01.txt"
+    },
+    {
+      "scene_id": "history_chapter_13_s02",
+      "chapter_id": "history_chapter_13",
+      "order": 2,
+      "title": "The Emperor's grand Darbar",
+      "printed_pages": "50-51",
+      "evidence_ids": [
+        "EV_13_50",
+        "EV_13_51"
+      ],
+      "objective_ids": [
+        "h13_o2"
+      ],
+      "character_ids": [
+        "shivaji_adult",
+        "sambhaji_child",
+        "aurangzeb"
+      ],
+      "alt_text": "Formal Agra marble Darbar hall where Shivaji stands dignified and firm among rows of court Sardars.",
+      "narration_en": "At Agra, Shivaji and young Sambhaji attended Aurangzeb's fiftieth birthday court. The Emperor deliberately placed Shivaji behind officers whom Maratha troops had defeated before. As a sovereign ruler, Shivaji refused that insult, turned calmly away, and walked back to his residence.",
+      "narration_hi": "आगरा पहुँचकर शिवाजी और बालक संभाजी औरंगज़ेब के पचासवें जन्मदिन के दरबार में उपस्थित हुए। सम्राट ने जानबूझकर शिवाजी को ऐसे सरदारों के पीछे खड़ा किया जिन्हें मराठा पहले हरा चुके थे। स्वतंत्र राजा के रूप में शिवाजी ने इस अपमान को अस्वीकार किया और स्वाभिमान से दरबार से लौट आए।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_13_s02_b01",
+          "order": 1,
+          "text": "At Agra, Shivaji and young Sambhaji attended Aurangzeb's fiftieth birthday court.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_13_s02_b02",
+          "order": 2,
+          "text": "The Emperor deliberately placed Shivaji behind officers whom Maratha troops had defeated before.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_13_s02_b03",
+          "order": 3,
+          "text": "As a sovereign ruler, Shivaji refused that insult, turned calmly away, and walked back to his residence.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 19,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_13_s02.en",
+          "duration_ms": 25544
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_13_s02.txt"
+    },
+    {
+      "scene_id": "history_chapter_13_s03",
+      "chapter_id": "history_chapter_13",
+      "order": 3,
+      "title": "Guards around the residence",
+      "printed_pages": "51",
+      "evidence_ids": [
+        "EV_13_51"
+      ],
+      "objective_ids": [
+        "h13_o3"
+      ],
+      "character_ids": [
+        "shivaji_adult",
+        "sambhaji_child"
+      ],
+      "alt_text": "Evening courtyard in Agra where Shivaji and young Sambhaji look calmly past watchful armed guards stationed outside the gate.",
+      "narration_en": "Aurangzeb broke Jaising's promise and posted heavy guards all around Shivaji's residence. Shivaji and young Sambhaji became prisoners in everything but name. Every polite request to return home was turned down—so Shivaji began planning with calm wit.",
+      "narration_hi": "जयसिंह का वचन तोड़कर औरंगज़ेब ने शिवाजी के निवास के चारों ओर कड़ा पहरा बिठा दिया। शिवाजी और छोटे संभाजी राजे लगभग बंदी बन गए थे। महाराष्ट्र लौटने की हर विनती ठुकरा दी गई, तब शिवाजी ने शांत बुद्धि से बाहर निकलने की योजना बनाई।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_13_s03_b01",
+          "order": 1,
+          "text": "Aurangzeb broke Jaising's promise and posted heavy guards all around Shivaji's residence.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_13_s03_b02",
+          "order": 2,
+          "text": "Shivaji and young Sambhaji became prisoners in everything but name.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_13_s03_b03",
+          "order": 3,
+          "text": "Every polite request to return home was turned down—so Shivaji began planning with calm wit.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 17,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_13_s03.en",
+          "duration_ms": 21762
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_13_s03.txt"
+    },
+    {
+      "scene_id": "history_chapter_13_s04",
+      "chapter_id": "history_chapter_13",
+      "order": 4,
+      "title": "Trusted helpers remain",
+      "printed_pages": "51",
+      "evidence_ids": [
+        "EV_13_51"
+      ],
+      "objective_ids": [
+        "h13_o4"
+      ],
+      "character_ids": [
+        "shivaji_adult",
+        "sambhaji_child"
+      ],
+      "alt_text": "Shivaji speaking quietly with two loyal servants, Hiroji Farjand and Madari Mehetar, inside a lamp-lit room.",
+      "narration_en": "First, Shivaji won permission to send most of his companions safely back to Maharashtra. Thinking Shivaji was now helpless, the Emperor grew relaxed. Only Sambhaji and two deeply loyal servants—Hiroji Farjand and Madari Mehetar—remained beside him.",
+      "narration_hi": "पहले शिवाजी ने अपने अधिकतर साथियों को सुरक्षित दक्षिण वापस भेजने की अनुमति ले ली। यह देखकर सम्राट को लगा कि शिवाजी अब बिल्कुल अकेले पड़ गए हैं। उनके साथ केवल बालक संभाजी और दो निष्ठावान सेवक—हिरोजी फर्जंद और मदारी मेहतर—रहे।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_13_s04_b01",
+          "order": 1,
+          "text": "First, Shivaji won permission to send most of his companions safely back to Maharashtra.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_13_s04_b02",
+          "order": 2,
+          "text": "Thinking Shivaji was now helpless, the Emperor grew relaxed.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_13_s04_b03",
+          "order": 3,
+          "text": "Only Sambhaji and two deeply loyal servants—Hiroji Farjand and Madari Mehetar—remained beside him.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 16,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_13_s04.en",
+          "duration_ms": 23556
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_13_s04.txt"
+    },
+    {
+      "scene_id": "history_chapter_13_s05",
+      "chapter_id": "history_chapter_13",
+      "order": 5,
+      "title": "Huge baskets of sweets",
+      "printed_pages": "51",
+      "evidence_ids": [
+        "EV_13_51"
+      ],
+      "objective_ids": [
+        "h13_o5"
+      ],
+      "character_ids": [],
+      "alt_text": "Carriers hauling large woven bamboo baskets filled with sweets out past tired watching guards at an Agra gate.",
+      "narration_en": "Shivaji pretended to suffer from severe stomach pain and called doctors to treat him. To pray for his quick recovery, he began sending huge bamboo baskets of sweets to holy men every day. At first guards searched every basket—until daily habit made them tired and careless.",
+      "narration_hi": "शिवाजी ने पेट दर्द की बीमारी का बहाना बनाया और चिकित्सकों को बुलाया। शीघ्र स्वस्थ होने की प्रार्थना के लिए वे प्रतिदिन साधुओं और मौलवियों को मिठाइयों के बड़े-बड़े पिटारे भेजने लगे। शुरू में पहरेदार हर पिटारे की जाँच करते, पर रोज़ के नियम से ऊबकर उन्होंने जाँच बंद कर दी।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_13_s05_b01",
+          "order": 1,
+          "text": "Shivaji pretended to suffer from severe stomach pain and called doctors to treat him.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_13_s05_b02",
+          "order": 2,
+          "text": "To pray for his quick recovery, he began sending huge bamboo baskets of sweets to holy men every day.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_13_s05_b03",
+          "order": 3,
+          "text": "At first guards searched every basket—until daily habit made them tired and careless.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 21,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_13_s05.en",
+          "duration_ms": 23639
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_13_s05.txt"
+    },
+    {
+      "scene_id": "history_chapter_13_s06",
+      "chapter_id": "history_chapter_13",
+      "order": 6,
+      "title": "The brilliant escape",
+      "printed_pages": "51",
+      "evidence_ids": [
+        "EV_13_51"
+      ],
+      "objective_ids": [
+        "h13_o6"
+      ],
+      "character_ids": [
+        "shivaji_adult",
+        "sambhaji_child"
+      ],
+      "alt_text": "Lantern-lit quiet evening street outside Agra as covered bamboo baskets leave safely under calm moonlight.",
+      "narration_en": "One evening, loyal Hiroji lay in Shivaji's bed while Madari quietly pretended to tend his feet. Meanwhile, Shivaji and young Sambhaji slipped inside two sweet baskets and passed straight out the gate! Minutes later, Hiroji and Madari walked out calmly too, saying they were going to fetch medicine.",
+      "narration_hi": "एक शाम विश्वस्त हिरोजी शिवाजी के बिस्तर पर लेट गए और मदारी उनके पैर दबाने का अभिनय करने लगे। ठीक उसी समय शिवाजी और बालक संभाजी दो पिटारों में छिपकर पहरेदारों के सामने से बाहर निकल गए! थोड़ी देर बाद हिरोजी और मदारी भी दवा लाने का बहाना बनाकर सुरक्षित निकल आए।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_13_s06_b01",
+          "order": 1,
+          "text": "One evening, loyal Hiroji lay in Shivaji's bed while Madari quietly pretended to tend his feet.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_13_s06_b02",
+          "order": 2,
+          "text": "Meanwhile, Shivaji and young Sambhaji slipped inside two sweet baskets and passed straight out the gate!",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_13_s06_b03",
+          "order": 3,
+          "text": "Minutes later, Hiroji and Madari walked out calmly too, saying they were going to fetch medicine.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 22,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_13_s06.en",
+          "duration_ms": 26261
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_13_s06.txt"
+    },
+    {
+      "scene_id": "history_chapter_13_s07",
+      "chapter_id": "history_chapter_13",
+      "order": 7,
+      "title": "Safe refuge at Mathura",
+      "printed_pages": "51-52",
+      "evidence_ids": [
+        "EV_13_51",
+        "EV_13_52"
+      ],
+      "objective_ids": [
+        "h13_o6"
+      ],
+      "character_ids": [
+        "shivaji_adult",
+        "sambhaji_child"
+      ],
+      "alt_text": "Disguised traveller Shivaji bidding a reassuring gentle farewell to young Sambhaji at a peaceful riverside house in Mathura.",
+      "narration_en": "Outside Agra, waiting horses carried father and son swiftly away from danger. To keep young Sambhaji safe during the frantic search, Shivaji left him with trusted friends in Mathura. In simple disguise, Shivaji journeyed steadily southward across rivers and hills.",
+      "narration_hi": "आगरा से बाहर तैयार घोड़ों पर सवार होकर पिता और पुत्र खतरे से दूर निकल गए। तेज़ तलाश से बचाने के लिए शिवाजी ने छोटे संभाजी राजे को मथुरा में एक सुरक्षित और विश्वस्त परिवार के पास छोड़ा। साधारण वेश में वे स्वयं दक्षिण की लंबी यात्रा पर चल पड़े।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_13_s07_b01",
+          "order": 1,
+          "text": "Outside Agra, waiting horses carried father and son swiftly away from danger.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_13_s07_b02",
+          "order": 2,
+          "text": "To keep young Sambhaji safe during the frantic search, Shivaji left him with trusted friends in Mathura.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_13_s07_b03",
+          "order": 3,
+          "text": "In simple disguise, Shivaji journeyed steadily southward across rivers and hills.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 18,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_13_s07.en",
+          "duration_ms": 23124
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_13_s07.txt"
+    },
+    {
+      "scene_id": "history_chapter_13_s08",
+      "chapter_id": "history_chapter_13",
+      "order": 8,
+      "title": "Home again at Rajgad, 1666",
+      "printed_pages": "51-52",
+      "evidence_ids": [
+        "EV_13_51",
+        "EV_13_52"
+      ],
+      "objective_ids": [
+        "h13_o7"
+      ],
+      "character_ids": [
+        "shivaji_adult",
+        "jijabai_mature",
+        "sambhaji_child"
+      ],
+      "alt_text": "Overjoyed Jijabai welcoming Shivaji safely home at sunlit Fort Rajgad before Sambhaji rejoins them.",
+      "narration_en": "When Shivaji reached Rajgad safely in 1666, Jijamata's heart overflowed with relief and joy. Two months later, young Sambhaji Raje also arrived safely home in Maharashtra. Courage, patience, and clever planning had outwitted the mighty Emperor without shedding blood.",
+      "narration_hi": "सन् 1666 में जब शिवाजी सुरक्षित राजगड पहुँचे, तो माता जिजाबाई की खुशी का कोई ठिकाना नहीं रहा। दो महीने बाद बालक संभाजी राजे भी सकुशल राजगड लौट आए। साहस, धैर्य और सूझबूझ से शिवाजी ने बिना रक्तपात के सम्राट को चकमा दे दिया।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_13_s08_b01",
+          "order": 1,
+          "text": "When Shivaji reached Rajgad safely in 1666, Jijamata's heart overflowed with relief and joy.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_13_s08_b02",
+          "order": 2,
+          "text": "Two months later, young Sambhaji Raje also arrived safely home in Maharashtra.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_13_s08_b03",
+          "order": 3,
+          "text": "Courage, patience, and clever planning had outwitted the mighty Emperor without shedding blood.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 18,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_13_s08.en",
+          "duration_ms": 26877
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_13_s08.txt"
+    }
+  ]
+}

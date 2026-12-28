@@ -1,0 +1,16 @@
+SCENE_ID: history_chapter_02_s07
+CHAPTER: 02 — Work of the Saints (printed pp. 5)
+SCENE_TITLE: Sant Eknath
+PALETTE: Gentle pilgrimage palette: river blue, golden dawn, muted saffron and soft green.
+
+STYLE:
+Original hand-painted 2D animated storybook illustration inspired by warm gouache and watercolor textures, natural human proportions, expressive respectful faces, detailed 17th-century Maharashtrian basalt forts and tiled-roof villages, soft painterly lighting. 16:9 widescreen, NO text/logos/watermarks/baked-in captions, lower-left third reserved as calm low-detail caption safe area.
+
+CHARACTER_REFERENCES:
+- Sant Eknath: Compassionate saint in off-white traditional attire, gentle expression by river steps.
+
+VISUAL_PROMPT:
+Sunny Godavari river steps at midday; compassionate Sant Eknath in white traditional dress gently comforting a small lost child with warm calm expression, trees and river behind; calm lower-left sand/stone; no text.
+
+NEGATIVE_CONSTRAINTS:
+No text, letters, numbers, Devanagari script, banners with words, logos, watermarks, UI boxes, borders, graphic blood/violence, or modern objects.

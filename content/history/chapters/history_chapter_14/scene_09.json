@@ -1,0 +1,69 @@
+{
+  "scene_id": "history_chapter_14_s09",
+  "chapter_id": "history_chapter_14",
+  "order": 9,
+  "title": "Kondana becomes Sinhagad, 1670",
+  "printed_pages": "56",
+  "evidence_ids": [
+    "EV_14_56"
+  ],
+  "objective_ids": [
+    "h14_o8"
+  ],
+  "character_ids": [
+    "shivaji_adult",
+    "jijabai_mature"
+  ],
+  "alt_text": "Golden solemn sunrise glowing over Fort Sinhagad's summit ramparts as a saffron flag flutters proudly.",
+  "narration_en": "When news reached Rajgad in 1670, joy and sorrow filled the hearts of Shivaji and Jijamata. In grief, Shivaji spoke the immortal words: 'The fort is won, but the lion is dead!' Forever after, Kondana was named Sinhagad—and Shivaji himself visited Umrathe for Raiba's wedding.",
+  "narration_hi": "सन् 1670 में जब यह समाचार राजगड पहुँचा, तो विजय की खुशी और तानाजी को खोने का गहरा दुख साथ आया। शिवाजी महाराज ने कहा, 'गड आला, पण सिंह गेला—किला तो मिल गया, पर हमारा सिंह चला गया!' उसी दिन से कोंडाणा का नाम 'सिंहगड' पड़ा और शिवाजी स्वयं उमरठे जाकर रायबा का विवाह करवा आए।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_14_s09_b01",
+      "order": 1,
+      "text": "When news reached Rajgad in 1670, joy and sorrow filled the hearts of Shivaji and Jijamata.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_14_s09_b02",
+      "order": 2,
+      "text": "In grief, Shivaji spoke the immortal words: 'The fort is won, but the lion is dead!'",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_14_s09_b03",
+      "order": 3,
+      "text": "Forever after, Kondana was named Sinhagad—and Shivaji himself visited Umrathe for Raiba's wedding.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 20,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_14_s09.en",
+      "duration_ms": 28317
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_14_s09.txt"
+}

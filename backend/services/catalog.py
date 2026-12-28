@@ -318,7 +318,7 @@ def load_subject_from_manifest(subject_key: str) -> Optional[SubjectSchema]:
 
 
 def get_all_subjects(include_legacy: bool = False) -> list[SubjectSchema]:
-    if not include_legacy and settings.std4_manifest_path.exists():
+    if not include_legacy:
         from backend.services.standard4.catalog_std4 import get_std4_subjects
         std4 = get_std4_subjects()
         if std4:

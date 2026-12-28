@@ -1,0 +1,17 @@
+SCENE_ID: history_chapter_16_s07
+CHAPTER: 16 — Campaign in the South (printed pp. 61-62)
+SCENE_TITLE: Meeting Vyankoji Raje
+PALETTE: Deccan terracotta, Golconda burgundy-gold, eastern coast turquoise, solemn evening slate.
+
+STYLE:
+Original hand-painted 2D animated storybook illustration inspired by warm gouache and watercolor textures, natural human proportions, expressive respectful faces, detailed 17th-century Maharashtrian basalt forts and tiled-roof villages, soft painterly lighting. 16:9 widescreen, NO text/logos/watermarks/baked-in captions, lower-left third reserved as calm low-detail caption safe area.
+
+CHARACTER_REFERENCES:
+- Chhatrapati Shivaji Maharaj (Adult): Trimmed dark beard, warm ivory/cream angarkha with subtle gold border, rich crimson-and-gold Maratha pagadi, pearl necklace (in Ch 15 coronation: royal maroon and gold ceremonial attire).
+- Vyankoji Raje: Half-brother of Shivaji in deep teal/gold southern Deccan sardar dress, Maratha turban, holding estate scrolls.
+
+VISUAL_PROMPT:
+Graceful southern Deccan colonnade pavilion; adult Shivaji extending a warm open hand to greet his half-brother Vyankoji Raje in deep teal-and-gold court dress, calm respectful atmosphere framed by palm leaves and sandstone arches; calm lower-left floor; no text.
+
+NEGATIVE_CONSTRAINTS:
+No text, letters, numbers, Devanagari script, banners with words, logos, watermarks, UI boxes, borders, graphic blood/violence, or modern objects.

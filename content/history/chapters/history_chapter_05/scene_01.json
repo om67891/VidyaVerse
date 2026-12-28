@@ -1,0 +1,70 @@
+{
+  "scene_id": "history_chapter_05_s01",
+  "chapter_id": "history_chapter_05",
+  "order": 1,
+  "title": "Learning begins",
+  "printed_pages": "17",
+  "evidence_ids": [
+    "EV_05_17"
+  ],
+  "objective_ids": [
+    "h05_o1",
+    "h05_o2"
+  ],
+  "character_ids": [
+    "shivaji_child",
+    "shahaji_raje"
+  ],
+  "alt_text": "Seven-year-old Shivaji seated with a scholar-tutor and manuscripts in Bangalore courtyard.",
+  "narration_en": "Shahaji Raje was a scholar of Sanskrit who welcomed poets and teachers at Bangalore. When Shivaji turned seven, his father arranged skilled teachers for his formal education. That marked the beginning of lifelong curiosity and disciplined study.",
+  "narration_hi": "शहाजी राजे स्वयं संस्कृत के विद्वान थे और बेंगलुरु दरबार में अनेक विद्वानों का सम्मान करते थे। जब शिवाजी सात वर्ष के हुए, तो पिता ने उनके लिए योग्य शिक्षकों की व्यवस्था की। यहीं से उनकी अनुशासित शिक्षा और जिज्ञासा की यात्रा शुरू हुई।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_05_s01_b01",
+      "order": 1,
+      "text": "Shahaji Raje was a scholar of Sanskrit who welcomed poets and teachers at Bangalore.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_05_s01_b02",
+      "order": 2,
+      "text": "When Shivaji turned seven, his father arranged skilled teachers for his formal education.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_05_s01_b03",
+      "order": 3,
+      "text": "That marked the beginning of lifelong curiosity and disciplined study.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 17,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_05_s01.en",
+      "duration_ms": 21112
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_05_s01.txt"
+}

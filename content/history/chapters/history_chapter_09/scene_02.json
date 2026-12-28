@@ -1,0 +1,68 @@
+{
+  "scene_id": "history_chapter_09_s02",
+  "chapter_id": "history_chapter_09",
+  "order": 2,
+  "title": "Afzalkhan steps forward",
+  "printed_pages": "32",
+  "evidence_ids": [
+    "EV_09_32"
+  ],
+  "objective_ids": [
+    "h09_o2"
+  ],
+  "character_ids": [
+    "afzalkhan"
+  ],
+  "alt_text": "Respectful historical portrait of tall Adilshahi general Afzalkhan bowing confidently before the Bijapur throne.",
+  "narration_en": "At last, mighty general Afzalkhan stepped forward and accepted the ceremonial betel leaf. He was famed for great physical strength and had once governed Wai for twelve years. Confident of victory, he left Bijapur with a huge army.",
+  "narration_hi": "तभी शक्तिशाली सरदार अफ़ज़लखान आगे आए और दरबार की चुनौती स्वीकार करते हुए पान का बीड़ा उठाया। वे अपनी भारी ताकत के लिए प्रसिद्ध थे और पहले बारह साल वाई के सूबेदार रह चुके थे। जीत के पूरे विश्वास के साथ वे विशाल सेना लेकर बीजापुर से निकले।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_09_s02_b01",
+      "order": 1,
+      "text": "At last, mighty general Afzalkhan stepped forward and accepted the ceremonial betel leaf.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_09_s02_b02",
+      "order": 2,
+      "text": "He was famed for great physical strength and had once governed Wai for twelve years.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_09_s02_b03",
+      "order": 3,
+      "text": "Confident of victory, he left Bijapur with a huge army.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 17,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_09_s02.en",
+      "duration_ms": 20720
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_09_s02.txt"
+}

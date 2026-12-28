@@ -1,0 +1,17 @@
+SCENE_ID: history_chapter_03_s05
+CHAPTER: 03 — Maratha Sardars - The Famous House of the Bhonsales (printed pp. 10)
+SCENE_TITLE: The Bhonsale family roots
+PALETTE: Deccan countryside, ochre stone, muted indigo textile accents.
+
+STYLE:
+Original hand-painted 2D animated storybook illustration inspired by warm gouache and watercolor textures, natural human proportions, expressive respectful faces, detailed 17th-century Maharashtrian basalt forts and tiled-roof villages, soft painterly lighting. 16:9 widescreen, NO text/logos/watermarks/baked-in captions, lower-left third reserved as calm low-detail caption safe area.
+
+CHARACTER_REFERENCES:
+- Maloji Raje Bhosale: Elder respected Maratha sardar in ochre/ivory angarkha, traditional white pagadi, calm protective expression.
+- Vithoji Bhosale: Supportive Deccan elder in cream-and-earth dhoti/angarkha, white pagadi.
+
+VISUAL_PROMPT:
+Three dignified Maratha elders arranged calmly in a stone wada veranda representing Babaji Raje with elder son Maloji and younger son Vithoji; clean ochre and ivory palette; calm lower-left paving; no text labels baked in.
+
+NEGATIVE_CONSTRAINTS:
+No text, letters, numbers, Devanagari script, banners with words, logos, watermarks, UI boxes, borders, graphic blood/violence, or modern objects.

@@ -1,0 +1,17 @@
+SCENE_ID: history_chapter_15_s05
+CHAPTER: 15 — A Memorable Ceremony (printed pp. 59)
+SCENE_TITLE: A mother's dream comes true
+PALETTE: Ceremonial maroon, gleaming warm gold, ivory silk, marigold saffron, clear blue Raigad sky.
+
+STYLE:
+Original hand-painted 2D animated storybook illustration inspired by warm gouache and watercolor textures, natural human proportions, expressive respectful faces, detailed 17th-century Maharashtrian basalt forts and tiled-roof villages, soft painterly lighting. 16:9 widescreen, NO text/logos/watermarks/baked-in captions, lower-left third reserved as calm low-detail caption safe area.
+
+CHARACTER_REFERENCES:
+- Chhatrapati Shivaji Maharaj (Adult): Trimmed dark beard, warm ivory/cream angarkha with subtle gold border, rich crimson-and-gold Maratha pagadi, pearl necklace (in Ch 15 coronation: royal maroon and gold ceremonial attire).
+- Maasaheb Jijabai (Elder): Graceful ivory-and-gold or muted maroon nine-yard saree, silver-streaked hair, respected elder presence.
+
+VISUAL_PROMPT:
+Deeply moving sunlit pavilion moment: Chhatrapati Shivaji Maharaj in royal maroon-and-gold attire bending humbly to touch the feet of graceful silver-streaked Maasaheb Jijabai in ivory-and-gold nine-yard saree as she smiles tenderly with gentle tears of pride; calm lower-left carpet; no text.
+
+NEGATIVE_CONSTRAINTS:
+No text, letters, numbers, Devanagari script, banners with words, logos, watermarks, UI boxes, borders, graphic blood/violence, or modern objects.

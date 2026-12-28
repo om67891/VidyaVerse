@@ -1,0 +1,70 @@
+{
+  "scene_id": "history_chapter_05_s07",
+  "chapter_id": "history_chapter_05",
+  "order": 7,
+  "title": "Jijabai's lessons",
+  "printed_pages": "18-19",
+  "evidence_ids": [
+    "EV_05_18",
+    "EV_05_19"
+  ],
+  "objective_ids": [
+    "h05_o7"
+  ],
+  "character_ids": [
+    "jijabai_mature",
+    "shivaji_adolescent"
+  ],
+  "alt_text": "Rajmata Jijabai guiding adolescent Shivaji on a sunny veranda overlooking the Maval valley.",
+  "narration_en": "Jijabai resolved that Shivaji would never merely serve another ruler. She inspired him to dream of Swaraj—rule by and for his own people. Hardworking Mavla families looked to him with growing hope.",
+  "narration_hi": "जिजाबाई ने संकल्प लिया था कि शिवाजी केवल दूसरों की सेवा में नहीं रहेंगे। उन्होंने उनमें स्वराज्य—अपनी जनता के अपने शासन—का आदर्श जगाया। परिश्रमी मावळा लोग बड़ी आशा से शिवाजी की ओर देखने लगे।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_05_s07_b01",
+      "order": 1,
+      "text": "Jijabai resolved that Shivaji would never merely serve another ruler.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_05_s07_b02",
+      "order": 2,
+      "text": "She inspired him to dream of Swaraj—rule by and for his own people.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_05_s07_b03",
+      "order": 3,
+      "text": "Hardworking Mavla families looked to him with growing hope.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 15,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_05_s07.en",
+      "duration_ms": 17845
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_05_s07.txt"
+}

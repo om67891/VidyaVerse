@@ -1,0 +1,16 @@
+SCENE_ID: history_chapter_05_s02
+CHAPTER: 05 — Shivaji's Education (printed pp. 17)
+SCENE_TITLE: Books and languages
+PALETTE: Warm schoolroom tones, manuscript textures, green fields after rebuilding.
+
+STYLE:
+Original hand-painted 2D animated storybook illustration inspired by warm gouache and watercolor textures, natural human proportions, expressive respectful faces, detailed 17th-century Maharashtrian basalt forts and tiled-roof villages, soft painterly lighting. 16:9 widescreen, NO text/logos/watermarks/baked-in captions, lower-left third reserved as calm low-detail caption safe area.
+
+CHARACTER_REFERENCES:
+- Shivaji (Boy, age 7-12): Warm ivory cotton angarkha, small saffron-gold turban/pagadi, dhoti, bright curious eyes.
+
+VISUAL_PROMPT:
+Warm wooden desk and woven mat inside a sunlit Bangalore room; young Shivaji reading manuscripts and writing carefully with reed pen and inkpot; soft golden rays; calm lower-left floor; no readable text.
+
+NEGATIVE_CONSTRAINTS:
+No text, letters, numbers, Devanagari script, banners with words, logos, watermarks, UI boxes, borders, graphic blood/violence, or modern objects.

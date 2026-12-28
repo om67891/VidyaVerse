@@ -1,0 +1,70 @@
+{
+  "scene_id": "history_chapter_04_s09",
+  "chapter_id": "history_chapter_04",
+  "order": 9,
+  "title": "Life in Karnatak",
+  "printed_pages": "15",
+  "evidence_ids": [
+    "EV_04_15"
+  ],
+  "objective_ids": [
+    "h04_o9"
+  ],
+  "character_ids": [
+    "jijabai_young",
+    "shivaji_child",
+    "shahaji_raje"
+  ],
+  "alt_text": "Family travelling toward green garden-city Bangalore in Karnatak with palm trees and sandstone pavilions.",
+  "narration_en": "Adilshah sent Shahaji Raje to oversee territories in Karnatak. Jijabai and young Shivaji joined him in Bangalore for several peaceful years. There, Shivaji's formal education truly began under skilled teachers.",
+  "narration_hi": "आदिलशाह ने शहाजी राजे को कर्नाटक क्षेत्र का कार्यभार सौंपा। जिजाबाई और छोटे शिवाजी भी उनके साथ बेंगलुरु जाकर कुछ शांत वर्ष बिताए। वहीं पर कुशल शिक्षकों के मार्गदर्शन में शिवाजी की औपचारिक शिक्षा शुरू हुई।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_04_s09_b01",
+      "order": 1,
+      "text": "Adilshah sent Shahaji Raje to oversee territories in Karnatak.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_04_s09_b02",
+      "order": 2,
+      "text": "Jijabai and young Shivaji joined him in Bangalore for several peaceful years.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_04_s09_b03",
+      "order": 3,
+      "text": "There, Shivaji's formal education truly began under skilled teachers.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 14,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_04_s09.en",
+      "duration_ms": 19028
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_04_s09.txt"
+}

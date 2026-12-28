@@ -1,0 +1,68 @@
+{
+  "scene_id": "history_chapter_08_s05",
+  "chapter_id": "history_chapter_08",
+  "order": 5,
+  "title": "Campaign in Javali and Rairi",
+  "printed_pages": "30",
+  "evidence_ids": [
+    "EV_08_30"
+  ],
+  "objective_ids": [
+    "h08_o5"
+  ],
+  "character_ids": [
+    "shivaji_adult"
+  ],
+  "alt_text": "Disciplined Maratha troops advancing cautiously along a forest trail toward the distant towering rock of Fort Rairi.",
+  "narration_en": "Because Javali stood in thick jungle and was guarded by strong Fort Rairi, Shivaji prepared carefully. After a month-long struggle, Yeshwantrao retreated to Rairi with his family. Shivaji then surrounded Rairi; after three months of siege, Yeshwantrao surrendered.",
+  "narration_hi": "घने जंगल और अभेद्य रायरी किले के कारण जावळी पर अभियान बहुत कठिन था, इसलिए शिवाजी ने पूरी तैयारी की। लगभग एक महीने के संघर्ष के बाद यशवंतराव रायरी किले की ओर चला गया। शिवाजी ने रायरी को घेर लिया और तीन महीने बाद यशवंतराव को हार माननी पड़ी।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_08_s05_b01",
+      "order": 1,
+      "text": "Because Javali stood in thick jungle and was guarded by strong Fort Rairi, Shivaji prepared carefully.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_08_s05_b02",
+      "order": 2,
+      "text": "After a month-long struggle, Yeshwantrao retreated to Rairi with his family.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_08_s05_b03",
+      "order": 3,
+      "text": "Shivaji then surrounded Rairi; after three months of siege, Yeshwantrao surrendered.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 17,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_08_s05.en",
+      "duration_ms": 23391
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_08_s05.txt"
+}

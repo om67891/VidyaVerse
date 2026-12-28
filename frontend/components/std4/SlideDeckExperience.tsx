@@ -1,718 +1,727 @@
 "use client";
-
-import React, { useCallback, useEffect, useRef, useState } from "react";
-import {
-  ChevronLeft,
-  ChevronRight,
-  Volume2,
-  Pause,
-  Play,
-  RotateCcw,
-  Square,
-  Sparkles,
-  Trophy,
-  AlertCircle,
-  Lock,
-  Loader2,
-} from "lucide-react";
+import { useState, useContext, useRef, useEffect, useCallback } from "react";
+import { Play, Pause, RotateCcw, ChevronLeft, ChevronRight, Maximize, ClosedCaption, MessagesSquare, Check, Trophy, Volume2 } from "lucide-react";
+import Image from "next/image";
 import { api } from "@/lib/api";
-import ChapterQuizRunner from "@/components/std4/ChapterQuizRunner";
-import {
-  clearActiveTtsStopper,
-  fetchVakyamAudio,
-  registerActiveTtsStopper,
-  type VakyamPlayback,
-} from "@/lib/vakyamTts";
-import type {
-  Std4Deck,
-  Std4Progress,
-  Std4QuizAttempt,
-  Std4QuizResult,
-  Std4Slide,
-} from "@/types/contracts";
+import { ChatContext, useFetch } from "./Learning";
+import ChapterQuizRunner from "./ChapterQuizRunner";
+import type { Std4QuizAttempt } from "@/types/contracts";
+import { notifyQuizLockChanged } from "@/components/QuizLockBanner";
 
-interface SlideDeckExperienceProps {
-  subjectId: string;
-  chapterId: string;
-  chapterTitle: string;
-  deck: Std4Deck;
-  initialProgress: Std4Progress;
-  stopSpeechSignal?: number;
-  onProgressUpdated: (progress: Std4Progress) => void;
-  onStartQuiz: () => Promise<void> | void;
-  activeAttempt: Std4QuizAttempt | null;
-  quizError?: string | null;
-  onQuizCompleted: (result: Std4QuizResult) => void;
-  lastQuizResult?: Std4QuizResult | null;
+type Progress = { visited: string[]; done: string[]; last: string; unlocked: boolean; reviewed: boolean };
+type Cue = { beat_id: string; start_ms: number; end_ms: number };
+type Timing = { duration_ms: number; cues: Cue[]; ends: number[]; voice?: string; language?: string; timing_source?: string };
+type AudioHi = { status: string; language: string; url: string | null };
+type Scene = {
+  id: string;
+  title: string;
+  text: string;
+  narration_hi?: string | null;
+  alt_text?: string | null;
+  image: string | null;
+  image_kind?: "new_native" | "legacy_draft" | "pending";
+  thumb: string | null;
+  audio: string | null;
+  timing_en?: Timing | null;
+  audio_hi?: AudioHi | null;
+  ends: number[];
+  captions: string[];
+};
+type Lesson = {
+  id: string;
+  version: string;
+  pages: string;
+  objective: string;
+  review_status?: string;
+  quiz_count?: number;
+  progress: Progress;
+  video: null | { id: string; title: string; channel: string };
+  scenes: Scene[];
+  checks: { id: string; question: string; after_scene: number; options: { id: string; text: string }[] }[];
+};
+
+type PlayState = "loading" | "ready" | "autoplay_blocked" | "playing" | "paused" | "advancing" | "story_finished" | "media_error";
+
+function fmtTime(sec: number): string {
+  if (!Number.isFinite(sec) || sec < 0) return "0:00";
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60);
+  return `${m}:${String(s).padStart(2, "0")}`;
 }
 
-function roleLabel(role: string, slideNum: number): string {
-  if (slideNum === 1 || role === "opening_hook") return "Story Opening";
-  if (slideNum === 2 || role === "main_idea") return "Main Idea";
-  if (slideNum === 8 || role === "prediction_activity") return "Think & Predict";
-  if (slideNum === 9 || role === "daily_life") return "Everyday Link";
-  if (slideNum === 10 || role === "recap") return "Recap";
-  return `Scene ${slideNum - 2}`;
+export default function Reader({ cid }: { cid: string }) {
+  const { data, error } = useFetch<Lesson>("/api/reader/lesson/" + cid);
+  return data ? (
+    <Player key={cid + ":" + data.version} book={data} />
+  ) : error ? (
+    <p role="alert">
+      {error} <button onClick={() => location.reload()}>Retry</button>
+    </p>
+  ) : (
+    <p>Opening lesson…</p>
+  );
 }
 
-export default function SlideDeckExperience({
-  subjectId,
-  chapterId,
-  chapterTitle,
-  deck,
-  initialProgress,
-  stopSpeechSignal = 0,
-  onProgressUpdated,
-  onStartQuiz,
-  activeAttempt,
-  quizError,
-  onQuizCompleted,
-  lastQuizResult = null,
-}: SlideDeckExperienceProps) {
-  const slides = deck.slides;
-  const [currentSlideNum, setCurrentSlideNum] = useState<number>(() => {
-    const last = initialProgress?.last_slide_number || 1;
-    return Math.min(10, Math.max(1, last));
-  });
-  const [navDir, setNavDir] = useState<"next" | "prev">("next");
-  const [progress, setProgress] = useState<Std4Progress>(initialProgress);
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(() =>
-    typeof window !== "undefined" ? window.matchMedia("(prefers-reduced-motion: reduce)").matches : false
-  );
+function Player({ book }: { book: Lesson }) {
+  const url = "/api/reader/lesson/" + book.id;
+  const { subject, open } = useContext(ChatContext);
+  const [state, setState] = useState<Progress>(book.progress);
+  const [i, setIndex] = useState(() => Math.max(0, book.scenes.findIndex((s) => s.id === book.progress.last)));
+  const [pstate, setPstate] = useState<PlayState>("ready");
+  // Auto-advance defaults ON per Part 2 movie contract.
+  const [auto, setAuto] = useState(true);
+  const [cc, setCc] = useState(true);
+  const [speed, setSpeed] = useState(1);
+  const [audioLang, setAudioLang] = useState<"en" | "hi">("en");
+  const [curSec, setCurSec] = useState(0);
+  const [durSec, setDurSec] = useState(0);
+  const [beatIdx, setBeatIdx] = useState(-1);
+  const [note, setNote] = useState("");
+  const [showResumeBanner, setShowResumeBanner] = useState(false);
+  const [showCheck, setShowCheck] = useState(false);
+  const [feedback, setFeedback] = useState("");
+  const [videoOpen, setVideoOpen] = useState(false);
+  const [attempt, setAttempt] = useState<Std4QuizAttempt | null>(null);
+  const [quizLoading, setQuizLoading] = useState(false);
+  const [brokenImg, setBrokenImg] = useState<Record<string, boolean>>({});
+  const [brokenAudio, setBrokenAudio] = useState<Record<string, boolean>>({});
 
-  // Smooth stage switcher: "slides" | "quiz" | "result" (never unmounts result into blank quiz!)
-  const [viewMode, setViewMode] = useState<"slides" | "quiz" | "result">(() =>
-    activeAttempt ? "quiz" : "slides"
-  );
-  const [sessionResult, setSessionResult] = useState<Std4QuizResult | null>(null);
-  const [prevHasAttempt, setPrevHasAttempt] = useState<boolean>(Boolean(activeAttempt));
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const stripRef = useRef<HTMLDivElement>(null);
+  const saveQueueRef = useRef(Promise.resolve());
+  // Authoritative generation token prevents stale ended/canplay races or double-advance.
+  const genRef = useRef(0);
+  const pendingPlayRef = useRef(false);
+  const lastCueRef = useRef(-1);
 
-  if (Boolean(activeAttempt) !== prevHasAttempt) {
-    setPrevHasAttempt(Boolean(activeAttempt));
-    if (activeAttempt) {
-      setViewMode("quiz");
-    }
-  }
+  const scene = book.scenes[i];
+  const question = book.checks.find((q) => q.after_scene === i + 1);
+  const isLast = i === book.scenes.length - 1;
+  const hasEnAudio = Boolean(scene.audio) && !brokenAudio[scene.id];
+  const hasHiAudio = Boolean(scene.audio_hi?.url);
+  const effectiveAudioUrl = audioLang === "hi" && hasHiAudio ? scene.audio_hi!.url : hasEnAudio ? scene.audio : null;
+  const playing = pstate === "playing";
+  const allDone = state.done.length >= book.scenes.length;
+  const unfinishedIndices = book.scenes
+    .map((s, idx) => (state.done.includes(s.id) ? -1 : idx))
+    .filter((idx) => idx >= 0);
 
-  // Read-aloud TTS state (strictly Vakyam AI, male voice default)
-  const [ttsState, setTtsState] = useState<"idle" | "loading" | "playing" | "paused">("idle");
-  const [ttsStopTick, setTtsStopTick] = useState<number>(stopSpeechSignal);
-  const [voiceWarning, setVoiceWarning] = useState<string | null>(null);
-
-  if (stopSpeechSignal !== ttsStopTick) {
-    setTtsStopTick(stopSpeechSignal);
-    setTtsState("idle");
-  }
-
-  const visibleStartMsRef = useRef<number | null>(null);
-  const currentSlideRef = useRef<number>(currentSlideNum);
-  const touchStartXRef = useRef<number | null>(null);
-  const playbackRef = useRef<VakyamPlayback | null>(null);
-  const ttsAbortRef = useRef<AbortController | null>(null);
-  const ttsOwnerRef = useRef<object>({});
-  const onProgressUpdatedRef = useRef(onProgressUpdated);
-
-  useEffect(() => {
-    currentSlideRef.current = currentSlideNum;
-  }, [currentSlideNum]);
-
-  useEffect(() => {
-    onProgressUpdatedRef.current = onProgressUpdated;
-  }, [onProgressUpdated]);
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const onChange = () => setPrefersReducedMotion(mq.matches);
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, []);
-
-  const cancelSpeechHardware = useCallback(() => {
-    if (ttsAbortRef.current) {
-      ttsAbortRef.current.abort();
-      ttsAbortRef.current = null;
-    }
-    if (playbackRef.current) {
-      playbackRef.current.dispose();
-      playbackRef.current = null;
-    }
-  }, []);
-
-  const stopSpeech = useCallback(() => {
-    cancelSpeechHardware();
-    clearActiveTtsStopper(ttsOwnerRef.current);
-    setTtsState("idle");
-  }, [cancelSpeechHardware]);
-
-  useEffect(() => {
-    if (stopSpeechSignal > 0) {
-      cancelSpeechHardware();
-    }
-  }, [stopSpeechSignal, cancelSpeechHardware]);
-
-  useEffect(() => {
-    return () => {
-      cancelSpeechHardware();
-    };
-  }, [cancelSpeechHardware]);
-
-  const flushSlideEvent = useCallback(
-    async (slideNum: number, deltaSec: number) => {
-      if (typeof document !== "undefined" && document.visibilityState !== "visible" && deltaSec === 0) {
-        return;
-      }
-      try {
-        const res = await api.recordSlideView(chapterId, {
-          subject_id: subjectId,
-          slide_number: slideNum,
-          active_seconds_delta: Math.max(0, Math.min(60, Math.round(deltaSec))),
-          deck_version: deck.version,
-          client_event_id: crypto.randomUUID(),
-        });
-        setProgress(res.progress);
-        onProgressUpdatedRef.current(res.progress);
-      } catch {}
-    },
-    [chapterId, subjectId, deck.version]
-  );
-
-  // Stop speech cleanly ONLY when leaving the slide page or changing viewMode
-  useEffect(() => {
-    if (viewMode !== "slides") {
-      cancelSpeechHardware();
-    }
-    return () => {
-      cancelSpeechHardware();
-    };
-  }, [viewMode, cancelSpeechHardware]);
-
-  useEffect(() => {
-    if (viewMode !== "slides") return;
-
-    if (typeof document !== "undefined" && document.visibilityState === "visible") {
-      visibleStartMsRef.current = Date.now();
-      void Promise.resolve().then(() => flushSlideEvent(currentSlideNum, 0));
-    } else {
-      visibleStartMsRef.current = null;
-    }
-
-    const flushElapsed = () => {
-      if (visibleStartMsRef.current !== null) {
-        const sec = Math.floor((Date.now() - visibleStartMsRef.current) / 1000);
-        visibleStartMsRef.current = Date.now();
-        if (sec > 0) {
-          void flushSlideEvent(currentSlideRef.current, sec);
+  const saveProgress = useCallback(
+    (s: Scene, done = false) => {
+      const body = JSON.stringify({ scene: s.id, version: book.version, event: crypto.randomUUID(), done });
+      saveQueueRef.current = saveQueueRef.current.then(async () => {
+        try {
+          const next = await api.request<Progress>(url + "/progress", { method: "POST", body });
+          setState(next);
+          setNote("");
+        } catch {
+          setNote("Could not save progress. Mark understood again to retry.");
         }
-      }
-    };
-
-    const onVisibility = () => {
-      if (document.visibilityState === "hidden") {
-        flushElapsed();
-        visibleStartMsRef.current = null;
-        stopSpeech();
-      } else {
-        visibleStartMsRef.current = Date.now();
-        void flushSlideEvent(currentSlideRef.current, 0);
-      }
-    };
-
-    const interval = window.setInterval(() => {
-      if (document.visibilityState === "visible") {
-        flushElapsed();
-      }
-    }, 5000);
-
-    document.addEventListener("visibilitychange", onVisibility);
-    window.addEventListener("pagehide", flushElapsed);
-
-    return () => {
-      flushElapsed();
-      window.clearInterval(interval);
-      document.removeEventListener("visibilitychange", onVisibility);
-      window.removeEventListener("pagehide", flushElapsed);
-    };
-  }, [currentSlideNum, viewMode, flushSlideEvent, stopSpeech]);
-
-  const activeSlide: Std4Slide =
-    slides.find((s) => s.slide_number === currentSlideNum) || slides[0];
-
-  const handleNavigateSlide = useCallback(
-    (nextNum: number) => {
-      if (nextNum < 1 || nextNum > 10 || nextNum === currentSlideRef.current) return;
-      cancelSpeechHardware();
-      setTtsState("idle");
-      setVoiceWarning(null);
-      setNavDir(nextNum > currentSlideRef.current ? "next" : "prev");
-      setCurrentSlideNum(nextNum);
+      });
     },
-    [cancelSpeechHardware]
+    [book.version, url]
   );
 
-  // Keyboard arrow navigation when reading slides
-  useEffect(() => {
-    if (viewMode !== "slides") return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement | null;
-      if (target && ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName)) return;
-      if (e.key === "ArrowRight") {
-        e.preventDefault();
-        handleNavigateSlide(currentSlideRef.current + 1);
-      } else if (e.key === "ArrowLeft") {
-        e.preventDefault();
-        handleNavigateSlide(currentSlideRef.current - 1);
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [handleNavigateSlide, viewMode]);
+  const pauseAudio = useCallback((showResume = false) => {
+    genRef.current += 1;
+    pendingPlayRef.current = false;
+    const el = audioRef.current;
+    if (el && !el.paused) el.pause();
+    setPstate((prev) => (prev === "playing" || prev === "advancing" ? "paused" : prev));
+    if (showResume) setShowResumeBanner(true);
+  }, []);
 
-  const handleReadAloud = async () => {
-    if (!activeSlide) return;
-    cancelSpeechHardware();
-    registerActiveTtsStopper(ttsOwnerRef.current, stopSpeech);
-    setVoiceWarning(null);
-
-    const targetLang = activeSlide.language || (subjectId === "marathi" ? "mr" : "en");
-    const spokenText = `${activeSlide.title}. ${activeSlide.body}${
-      activeSlide.interaction_prompt && !activeSlide.interaction_prompt.startsWith("Kicker:")
-        ? ` ${activeSlide.interaction_prompt}`
-        : ""
-    }`;
-
-    const ac = new AbortController();
-    ttsAbortRef.current = ac;
-    setTtsState("loading");
-
-    try {
-      // Slides have no specific persona -> server routes to male voice strictly via Vakyam AI.
-      const playback = await fetchVakyamAudio({
-        text: spokenText,
-        personaId: null,
-        language: targetLang,
-        signal: ac.signal,
-      });
-      if (ac.signal.aborted) {
-        playback.dispose();
+  const goTo = useCallback(
+    (n: number, resumeAuto = false) => {
+      if (n < 0 || n >= book.scenes.length) return;
+      genRef.current += 1;
+      audioRef.current?.pause();
+      setVideoOpen(false);
+      setShowCheck(false);
+      setFeedback("");
+      setShowResumeBanner(false);
+      setCurSec(0);
+      lastCueRef.current = -1;
+      setBeatIdx(-1);
+      if (i === n) {
+        if (audioRef.current) audioRef.current.currentTime = 0;
+        if (resumeAuto && effectiveAudioUrl) {
+          const tok = ++genRef.current;
+          audioRef.current
+            ?.play()
+            .then(() => {
+              if (genRef.current === tok) setPstate("playing");
+            })
+            .catch(() => {
+              if (genRef.current === tok) setPstate("autoplay_blocked");
+            });
+        } else {
+          setPstate("ready");
+        }
         return;
       }
-      playbackRef.current = playback;
-      playback.audio.onended = () => stopSpeech();
-      playback.audio.onerror = () => {
-        stopSpeech();
-        setVoiceWarning("Audio playback failed in this browser.");
-      };
-      setTtsState("playing");
-      await playback.audio.play();
+      pendingPlayRef.current = resumeAuto;
+      setPstate(resumeAuto ? "advancing" : "ready");
+      setIndex(n);
+    },
+    [book.scenes.length, effectiveAudioUrl, i]
+  );
+
+  // Sync active beat cue directly from HTMLMediaElement currentTime (retains previous cue across tiny 320ms gaps).
+  const syncCueFromMs = useCallback(
+    (ms: number) => {
+      const cues = scene.timing_en?.cues;
+      if (cues && cues.length > 0) {
+        const hit = cues.findIndex((c) => ms >= c.start_ms && ms <= c.end_ms);
+        if (hit >= 0) {
+          lastCueRef.current = hit;
+          setBeatIdx(hit);
+        } else if (ms < cues[0].start_ms) {
+          lastCueRef.current = 0;
+          setBeatIdx(0);
+        } else if (ms > cues[cues.length - 1].end_ms) {
+          lastCueRef.current = cues.length - 1;
+          setBeatIdx(cues.length - 1);
+        } else if (lastCueRef.current >= 0) {
+          setBeatIdx(lastCueRef.current);
+        }
+        return;
+      }
+      const ends = scene.ends || [];
+      const fallback = ends.findIndex((t) => t > ms);
+      setBeatIdx(fallback >= 0 ? fallback : Math.max(0, scene.captions.length - 1));
+    },
+    [scene.captions.length, scene.ends, scene.timing_en]
+  );
+
+  // Genuine end-of-audio completion (never fired by scrubbing or skipping).
+  const handleEnded = useCallback(
+    (tok: number) => {
+      if (genRef.current !== tok) return;
+      saveProgress(scene, true);
+      if (isLast) {
+        setPstate("story_finished");
+        setBeatIdx(-1);
+        return;
+      }
+      if (auto && hasEnAudio) {
+        goTo(i + 1, true);
+      } else {
+        setPstate("ready");
+      }
+    },
+    [auto, goTo, hasEnAudio, i, isLast, saveProgress, scene]
+  );
+
+  // Scene change effect: record visited, apply playbackRate + pitch preservation, honor pending auto-advance.
+  useEffect(() => {
+    const el = audioRef.current;
+    saveProgress(scene);
+    const sEl = stripRef.current;
+    const activeBtn = sEl?.querySelector('[aria-current="step"]') as HTMLElement | null;
+    if (sEl && activeBtn) {
+      // Scroll thumbnail strip horizontally only so the page title never hides under the fixed header.
+      sEl.scrollLeft = Math.max(0, activeBtn.offsetLeft - sEl.clientWidth / 2 + activeBtn.clientWidth / 2);
+    }
+    if (el) {
+      el.playbackRate = speed;
+      if ("preservesPitch" in el) (el as HTMLAudioElement & { preservesPitch: boolean }).preservesPitch = true;
+      if (pendingPlayRef.current) {
+        pendingPlayRef.current = false;
+        const tok = ++genRef.current;
+        el.play()
+          .then(() => {
+            if (genRef.current === tok) setPstate("playing");
+          })
+          .catch(() => {
+            if (genRef.current === tok) {
+              setPstate("autoplay_blocked");
+              setNote("Press Play to continue narration.");
+            }
+          });
+      }
+    }
+    return () => {
+      genRef.current += 1;
+      el?.pause();
+    };
+    // Scene ID alone drives scene transitions; speed changes must never restart the scene.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [scene.id]);
+
+  // Pause narration whenever Ask History / Global AI opens; require explicit Resume on close.
+  useEffect(() => {
+    if (!subject) return;
+    genRef.current += 1;
+    pendingPlayRef.current = false;
+    const el = audioRef.current;
+    const wasPlaying = el ? !el.paused : false;
+    if (el && !el.paused) el.pause();
+    queueMicrotask(() => {
+      setPstate((prev) => (prev === "playing" || prev === "advancing" ? "paused" : prev));
+      if (wasPlaying) setShowResumeBanner(true);
+      setVideoOpen(false);
+    });
+  }, [subject]);
+
+  // Pause narration when tab is hidden.
+  useEffect(() => {
+    const onVis = () => {
+      if (document.hidden) pauseAudio(false);
+    };
+    document.addEventListener("visibilitychange", onVis);
+    return () => document.removeEventListener("visibilitychange", onVis);
+  }, [pauseAudio]);
+
+  // Keyboard shortcuts (never intercept typing inside form controls).
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement | null)?.tagName || "";
+      if (["INPUT", "TEXTAREA", "SELECT", "BUTTON", "A"].includes(tag) || attempt) return;
+      if (e.code === "Space" && effectiveAudioUrl) {
+        e.preventDefault();
+        const el = audioRef.current;
+        if (!el) return;
+        if (!el.paused) pauseAudio(false);
+        else {
+          const tok = ++genRef.current;
+          el.play()
+            .then(() => {
+              if (genRef.current === tok) {
+                setShowResumeBanner(false);
+                setPstate("playing");
+              }
+            })
+            .catch(() => setPstate("autoplay_blocked"));
+        }
+      } else if (e.key === "ArrowRight" && !isLast) goTo(i + 1, false);
+      else if (e.key === "ArrowLeft" && i > 0) goTo(i - 1, false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [attempt, effectiveAudioUrl, goTo, i, isLast, pauseAudio]);
+
+  async function startQuiz() {
+    pauseAudio(false);
+    setVideoOpen(false);
+    setQuizLoading(true);
+    try {
+      await saveQueueRef.current;
+      const result = await api.startChapterQuiz(book.id, "history");
+      setAttempt(result.attempt);
+      notifyQuizLockChanged(result.quiz_lock);
     } catch (err) {
-      if (ac.signal.aborted) return;
-      stopSpeech();
-      setVoiceWarning(
-        err instanceof Error ? err.message : "Could not generate Vakyam AI audio."
-      );
+      setNote(String(err));
     } finally {
-      if (ttsAbortRef.current === ac) ttsAbortRef.current = null;
+      setQuizLoading(false);
     }
-  };
+  }
 
-  const handlePauseSpeech = () => {
-    if (playbackRef.current) {
-      playbackRef.current.audio.pause();
-      setTtsState("paused");
+  useEffect(() => {
+    if (typeof window !== "undefined" && window.location.search.includes("quiz=active")) {
+      queueMicrotask(() => void startQuiz());
     }
-  };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
-  const handleResumeSpeech = () => {
-    if (playbackRef.current) {
-      void playbackRef.current.audio.play();
-      setTtsState("playing");
-    }
-  };
-
-  const triggerStartQuiz = async () => {
-    stopSpeech();
-    await onStartQuiz();
-    setViewMode("quiz");
-  };
-
-  const viewedSet = new Set(progress.viewed_slide_numbers || []);
-  const viewedCount = progress.viewed_count ?? viewedSet.size;
-  const pct = Math.round(progress.completion_pct || 0);
-  const missingSlides = progress.missing_slide_numbers || [];
-
-  const vp = (activeSlide?.visual_payload || {}) as {
-    kicker?: string;
-    images?: string[];
-    caption?: string;
-  };
-  const pptImages = Array.isArray(vp.images) ? vp.images : [];
-  const effectiveResult = sessionResult || lastQuizResult;
-
-  // ── QUIZ / CELEBRATION STAGE (Smoothly replaces carousel in exact same slot!) ──
-  if (viewMode === "quiz" || viewMode === "result") {
+  if (attempt) {
     return (
-      <section aria-label="Chapter Test Stage" className="bg-transparent space-y-4">
+      <div className="legacy">
         <ChapterQuizRunner
-          key={viewMode === "result" ? `res-${effectiveResult?.attempt_id}` : `att-${activeAttempt?.attempt_id || "none"}`}
-          attempt={viewMode === "result" ? null : activeAttempt}
-          initialResult={viewMode === "result" ? effectiveResult : null}
-          onJumpToSlide={(sNum) => {
-            setNavDir(sNum >= currentSlideNum ? "next" : "prev");
-            setCurrentSlideNum(sNum);
-            setViewMode("slides");
+          key={attempt.attempt_id}
+          attempt={attempt}
+          onJumpToSlide={(n) => {
+            setAttempt(null);
+            goTo(n - 1);
           }}
-          onCompleted={(graded) => {
-            setSessionResult(graded);
-            setViewMode("result");
-            onQuizCompleted(graded);
-          }}
-          onBackToSlides={() => setViewMode("slides")}
-          onRetake={() => {
-            setSessionResult(null);
-            void triggerStartQuiz();
+          onBackToSlides={() => setAttempt(null)}
+          onRetake={startQuiz}
+          onCompleted={() => {
+            notifyQuizLockChanged({ locked: false });
+            setNote("Test submitted. Your score is saved.");
           }}
         />
-      </section>
+      </div>
     );
   }
 
-  // ── TRANSPARENT CAROUSEL STAGE ──
+  const displayDurSec = durSec > 0 ? durSec : scene.timing_en?.duration_ms ? scene.timing_en.duration_ms / 1000 : 0;
+  const nextScene = book.scenes[i + 1];
+  const imgUrl = scene.image && !brokenImg[scene.id] ? scene.image : null;
+  const isLegacyArt = Boolean(imgUrl) && scene.image_kind === "legacy_draft";
+  const activeCaption = beatIdx >= 0 && scene.captions[beatIdx] ? scene.captions[beatIdx] : scene.captions[0] || scene.text;
+  const activeToken = genRef.current;
+
+  function togglePlay() {
+    const el = audioRef.current;
+    if (!el) return;
+    setVideoOpen(false);
+    if (!el.paused) {
+      pauseAudio(false);
+      return;
+    }
+    const tok = ++genRef.current;
+    el.playbackRate = speed;
+    el.play()
+      .then(() => {
+        if (genRef.current === tok) {
+          setShowResumeBanner(false);
+          setPstate("playing");
+        }
+      })
+      .catch(() => {
+        if (genRef.current === tok) {
+          setPstate("autoplay_blocked");
+          setNote("Press Play to start audio narration.");
+        }
+      });
+  }
+
   return (
-    <section
-      aria-label="Interactive Lesson Carousel"
-      data-testid="std4-slide-deck"
-      className="bg-transparent space-y-5"
-      onTouchStart={(e) => {
-        touchStartXRef.current = e.touches[0]?.clientX ?? null;
-      }}
-      onTouchEnd={(e) => {
-        if (touchStartXRef.current === null) return;
-        const endX = e.changedTouches[0]?.clientX ?? touchStartXRef.current;
-        const dx = endX - touchStartXRef.current;
-        touchStartXRef.current = null;
-        if (dx < -45) handleNavigateSlide(currentSlideNum + 1);
-        else if (dx > 45) handleNavigateSlide(currentSlideNum - 1);
-      }}
-    >
-      {/* Minimal Harmonized Header Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 px-1">
-        <div className="flex flex-wrap items-center gap-2.5 text-xs font-semibold text-[#6E5F4E]">
-          <span className="font-bold text-[#2A2118]">Slide {currentSlideNum} of 10</span>
-          <span className="text-[#D4C3A3]">•</span>
-          <span>{roleLabel(activeSlide?.role || "", currentSlideNum)}</span>
-          <span
-            data-testid="slide-progress-summary"
-            className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold transition-colors ${
-              progress.completed
-                ? "bg-[#ECFDF5] text-[#047857]"
-                : "bg-[#F3EFE6] text-[#5C4A33]"
-            }`}
+    <section className="reading">
+      <div ref={panelRef} className="player">
+        {showResumeBanner && !playing && (
+          <div className="player-banner" role="status">
+            <span>Narration paused while you asked a question.</span>
+            <button className="goldline" onClick={togglePlay}>
+              <Play size={14} fill="currentColor" /> Resume narration
+            </button>
+          </div>
+        )}
+        <div className={"stage " + (!imgUrl ? "textmode" : "")}>
+          {isLegacyArt && <span className="legacy-pill">Legacy draft art</span>}
+          {imgUrl ? (
+            <Image
+              unoptimized
+              width={1344}
+              height={756}
+              src={imgUrl}
+              alt={scene.alt_text || scene.title}
+              onError={() => setBrokenImg((m) => ({ ...m, [scene.id]: true }))}
+            />
+          ) : (
+            <div>
+              <small>Illustration pending · Reading mode</small>
+              <h2>{scene.title}</h2>
+              <p>{activeCaption}</p>
+            </div>
+          )}
+          {cc && imgUrl && (
+            <div className="caption" aria-live="polite">
+              <strong>
+                Scene {i + 1} · {scene.title}
+              </strong>
+              {activeCaption}
+            </div>
+          )}
+          <button
+            className="primary ask"
+            onClick={() => {
+              pauseAudio(playing);
+              setVideoOpen(false);
+              if (document.fullscreenElement) void document.exitFullscreen();
+              open("history", book.id);
+            }}
           >
-            {viewedCount}/10 slides · {pct}% complete
+            <MessagesSquare size={16} /> Ask History
+          </button>
+        </div>
+
+        {effectiveAudioUrl && (
+          <audio
+            key={scene.id + ":" + audioLang}
+            ref={audioRef}
+            preload="metadata"
+            src={effectiveAudioUrl}
+            onLoadedMetadata={(e) => setDurSec(e.currentTarget.duration || durSec)}
+            onError={() => {
+              setBrokenAudio((m) => ({ ...m, [scene.id]: true }));
+              setPstate("media_error");
+              setBeatIdx(-1);
+              setNote("Audio unavailable for this scene. Read the transcript below and mark understood.");
+            }}
+            onPlay={() => setPstate("playing")}
+            onPause={() => setPstate((p) => (p === "playing" ? "paused" : p))}
+            onTimeUpdate={(e) => {
+              const s = e.currentTarget.currentTime;
+              setCurSec(s);
+              syncCueFromMs(s * 1000);
+            }}
+            onEnded={(e) => {
+              if (e.currentTarget === audioRef.current) handleEnded(activeToken);
+            }}
+          />
+        )}
+        {nextScene?.image && <link rel="prefetch" href={nextScene.image} />}
+
+        <div className="seek-row">
+          <input
+            type="range"
+            aria-label="Seek narration"
+            min={0}
+            max={Math.max(displayDurSec, 1)}
+            step={0.1}
+            disabled={!effectiveAudioUrl}
+            value={Math.min(curSec, Math.max(displayDurSec, 1))}
+            onChange={(e) => {
+              const v = Number(e.target.value);
+              setCurSec(v);
+              if (audioRef.current) audioRef.current.currentTime = v;
+              syncCueFromMs(v * 1000);
+            }}
+          />
+          <span>
+            {fmtTime(curSec)} / {fmtTime(displayDurSec)}
           </span>
         </div>
 
-        {/* Clean Speaker Button + Quick Actions */}
-        <div className="flex items-center gap-2" aria-label="Read aloud controls">
-          <button
-            type="button"
-            onClick={
-              ttsState === "playing"
-                ? handlePauseSpeech
-                : ttsState === "paused"
-                ? handleResumeSpeech
-                : ttsState === "loading"
-                ? stopSpeech
-                : () => void handleReadAloud()
-            }
-            aria-label={
-              ttsState === "playing"
-                ? "Pause read aloud"
-                : ttsState === "paused"
-                ? "Resume read aloud"
-                : ttsState === "loading"
-                ? "Cancel audio loading"
-                : "Read aloud"
-            }
-            title="Read aloud"
-            className={`w-10 h-10 rounded-full flex items-center justify-center transition-all cursor-pointer shadow-xs ${
-              ttsState === "playing" || ttsState === "loading"
-                ? "bg-[#B45309] text-white scale-105 ring-4 ring-[#FCD34D]/40"
-                : ttsState === "paused"
-                ? "bg-[#047857] text-white"
-                : "bg-[#FFFDF9]/90 text-[#5C4A33] hover:text-[#B45309] hover:scale-105"
-            }`}
-          >
-            {ttsState === "loading" ? <Loader2 size={17} className="animate-spin" /> : ttsState === "playing" ? <Pause size={17} /> : ttsState === "paused" ? <Play size={17} /> : <Volume2 size={18} />}
-          </button>
+        <progress aria-label="Story progress" max={book.scenes.length} value={state.done.length} />
 
-          {ttsState !== "idle" && (
+        <div className="controls row">
+          <button disabled={i === 0} aria-label="Previous scene" onClick={() => goTo(i - 1, false)}>
+            <ChevronLeft /> Back
+          </button>
+          {effectiveAudioUrl ? (
             <>
-              <button
-                type="button"
-                onClick={handleReadAloud}
-                aria-label="Replay"
-                title="Replay slide"
-                className="w-9 h-9 rounded-full bg-[#FFFDF9]/90 hover:bg-white text-[#5C4A33] flex items-center justify-center shadow-xs cursor-pointer transition-transform hover:scale-105"
-              >
-                <RotateCcw size={15} />
+              <button className="primary" onClick={togglePlay}>
+                {playing ? <Pause /> : <Play />}
+                {playing ? "Pause" : pstate === "autoplay_blocked" ? "Start story" : "Play"}
               </button>
               <button
-                type="button"
-                onClick={stopSpeech}
-                aria-label="Stop"
-                title="Stop read aloud"
-                className="w-9 h-9 rounded-full bg-[#FFFDF9]/90 hover:bg-[#FEF2F2] text-[#991B1B] flex items-center justify-center shadow-xs cursor-pointer transition-transform hover:scale-105"
+                aria-label="Replay scene"
+                onClick={() => {
+                  const el = audioRef.current;
+                  if (!el) return;
+                  setVideoOpen(false);
+                  el.currentTime = 0;
+                  setCurSec(0);
+                  setBeatIdx(0);
+                  const tok = ++genRef.current;
+                  el.play()
+                    .then(() => {
+                      if (genRef.current === tok) setPstate("playing");
+                    })
+                    .catch(() => setPstate("autoplay_blocked"));
+                }}
               >
-                <Square size={14} />
+                <RotateCcw />
               </button>
             </>
+          ) : (
+            <span>Read-only · audio pending</span>
           )}
-
-          {progress.completed && effectiveResult && (
-            <button
-              type="button"
-              onClick={() => setViewMode("result")}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#ECFDF5] hover:bg-[#D1FAE5] text-[#047857] text-xs font-bold cursor-pointer transition-colors"
-            >
-              <Trophy size={13} />
-              <span>Score: {effectiveResult.score}/10</span>
-            </button>
-          )}
-
-          {progress.quiz_unlocked && (
-            <button
-              type="button"
-              onClick={() => void triggerStartQuiz()}
-              data-testid="start-quiz-button"
-              className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-white text-xs font-bold cursor-pointer transition-all hover:scale-105 ${
-                currentSlideNum === 10 && !progress.completed
-                  ? "bg-[#B45309] hover:bg-[#92400E] animate-gentle-pulse"
-                  : "bg-[#B45309] hover:bg-[#92400E] shadow-xs"
-              }`}
-            >
-              <Trophy size={13} />
-              <span>{progress.completed ? "Retake Test" : "Take Test"}</span>
-            </button>
-          )}
-        </div>
-      </div>
-
-      {voiceWarning && (
-        <div role="status" className="rounded-full bg-[#FEF3C7]/90 px-4 py-1.5 text-xs text-[#78350F] inline-flex items-center gap-2">
-          <AlertCircle size={14} className="shrink-0 text-[#B45309]" />
-          <span>{voiceWarning}</span>
-        </div>
-      )}
-
-      {quizError && (
-        <div role="alert" className="rounded-2xl bg-[#FEF2F2] px-4 py-2 text-xs text-[#991B1B]">
-          {quizError}
-        </div>
-      )}
-
-      {/* Main Transparent Carousel Stage */}
-      <div className="relative bg-transparent min-h-[390px] flex items-center">
-        {/* Left Floating Arrow */}
-        <button
-          type="button"
-          disabled={currentSlideNum <= 1}
-          onClick={() => handleNavigateSlide(currentSlideNum - 1)}
-          aria-label="Previous slide"
-          className="hidden sm:flex absolute -left-2 lg:-left-6 z-10 w-11 h-11 rounded-full bg-[#FFFDF9]/85 backdrop-blur-md shadow-md text-[#4A3B2C] hover:text-[#B45309] items-center justify-center hover:bg-white hover:scale-110 active:scale-95 disabled:opacity-25 disabled:pointer-events-none transition-all cursor-pointer"
-        >
-          <ChevronLeft size={22} />
-        </button>
-
-        {/* Animated Slide Content Surface */}
-        <div
-          key={`slide-${currentSlideNum}`}
-          className={`w-full px-2 sm:px-10 py-3 bg-transparent ${
-            prefersReducedMotion
-              ? ""
-              : navDir === "next"
-              ? "animate-slide-next"
-              : "animate-slide-prev"
-          }`}
-        >
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-6 space-y-4">
-              {vp.kicker && (
-                <span className="inline-block text-[11px] font-extrabold uppercase tracking-widest text-[#B45309]">
-                  {vp.kicker}
-                </span>
-              )}
-
-              <h2 className="text-2xl sm:text-4xl font-black text-[#2A2118] leading-tight tracking-tight">
-                {activeSlide?.title}
-              </h2>
-
-              <div className="text-base sm:text-lg text-[#3D3126] leading-relaxed whitespace-pre-line font-medium">
-                {activeSlide?.body}
-              </div>
-
-              {activeSlide?.interaction_prompt && !activeSlide.interaction_prompt.startsWith("Kicker:") && (
-                <div className="rounded-2xl bg-[#FEF3C7]/65 backdrop-blur-xs px-4 py-3 inline-flex items-start gap-2.5">
-                  <Sparkles size={16} className="text-[#B45309] shrink-0 mt-1" />
-                  <p className="text-sm sm:text-base font-semibold text-[#78350F]">
-                    {activeSlide.interaction_prompt}
-                  </p>
-                </div>
-              )}
-
-              <div className="flex flex-wrap items-center gap-2 text-xs text-[#7D6C58] font-semibold pt-1">
-                <span>{chapterTitle}</span>
-                <span>·</span>
-                <span>pp. {(activeSlide?.source_pages || [1]).join(", ")}</span>
-              </div>
-            </div>
-
-            <div className="lg:col-span-6 flex justify-center">
-              {pptImages.length > 0 ? (
-                <div className={`grid gap-4 w-full ${pptImages.length > 1 ? "grid-cols-2" : "grid-cols-1"}`}>
-                  {pptImages.map((imgUrl, idx) => (
-                    <div
-                      key={imgUrl}
-                      className={`rounded-3xl overflow-hidden shadow-lg transition-transform duration-500 hover:scale-[1.02] ${
-                        prefersReducedMotion ? "" : "animate-float-slow"
-                      }`}
-                    >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={imgUrl}
-                        alt={`${activeSlide?.title || "Slide"} visual ${idx + 1}`}
-                        className="w-full h-auto max-h-[340px] object-contain mx-auto"
-                      />
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <div
-                  className={`w-full max-w-sm rounded-3xl bg-gradient-to-br from-[#FEF3C7]/75 via-[#FFFDF9]/80 to-[#F3EFE6]/90 backdrop-blur-md p-8 text-center shadow-md space-y-3 ${
-                    prefersReducedMotion ? "" : "animate-float-slow"
-                  }`}
-                >
-                  <div className="text-5xl">
-                    {subjectId === "history"
-                      ? "🏰"
-                      : subjectId === "mathematics"
-                      ? "📐"
-                      : subjectId === "marathi"
-                      ? "🪷"
-                      : subjectId === "evs1"
-                      ? "🌱"
-                      : "📖"}
-                  </div>
-                  <p className="text-sm font-bold text-[#3D3126]">
-                    {String(vp.caption || activeSlide?.visual_hint || activeSlide?.title)}
-                  </p>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-
-        {/* Right Floating Arrow */}
-        <button
-          type="button"
-          disabled={currentSlideNum >= 10}
-          onClick={() => handleNavigateSlide(currentSlideNum + 1)}
-          aria-label="Next slide"
-          className="hidden sm:flex absolute -right-2 lg:-right-6 z-10 w-11 h-11 rounded-full bg-[#FFFDF9]/85 backdrop-blur-md shadow-md text-[#4A3B2C] hover:text-[#B45309] items-center justify-center hover:bg-white hover:scale-110 active:scale-95 disabled:opacity-25 disabled:pointer-events-none transition-all cursor-pointer"
-        >
-          <ChevronRight size={22} />
-        </button>
-      </div>
-
-      {/* Bottom Simple Numbering Track + Smooth Slide-10 Test Invitation */}
-      <div className="flex flex-col items-center gap-3.5 pt-1">
-        <div className="flex items-center justify-center gap-1.5 sm:gap-2.5 flex-wrap" role="tablist" aria-label="Slide navigation">
-          <button
-            type="button"
-            disabled={currentSlideNum <= 1}
-            onClick={() => handleNavigateSlide(currentSlideNum - 1)}
-            aria-label="Previous slide mobile"
-            className="sm:hidden w-9 h-9 rounded-full bg-[#FFFDF9]/90 text-[#4A3B2C] flex items-center justify-center shadow-xs disabled:opacity-30"
-          >
-            <ChevronLeft size={18} />
+          <button disabled={isLast} onClick={() => goTo(i + 1, false)}>
+            Next <ChevronRight />
           </button>
-
-          {Array.from({ length: 10 }, (_, idx) => idx + 1).map((num) => {
-            const isActive = num === currentSlideNum;
-            const isViewed = viewedSet.has(num);
-            return (
-              <button
-                key={num}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                aria-label={`Slide ${num}${isViewed ? " (viewed)" : ""}`}
-                onClick={() => handleNavigateSlide(num)}
-                className={`h-8 rounded-full text-xs font-extrabold flex items-center justify-center transition-all duration-200 cursor-pointer ${
-                  isActive
-                    ? "w-9 bg-[#B45309] text-white shadow-sm scale-110"
-                    : isViewed
-                    ? "w-8 text-[#047857] bg-[#ECFDF5] hover:bg-[#D1FAE5]"
-                    : "w-8 text-[#7D6C58] hover:text-[#2A2118] hover:bg-[#EAE2D2]/60"
-                }`}
+          {effectiveAudioUrl && (
+            <>
+              <label>
+                <input type="checkbox" checked={auto} onChange={(e) => setAuto(e.target.checked)} /> Auto play
+              </label>
+              <select
+                aria-label="Narration speed"
+                value={speed}
+                onChange={(e) => {
+                  const r = Number(e.target.value);
+                  setSpeed(r);
+                  if (audioRef.current) audioRef.current.playbackRate = r;
+                }}
               >
-                {num}
-              </button>
-            );
-          })}
-
-          <button
-            type="button"
-            disabled={currentSlideNum >= 10}
-            onClick={() => handleNavigateSlide(currentSlideNum + 1)}
-            aria-label="Next slide mobile"
-            className="sm:hidden w-9 h-9 rounded-full bg-[#FFFDF9]/90 text-[#4A3B2C] flex items-center justify-center shadow-xs disabled:opacity-30"
-          >
-            <ChevronRight size={18} />
+                {[0.75, 1, 1.25, 1.5].map((n) => (
+                  <option key={n} value={n}>
+                    {n}×
+                  </option>
+                ))}
+              </select>
+            </>
+          )}
+          <label title={hasHiAudio ? "Switch narration audio language" : "Hindi narration audio pending — Devanagari script is available in transcript below"}>
+            <Volume2 size={15} />
+            <select
+              aria-label="Audio language"
+              value={audioLang}
+              onChange={(e) => {
+                const v = e.target.value as "en" | "hi";
+                if (v === "hi" && !hasHiAudio) {
+                  setNote("Hindi audio is not yet generated on this server. Read the Hindi script in the transcript below.");
+                  return;
+                }
+                pauseAudio(false);
+                setAudioLang(v);
+              }}
+            >
+              <option value="en">EN audio</option>
+              <option value="hi" disabled={!hasHiAudio}>
+                {hasHiAudio ? "HI audio" : "HI audio (pending)"}
+              </option>
+            </select>
+          </label>
+          <button aria-pressed={cc} aria-label="Toggle captions" onClick={() => setCc(!cc)}>
+            <ClosedCaption />
           </button>
+          <button
+            aria-label="Fullscreen"
+            onClick={() => (document.fullscreenElement ? document.exitFullscreen() : panelRef.current?.requestFullscreen())}
+          >
+            <Maximize />
+          </button>
+          <small className="push">
+            Scene {i + 1} of {book.scenes.length}
+          </small>
         </div>
 
-        {/* Smooth, calm invitation directly under Slide 10 when unlocked */}
-        {currentSlideNum === 10 && progress.quiz_unlocked && (
-          <div className="animate-stage-in flex flex-wrap items-center justify-center gap-3 rounded-full bg-[#FFFDF9]/90 backdrop-blur-md shadow-md px-5 py-2.5">
-            <span className="text-xs sm:text-sm font-bold text-[#2A2118]">
-              {progress.completed
-                ? "You’ve finished this chapter! Ready to try again?"
-                : "All 10 slides read! Ready for your quick test?"}
-            </span>
-            <button
-              type="button"
-              onClick={() => void triggerStartQuiz()}
-              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#B45309] hover:bg-[#92400E] text-white text-xs sm:text-sm font-extrabold cursor-pointer shadow-xs transition-transform hover:scale-105"
-            >
-              <span>{progress.completed ? "Retake Test" : "Start Test"}</span>
-              <ChevronRight size={15} />
-            </button>
-          </div>
-        )}
-
-        {/* Calm skipped-slides hint on Slide 10 */}
-        {currentSlideNum === 10 && !progress.quiz_unlocked && missingSlides.length > 0 && (
-          <div
-            role="status"
-            data-testid="skipped-slides-warning"
-            className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full bg-[#FEF3C7]/85 px-4 py-2 text-xs text-[#78350F]"
-          >
-            <Lock size={13} className="text-[#B45309]" />
-            <span>
-              {viewedCount}/10 viewed ({pct}%) · Missing slides: {missingSlides.join(", ")}
-            </span>
-            <button
-              type="button"
-              onClick={() => handleNavigateSlide(missingSlides[0])}
-              className="font-extrabold text-[#92400E] underline hover:text-[#2A2118] cursor-pointer"
-            >
-              Go to Slide {missingSlides[0]}
-            </button>
-          </div>
+        {showCheck && question && (
+          <section className="tile">
+            <h3>Quick check · Optional</h3>
+            <p>{question.question}</p>
+            <div className="row">
+              {question.options.map((o) => (
+                <button
+                  key={o.id}
+                  className="goldline"
+                  onClick={async () => {
+                    try {
+                      const r = await api.request<{ correct: boolean; feedback: string }>(
+                        url + "/check/" + question.id + "/" + o.id,
+                        { method: "POST" }
+                      );
+                      setFeedback((r.correct ? "Correct! " : "Try again. ") + r.feedback);
+                    } catch (e) {
+                      setFeedback(String(e));
+                    }
+                  }}
+                >
+                  {o.text}
+                </button>
+              ))}
+              <button
+                onClick={() => {
+                  setShowCheck(false);
+                  if (!isLast) goTo(i + 1, auto);
+                }}
+              >
+                {isLast ? "Close" : feedback ? "Continue" : "Skip"}
+              </button>
+            </div>
+            <p role="status">{feedback}</p>
+          </section>
         )}
       </div>
+
+      <div className="row status">
+        <span>
+          Story progress: <strong>{state.done.length} / {book.scenes.length}</strong> understood · {state.visited.length} visited
+        </span>
+        <button
+          className="goldline"
+          onClick={() => {
+            pauseAudio(false);
+            saveProgress(scene, true);
+            if (question) setShowCheck(true);
+          }}
+        >
+          <Check size={16} />
+          {state.done.includes(scene.id) ? (question ? "Optional check" : "Understood") : "Mark understood"}
+        </button>
+        <button className="primary push" disabled={quizLoading || !state.unlocked || !state.reviewed} onClick={startQuiz}>
+          <Trophy size={17} /> Chapter test ({book.quiz_count ?? 10} Qs)
+        </button>
+      </div>
+
+      {pstate === "story_finished" && !allDone && unfinishedIndices.length > 0 && (
+        <div className="tile">
+          <strong>Almost done! Finish these scenes to complete the story:</strong>
+          <div className="unfinished-list">
+            {unfinishedIndices.map((idx) => (
+              <button key={book.scenes[idx].id} onClick={() => goTo(idx, false)}>
+                Scene {idx + 1}: {book.scenes[idx].title}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {pstate === "story_finished" && allDone && (
+        <div className="tile">
+          <strong>Story complete!</strong>{" "}
+          {state.reviewed
+            ? "You can now start the chapter test above."
+            : "Chapter test is awaiting teacher review before release."}
+        </div>
+      )}
+
+      {note && <p role="status">{note}</p>}
+
+      <div className="strip" ref={stripRef}>
+        {book.scenes.map((s, n) => (
+          <button
+            key={s.id}
+            aria-label={"Scene " + (n + 1) + " " + s.title}
+            title={s.title}
+            aria-current={n === i ? "step" : undefined}
+            onClick={() => goTo(n, false)}
+          >
+            {s.thumb ? <Image unoptimized width={240} height={135} loading="lazy" alt="" src={s.thumb} /> : <span>{s.title}</span>}
+            <b>
+              {n + 1}
+              {state.done.includes(s.id) ? " ✓" : state.visited.includes(s.id) ? " •" : ""}
+            </b>
+          </button>
+        ))}
+      </div>
+
+      <div className="tile">
+        <h3>{scene.title}</h3>
+        <details>
+          <summary>Transcript &amp; source reference (EN / HI script)</summary>
+          <p>{scene.text}</p>
+          {scene.narration_hi && (
+            <div className="hindi-script" lang="hi">
+              <small>Hindi script (audio track pending — English captions stay active during playback)</small>
+              <p>{scene.narration_hi}</p>
+            </div>
+          )}
+          <p>
+            <small>{book.objective}</small>
+          </p>
+          <a href={"/api/reader/book/history/" + book.id} target="_blank" rel="noreferrer">
+            Open textbook · printed pages {book.pages}
+          </a>
+        </details>
+        <small>
+          {!state.reviewed
+            ? "Chapter test awaiting teacher review (does not block story study)"
+            : state.unlocked
+            ? "Test unlocked · Retakes keep your best score"
+            : `Complete all ${book.scenes.length} scenes to unlock the chapter test`}
+        </small>
+      </div>
+
+      {book.video && /^[A-Za-z0-9_-]{11}$/.test(book.video.id) ? (
+        <div className="tile">
+          <button
+            className="goldline"
+            onClick={() => {
+              pauseAudio(false);
+              setVideoOpen(!videoOpen);
+            }}
+          >
+            {videoOpen ? "Close optional video" : "Load optional video"} · {book.video.title} · {book.video.channel}
+          </button>
+          {videoOpen && (
+            <iframe
+              className="pdf"
+              title={book.video.title}
+              referrerPolicy="strict-origin-when-cross-origin"
+              src={"https://www.youtube-nocookie.com/embed/" + book.video.id}
+              allowFullScreen
+            />
+          )}
+        </div>
+      ) : (
+        <small>Optional video awaiting teacher review</small>
+      )}
     </section>
   );
 }

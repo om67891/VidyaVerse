@@ -1,0 +1,16 @@
+SCENE_ID: history_chapter_13_s05
+CHAPTER: 13 — Shivaji gives the slip to the Emperor (printed pp. 51)
+SCENE_TITLE: Huge baskets of sweets
+PALETTE: Agra marble cream, warm courtyard sandstone, dusk slate shadows, bright amber escape lanterns.
+
+STYLE:
+Original hand-painted 2D animated storybook illustration inspired by warm gouache and watercolor textures, natural human proportions, expressive respectful faces, detailed 17th-century Maharashtrian basalt forts and tiled-roof villages, soft painterly lighting. 16:9 widescreen, NO text/logos/watermarks/baked-in captions, lower-left third reserved as calm low-detail caption safe area.
+
+CHARACTER_REFERENCES:
+- (Environment / non-named group scene)
+
+VISUAL_PROMPT:
+Warm late-afternoon courtyard gateway in Agra; sturdy carriers carrying very large lidded woven bamboo baskets tied with poles past bored, relaxed sandstone-arch guards; cream marble and warm ochre light; calm lower-left cobblestones; no text.
+
+NEGATIVE_CONSTRAINTS:
+No text, letters, numbers, Devanagari script, banners with words, logos, watermarks, UI boxes, borders, graphic blood/violence, or modern objects.

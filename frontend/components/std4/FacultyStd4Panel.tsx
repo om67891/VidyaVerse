@@ -296,7 +296,7 @@ export default function FacultyStd4Panel({ classroomId }: { classroomId: string 
                           <progress value={r.completion_pct} max={100} className="w-full h-1.5 accent-indigo-600" />
                         </td>
                         <td className="py-2.5 px-3">
-                          <span className="font-bold">{r.distinct_slides_viewed}/10</span>
+                          <span className="font-bold">{r.distinct_slides_viewed}/{r.scene_count}</span>
                           <span className="block text-[10px] text-slate-500">
                             Last #{r.last_slide_number} · {formatSecShort(r.total_slide_seconds)}
                           </span>

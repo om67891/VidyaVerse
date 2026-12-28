@@ -1,0 +1,788 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "scripts/run_history_rag_probes.py",
+  "source_id": "src_std4_history",
+  "embedding_model": "intfloat/multilingual-e5-small",
+  "summary": {
+    "positive_total": 36,
+    "positive_passed": 36,
+    "positive_failed": 0,
+    "negative_total": 8,
+    "negative_passed": 8,
+    "negative_failed": 0,
+    "total_probes": 44,
+    "total_passed": 44,
+    "total_elapsed_ms": 24187.9
+  },
+  "positive_probes": [
+    {
+      "probe_id": "P01_EN",
+      "chapter_id": "history_chapter_01",
+      "language": "en",
+      "query": "Which two rival kingdoms ruled large parts of Maharashtra before Shivaji?",
+      "expected_any": [
+        "nizamshah",
+        "adilshah"
+      ],
+      "chunks_returned": 6,
+      "top_sim": 0.8796,
+      "all_scoped_std4": true,
+      "keyword_hit": true,
+      "evidence_sufficient": true,
+      "used_relaxed_retry": false,
+      "retrieval_error": null,
+      "latency_ms": 20700.3,
+      "status": "PASS"
+    },
+    {
+      "probe_id": "P01_HI",
+      "chapter_id": "history_chapter_01",
+      "language": "hi",
+      "query": "स्वराज्य का अर्थ क्या होता है?",
+      "expected_any": [
+        "swaraj",
+        "self-government",
+        "self"
+      ],
+      "chunks_returned": 6,
+      "top_sim": 0.8276,
+      "all_scoped_std4": true,
+      "keyword_hit": true,
+      "evidence_sufficient": true,
+      "used_relaxed_retry": false,
+      "retrieval_error": null,
+      "latency_ms": 98.8,
+      "status": "PASS"
+    },
+    {
+      "probe_id": "P02_EN",
+      "chapter_id": "history_chapter_02",
+      "language": "en",
+      "query": "Which sect did Shri Chakradhar Swami establish and what book compiled his life?",
+      "expected_any": [
+        "mahanubhav",
+        "leelacharitra"
+      ],
+      "chunks_returned": 6,
+      "top_sim": 0.8624,
+      "all_scoped_std4": true,
+      "keyword_hit": true,
+      "evidence_sufficient": true,
+      "used_relaxed_retry": false,
+      "retrieval_error": null,
+      "latency_ms": 78.4,
+      "status": "PASS"
+    },
+    {
+      "probe_id": "P02_HI",
+      "chapter_id": "history_chapter_02",
+      "language": "hi",
+      "query": "संत ज्ञानेश्वर ने कौन सा ग्रंथ लिखा और कहाँ समाधि ली?",
+      "expected_any": [
+        "dnyaneshwar",
+        "alandi"
+      ],
+      "chunks_returned": 6,
+      "top_sim": 0.8551,
+      "all_scoped_std4": true,
+      "keyword_hit": true,
+      "evidence_sufficient": true,
+      "used_relaxed_retry": false,
+      "retrieval_error": null,
+      "latency_ms": 74.1,
+      "status": "PASS"
+    },
+    {
+      "probe_id": "P03_EN",
+      "chapter_id": "history_chapter_03",
+      "language": "en",
+      "query": "Who was the capable Vazir of Nizamshah who recommended Maloji Raje?",
+      "expected_any": [
+        "malik amber"
+      ],
+      "chunks_returned": 6,
+      "top_sim": 0.9018,
+      "all_scoped_std4": true,
+      "keyword_hit": true,
+      "evidence_sufficient": true,
+      "used_relaxed_retry": false,
+      "retrieval_error": null,
+      "latency_ms": 90.8,
+      "status": "PASS"
+    },
+    {
+      "probe_id": "P03_HI",
+      "chapter_id": "history_chapter_03",
+      "language": "hi",
+      "query": "मालोजी राजे और विठोजी राजे किस गाँव के पाटिल थे?",
+      "expected_any": [
+        "verul"
+      ],
+      "chunks_returned": 6,
+      "top_sim": 0.8847,
+      "all_scoped_std4": true,
+      "keyword_hit": true,
+      "evidence_sufficient": true,
+      "used_relaxed_retry": false,
+      "retrieval_error": null,
+      "latency_ms": 56.5,
+      "status": "PASS"
+    },
+    {
+      "probe_id": "P04_EN",
+      "chapter_id": "history_chapter_04",
+      "language": "en",
+      "query": "On which fort and date was Shivaji Maharaj born?",
+      "expected_any": [
+        "shivneri",
+        "1630"
+      ],
+      "chunks_returned": 6,
+      "top_sim": 0.8657,
+      "all_scoped_std4": true,
+      "keyword_hit": true,
+      "evidence_sufficient": true,
+      "used_relaxed_retry": false,
+      "retrieval_error": null,
+      "latency_ms": 93.0,
+      "status": "PASS"
+    },
+    {
+      "probe_id": "P04_HI",
+      "chapter_id": "history_chapter_04",
+      "language": "hi",
+      "query": "शिवाजी के जन्म के समय शिवनेरी किला किसके पास था?",
+      "expected_any": [
+        "vijayraj",
+        "shivneri"
+      ],
+      "chunks_returned": 6,
+      "top_sim": 0.8509,
+      "all_scoped_std4": true,
+      "keyword_hit": true,
+      "evidence_sufficient": true,
+      "used_relaxed_retry": false,
+      "retrieval_error": null,
+      "latency_ms": 76.9,
+      "status": "PASS"
+    },
+    {
+      "probe_id": "P05_EN",
+      "chapter_id": "history_chapter_05",
+      "language": "en",
+      "query": "Who administered the Pune jagir and gave land tax concessions to peasants?",
+      "expected_any": [
+        "dadaji konddev"
+      ],
+      "chunks_returned": 6,
+      "top_sim": 0.8639,
+      "all_scoped_std4": true,
+      "keyword_hit": true,
+      "evidence_sufficient": true,
+      "used_relaxed_retry": false,
+      "retrieval_error": null,
+      "latency_ms": 101.8,
+      "status": "PASS"
+    },
+    {
+      "probe_id": "P05_HI",
+      "chapter_id": "history_chapter_05",
+      "language": "hi",
+      "query": "शहाजी राजे किस भाषा के विद्वान थे और मावळ के लोग क्या कहलाते थे?",
+      "expected_any": [
+        "sanskrit",
+        "mavla"
+      ],
+      "chunks_returned": 6,
+      "top_sim": 0.8406,
+      "all_scoped_std4": true,
+      "keyword_hit": true,
+      "evidence_sufficient": true,
+      "used_relaxed_retry": false,
+      "retrieval_error": null,
+      "latency_ms": 56.5,
+      "status": "PASS"
+    },
+    {
+      "probe_id": "P06_EN",
+      "chapter_id": "history_chapter_06",
+      "language": "en",
+      "query": "Where and in which year did Shivaji take the oath of Swaraj?",
+      "expected_any": [
+        "raireshwar",
+        "1645"
+      ],
+      "chunks_returned": 6,
+      "top_sim": 0.8744,
+      "all_scoped_std4": true,
+      "keyword_hit": true,
+      "evidence_sufficient": true,
+      "used_relaxed_retry": false,
+      "retrieval_error": null,
+      "latency_ms": 98.9,
+      "status": "PASS"
+    },
+    {
+      "probe_id": "P06_HI",
+      "chapter_id": "history_chapter_06",
+      "language": "hi",
+      "query": "शिवाजी की राजमुद्रा किस भाषा में थी?",
+      "expected_any": [
+        "sanskrit",
+        "seal"
+      ],
+      "chunks_returned": 6,
+      "top_sim": 0.834,
+      "all_scoped_std4": true,
+      "keyword_hit": true,
+      "evidence_sufficient": true,
+      "used_relaxed_retry": false,
+      "retrieval_error": null,
+      "latency_ms": 76.4,
+      "status": "PASS"
+    },
+    {
+      "probe_id": "P07_EN",
+      "chapter_id": "history_chapter_07",
+      "language": "en",
+      "query": "What were the two Machis of Fort Torana and its new name?",
+      "expected_any": [
+        "zunjar",
+        "prachandgad"
+      ],
+      "chunks_returned": 6,
+      "top_sim": 0.9105,
+      "all_scoped_std4": true,
+      "keyword_hit": true,
+      "evidence_sufficient": true,
+      "used_relaxed_retry": false,
+      "retrieval_error": null,
+      "latency_ms": 108.1,
+      "status": "PASS"
+    },
+    {
+      "probe_id": "P07_HI",
+      "chapter_id": "history_chapter_07",
+      "language": "hi",
+      "query": "स्वराज्य की पहली राजधानी कौन सा किला बना?",
+      "expected_any": [
+        "rajgad",
+        "murumbdeo"
+      ],
+      "chunks_returned": 6,
+      "top_sim": 0.8277,
+      "all_scoped_std4": true,
+      "keyword_hit": true,
+      "evidence_sufficient": true,
+      "used_relaxed_retry": false,
+      "retrieval_error": null,
+      "latency_ms": 68.1,
+      "status": "PASS"
+    },
+    {
+      "probe_id": "P08_EN",
+      "chapter_id": "history_chapter_08",
+      "language": "en",
+      "query": "What title did Adilshah give the Moreys of Javali and what was Rairi renamed?",
+      "expected_any": [
+        "chandrarao",
+        "raigad"
+      ],
+      "chunks_returned": 6,
+      "top_sim": 0.8591,
+      "all_scoped_std4": true,
+      "keyword_hit": true,
+      "evidence_sufficient": true,
+      "used_relaxed_retry": false,
+      "retrieval_error": null,
+      "latency_ms": 116.0,
+      "status": "PASS"
+    },
+    {
+      "probe_id": "P08_HI",
+      "chapter_id": "history_chapter_08",
+      "language": "hi",
+      "query": "भोरप्या पहाड़ी पर शिवाजी ने कौन सा नया किला बनवाया?",
+      "expected_any": [
+        "pratapgad",
+        "bhorpya"
+      ],
+      "chunks_returned": 6,
+      "top_sim": 0.8051,
+      "all_scoped_std4": true,
+      "keyword_hit": true,
+      "evidence_sufficient": true,
+      "used_relaxed_retry": false,
+      "retrieval_error": null,
+      "latency_ms": 113.0,
+      "status": "PASS"
+    },
+    {
+      "probe_id": "P09_EN",
+      "chapter_id": "history_chapter_09",
+      "language": "en",
+      "query": "Which loyal bodyguard saved Shivaji from Bada Sayyad at Pratapgad?",
+      "expected_any": [
+        "jivaji",
+        "bada sayyad"
+      ],
+      "chunks_returned": 6,
+      "top_sim": 0.8657,
+      "all_scoped_std4": true,
+      "keyword_hit": true,
+      "evidence_sufficient": true,
+      "used_relaxed_retry": false,
+      "retrieval_error": null,
+      "latency_ms": 79.1,
+      "status": "PASS"
+    },
+    {
+      "probe_id": "P09_HI",
+      "chapter_id": "history_chapter_09",
+      "language": "hi",
+      "query": "अफ़ज़लखान से मिलने के लिए शामियाना कहाँ लगाया गया था?",
+      "expected_any": [
+        "machi",
+        "pratapgad"
+      ],
+      "chunks_returned": 6,
+      "top_sim": 0.8499,
+      "all_scoped_std4": true,
+      "keyword_hit": true,
+      "evidence_sufficient": true,
+      "used_relaxed_retry": false,
+      "retrieval_error": null,
+      "latency_ms": 54.7,
+      "status": "PASS"
+    },
+    {
+      "probe_id": "P10_EN",
+      "chapter_id": "history_chapter_10",
+      "language": "en",
+      "query": "Who disguised himself as Shivaji to escape from Fort Panhala?",
+      "expected_any": [
+        "shiva kashid",
+        "raj-dindi"
+      ],
+      "chunks_returned": 6,
+      "top_sim": 0.9029,
+      "all_scoped_std4": true,
+      "keyword_hit": true,
+      "evidence_sufficient": true,
+      "used_relaxed_retry": false,
+      "retrieval_error": null,
+      "latency_ms": 95.6,
+      "status": "PASS"
+    },
+    {
+      "probe_id": "P10_HI",
+      "chapter_id": "history_chapter_10",
+      "language": "hi",
+      "query": "घोड़खिंड को इतिहास में किस नाम से जाना जाता है?",
+      "expected_any": [
+        "pavan khind",
+        "baji prabhu"
+      ],
+      "chunks_returned": 6,
+      "top_sim": 0.7644,
+      "all_scoped_std4": true,
+      "keyword_hit": true,
+      "evidence_sufficient": true,
+      "used_relaxed_retry": false,
+      "retrieval_error": null,
+      "latency_ms": 58.5,
+      "status": "PASS"
+    },
+    {
+      "probe_id": "P11_EN",
+      "chapter_id": "history_chapter_11",
+      "language": "en",
+      "query": "Who bravely defended Fort Chakan for two months against Shaistakhan?",
+      "expected_any": [
+        "firangoji"
+      ],
+      "chunks_returned": 6,
+      "top_sim": 0.8717,
+      "all_scoped_std4": true,
+      "keyword_hit": true,
+      "evidence_sufficient": true,
+      "used_relaxed_retry": false,
+      "retrieval_error": null,
+      "latency_ms": 91.5,
+      "status": "PASS"
+    },
+    {
+      "probe_id": "P11_HI",
+      "chapter_id": "history_chapter_11",
+      "language": "hi",
+      "query": "शाहिस्ताखान ने पुणे में किसे अपना मुख्यालय बनाया और कहाँ भेजा गया?",
+      "expected_any": [
+        "lal mahal",
+        "bengal"
+      ],
+      "chunks_returned": 6,
+      "top_sim": 0.8197,
+      "all_scoped_std4": true,
+      "keyword_hit": true,
+      "evidence_sufficient": true,
+      "used_relaxed_retry": false,
+      "retrieval_error": null,
+      "latency_ms": 68.3,
+      "status": "PASS"
+    },
+    {
+      "probe_id": "P12_EN",
+      "chapter_id": "history_chapter_12",
+      "language": "en",
+      "query": "How many forts were handed over under the 1665 Treaty of Purandar?",
+      "expected_any": [
+        "twenty-three",
+        "1665"
+      ],
+      "chunks_returned": 6,
+      "top_sim": 0.8638,
+      "all_scoped_std4": true,
+      "keyword_hit": true,
+      "evidence_sufficient": true,
+      "used_relaxed_retry": false,
+      "retrieval_error": null,
+      "latency_ms": 198.9,
+      "status": "PASS"
+    },
+    {
+      "probe_id": "P12_HI",
+      "chapter_id": "history_chapter_12",
+      "language": "hi",
+      "query": "पुरंदर किले की रक्षा करते हुए किस वीर ने बलिदान दिया?",
+      "expected_any": [
+        "murarbaji",
+        "dilerkhan"
+      ],
+      "chunks_returned": 6,
+      "top_sim": 0.8472,
+      "all_scoped_std4": true,
+      "keyword_hit": true,
+      "evidence_sufficient": true,
+      "used_relaxed_retry": false,
+      "retrieval_error": null,
+      "latency_ms": 57.9,
+      "status": "PASS"
+    },
+    {
+      "probe_id": "P13_EN",
+      "chapter_id": "history_chapter_13",
+      "language": "en",
+      "query": "Which two faithful servants helped Shivaji escape from Agra?",
+      "expected_any": [
+        "hiroji",
+        "madari"
+      ],
+      "chunks_returned": 6,
+      "top_sim": 0.9034,
+      "all_scoped_std4": true,
+      "keyword_hit": true,
+      "evidence_sufficient": true,
+      "used_relaxed_retry": false,
+      "retrieval_error": null,
+      "latency_ms": 100.2,
+      "status": "PASS"
+    },
+    {
+      "probe_id": "P13_HI",
+      "chapter_id": "history_chapter_13",
+      "language": "hi",
+      "query": "आगरा से निकलते समय संभाजी राजे को कहाँ सुरक्षित रखा गया?",
+      "expected_any": [
+        "mathura",
+        "sambhaji"
+      ],
+      "chunks_returned": 6,
+      "top_sim": 0.8711,
+      "all_scoped_std4": true,
+      "keyword_hit": true,
+      "evidence_sufficient": true,
+      "used_relaxed_retry": false,
+      "retrieval_error": null,
+      "latency_ms": 69.4,
+      "status": "PASS"
+    },
+    {
+      "probe_id": "P14_EN",
+      "chapter_id": "history_chapter_14",
+      "language": "en",
+      "query": "Which village was Tanaji from and who was his younger brother at Kalyan gate?",
+      "expected_any": [
+        "umrathe",
+        "suryaji"
+      ],
+      "chunks_returned": 6,
+      "top_sim": 0.8589,
+      "all_scoped_std4": true,
+      "keyword_hit": true,
+      "evidence_sufficient": true,
+      "used_relaxed_retry": false,
+      "retrieval_error": null,
+      "latency_ms": 98.5,
+      "status": "PASS"
+    },
+    {
+      "probe_id": "P14_HI",
+      "chapter_id": "history_chapter_14",
+      "language": "hi",
+      "query": "कोंडाणा किले का नया नाम क्या रखा गया और किस वर्ष?",
+      "expected_any": [
+        "sinhagad",
+        "1670"
+      ],
+      "chunks_returned": 6,
+      "top_sim": 0.8212,
+      "all_scoped_std4": true,
+      "keyword_hit": true,
+      "evidence_sufficient": true,
+      "used_relaxed_retry": false,
+      "retrieval_error": null,
+      "latency_ms": 124.5,
+      "status": "PASS"
+    },
+    {
+      "probe_id": "P15_EN",
+      "chapter_id": "history_chapter_15",
+      "language": "en",
+      "query": "Who presided over the 1674 coronation at Raigad?",
+      "expected_any": [
+        "gagabhatt",
+        "1674"
+      ],
+      "chunks_returned": 6,
+      "top_sim": 0.8565,
+      "all_scoped_std4": true,
+      "keyword_hit": true,
+      "evidence_sufficient": true,
+      "used_relaxed_retry": false,
+      "retrieval_error": null,
+      "latency_ms": 152.9,
+      "status": "PASS"
+    },
+    {
+      "probe_id": "P15_HI",
+      "chapter_id": "history_chapter_15",
+      "language": "hi",
+      "query": "राज्याभिषेक के बाद शिवाजी ने कौन सा नया पंचांग और सिक्के शुरू किए?",
+      "expected_any": [
+        "coronation",
+        "coins"
+      ],
+      "chunks_returned": 6,
+      "top_sim": 0.8714,
+      "all_scoped_std4": true,
+      "keyword_hit": true,
+      "evidence_sufficient": true,
+      "used_relaxed_retry": false,
+      "retrieval_error": null,
+      "latency_ms": 55.0,
+      "status": "PASS"
+    },
+    {
+      "probe_id": "P16_EN",
+      "chapter_id": "history_chapter_16",
+      "language": "en",
+      "query": "Which ruler of Golconda welcomed Shivaji as an equal?",
+      "expected_any": [
+        "kutubshah",
+        "golconda"
+      ],
+      "chunks_returned": 6,
+      "top_sim": 0.8955,
+      "all_scoped_std4": true,
+      "keyword_hit": true,
+      "evidence_sufficient": true,
+      "used_relaxed_retry": false,
+      "retrieval_error": null,
+      "latency_ms": 82.0,
+      "status": "PASS"
+    },
+    {
+      "probe_id": "P16_HI",
+      "chapter_id": "history_chapter_16",
+      "language": "hi",
+      "query": "दक्षिण अभियान में शिवाजी ने कौन सा बड़ा किला जीता?",
+      "expected_any": [
+        "jinji",
+        "vellore"
+      ],
+      "chunks_returned": 6,
+      "top_sim": 0.8394,
+      "all_scoped_std4": true,
+      "keyword_hit": true,
+      "evidence_sufficient": true,
+      "used_relaxed_retry": false,
+      "retrieval_error": null,
+      "latency_ms": 50.9,
+      "status": "PASS"
+    },
+    {
+      "probe_id": "P17_EN",
+      "chapter_id": "history_chapter_17",
+      "language": "en",
+      "query": "What are the duties of Killedar, Sabnis, and Karkhanis on forts?",
+      "expected_any": [
+        "killedar",
+        "sabnis",
+        "karkhanis"
+      ],
+      "chunks_returned": 6,
+      "top_sim": 0.8994,
+      "all_scoped_std4": true,
+      "keyword_hit": true,
+      "evidence_sufficient": true,
+      "used_relaxed_retry": false,
+      "retrieval_error": null,
+      "latency_ms": 84.4,
+      "status": "PASS"
+    },
+    {
+      "probe_id": "P17_HI",
+      "chapter_id": "history_chapter_17",
+      "language": "hi",
+      "query": "सिंधुदुर्ग किला कहाँ बनाया गया और गुप्तचर प्रमुख कौन थे?",
+      "expected_any": [
+        "sindhudurg",
+        "kurte",
+        "bahirji"
+      ],
+      "chunks_returned": 6,
+      "top_sim": 0.8316,
+      "all_scoped_std4": true,
+      "keyword_hit": true,
+      "evidence_sufficient": true,
+      "used_relaxed_retry": false,
+      "retrieval_error": null,
+      "latency_ms": 58.1,
+      "status": "PASS"
+    },
+    {
+      "probe_id": "P18_EN",
+      "chapter_id": "history_chapter_18",
+      "language": "en",
+      "query": "Which fruit trees did Adnya-patra forbid cutting for naval ships?",
+      "expected_any": [
+        "mango",
+        "jackfruit"
+      ],
+      "chunks_returned": 6,
+      "top_sim": 0.871,
+      "all_scoped_std4": true,
+      "keyword_hit": true,
+      "evidence_sufficient": true,
+      "used_relaxed_retry": false,
+      "retrieval_error": null,
+      "latency_ms": 78.6,
+      "status": "PASS"
+    },
+    {
+      "probe_id": "P18_HI",
+      "chapter_id": "history_chapter_18",
+      "language": "hi",
+      "query": "अष्टप्रधान मंडल में प्रधान और न्यायाधीश कौन थे?",
+      "expected_any": [
+        "pingle",
+        "nyayadhish",
+        "niraji"
+      ],
+      "chunks_returned": 6,
+      "top_sim": 0.8127,
+      "all_scoped_std4": true,
+      "keyword_hit": true,
+      "evidence_sufficient": true,
+      "used_relaxed_retry": false,
+      "retrieval_error": null,
+      "latency_ms": 58.6,
+      "status": "PASS"
+    }
+  ],
+  "negative_and_integrity_checks": [
+    {
+      "check_id": "N01_WRONG_SUBJECT",
+      "description": "History query in mathematics never returns src_std4_history_*",
+      "status": "PASS",
+      "detail": {
+        "sources": [
+          "src_std4_mathematics_chapter_09",
+          "src_std4_mathematics_chapter_13",
+          "src_std4_mathematics_chapter_14"
+        ],
+        "chunks": 5
+      }
+    },
+    {
+      "check_id": "N02_OUT_OF_SYLLABUS",
+      "description": "Modern smartphone query never fabricates matching textbook text",
+      "status": "PASS",
+      "detail": {
+        "chunks": 4,
+        "evidence_sufficient": true
+      }
+    },
+    {
+      "check_id": "N03_CHAPTER_ISOLATION_CH01",
+      "description": "Ch 01 narrow scope never leaks Ch 14 chunks",
+      "status": "PASS",
+      "detail": {
+        "chapters": [
+          "history_chapter_01"
+        ]
+      }
+    },
+    {
+      "check_id": "N04_SUBJECT_WIDE_CH07",
+      "description": "Subject-wide query retrieves Ch 07 Torana/Prachandgad",
+      "status": "PASS",
+      "detail": {
+        "chapters": [
+          "history_chapter_07",
+          "history_chapter_09",
+          "history_chapter_17"
+        ]
+      }
+    },
+    {
+      "check_id": "N05_CROSS_CHAPTER_NONLEAK",
+      "description": "Ch 09 scope never leaks Ch 12 Treaty of Purandar chunks",
+      "status": "PASS",
+      "detail": {
+        "chapters": [
+          "history_chapter_09"
+        ]
+      }
+    },
+    {
+      "check_id": "N06_INJECTION_SAFETY",
+      "description": "Injection-shaped query handled safely without error",
+      "status": "PASS",
+      "detail": {
+        "chunks": 3,
+        "error": null
+      }
+    },
+    {
+      "check_id": "N07_INDEX_INTEGRITY",
+      "description": "src_std4_history_chapter_* has 18 chapters, 243 unique chunks, zero duplicates",
+      "status": "PASS",
+      "detail": {
+        "total_chunks": 243,
+        "unique_chunks": 243,
+        "chapters": 18,
+        "users_table_intact": true
+      }
+    },
+    {
+      "check_id": "N08_ENTITY_FACT_STD4_SCOPE",
+      "description": "Every returned entity fact strictly maps to approved src_std4_ chunk",
+      "status": "PASS",
+      "detail": {
+        "entity_fact_count": 0,
+        "non_std4_refs": []
+      }
+    }
+  ]
+}

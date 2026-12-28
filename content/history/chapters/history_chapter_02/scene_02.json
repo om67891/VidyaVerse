@@ -1,0 +1,69 @@
+{
+  "scene_id": "history_chapter_02_s02",
+  "chapter_id": "history_chapter_02",
+  "order": 2,
+  "title": "Chakradhar Swami",
+  "printed_pages": "3",
+  "evidence_ids": [
+    "EV_02_03"
+  ],
+  "objective_ids": [
+    "h02_o1",
+    "h02_o2"
+  ],
+  "character_ids": [
+    "chakradhar_swami"
+  ],
+  "alt_text": "Serene teacher Chakradhar Swami seated beneath a banyan tree addressing men and women followers equally.",
+  "narration_en": "Shri Chakradhar Swami was originally a prince from Gujarat who became an ascetic in Maharashtra. He rejected discrimination based on gender or caste and welcomed both men and women. He founded the Mahanubhav sect, and stories of his life appear in the book Leelacharitra.",
+  "narration_hi": "श्री चक्रधर स्वामी मूल रूप से गुजरात के राजकुमार थे जो संन्यासी बनकर महाराष्ट्र आए। उन्होंने स्त्री-पुरुष या जाति के आधार पर भेदभाव को अस्वीकार किया और सभी को अपनाया। उन्होंने महानुभाव पंथ की स्थापना की, और उनके जीवन के प्रसंग 'लीलाचरित्र' ग्रंथ में संकलित हैं।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_02_s02_b01",
+      "order": 1,
+      "text": "Shri Chakradhar Swami was originally a prince from Gujarat who became an ascetic in Maharashtra.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_02_s02_b02",
+      "order": 2,
+      "text": "He rejected discrimination based on gender or caste and welcomed both men and women.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_02_s02_b03",
+      "order": 3,
+      "text": "He founded the Mahanubhav sect, and stories of his life appear in the book Leelacharitra.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 20,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_02_s02.en",
+      "duration_ms": 23721
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_02_s02.txt"
+}

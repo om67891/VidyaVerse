@@ -1,0 +1,16 @@
+SCENE_ID: history_chapter_18_s06
+CHAPTER: 18 — Management of the Welfare State of Swaraj (printed pp. 72-73)
+SCENE_TITLE: Bunds and canals for villages
+PALETTE: Lush ecological green, clear water blue, warm market saffron, golden heritage sunlight.
+
+STYLE:
+Original hand-painted 2D animated storybook illustration inspired by warm gouache and watercolor textures, natural human proportions, expressive respectful faces, detailed 17th-century Maharashtrian basalt forts and tiled-roof villages, soft painterly lighting. 16:9 widescreen, NO text/logos/watermarks/baked-in captions, lower-left third reserved as calm low-detail caption safe area.
+
+CHARACTER_REFERENCES:
+- (Environment / non-named group scene)
+
+VISUAL_PROMPT:
+Sunlit rural Maharashtra valley showing a neat stone check-dam bund holding calm blue water feeding small irrigation canals lined with green vegetable plots and smiling farmers working cheerfully; water blue and field green; calm lower-left bank; no text.
+
+NEGATIVE_CONSTRAINTS:
+No text, letters, numbers, Devanagari script, banners with words, logos, watermarks, UI boxes, borders, graphic blood/violence, or modern objects.

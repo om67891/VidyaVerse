@@ -1,0 +1,66 @@
+{
+  "scene_id": "history_chapter_17_s02",
+  "chapter_id": "history_chapter_17",
+  "order": 2,
+  "title": "Three types of forts",
+  "printed_pages": "65",
+  "evidence_ids": [
+    "EV_17_65"
+  ],
+  "objective_ids": [
+    "h17_o2"
+  ],
+  "character_ids": [],
+  "alt_text": "Illustrated triptych landscape showing a forest fort, a steep hill fort, and a coastal island sea fort.",
+  "narration_en": "Shivaji cared for three kinds of forts: forest forts, hill forts, and sea forts. A sea fort built right in coastal waters was also called a Janjira. Together, about three hundred forts shielded Swaraj from mountains all the way to the sea.",
+  "narration_hi": "शिवाजी के पास तीन प्रकार के किले थे—वनदुर्ग (जंगल के किले), गिरिदुर्ग (पहाड़ी किले) और जलदुर्ग (समुद्री किले)। समुद्र में बने किले को 'जंजीरा' भी कहा जाता था। ऐसे लगभग 300 किलों ने पहाड़ों से लेकर समुद्र तट तक स्वराज्य की रक्षा की।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_17_s02_b01",
+      "order": 1,
+      "text": "Shivaji cared for three kinds of forts: forest forts, hill forts, and sea forts.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_17_s02_b02",
+      "order": 2,
+      "text": "A sea fort built right in coastal waters was also called a Janjira.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_17_s02_b03",
+      "order": 3,
+      "text": "Together, about three hundred forts shielded Swaraj from mountains all the way to the sea.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 19,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_17_s02.en",
+      "duration_ms": 22470
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_17_s02.txt"
+}

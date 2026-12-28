@@ -1,0 +1,362 @@
+{
+  "schema_version": "1.0",
+  "chapter_id": "history_chapter_02",
+  "visibility": "SERVER_ONLY_ANSWER_KEYS",
+  "question_count": 10,
+  "questions": [
+    {
+      "id": "history_chapter_02_q01",
+      "question_number": 1,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h02_o1"
+      ],
+      "evidence_ids": [
+        "EV_02_03"
+      ],
+      "prompt": "Where was Shri Chakradhar Swami originally from before coming to Maharashtra?",
+      "options": [
+        {
+          "id": "history_chapter_02_q01_o1",
+          "text": "Tamil Nadu"
+        },
+        {
+          "id": "history_chapter_02_q01_o2",
+          "text": "Punjab"
+        },
+        {
+          "id": "history_chapter_02_q01_o3",
+          "text": "Gujarat"
+        },
+        {
+          "id": "history_chapter_02_q01_o4",
+          "text": "Assam"
+        }
+      ],
+      "correct_option_id": "history_chapter_02_q01_o3",
+      "correct_index": 2,
+      "explanation": "Shri Chakradhar Swami was originally a prince from Gujarat who became an ascetic in Maharashtra.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_02_q02",
+      "question_number": 2,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h02_o2"
+      ],
+      "evidence_ids": [
+        "EV_02_03"
+      ],
+      "prompt": "Which sect did Shri Chakradhar Swami establish?",
+      "options": [
+        {
+          "id": "history_chapter_02_q02_o1",
+          "text": "Ashtapradhan council"
+        },
+        {
+          "id": "history_chapter_02_q02_o2",
+          "text": "Maval league"
+        },
+        {
+          "id": "history_chapter_02_q02_o3",
+          "text": "Vijayanagar court"
+        },
+        {
+          "id": "history_chapter_02_q02_o4",
+          "text": "Mahanubhav sect"
+        }
+      ],
+      "correct_option_id": "history_chapter_02_q02_o4",
+      "correct_index": 3,
+      "explanation": "Chakradhar Swami established the Mahanubhav sect, and his life incidents are compiled in Leelacharitra.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_02_q03",
+      "question_number": 3,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h02_o3"
+      ],
+      "evidence_ids": [
+        "EV_02_03",
+        "EV_02_04"
+      ],
+      "prompt": "How did Sant Namdeo spread devotion and awakening among people?",
+      "options": [
+        {
+          "id": "history_chapter_02_q03_o1",
+          "text": "By issuing royal tax orders"
+        },
+        {
+          "id": "history_chapter_02_q03_o2",
+          "text": "By writing treaties in Agra"
+        },
+        {
+          "id": "history_chapter_02_q03_o3",
+          "text": "By performing keertans (songs and stories)"
+        },
+        {
+          "id": "history_chapter_02_q03_o4",
+          "text": "By commanding sea forts"
+        }
+      ],
+      "correct_option_id": "history_chapter_02_q03_o3",
+      "correct_index": 2,
+      "explanation": "Sant Namdeo performed keertans—devotional songs and stories—across Maharashtra.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_02_q04",
+      "question_number": 4,
+      "type": "mcq",
+      "difficulty": "medium",
+      "objective_ids": [
+        "h02_o4"
+      ],
+      "evidence_ids": [
+        "EV_02_04"
+      ],
+      "prompt": "In which holy book are several of Sant Namdeo's Hindi verses included?",
+      "options": [
+        {
+          "id": "history_chapter_02_q04_o1",
+          "text": "Guru Granth Sahib"
+        },
+        {
+          "id": "history_chapter_02_q04_o2",
+          "text": "Leelacharitra"
+        },
+        {
+          "id": "history_chapter_02_q04_o3",
+          "text": "Dasbodh"
+        },
+        {
+          "id": "history_chapter_02_q04_o4",
+          "text": "Adnya-patra"
+        }
+      ],
+      "correct_option_id": "history_chapter_02_q04_o1",
+      "correct_index": 0,
+      "explanation": "After travelling to Punjab, Sant Namdeo composed songs in Hindi, some included in the Guru Granth Sahib.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_02_q05",
+      "question_number": 5,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h02_o5"
+      ],
+      "evidence_ids": [
+        "EV_02_04"
+      ],
+      "prompt": "Which famous work did Sant Dnyaneshwar write?",
+      "options": [
+        {
+          "id": "history_chapter_02_q05_o1",
+          "text": "Leelacharitra"
+        },
+        {
+          "id": "history_chapter_02_q05_o2",
+          "text": "Dnyaneshwari"
+        },
+        {
+          "id": "history_chapter_02_q05_o3",
+          "text": "Dasbodh"
+        },
+        {
+          "id": "history_chapter_02_q05_o4",
+          "text": "Adnya-patra"
+        }
+      ],
+      "correct_option_id": "history_chapter_02_q05_o2",
+      "correct_index": 1,
+      "explanation": "Sant Dnyaneshwar wrote the Dnyaneshwari to share spiritual knowledge in simple Marathi.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_02_q06",
+      "question_number": 6,
+      "type": "mcq",
+      "difficulty": "medium",
+      "objective_ids": [
+        "h02_o6"
+      ],
+      "evidence_ids": [
+        "EV_02_04",
+        "EV_02_05"
+      ],
+      "prompt": "Why was writing in Marathi important for ordinary families?",
+      "options": [
+        {
+          "id": "history_chapter_02_q06_o1",
+          "text": "It stopped pilgrims from visiting Alandi"
+        },
+        {
+          "id": "history_chapter_02_q06_o2",
+          "text": "It replaced all village markets"
+        },
+        {
+          "id": "history_chapter_02_q06_o3",
+          "text": "It opened doors of knowledge to people who could not read Sanskrit"
+        },
+        {
+          "id": "history_chapter_02_q06_o4",
+          "text": "It was only for royal soldiers"
+        }
+      ],
+      "correct_option_id": "history_chapter_02_q06_o3",
+      "correct_index": 2,
+      "explanation": "Teaching in simple Marathi helped common people understand ideas previously limited to Sanskrit texts.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_02_q07",
+      "question_number": 7,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h02_o7"
+      ],
+      "evidence_ids": [
+        "EV_02_05"
+      ],
+      "prompt": "What did Sant Eknath do when he found a crying child on the hot Godavari sand?",
+      "options": [
+        {
+          "id": "history_chapter_02_q07_o1",
+          "text": "He walked past without stopping"
+        },
+        {
+          "id": "history_chapter_02_q07_o2",
+          "text": "He comforted the child and took him home"
+        },
+        {
+          "id": "history_chapter_02_q07_o3",
+          "text": "He wrote a tax bill"
+        },
+        {
+          "id": "history_chapter_02_q07_o4",
+          "text": "He sent the child to a distant fort"
+        }
+      ],
+      "correct_option_id": "history_chapter_02_q07_o2",
+      "correct_index": 1,
+      "explanation": "Sant Eknath practised compassion by lifting the child, wiping his tears, and returning him to his parents.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_02_q08",
+      "question_number": 8,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h02_o8"
+      ],
+      "evidence_ids": [
+        "EV_02_06"
+      ],
+      "prompt": "What are Sant Tukaram's devotional Marathi poems called?",
+      "options": [
+        {
+          "id": "history_chapter_02_q08_o1",
+          "text": "Watans"
+        },
+        {
+          "id": "history_chapter_02_q08_o2",
+          "text": "Jagirs"
+        },
+        {
+          "id": "history_chapter_02_q08_o3",
+          "text": "Powadas"
+        },
+        {
+          "id": "history_chapter_02_q08_o4",
+          "text": "Abhangs"
+        }
+      ],
+      "correct_option_id": "history_chapter_02_q08_o4",
+      "correct_index": 3,
+      "explanation": "Sant Tukaram composed abhangs teaching pity, forgiveness, peace of mind, and equality.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_02_q09",
+      "question_number": 9,
+      "type": "mcq",
+      "difficulty": "medium",
+      "objective_ids": [
+        "h02_o9"
+      ],
+      "evidence_ids": [
+        "EV_02_06"
+      ],
+      "prompt": "Which values did Samarth Ramdas emphasize in his teachings and Dasbodh?",
+      "options": [
+        {
+          "id": "history_chapter_02_q09_o1",
+          "text": "Strength, discipline, and service"
+        },
+        {
+          "id": "history_chapter_02_q09_o2",
+          "text": "Isolation and inactivity"
+        },
+        {
+          "id": "history_chapter_02_q09_o3",
+          "text": "Avoiding teamwork"
+        },
+        {
+          "id": "history_chapter_02_q09_o4",
+          "text": "Luxury and royal palaces"
+        }
+      ],
+      "correct_option_id": "history_chapter_02_q09_o1",
+      "correct_index": 0,
+      "explanation": "Samarth Ramdas promoted strength, discipline, and service through Dasbodh and Hanuman temples.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_02_q10",
+      "question_number": 10,
+      "type": "mcq",
+      "difficulty": "medium",
+      "objective_ids": [
+        "h02_o10"
+      ],
+      "evidence_ids": [
+        "EV_02_03",
+        "EV_02_06",
+        "EV_02_07"
+      ],
+      "prompt": "Which message united the saints of Maharashtra?",
+      "options": [
+        {
+          "id": "history_chapter_02_q10_o1",
+          "text": "Equality, devotion, kindness, and brotherhood"
+        },
+        {
+          "id": "history_chapter_02_q10_o2",
+          "text": "Rule only for wealthy families"
+        },
+        {
+          "id": "history_chapter_02_q10_o3",
+          "text": "Forgetting one's own language"
+        },
+        {
+          "id": "history_chapter_02_q10_o4",
+          "text": "Rivalry between villages"
+        }
+      ],
+      "correct_option_id": "history_chapter_02_q10_o1",
+      "correct_index": 0,
+      "explanation": "Despite coming from diverse backgrounds, the saints shared a unifying message of equality, compassion, and devotion.",
+      "review_status": "needs_review"
+    }
+  ]
+}

@@ -49,7 +49,7 @@ def strip_reasoning_artifacts(text: str) -> str:
         flags=re.IGNORECASE,
     )
     cleaned = re.sub(r"<(?:think|reasoning|analysis)\b[^>]*>.*?(?:</(?:think|reasoning|analysis)>|$)", "", cleaned, flags=re.I | re.S)
-    if re.search(r"(?im)^\s*(?:system|assistant|student|tutor|developer|tool|policy|internal reasoning)\s*:|</(?:think|analysis|reasoning)>|<\|", cleaned):
+    if re.search(r"(?im)^\s*(?:system|assistant|developer|tool|policy|internal reasoning)\s*:|</(?:think|analysis|reasoning)>|<\|", cleaned):
         return ""
     return cleaned.strip()
 

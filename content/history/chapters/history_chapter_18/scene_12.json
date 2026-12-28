@@ -1,0 +1,66 @@
+{
+  "scene_id": "history_chapter_18_s12",
+  "chapter_id": "history_chapter_18",
+  "order": 12,
+  "title": "What Hindavi Swaraj means",
+  "printed_pages": "75",
+  "evidence_ids": [
+    "EV_18_75"
+  ],
+  "objective_ids": [
+    "h18_o9"
+  ],
+  "character_ids": [],
+  "alt_text": "Diverse happy communities of India standing warmly together beneath a wide sunrise arch overlooking Sahyadri hills.",
+  "narration_en": "Hindavi Swaraj was never meant for only one group or community. Anyone who lived in Hindustan—of any religion or background—was Hindavi. Swaraj belonged to everyone who cared for fairness, peace, and shared happiness.",
+  "narration_hi": "हिंदवी स्वराज्य किसी एक धर्म या वर्ग तक सीमित नहीं था। हिंदुस्तान में रहने वाला हर व्यक्ति, चाहे वह किसी भी धर्म या समुदाय का हो, 'हिंदवी' था। उन सभी का न्यायप्रिय और खुशहाल शासन ही असली 'हिंदवी स्वराज्य' था।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_18_s12_b01",
+      "order": 1,
+      "text": "Hindavi Swaraj was never meant for only one group or community.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_18_s12_b02",
+      "order": 2,
+      "text": "Anyone who lived in Hindustan—of any religion or background—was Hindavi.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_18_s12_b03",
+      "order": 3,
+      "text": "Swaraj belonged to everyone who cared for fairness, peace, and shared happiness.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 15,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_18_s12.en",
+      "duration_ms": 20108
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_18_s12.txt"
+}

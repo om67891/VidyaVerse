@@ -1,0 +1,737 @@
+{
+  "schema_version": "1.0",
+  "chapter_id": "history_chapter_12",
+  "number": 12,
+  "title": "The Siege of Purandar and the Treaty with the Moghul Emperor",
+  "printed_pages": "45-49",
+  "physical_pages": "55-59",
+  "visual_palette": "Sandstone warm cream, siege dust ochre, cool slate fort walls, dignified twilight blue.",
+  "editorial_focus": "Show ethics during Surat raid, family grief at Shahaji Raje's passing, Murarbaji's devotion, and Shivaji's wise diplomacy in signing the 1665 Treaty of Purandar.",
+  "objectives": [
+    {
+      "id": "h12_o1",
+      "label": "Raid on Surat and ethical restraint"
+    },
+    {
+      "id": "h12_o2",
+      "label": "Mirza Raje Jaising and Dilerkhan sent"
+    },
+    {
+      "id": "h12_o3",
+      "label": "Passing of Shahaji Raje in 1664"
+    },
+    {
+      "id": "h12_o4",
+      "label": "Siege of Purandar and Murarbaji's courage"
+    },
+    {
+      "id": "h12_o5",
+      "label": "Murarbaji refusing Dilerkhan's offer"
+    },
+    {
+      "id": "h12_o6",
+      "label": "Why Shivaji chose temporary peace"
+    },
+    {
+      "id": "h12_o7",
+      "label": "Terms of the 1665 Treaty of Purandar"
+    },
+    {
+      "id": "h12_o8",
+      "label": "Jaising's invitation to Agra"
+    }
+  ],
+  "scene_count": 10,
+  "quiz_count": 10,
+  "review_status": "needs_review",
+  "scenes": [
+    {
+      "scene_id": "history_chapter_12_s01",
+      "chapter_id": "history_chapter_12",
+      "order": 1,
+      "title": "The rich port of Surat",
+      "printed_pages": "45",
+      "evidence_ids": [
+        "EV_12_45"
+      ],
+      "objective_ids": [
+        "h12_o1"
+      ],
+      "character_ids": [
+        "shivaji_adult"
+      ],
+      "alt_text": "Historic riverside trade city of Surat with sailing ships, wooden warehouses, and calm intact shrines.",
+      "narration_en": "Because Moghul troops kept devastating Maharashtra, Shivaji led a daring expedition far north to Surat. Surat was one of the richest trade centers in the entire Moghul empire. Even during this raid, Shivaji kept strict ethics—sparing churches and mosques and respecting women.",
+      "narration_hi": "मुगल सेना के हमलों का जवाब देने के लिए शिवाजी ने दूर स्थित समृद्ध व्यापारिक नगर सूरत पर धावा बोला। सूरत मुगल साम्राज्य का बड़ा व्यापार केंद्र था। इस अभियान में भी शिवाजी ने अपने उच्च नैतिक मूल्य नहीं छोड़े—उन्होंने मस्जिदों और चर्चों को सुरक्षित रखा और महिलाओं का पूरा सम्मान किया।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_12_s01_b01",
+          "order": 1,
+          "text": "Because Moghul troops kept devastating Maharashtra, Shivaji led a daring expedition far north to Surat.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_12_s01_b02",
+          "order": 2,
+          "text": "Surat was one of the richest trade centers in the entire Moghul empire.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_12_s01_b03",
+          "order": 3,
+          "text": "Even during this raid, Shivaji kept strict ethics—sparing churches and mosques and respecting women.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 19,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_12_s01.en",
+          "duration_ms": 24628
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_12_s01.txt"
+    },
+    {
+      "scene_id": "history_chapter_12_s02",
+      "chapter_id": "history_chapter_12",
+      "order": 2,
+      "title": "Two mighty generals arrive",
+      "printed_pages": "45",
+      "evidence_ids": [
+        "EV_12_45"
+      ],
+      "objective_ids": [
+        "h12_o2"
+      ],
+      "character_ids": [
+        "mirza_raja_jaising"
+      ],
+      "alt_text": "Elder Rajput-Mughal commander Mirza Raje Jaising consulting maps with Dilerkhan outside royal command tents.",
+      "narration_en": "Stung by Surat, Emperor Aurangzeb decided to crush Swaraj once and for all. He sent his ablest general, Mirza Raje Jaising, together with veteran Sardar Dilerkhan. They marched into the Deccan with a vast army and unlimited funds.",
+      "narration_hi": "सूरत अभियान से क्रोधित औरंगज़ेब ने स्वराज्य को समाप्त करने की ठान ली। उसने अपने अनुभवी सेनापति मिर्ज़ा राजे जयसिंह को सरदार दिलेरखान के साथ दक्षिण भेजा। उनके पास विशाल सेना और अपार धन-संपत्ति थी।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_12_s02_b01",
+          "order": 1,
+          "text": "Stung by Surat, Emperor Aurangzeb decided to crush Swaraj once and for all.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_12_s02_b02",
+          "order": 2,
+          "text": "He sent his ablest general, Mirza Raje Jaising, together with veteran Sardar Dilerkhan.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_12_s02_b03",
+          "order": 3,
+          "text": "They marched into the Deccan with a vast army and unlimited funds.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 17,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_12_s02.en",
+          "duration_ms": 21651
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_12_s02.txt"
+    },
+    {
+      "scene_id": "history_chapter_12_s03",
+      "chapter_id": "history_chapter_12",
+      "order": 3,
+      "title": "A sorrowful loss in 1664",
+      "printed_pages": "45-46",
+      "evidence_ids": [
+        "EV_12_45",
+        "EV_12_46"
+      ],
+      "objective_ids": [
+        "h12_o3"
+      ],
+      "character_ids": [
+        "shivaji_adult",
+        "jijabai_mature"
+      ],
+      "alt_text": "Adult Shivaji warmly comforting grieving mother Jijabai beside soft oil lamps at Rajgad.",
+      "narration_en": "Right after returning from Surat in 1664, sad news reached Rajgad. Shahaji Raje had passed away after a hunting accident. Overcome with grief, Shivaji held his mother close and comforted her gently.",
+      "narration_hi": "सन् 1664 में सूरत से लौटते ही एक दुखद समाचार राजगड पहुँचा—शहाजी राजे का शिकार के दौरान आकस्मिक निधन हो गया था। गहरे शोक में डूबी माता जिजाबाई को शिवाजी महाराज ने अपने सीने से लगाकर सांत्वना दी।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_12_s03_b01",
+          "order": 1,
+          "text": "Right after returning from Surat in 1664, sad news reached Rajgad.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_12_s03_b02",
+          "order": 2,
+          "text": "Shahaji Raje had passed away after a hunting accident.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_12_s03_b03",
+          "order": 3,
+          "text": "Overcome with grief, Shivaji held his mother close and comforted her gently.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 15,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_12_s03.en",
+          "duration_ms": 21452
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_12_s03.txt"
+    },
+    {
+      "scene_id": "history_chapter_12_s04",
+      "chapter_id": "history_chapter_12",
+      "order": 4,
+      "title": "Siege of strong Purandar",
+      "printed_pages": "46",
+      "evidence_ids": [
+        "EV_12_46"
+      ],
+      "objective_ids": [
+        "h12_o4"
+      ],
+      "character_ids": [
+        "murarbaji_deshpande"
+      ],
+      "alt_text": "Fort Purandar rising high over swirling dust clouds as Murarbaji stands watchfully along the upper stone bastion.",
+      "narration_en": "Dilerkhan knew Shivaji stayed strong as long as Purandar stood free, so he besieged the great fort. Purandar was entrusted to Murarbaji Deshpande—a fearless, determined commander. When heavy cannonballs damaged the lower bastion, Murarbaji pulled his loyal men calmly to the upper fort.",
+      "narration_hi": "दिलेरखान जानता था कि पुरंदर किले के रहते शिवाजी को हराना कठिन है, इसलिए उसने किले को घेर लिया। किले की रक्षा मुरारबाजी देशपांडे कर रहे थे जो अत्यंत निडर और दृढ़ निश्चयी थे। निचली माची को नुकसान पहुँचने पर भी मुरारबाजी ऊपर के किले में डटकर रक्षा करते रहे।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_12_s04_b01",
+          "order": 1,
+          "text": "Dilerkhan knew Shivaji stayed strong as long as Purandar stood free, so he besieged the great fort.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_12_s04_b02",
+          "order": 2,
+          "text": "Purandar was entrusted to Murarbaji Deshpande—a fearless, determined commander.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_12_s04_b03",
+          "order": 3,
+          "text": "When heavy cannonballs damaged the lower bastion, Murarbaji pulled his loyal men calmly to the upper fort.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 20,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_12_s04.en",
+          "duration_ms": 25360
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_12_s04.txt"
+    },
+    {
+      "scene_id": "history_chapter_12_s05",
+      "chapter_id": "history_chapter_12",
+      "order": 5,
+      "title": "Murarbaji's fearless stand",
+      "printed_pages": "46",
+      "evidence_ids": [
+        "EV_12_46"
+      ],
+      "objective_ids": [
+        "h12_o4"
+      ],
+      "character_ids": [
+        "murarbaji_deshpande"
+      ],
+      "alt_text": "Murarbaji leading loyal Maratha defenders resolutely out of Purandar's upper gate into sunlit dust.",
+      "narration_en": "With five hundred select Mavlas, Murarbaji opened the upper gate and swept downward toward the camp. So bold and skilled was his defense that even Dilerkhan watched from afar in astonishment. Outnumbered on all sides, Murarbaji never took a step backward.",
+      "narration_hi": "मुरारबाजी ने अपने पाँच सौ चुनिंदा मावळों के साथ ऊपर के किले का द्वार खोला और साहस से आगे बढ़ गए। उनकी अद्भुत वीरता और फुर्ती देखकर खुद दिलेरखान भी हैरान रह गया। चारों ओर से घिर जाने पर भी मुरारबाजी एक कदम पीछे नहीं हटे।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_12_s05_b01",
+          "order": 1,
+          "text": "With five hundred select Mavlas, Murarbaji opened the upper gate and swept downward toward the camp.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_12_s05_b02",
+          "order": 2,
+          "text": "So bold and skilled was his defense that even Dilerkhan watched from afar in astonishment.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_12_s05_b03",
+          "order": 3,
+          "text": "Outnumbered on all sides, Murarbaji never took a step backward.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 19,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_12_s05.en",
+          "duration_ms": 22645
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_12_s05.txt"
+    },
+    {
+      "scene_id": "history_chapter_12_s06",
+      "chapter_id": "history_chapter_12",
+      "order": 6,
+      "title": "Loyalty cannot be bought",
+      "printed_pages": "46-47",
+      "evidence_ids": [
+        "EV_12_46",
+        "EV_12_47"
+      ],
+      "objective_ids": [
+        "h12_o5"
+      ],
+      "character_ids": [
+        "murarbaji_deshpande"
+      ],
+      "alt_text": "Proud Murarbaji refusing Dilerkhan's gesture of riches and safety with calm unbroken dignity.",
+      "narration_en": "Admiring his skill, Dilerkhan halted his troops and offered Murarbaji safety, honors, and a rich jagir. Murarbaji answered proudly: 'We are loyal servants of Shivaji Maharaj! Who wants your jagir?' He laid down his life for Purandar—and inspired his comrades to keep fighting without fear.",
+      "narration_hi": "दिलेरखान ने उनकी वीरता देखकर युद्ध रुकवाया और मुगल सेवा में शामिल होने पर सुरक्षा तथा जागीर देने का लालच दिया। मुरारबाजी ने गर्व से उत्तर दिया, 'हम शिवाजी महाराज के निष्ठावान सेवक हैं, हमें आपकी जागीर नहीं चाहिए!' वे किले की रक्षा करते हुए अमर हो गए।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_12_s06_b01",
+          "order": 1,
+          "text": "Admiring his skill, Dilerkhan halted his troops and offered Murarbaji safety, honors, and a rich jagir.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_12_s06_b02",
+          "order": 2,
+          "text": "Murarbaji answered proudly: 'We are loyal servants of Shivaji Maharaj! Who wants your jagir?'",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_12_s06_b03",
+          "order": 3,
+          "text": "He laid down his life for Purandar—and inspired his comrades to keep fighting without fear.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 20,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_12_s06.en",
+          "duration_ms": 26868
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_12_s06.txt"
+    },
+    {
+      "scene_id": "history_chapter_12_s07",
+      "chapter_id": "history_chapter_12",
+      "order": 7,
+      "title": "Choosing people over pride",
+      "printed_pages": "47",
+      "evidence_ids": [
+        "EV_12_47"
+      ],
+      "objective_ids": [
+        "h12_o6"
+      ],
+      "character_ids": [
+        "shivaji_adult"
+      ],
+      "alt_text": "Thoughtful Shivaji standing on a quiet dusk terrace weighing the lives of his soldiers and villages.",
+      "narration_en": "News of Murarbaji's sacrifice filled Shivaji Maharaj with deep sorrow. Each fort could hold out longer, yet at the terrible cost of thousands of brave lives and ruined farms. Acting like a wise statesman, Shivaji decided on a temporary peace to protect his people.",
+      "narration_hi": "मुरारबाजी के बलिदान की खबर सुनकर शिवाजी महाराज बहुत दुखी हुए। वे जानते थे कि हर किला और लड़ा जा सकता है, पर उससे अनगिनत बहादुर सैनिक और निर्दोष किसान मारे जाएँगे। एक समझदार शासक की तरह उन्होंने प्रजा की रक्षा के लिए अस्थायी संधि करने का निर्णय लिया।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_12_s07_b01",
+          "order": 1,
+          "text": "News of Murarbaji's sacrifice filled Shivaji Maharaj with deep sorrow.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_12_s07_b02",
+          "order": 2,
+          "text": "Each fort could hold out longer, yet at the terrible cost of thousands of brave lives and ruined farms.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_12_s07_b03",
+          "order": 3,
+          "text": "Acting like a wise statesman, Shivaji decided on a temporary peace to protect his people.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 20,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_12_s07.en",
+          "duration_ms": 23153
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_12_s07.txt"
+    },
+    {
+      "scene_id": "history_chapter_12_s08",
+      "chapter_id": "history_chapter_12",
+      "order": 8,
+      "title": "Meeting Mirza Raje Jaising",
+      "printed_pages": "47-48",
+      "evidence_ids": [
+        "EV_12_47",
+        "EV_12_48"
+      ],
+      "objective_ids": [
+        "h12_o6",
+        "h12_o7"
+      ],
+      "character_ids": [
+        "shivaji_adult",
+        "mirza_raja_jaising"
+      ],
+      "alt_text": "Shivaji Maharaj and elder diplomat Mirza Raje Jaising seated respectfully in conversation inside an open royal pavilion.",
+      "narration_en": "Shivaji went personally to speak with Mirza Raje Jaising, appealing for peace across the land. A shrewd diplomat, Jaising persuaded Shivaji to sign a formal treaty with Emperor Aurangzeb. Both leaders treated each other with calm respect inside the meeting pavilion.",
+      "narration_hi": "शिवाजी स्वयं मिर्ज़ा राजे जयसिंह से मिलने गए और कहा कि इन युद्धों से जनता बहुत कष्ट उठा रही है। चतुर कूटनीतिज्ञ जयसिंह ने शिवाजी को मुगल सम्राट के साथ संधि करने के लिए राज़ी किया। दोनों नेताओं ने आपसी सम्मान के साथ बातचीत की।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_12_s08_b01",
+          "order": 1,
+          "text": "Shivaji went personally to speak with Mirza Raje Jaising, appealing for peace across the land.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_12_s08_b02",
+          "order": 2,
+          "text": "A shrewd diplomat, Jaising persuaded Shivaji to sign a formal treaty with Emperor Aurangzeb.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_12_s08_b03",
+          "order": 3,
+          "text": "Both leaders treated each other with calm respect inside the meeting pavilion.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 19,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_12_s08.en",
+          "duration_ms": 22863
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_12_s08.txt"
+    },
+    {
+      "scene_id": "history_chapter_12_s09",
+      "chapter_id": "history_chapter_12",
+      "order": 9,
+      "title": "Terms of the Treaty of Purandar",
+      "printed_pages": "48",
+      "evidence_ids": [
+        "EV_12_48"
+      ],
+      "objective_ids": [
+        "h12_o7"
+      ],
+      "character_ids": [
+        "shivaji_adult",
+        "mirza_raja_jaising"
+      ],
+      "alt_text": "A wax-sealed treaty scroll beside a small brass lamp and wooden chest resting on a low council desk.",
+      "narration_en": "In 1665, the famous Treaty of Purandar was signed. Shivaji agreed to hand over twenty-three forts and territory yielding four lakh Hons in revenue. It was a hard sacrifice, yet it kept Swaraj alive to grow strong again.",
+      "narration_hi": "सन् 1665 में ऐतिहासिक 'पुरंदर की संधि' पर हस्ताक्षर हुए। इसके अनुसार शिवाजी को तेईस किले और चार लाख होन आय वाला प्रदेश मुगलों को सौंपना पड़ा। यह कठिन फैसला था, पर इसी समझदारी ने स्वराज्य को सुरक्षित बचाए रखा।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_12_s09_b01",
+          "order": 1,
+          "text": "In 1665, the famous Treaty of Purandar was signed.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_12_s09_b02",
+          "order": 2,
+          "text": "Shivaji agreed to hand over twenty-three forts and territory yielding four lakh Hons in revenue.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_12_s09_b03",
+          "order": 3,
+          "text": "It was a hard sacrifice, yet it kept Swaraj alive to grow strong again.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 17,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_12_s09.en",
+          "duration_ms": 23246
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_12_s09.txt"
+    },
+    {
+      "scene_id": "history_chapter_12_s10",
+      "chapter_id": "history_chapter_12",
+      "order": 10,
+      "title": "An invitation to Agra",
+      "printed_pages": "48",
+      "evidence_ids": [
+        "EV_12_48"
+      ],
+      "objective_ids": [
+        "h12_o8"
+      ],
+      "character_ids": [
+        "shivaji_adult",
+        "mirza_raja_jaising"
+      ],
+      "alt_text": "Dusk silhouette of Shivaji looking north along a long road stretching toward distant horizons.",
+      "narration_en": "After the treaty, Jaising suggested Shivaji visit Aurangzeb in Agra and guaranteed his safe return. Shivaji knew the Emperor could not be trusted easily, yet weighed the risk carefully. With steady courage, he agreed to journey north—straight into an unforgettable test of wit.",
+      "narration_hi": "संधि के बाद जयसिंह ने शिवाजी को आगरा जाकर औरंगज़ेब से मिलने का सुझाव दिया और सुरक्षित लौटने का भरोसा दिलाया। शिवाजी जानते थे कि सम्राट पर आँख बंद कर विश्वास नहीं किया जा सकता, फिर भी उन्होंने सावधानी के साथ यह चुनौती स्वीकार की।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_12_s10_b01",
+          "order": 1,
+          "text": "After the treaty, Jaising suggested Shivaji visit Aurangzeb in Agra and guaranteed his safe return.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_12_s10_b02",
+          "order": 2,
+          "text": "Shivaji knew the Emperor could not be trusted easily, yet weighed the risk carefully.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_12_s10_b03",
+          "order": 3,
+          "text": "With steady courage, he agreed to journey north—straight into an unforgettable test of wit.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 20,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_12_s10.en",
+          "duration_ms": 24453
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_12_s10.txt"
+    }
+  ]
+}

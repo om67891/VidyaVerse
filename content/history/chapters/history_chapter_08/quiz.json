@@ -1,0 +1,359 @@
+{
+  "schema_version": "1.0",
+  "chapter_id": "history_chapter_08",
+  "visibility": "SERVER_ONLY_ANSWER_KEYS",
+  "question_count": 10,
+  "questions": [
+    {
+      "id": "history_chapter_08_q01",
+      "question_number": 1,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h08_o1"
+      ],
+      "evidence_ids": [
+        "EV_08_29"
+      ],
+      "prompt": "Which two Sardars did Adilshah encourage to cause trouble in the Kondana region?",
+      "options": [
+        {
+          "id": "history_chapter_08_q01_o1",
+          "text": "Maloji and Vithoji Bhonsale"
+        },
+        {
+          "id": "history_chapter_08_q01_o2",
+          "text": "Khandoji and Baji Ghorpade"
+        },
+        {
+          "id": "history_chapter_08_q01_o3",
+          "text": "Tanaji and Suryaji Malusare"
+        },
+        {
+          "id": "history_chapter_08_q01_o4",
+          "text": "Murarbaji and Firangoji"
+        }
+      ],
+      "correct_option_id": "history_chapter_08_q01_o2",
+      "correct_index": 1,
+      "explanation": "Khandoji and Baji Ghorpade were Adilshahi Sardars who created trouble in Kondana before Shivaji drove them out.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_08_q02",
+      "question_number": 2,
+      "type": "mcq",
+      "difficulty": "medium",
+      "objective_ids": [
+        "h08_o2"
+      ],
+      "evidence_ids": [
+        "EV_08_29"
+      ],
+      "prompt": "How did Shivaji handle his relative Sambhaji Mohite of Supe when he plotted against Swaraj?",
+      "options": [
+        {
+          "id": "history_chapter_08_q02_o1",
+          "text": "Made him chief of Rajgad"
+        },
+        {
+          "id": "history_chapter_08_q02_o2",
+          "text": "Handed Supe to Adilshah"
+        },
+        {
+          "id": "history_chapter_08_q02_o3",
+          "text": "Arrested him at Supe and sent him to Karnatak"
+        },
+        {
+          "id": "history_chapter_08_q02_o4",
+          "text": "Ignored the plot completely"
+        }
+      ],
+      "correct_option_id": "history_chapter_08_q02_o3",
+      "correct_index": 2,
+      "explanation": "With Shivaji, duty came before relatives; he arrested Sambhaji Mohite at Supe and banished him to Karnatak.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_08_q03",
+      "question_number": 3,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h08_o2"
+      ],
+      "evidence_ids": [
+        "EV_08_29"
+      ],
+      "prompt": "Which family from Phaltan initially fought Shivaji but later stood by him?",
+      "options": [
+        {
+          "id": "history_chapter_08_q03_o1",
+          "text": "The Moreys"
+        },
+        {
+          "id": "history_chapter_08_q03_o2",
+          "text": "The Portuguese"
+        },
+        {
+          "id": "history_chapter_08_q03_o3",
+          "text": "The Nimbalkars"
+        },
+        {
+          "id": "history_chapter_08_q03_o4",
+          "text": "The Moghuls"
+        }
+      ],
+      "correct_option_id": "history_chapter_08_q03_o3",
+      "correct_index": 2,
+      "explanation": "Bajaji Naik Nimbalkar of Phaltan initially clashed with Shivaji, though members of his family later stood by Swaraj.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_08_q04",
+      "question_number": 4,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h08_o3"
+      ],
+      "evidence_ids": [
+        "EV_08_29"
+      ],
+      "prompt": "What title had Adilshah conferred on the Moreys of Javali?",
+      "options": [
+        {
+          "id": "history_chapter_08_q04_o1",
+          "text": "Chhatrapati"
+        },
+        {
+          "id": "history_chapter_08_q04_o2",
+          "text": "Chandrarao"
+        },
+        {
+          "id": "history_chapter_08_q04_o3",
+          "text": "Peshwa"
+        },
+        {
+          "id": "history_chapter_08_q04_o4",
+          "text": "Subhedar"
+        }
+      ],
+      "correct_option_id": "history_chapter_08_q04_o2",
+      "correct_index": 1,
+      "explanation": "Adilshah granted the Moreys the jagir of Javali along with the title 'Chandrarao'.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_08_q05",
+      "question_number": 5,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h08_o3"
+      ],
+      "evidence_ids": [
+        "EV_08_29"
+      ],
+      "prompt": "Why was Javali considered hard to enter or challenge?",
+      "options": [
+        {
+          "id": "history_chapter_08_q05_o1",
+          "text": "It was built across an ocean island"
+        },
+        {
+          "id": "history_chapter_08_q05_o2",
+          "text": "It had paved royal highways"
+        },
+        {
+          "id": "history_chapter_08_q05_o3",
+          "text": "It lay inside an open flat desert"
+        },
+        {
+          "id": "history_chapter_08_q05_o4",
+          "text": "It was covered with extremely thick forest and wildlife"
+        }
+      ],
+      "correct_option_id": "history_chapter_08_q05_o4",
+      "correct_index": 3,
+      "explanation": "Javali's thick jungle barely let daylight reach the ground, making it very difficult to cross.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_08_q06",
+      "question_number": 6,
+      "type": "mcq",
+      "difficulty": "medium",
+      "objective_ids": [
+        "h08_o4"
+      ],
+      "evidence_ids": [
+        "EV_08_29",
+        "EV_08_30"
+      ],
+      "prompt": "How did Yeshwantrao Morey behave after Shivaji helped him become Chandrarao in 1645?",
+      "options": [
+        {
+          "id": "history_chapter_08_q06_o1",
+          "text": "He handed Rairi peacefully to Shivaji"
+        },
+        {
+          "id": "history_chapter_08_q06_o2",
+          "text": "He immediately joined Rajgad council"
+        },
+        {
+          "id": "history_chapter_08_q06_o3",
+          "text": "He retired to Verul"
+        },
+        {
+          "id": "history_chapter_08_q06_o4",
+          "text": "He broke his promise, harassed people, and sent a rude reply"
+        }
+      ],
+      "correct_option_id": "history_chapter_08_q06_o4",
+      "correct_index": 3,
+      "explanation": "Yeshwantrao forgot his promise, harassed Shivaji's territory, and answered Shivaji's note rudely.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_08_q07",
+      "question_number": 7,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h08_o5"
+      ],
+      "evidence_ids": [
+        "EV_08_30"
+      ],
+      "prompt": "How long did Yeshwantrao hold out inside Fort Rairi before giving up?",
+      "options": [
+        {
+          "id": "history_chapter_08_q07_o1",
+          "text": "One day"
+        },
+        {
+          "id": "history_chapter_08_q07_o2",
+          "text": "Two years"
+        },
+        {
+          "id": "history_chapter_08_q07_o3",
+          "text": "One week"
+        },
+        {
+          "id": "history_chapter_08_q07_o4",
+          "text": "Three months"
+        }
+      ],
+      "correct_option_id": "history_chapter_08_q07_o4",
+      "correct_index": 3,
+      "explanation": "After retreating from Javali, Yeshwantrao held out inside Rairi for three months before surrendering.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_08_q08",
+      "question_number": 8,
+      "type": "mcq",
+      "difficulty": "medium",
+      "objective_ids": [
+        "h08_o5"
+      ],
+      "evidence_ids": [
+        "EV_08_30"
+      ],
+      "prompt": "Why was the conquest of Javali such an important landmark for Swaraj?",
+      "options": [
+        {
+          "id": "history_chapter_08_q08_o1",
+          "text": "It opened direct rule over Delhi"
+        },
+        {
+          "id": "history_chapter_08_q08_o2",
+          "text": "It replaced the Marathi language"
+        },
+        {
+          "id": "history_chapter_08_q08_o3",
+          "text": "It doubled the boundaries of Swaraj and added strong forts and troops"
+        },
+        {
+          "id": "history_chapter_08_q08_o4",
+          "text": "It ended the need for any forts"
+        }
+      ],
+      "correct_option_id": "history_chapter_08_q08_o3",
+      "correct_index": 2,
+      "explanation": "Printed p. 30 notes Javali doubled Swaraj's boundaries and brought Yeshwantrao's army and Fort Rairi into Swaraj.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_08_q09",
+      "question_number": 9,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h08_o6"
+      ],
+      "evidence_ids": [
+        "EV_08_30"
+      ],
+      "prompt": "What new name did Shivaji give to Fort Rairi?",
+      "options": [
+        {
+          "id": "history_chapter_08_q09_o1",
+          "text": "Raigad"
+        },
+        {
+          "id": "history_chapter_08_q09_o2",
+          "text": "Sinhagad"
+        },
+        {
+          "id": "history_chapter_08_q09_o3",
+          "text": "Torana"
+        },
+        {
+          "id": "history_chapter_08_q09_o4",
+          "text": "Pratapgad"
+        }
+      ],
+      "correct_option_id": "history_chapter_08_q09_o1",
+      "correct_index": 0,
+      "explanation": "Shivaji renamed the strong Rairi fort as 'Raigad'.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_08_q10",
+      "question_number": 10,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h08_o6"
+      ],
+      "evidence_ids": [
+        "EV_08_30"
+      ],
+      "prompt": "On which nearby hill did Shivaji build the new fort Pratapgad?",
+      "options": [
+        {
+          "id": "history_chapter_08_q10_o1",
+          "text": "Shivneri hill"
+        },
+        {
+          "id": "history_chapter_08_q10_o2",
+          "text": "Murumbdeo hill"
+        },
+        {
+          "id": "history_chapter_08_q10_o3",
+          "text": "Bhorpya hill"
+        },
+        {
+          "id": "history_chapter_08_q10_o4",
+          "text": "Kurte island"
+        }
+      ],
+      "correct_option_id": "history_chapter_08_q10_o3",
+      "correct_index": 2,
+      "explanation": "Shivaji built the new fort Pratapgad on Bhorpya hill near Javali.",
+      "review_status": "needs_review"
+    }
+  ]
+}

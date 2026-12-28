@@ -1,0 +1,16 @@
+SCENE_ID: history_chapter_06_s04
+CHAPTER: 06 — The Oath of Swaraj (printed pp. 21-22)
+SCENE_TITLE: What Swaraj means
+PALETTE: Mountain greens, temple stone, sunrise warmth and measured solemnity.
+
+STYLE:
+Original hand-painted 2D animated storybook illustration inspired by warm gouache and watercolor textures, natural human proportions, expressive respectful faces, detailed 17th-century Maharashtrian basalt forts and tiled-roof villages, soft painterly lighting. 16:9 widescreen, NO text/logos/watermarks/baked-in captions, lower-left third reserved as calm low-detail caption safe area.
+
+CHARACTER_REFERENCES:
+- (Environment / non-named group scene)
+
+VISUAL_PROMPT:
+Peaceful sunlit Maharashtra village with open wooden doors, smiling families, artisans sharing goods, children playing safely near a stone well; green hills behind; calm lower-left earth; no text.
+
+NEGATIVE_CONSTRAINTS:
+No text, letters, numbers, Devanagari script, banners with words, logos, watermarks, UI boxes, borders, graphic blood/violence, or modern objects.

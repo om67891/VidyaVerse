@@ -130,8 +130,8 @@ class PackageCGateTest(unittest.TestCase):
                 "/api/v2/chat",
                 json={
                     "text": "Hypotenuse is 13 cm and leg is 5 cm, find other leg and draw triangle",
-                    "scope": {"subject_id": "mathematics", "board_id": "maharashtra_ssc", "standard": 10, "scope_type": "subject"},
-                    "persona_id": "aryabhata",
+                    "scope": {"subject_id": "mathematics", "board_id": "maharashtra_ssc", "standard": 4, "scope_type": "subject"},
+                    "persona_id": "maths_guide",
                 },
                 headers={"X-CSRF-Token": csrf},
             )
@@ -140,7 +140,7 @@ class PackageCGateTest(unittest.TestCase):
         self.assertEqual(body["mode"], "verified_math")
         self.assertEqual(body["model_provider"],"local")
         self.assertEqual(body["status"], "completed")
-        self.assertEqual(body["speaker_persona_id"], "aryabhata")
+        self.assertEqual(body["speaker_persona_id"], "maths_guide")
         btypes = [b["type"] for b in body["blocks"]]
         self.assertIn("math_steps", btypes)
         self.assertIn("svg_diagram", btypes)

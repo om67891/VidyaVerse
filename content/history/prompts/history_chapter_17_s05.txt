@@ -1,0 +1,16 @@
+SCENE_ID: history_chapter_17_s05
+CHAPTER: 17 — Management of Forts and the Navy (printed pp. 67)
+SCENE_TITLE: Protecting cannons from monsoon
+PALETTE: Architectural blueprint slate, stone grey, coastal teal sea, teakwood brown, warm sunlit brass.
+
+STYLE:
+Original hand-painted 2D animated storybook illustration inspired by warm gouache and watercolor textures, natural human proportions, expressive respectful faces, detailed 17th-century Maharashtrian basalt forts and tiled-roof villages, soft painterly lighting. 16:9 widescreen, NO text/logos/watermarks/baked-in captions, lower-left third reserved as calm low-detail caption safe area.
+
+CHARACTER_REFERENCES:
+- (Environment / non-named group scene)
+
+VISUAL_PROMPT:
+Cloud-gathering hilltop fort bastion overlooking green valley; careful craftsmen gently brushing a neat protective wax coat onto a heavy cast-metal cannon to stop monsoon rusting; stacked stone and iron cannonballs neatly beside carriage; calm lower-left stone; no text.
+
+NEGATIVE_CONSTRAINTS:
+No text, letters, numbers, Devanagari script, banners with words, logos, watermarks, UI boxes, borders, graphic blood/violence, or modern objects.

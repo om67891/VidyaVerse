@@ -1,0 +1,69 @@
+{
+  "scene_id": "history_chapter_17_s06",
+  "chapter_id": "history_chapter_17",
+  "order": 6,
+  "title": "Why Swaraj needed a navy",
+  "printed_pages": "67-68",
+  "evidence_ids": [
+    "EV_17_67",
+    "EV_17_68"
+  ],
+  "objective_ids": [
+    "h17_o6"
+  ],
+  "character_ids": [
+    "shivaji_adult"
+  ],
+  "alt_text": "Shivaji standing calmly on a sunny Konkan beach beside skilled shipwrights inspecting a wooden shipyard hull.",
+  "narration_en": "Foreign powers—the English, Portuguese, Siddis, and Dutch—controlled strong ships along the coast. When coastal villages suffered plunder from sea raiders, Shivaji acted with vision. He built dockyards along Konkan to create an independent Maratha navy of his own.",
+  "narration_hi": "अंग्रेज़, पुर्तगाली, सिद्दी और डच समुद्री शक्तियाँ तटीय गाँवों को परेशान करती थीं। समुद्र तट के गाँवों की सुरक्षा के लिए शिवाजी ने दूरदर्शिता दिखाते हुए कई जहाज़ निर्माण गोदी (डॉकयार्ड) बनवाए। इस तरह उन्होंने एक स्वतंत्र और मज़बूत मराठा नौसेना की स्थापना की।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_17_s06_b01",
+      "order": 1,
+      "text": "Foreign powers—the English, Portuguese, Siddis, and Dutch—controlled strong ships along the coast.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_17_s06_b02",
+      "order": 2,
+      "text": "When coastal villages suffered plunder from sea raiders, Shivaji acted with vision.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_17_s06_b03",
+      "order": 3,
+      "text": "He built dockyards along Konkan to create an independent Maratha navy of his own.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 17,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_17_s06.en",
+      "duration_ms": 24438
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_17_s06.txt"
+}

@@ -1,0 +1,358 @@
+{
+  "schema_version": "1.0",
+  "chapter_id": "history_chapter_14",
+  "visibility": "SERVER_ONLY_ANSWER_KEYS",
+  "question_count": 10,
+  "questions": [
+    {
+      "id": "history_chapter_14_q01",
+      "question_number": 1,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h14_o1"
+      ],
+      "evidence_ids": [
+        "EV_14_53"
+      ],
+      "prompt": "Which fort did Jijamata strongly wish Shivaji to recapture from the Moghuls?",
+      "options": [
+        {
+          "id": "history_chapter_14_q01_o1",
+          "text": "Jinji"
+        },
+        {
+          "id": "history_chapter_14_q01_o2",
+          "text": "Panhala"
+        },
+        {
+          "id": "history_chapter_14_q01_o3",
+          "text": "Kondana"
+        },
+        {
+          "id": "history_chapter_14_q01_o4",
+          "text": "Surat"
+        }
+      ],
+      "correct_option_id": "history_chapter_14_q01_o3",
+      "correct_index": 2,
+      "explanation": "Jijamata felt it was unsafe to leave the strong Kondana fort in enemy hands.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_14_q02",
+      "question_number": 2,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h14_o2"
+      ],
+      "evidence_ids": [
+        "EV_14_53"
+      ],
+      "prompt": "Which village near Mahad in Konkan was Tanaji Malusare's home?",
+      "options": [
+        {
+          "id": "history_chapter_14_q02_o1",
+          "text": "Umrathe"
+        },
+        {
+          "id": "history_chapter_14_q02_o2",
+          "text": "Apegaon"
+        },
+        {
+          "id": "history_chapter_14_q02_o3",
+          "text": "Narasi"
+        },
+        {
+          "id": "history_chapter_14_q02_o4",
+          "text": "Dehu"
+        }
+      ],
+      "correct_option_id": "history_chapter_14_q02_o1",
+      "correct_index": 0,
+      "explanation": "Tanaji came from the village Umrathe near Mahad in the Konkan.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_14_q03",
+      "question_number": 3,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h14_o3"
+      ],
+      "evidence_ids": [
+        "EV_14_54"
+      ],
+      "prompt": "Whose wedding preparations was Tanaji postponing to recapture Kondana?",
+      "options": [
+        {
+          "id": "history_chapter_14_q03_o1",
+          "text": "His brother's wedding"
+        },
+        {
+          "id": "history_chapter_14_q03_o2",
+          "text": "His son Raiba's wedding"
+        },
+        {
+          "id": "history_chapter_14_q03_o3",
+          "text": "Shivaji's wedding"
+        },
+        {
+          "id": "history_chapter_14_q03_o4",
+          "text": "Udaybhan's wedding"
+        }
+      ],
+      "correct_option_id": "history_chapter_14_q03_o2",
+      "correct_index": 1,
+      "explanation": "Tanaji said he would first perform Kondana's 'marriage' and Raiba's wedding could wait.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_14_q04",
+      "question_number": 4,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h14_o4"
+      ],
+      "evidence_ids": [
+        "EV_14_54"
+      ],
+      "prompt": "Who was the vigilant officer in charge of Fort Kondana under the Moghuls?",
+      "options": [
+        {
+          "id": "history_chapter_14_q04_o1",
+          "text": "Dilerkhan"
+        },
+        {
+          "id": "history_chapter_14_q04_o2",
+          "text": "Udaybhan"
+        },
+        {
+          "id": "history_chapter_14_q04_o3",
+          "text": "Siddi Jauhar"
+        },
+        {
+          "id": "history_chapter_14_q04_o4",
+          "text": "Afzalkhan"
+        }
+      ],
+      "correct_option_id": "history_chapter_14_q04_o2",
+      "correct_index": 1,
+      "explanation": "Udaybhan, a Rajput officer appointed by Jaising, was in charge of Kondana.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_14_q05",
+      "question_number": 5,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h14_o5"
+      ],
+      "evidence_ids": [
+        "EV_14_55"
+      ],
+      "prompt": "Who was Tanaji's younger brother who waited outside Kalyan gate?",
+      "options": [
+        {
+          "id": "history_chapter_14_q05_o1",
+          "text": "Raiba"
+        },
+        {
+          "id": "history_chapter_14_q05_o2",
+          "text": "Firangoji"
+        },
+        {
+          "id": "history_chapter_14_q05_o3",
+          "text": "Suryaji Malusare"
+        },
+        {
+          "id": "history_chapter_14_q05_o4",
+          "text": "Murarbaji"
+        }
+      ],
+      "correct_option_id": "history_chapter_14_q05_o3",
+      "correct_index": 2,
+      "explanation": "Tanaji's younger brother Suryaji led 500 troops to the Kalyan gate.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_14_q06",
+      "question_number": 6,
+      "type": "mcq",
+      "difficulty": "medium",
+      "objective_ids": [
+        "h14_o6"
+      ],
+      "evidence_ids": [
+        "EV_14_55"
+      ],
+      "prompt": "How does the Standard IV textbook say Tanaji's troops climbed the western precipice?",
+      "options": [
+        {
+          "id": "history_chapter_14_q06_o1",
+          "text": "They crossed by boats"
+        },
+        {
+          "id": "history_chapter_14_q06_o2",
+          "text": "They built a wooden bridge"
+        },
+        {
+          "id": "history_chapter_14_q06_o3",
+          "text": "Five or six climbed up by crevices and tied a thick rope to a strong tree for others"
+        },
+        {
+          "id": "history_chapter_14_q06_o4",
+          "text": "They marched through the front gate in daylight"
+        }
+      ],
+      "correct_option_id": "history_chapter_14_q06_o3",
+      "correct_index": 2,
+      "explanation": "Printed p. 55 specifically explains five or six climbers scaled rock crevices and tied a thick rope to a tree.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_14_q07",
+      "question_number": 7,
+      "type": "mcq",
+      "difficulty": "medium",
+      "objective_ids": [
+        "h14_o7"
+      ],
+      "evidence_ids": [
+        "EV_14_55"
+      ],
+      "prompt": "What decisive action did Suryaji take to stop the retreating Mavlas?",
+      "options": [
+        {
+          "id": "history_chapter_14_q07_o1",
+          "text": "He raised a white flag"
+        },
+        {
+          "id": "history_chapter_14_q07_o2",
+          "text": "He left the fort unattended"
+        },
+        {
+          "id": "history_chapter_14_q07_o3",
+          "text": "He sent everyone home immediately"
+        },
+        {
+          "id": "history_chapter_14_q07_o4",
+          "text": "He cut off the climbing rope blocking retreat and rallied them back"
+        }
+      ],
+      "correct_option_id": "history_chapter_14_q07_o4",
+      "correct_index": 3,
+      "explanation": "Suryaji cut the rope and urged the Mavlas to return and finish winning the fort.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_14_q08",
+      "question_number": 8,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h14_o8"
+      ],
+      "evidence_ids": [
+        "EV_14_56"
+      ],
+      "prompt": "In which year was Kondana recaptured and renamed Sinhagad?",
+      "options": [
+        {
+          "id": "history_chapter_14_q08_o1",
+          "text": "1670"
+        },
+        {
+          "id": "history_chapter_14_q08_o2",
+          "text": "1680"
+        },
+        {
+          "id": "history_chapter_14_q08_o3",
+          "text": "1665"
+        },
+        {
+          "id": "history_chapter_14_q08_o4",
+          "text": "1674"
+        }
+      ],
+      "correct_option_id": "history_chapter_14_q08_o1",
+      "correct_index": 0,
+      "explanation": "Printed p. 56 states this historic event took place in 1670.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_14_q09",
+      "question_number": 9,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h14_o8"
+      ],
+      "evidence_ids": [
+        "EV_14_56"
+      ],
+      "prompt": "What new name was given to Fort Kondana in memory of Tanaji?",
+      "options": [
+        {
+          "id": "history_chapter_14_q09_o1",
+          "text": "Prachandgad"
+        },
+        {
+          "id": "history_chapter_14_q09_o2",
+          "text": "Sinhagad"
+        },
+        {
+          "id": "history_chapter_14_q09_o3",
+          "text": "Rajgad"
+        },
+        {
+          "id": "history_chapter_14_q09_o4",
+          "text": "Raigad"
+        }
+      ],
+      "correct_option_id": "history_chapter_14_q09_o2",
+      "correct_index": 1,
+      "explanation": "Kondana became 'Sinhagad' in memory of the lion-hearted warrior Tanaji.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_14_q10",
+      "question_number": 10,
+      "type": "mcq",
+      "difficulty": "medium",
+      "objective_ids": [
+        "h14_o3"
+      ],
+      "evidence_ids": [
+        "EV_14_56"
+      ],
+      "prompt": "How did Shivaji Maharaj honor Tanaji's family after the battle?",
+      "options": [
+        {
+          "id": "history_chapter_14_q10_o1",
+          "text": "He forgot about Umrathe"
+        },
+        {
+          "id": "history_chapter_14_q10_o2",
+          "text": "He closed the temple"
+        },
+        {
+          "id": "history_chapter_14_q10_o3",
+          "text": "He moved the village to Agra"
+        },
+        {
+          "id": "history_chapter_14_q10_o4",
+          "text": "He personally visited Umrathe and performed Raiba's wedding"
+        }
+      ],
+      "correct_option_id": "history_chapter_14_q10_o4",
+      "correct_index": 3,
+      "explanation": "Later on, Shivaji Raje personally went to Umrathe and performed the wedding of Raiba.",
+      "review_status": "needs_review"
+    }
+  ]
+}

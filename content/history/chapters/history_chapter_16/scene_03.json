@@ -1,0 +1,70 @@
+{
+  "scene_id": "history_chapter_16_s03",
+  "chapter_id": "history_chapter_16",
+  "order": 3,
+  "title": "Royal welcome in Golconda",
+  "printed_pages": "60-61",
+  "evidence_ids": [
+    "EV_16_60",
+    "EV_16_61"
+  ],
+  "objective_ids": [
+    "h16_o3"
+  ],
+  "character_ids": [
+    "shivaji_adult",
+    "kutubshah"
+  ],
+  "alt_text": "Crowds showering flower petals from terraced rooftops as Shivaji enters the grand archways of Golconda.",
+  "narration_en": "Abulhasan Kutubshah of Golconda warmly invited Shivaji to visit his capital. Stories of Shivaji's bravery were famous across India, so citizens lined the streets. From rooftops all along the road, people happily showered him with flower petals.",
+  "narration_hi": "गोलकुंडा के अबुलहसन कुतुबशाह ने शिवाजी को सादर अपनी राजधानी आमंत्रित किया। शिवाजी के साहस की कहानियाँ पूरे देश में प्रसिद्ध थीं, इसलिए सड़कों पर जनता की भीड़ उमड़ पड़ी। लोगों ने घरों की छतों से फूलों की वर्षा करके उनका भव्य स्वागत किया।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_16_s03_b01",
+      "order": 1,
+      "text": "Abulhasan Kutubshah of Golconda warmly invited Shivaji to visit his capital.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_16_s03_b02",
+      "order": 2,
+      "text": "Stories of Shivaji's bravery were famous across India, so citizens lined the streets.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_16_s03_b03",
+      "order": 3,
+      "text": "From rooftops all along the road, people happily showered him with flower petals.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 17,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_16_s03.en",
+      "duration_ms": 22135
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_16_s03.txt"
+}

@@ -1,0 +1,16 @@
+SCENE_ID: history_chapter_04_s02
+CHAPTER: 04 — Shivaji's Childhood (printed pp. 12)
+SCENE_TITLE: Fort Shivneri
+PALETTE: Sunlit Shivneri, nurturing amber interiors, playful green courtyard.
+
+STYLE:
+Original hand-painted 2D animated storybook illustration inspired by warm gouache and watercolor textures, natural human proportions, expressive respectful faces, detailed 17th-century Maharashtrian basalt forts and tiled-roof villages, soft painterly lighting. 16:9 widescreen, NO text/logos/watermarks/baked-in captions, lower-left third reserved as calm low-detail caption safe area.
+
+CHARACTER_REFERENCES:
+- (Environment / non-named group scene)
+
+VISUAL_PROMPT:
+Recognizable sunlit 17th-century hill fort inspired by Shivneri near Junnar with steep basalt cliffs on all sides, sturdy arched stone Maha Darwaja gate, green trees; calm lower-left grassy slope; no text.
+
+NEGATIVE_CONSTRAINTS:
+No text, letters, numbers, Devanagari script, banners with words, logos, watermarks, UI boxes, borders, graphic blood/violence, or modern objects.

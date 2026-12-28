@@ -1,0 +1,68 @@
+{
+  "scene_id": "history_chapter_16_s08",
+  "chapter_id": "history_chapter_16",
+  "order": 8,
+  "title": "A generous letter of brotherhood",
+  "printed_pages": "62",
+  "evidence_ids": [
+    "EV_16_62"
+  ],
+  "objective_ids": [
+    "h16_o6"
+  ],
+  "character_ids": [
+    "shivaji_adult"
+  ],
+  "alt_text": "Shivaji writing a calm thoughtful letter on cream parchment beside a brass lamp and rolled silk gift.",
+  "narration_en": "Though hurt by Vyankoji's attack, Shivaji answered with forgiveness and generosity. He gave Vyankoji territory south of Jinji and gifted a share of Karnatak to Deepabai, Vyankoji's wife. In his letter he advised gently: 'Do not trust enemies; follow the path of courage!'",
+  "narration_hi": "व्यंकोजी के व्यवहार से दुखी होने के बावजूद शिवाजी ने उदारता और भाईचारे से उत्तर दिया। उन्होंने जिंजी के दक्षिण का प्रदेश व्यंकोजी को और कर्नाटक का एक छोटा भाग उनकी पत्नी दीपाबाई को सम्मानपूर्वक दे दिया। पत्र में उन्होंने सीख दी—'शत्रुओं पर विश्वास मत करो, साहस के मार्ग पर चलो!'",
+  "captions": [
+    {
+      "beat_id": "history_chapter_16_s08_b01",
+      "order": 1,
+      "text": "Though hurt by Vyankoji's attack, Shivaji answered with forgiveness and generosity.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_16_s08_b02",
+      "order": 2,
+      "text": "He gave Vyankoji territory south of Jinji and gifted a share of Karnatak to Deepabai, Vyankoji's wife.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_16_s08_b03",
+      "order": 3,
+      "text": "In his letter he advised gently: 'Do not trust enemies; follow the path of courage!'",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 20,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_16_s08.en",
+      "duration_ms": 24506
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_16_s08.txt"
+}

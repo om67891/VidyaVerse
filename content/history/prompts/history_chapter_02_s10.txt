@@ -1,0 +1,16 @@
+SCENE_ID: history_chapter_02_s10
+CHAPTER: 02 — Work of the Saints (printed pp. 6)
+SCENE_TITLE: Tukaram and compassion
+PALETTE: Gentle pilgrimage palette: river blue, golden dawn, muted saffron and soft green.
+
+STYLE:
+Original hand-painted 2D animated storybook illustration inspired by warm gouache and watercolor textures, natural human proportions, expressive respectful faces, detailed 17th-century Maharashtrian basalt forts and tiled-roof villages, soft painterly lighting. 16:9 widescreen, NO text/logos/watermarks/baked-in captions, lower-left third reserved as calm low-detail caption safe area.
+
+CHARACTER_REFERENCES:
+- Sant Tukaram: Humble poet-saint in white dhoti, kurta and simple pagadi, carrying cymbals/manuscript.
+
+VISUAL_PROMPT:
+Warm village interaction beside the Indrayani river: Sant Tukaram speaking kindly with grateful farmers and families, symbolizing forgiveness and relief from debt; calm lower-left earth; no text or papers with readable writing.
+
+NEGATIVE_CONSTRAINTS:
+No text, letters, numbers, Devanagari script, banners with words, logos, watermarks, UI boxes, borders, graphic blood/violence, or modern objects.

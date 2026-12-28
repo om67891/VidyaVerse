@@ -1,0 +1,17 @@
+SCENE_ID: history_chapter_09_s07
+CHAPTER: 09 — Pratapgad makes History (printed pp. 34-35)
+SCENE_TITLE: Rules of the shamiana
+PALETTE: Forest charcoal green, misty cobalt hills, warm ivory shamiana tent, alert golden rim-light.
+
+STYLE:
+Original hand-painted 2D animated storybook illustration inspired by warm gouache and watercolor textures, natural human proportions, expressive respectful faces, detailed 17th-century Maharashtrian basalt forts and tiled-roof villages, soft painterly lighting. 16:9 widescreen, NO text/logos/watermarks/baked-in captions, lower-left third reserved as calm low-detail caption safe area.
+
+CHARACTER_REFERENCES:
+- Chhatrapati Shivaji Maharaj (Adult): Trimmed dark beard, warm ivory/cream angarkha with subtle gold border, rich crimson-and-gold Maratha pagadi, pearl necklace (in Ch 15 coronation: royal maroon and gold ceremonial attire).
+- Afzalkhan: Respectful historical Adilshahi court general in dark teal-and-gold long robe (jama), tall Bijapur turban; zero caricature or demonization.
+
+VISUAL_PROMPT:
+Wide formal composition outside the open ivory shamiana on Pratapgad's machi: small guards waiting at a respectful distance in background while Shivaji's vakil Pantaji Gopinath speaks politely at the entrance before Afzalkhan; misty Sahyadri backdrop; calm lower-left grass; no text.
+
+NEGATIVE_CONSTRAINTS:
+No text, letters, numbers, Devanagari script, banners with words, logos, watermarks, UI boxes, borders, graphic blood/violence, or modern objects.

@@ -1,0 +1,524 @@
+{
+  "schema_version": "1.0",
+  "chapter_id": "history_chapter_01",
+  "number": 1,
+  "title": "Maharashtra before Shivaji",
+  "printed_pages": "1-2",
+  "physical_pages": "11-12",
+  "visual_palette": "Village greens, earthen ochre, soft dawn, subdued contrast during conflict.",
+  "editorial_focus": "Explain why self-rule and welfare mattered without framing religious communities as collectively responsible.",
+  "objectives": [
+    {
+      "id": "h01_o1",
+      "label": "Self-rule (Swaraj) meaning"
+    },
+    {
+      "id": "h01_o2",
+      "label": "Monarchy in medieval India"
+    },
+    {
+      "id": "h01_o3",
+      "label": "Nizamshah of Ahmadnagar"
+    },
+    {
+      "id": "h01_o4",
+      "label": "Adilshah of Bijapur"
+    },
+    {
+      "id": "h01_o5",
+      "label": "Effects of conflict on ordinary people"
+    },
+    {
+      "id": "h01_o6",
+      "label": "Distinction between the two rival sultans"
+    },
+    {
+      "id": "h01_o7",
+      "label": "Akbar as a welfare-minded northern ruler"
+    },
+    {
+      "id": "h01_o8",
+      "label": "Krishnadevaraya as a southern ruler"
+    },
+    {
+      "id": "h01_o9",
+      "label": "Meaning of subjects' welfare"
+    },
+    {
+      "id": "h01_o10",
+      "label": "Why Swaraj mattered to Maharashtra"
+    }
+  ],
+  "scene_count": 6,
+  "quiz_count": 10,
+  "review_status": "needs_review",
+  "scenes": [
+    {
+      "scene_id": "history_chapter_01_s01",
+      "chapter_id": "history_chapter_01",
+      "order": 1,
+      "title": "A village before Swaraj",
+      "printed_pages": "1",
+      "evidence_ids": [
+        "EV_01_01"
+      ],
+      "objective_ids": [
+        "h01_o1",
+        "h01_o9"
+      ],
+      "character_ids": [],
+      "alt_text": "Warm hand-painted 17th-century Maharashtra village at dawn below green Sahyadri hills and a ridge fort, with farmers ploughing and a potter working.",
+      "narration_en": "Long ago, families lived in peaceful villages beneath the green Sahyadri hills. Farmers grew food, artisans made pots and tools, and everyone depended on safety to live well. Every year we celebrate Shivaji Maharaj because he worked for people's safety and self-rule.",
+      "narration_hi": "बहुत समय पहले, हरे-भरे सह्याद्रि पहाड़ों की तलहटी में गाँव के लोग शांति से रहते थे। किसान अन्न उगाते थे, कारीगर बर्तन और औज़ार बनाते थे, और सभी परिवार सुरक्षित जीवन पर निर्भर थे। हर वर्ष हम शिवाजी महाराज को इसलिए याद करते हैं क्योंकि उन्होंने जनता की सुरक्षा और स्वराज्य के लिए काम किया।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_01_s01_b01",
+          "order": 1,
+          "text": "Long ago, families lived in peaceful villages beneath the green Sahyadri hills.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_01_s01_b02",
+          "order": 2,
+          "text": "Farmers grew food, artisans made pots and tools, and everyone depended on safety to live well.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_01_s01_b03",
+          "order": 3,
+          "text": "Every year we celebrate Shivaji Maharaj because he worked for people's safety and self-rule.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 19,
+      "image": {
+        "status": "generated",
+        "url": "/lesson-assets/history/history_chapter_01/scene_01.webp",
+        "thumb_url": "/lesson-assets/history/history_chapter_01/thumbs/scene_01.webp",
+        "meta": {
+          "width": 1344,
+          "height": 756,
+          "aspect_ratio": 1.7778,
+          "bytes": 231230,
+          "sha256": "4f05832d1b567353b0aff985cfc7ab0acf03839483217e98d420f6296729367d",
+          "thumb_width": 320,
+          "thumb_height": 180,
+          "thumb_bytes": 15150,
+          "raw_exists": true
+        }
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_01_s01.en",
+          "duration_ms": 24022
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_01_s01.txt"
+    },
+    {
+      "scene_id": "history_chapter_01_s02",
+      "chapter_id": "history_chapter_01",
+      "order": 2,
+      "title": "Government in medieval India",
+      "printed_pages": "1",
+      "evidence_ids": [
+        "EV_01_01"
+      ],
+      "objective_ids": [
+        "h01_o2",
+        "h01_o9"
+      ],
+      "character_ids": [],
+      "alt_text": "A dignified medieval Indian king seated under a sandstone courtyard canopy listening to village petitioners.",
+      "narration_en": "Shivaji Maharaj lived in the medieval period, when monarchy was common across India. In a monarchy, a king held power over the kingdom and its people. Many rulers chased comfort and power, while only a few cared deeply about subjects' welfare.",
+      "narration_hi": "शिवाजी महाराज मध्ययुगीन काल में हुए, जब पूरे भारत में राजशाही प्रचलित थी। राजशाही में राज्य और प्रजा की सत्ता राजा के हाथ में होती थी। कई राजा अपने सुख-विलास में व्यस्त रहते थे, जबकि कुछ ही राजा प्रजा के कल्याण की चिंता करते थे।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_01_s02_b01",
+          "order": 1,
+          "text": "Shivaji Maharaj lived in the medieval period, when monarchy was common across India.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_01_s02_b02",
+          "order": 2,
+          "text": "In a monarchy, a king held power over the kingdom and its people.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_01_s02_b03",
+          "order": 3,
+          "text": "Many rulers chased comfort and power, while only a few cared deeply about subjects' welfare.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 19,
+      "image": {
+        "status": "generated",
+        "url": "/lesson-assets/history/history_chapter_01/scene_02.webp",
+        "thumb_url": "/lesson-assets/history/history_chapter_01/thumbs/scene_02.webp",
+        "meta": {
+          "width": 1344,
+          "height": 756,
+          "aspect_ratio": 1.7778,
+          "bytes": 252136,
+          "sha256": "626cb8c741e3eace350d26cca0850a50342d36952e901b112e323471a2f1d3fa",
+          "thumb_width": 320,
+          "thumb_height": 180,
+          "thumb_bytes": 16536,
+          "raw_exists": true
+        }
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_01_s02.en",
+          "duration_ms": 21922
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_01_s02.txt"
+    },
+    {
+      "scene_id": "history_chapter_01_s03",
+      "chapter_id": "history_chapter_01",
+      "order": 3,
+      "title": "Two kingdoms in the Deccan",
+      "printed_pages": "1",
+      "evidence_ids": [
+        "EV_01_01"
+      ],
+      "objective_ids": [
+        "h01_o3",
+        "h01_o4",
+        "h01_o6"
+      ],
+      "character_ids": [],
+      "alt_text": "Two separate medieval Deccan fort-cities across a rolling plateau valley, representing Ahmadnagar and Bijapur.",
+      "narration_en": "For about four hundred years before Shivaji Maharaj, Maharashtra was not free. Large parts were ruled by two rival kingdoms: the Nizamshah of Ahmadnagar and the Adilshah of Bijapur. Though they ruled separate territories, both Sultans often fought each other for power.",
+      "narration_hi": "शिवाजी महाराज से लगभग चार सौ साल पहले महाराष्ट्र स्वतंत्र नहीं था। इसका बड़ा हिस्सा दो प्रतिस्पर्धी राज्यों के अधीन था—अहमदनगर का निज़ामशाह और बीजापुर का आदिलशाह। दोनों अलग-अलग प्रदेशों पर शासन करते थे और सत्ता के लिए अक्सर आपस में लड़ते रहते थे।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_01_s03_b01",
+          "order": 1,
+          "text": "For about four hundred years before Shivaji Maharaj, Maharashtra was not free.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_01_s03_b02",
+          "order": 2,
+          "text": "Large parts were ruled by two rival kingdoms: the Nizamshah of Ahmadnagar and the Adilshah of Bijapur.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_01_s03_b03",
+          "order": 3,
+          "text": "Though they ruled separate territories, both Sultans often fought each other for power.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 19,
+      "image": {
+        "status": "generated",
+        "url": "/lesson-assets/history/history_chapter_01/scene_03.webp",
+        "thumb_url": "/lesson-assets/history/history_chapter_01/thumbs/scene_03.webp",
+        "meta": {
+          "width": 1344,
+          "height": 756,
+          "aspect_ratio": 1.7778,
+          "bytes": 201240,
+          "sha256": "eb9690fa0c84bc9f30f177153d02cc8157fa706f4a71fd36b7479b8c742899a9",
+          "thumb_width": 320,
+          "thumb_height": 180,
+          "thumb_bytes": 12478,
+          "raw_exists": true
+        }
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_01_s03.en",
+          "duration_ms": 24215
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_01_s03.txt"
+    },
+    {
+      "scene_id": "history_chapter_01_s04",
+      "chapter_id": "history_chapter_01",
+      "order": 4,
+      "title": "When conflict harms people",
+      "printed_pages": "1",
+      "evidence_ids": [
+        "EV_01_01"
+      ],
+      "objective_ids": [
+        "h01_o5"
+      ],
+      "character_ids": [],
+      "alt_text": "Worried village families beside dry, neglected farmland with an abandoned wooden plough in soft overcast light.",
+      "narration_en": "Constant wars between rival rulers made everyday life hard for ordinary villagers. When armies moved across fields, crops were harmed and families feared losing their homes. People felt helpless because no ruler stood up for their justice and safety.",
+      "narration_hi": "शासकों के लगातार युद्धों ने साधारण गाँववालों का जीवन कठिन बना दिया था। जब सेनाएँ खेतों से होकर गुज़रती थीं, तो फसलें नष्ट हो जाती थीं और परिवार अपने घरों को लेकर चिंतित रहते थे। कोई भी शासक उनके न्याय और सुरक्षा के लिए खड़ा नहीं होता था।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_01_s04_b01",
+          "order": 1,
+          "text": "Constant wars between rival rulers made everyday life hard for ordinary villagers.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_01_s04_b02",
+          "order": 2,
+          "text": "When armies moved across fields, crops were harmed and families feared losing their homes.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_01_s04_b03",
+          "order": 3,
+          "text": "People felt helpless because no ruler stood up for their justice and safety.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 18,
+      "image": {
+        "status": "generated",
+        "url": "/lesson-assets/history/history_chapter_01/scene_04.webp",
+        "thumb_url": "/lesson-assets/history/history_chapter_01/thumbs/scene_04.webp",
+        "meta": {
+          "width": 1344,
+          "height": 756,
+          "aspect_ratio": 1.7778,
+          "bytes": 235674,
+          "sha256": "033486d6e84107a939f80a73d4450fe82d89927732dd7b2117cf9e6d4173f368",
+          "thumb_width": 320,
+          "thumb_height": 180,
+          "thumb_bytes": 13408,
+          "raw_exists": true
+        }
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_01_s04.en",
+          "duration_ms": 21772
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_01_s04.txt"
+    },
+    {
+      "scene_id": "history_chapter_01_s05",
+      "chapter_id": "history_chapter_01",
+      "order": 5,
+      "title": "Rulers who cared for people",
+      "printed_pages": "1",
+      "evidence_ids": [
+        "EV_01_01"
+      ],
+      "objective_ids": [
+        "h01_o7",
+        "h01_o8",
+        "h01_o9"
+      ],
+      "character_ids": [
+        "akbar",
+        "krishnadevaraya"
+      ],
+      "alt_text": "Two separate arched architectural alcoves showing Akbar in a northern garden courtyard and Krishnadevaraya in a southern temple courtyard.",
+      "narration_en": "Not every medieval ruler ignored ordinary citizens. In the North, Emperor Akbar worked to look after his subjects' welfare. In the South, King Krishnadevaraya of Vijayanagar also cared for learning and his people.",
+      "narration_hi": "मध्ययुग के सभी राजा आम जनता की अनदेखी नहीं करते थे। उत्तर भारत में सम्राट अकबर ने अपनी प्रजा के कल्याण का ध्यान रखा। दक्षिण भारत में विजयनगर के राजा कृष्णदेवराय ने भी विद्या और जनता की भलाई को महत्व दिया।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_01_s05_b01",
+          "order": 1,
+          "text": "Not every medieval ruler ignored ordinary citizens.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_01_s05_b02",
+          "order": 2,
+          "text": "In the North, Emperor Akbar worked to look after his subjects' welfare.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_01_s05_b03",
+          "order": 3,
+          "text": "In the South, King Krishnadevaraya of Vijayanagar also cared for learning and his people.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 15,
+      "image": {
+        "status": "generated",
+        "url": "/lesson-assets/history/history_chapter_01/scene_05.webp",
+        "thumb_url": "/lesson-assets/history/history_chapter_01/thumbs/scene_05.webp",
+        "meta": {
+          "width": 1344,
+          "height": 756,
+          "aspect_ratio": 1.7778,
+          "bytes": 221932,
+          "sha256": "7d3b119deef80d7d9f195a0b01d0fec32463e3b5ea23eed35e47f349bea8b8e3",
+          "thumb_width": 320,
+          "thumb_height": 180,
+          "thumb_bytes": 13982,
+          "raw_exists": true
+        }
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_01_s05.en",
+          "duration_ms": 19032
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_01_s05.txt"
+    },
+    {
+      "scene_id": "history_chapter_01_s06",
+      "chapter_id": "history_chapter_01",
+      "order": 6,
+      "title": "Why Swaraj mattered",
+      "printed_pages": "1-2",
+      "evidence_ids": [
+        "EV_01_01",
+        "EV_01_02"
+      ],
+      "objective_ids": [
+        "h01_o1",
+        "h01_o10"
+      ],
+      "character_ids": [],
+      "alt_text": "Peaceful village gathering under a large banyan tree with an open road winding toward green Sahyadri hills and a ridge fort at dawn.",
+      "narration_en": "Swaraj means self-government—our own rule where justice and people's welfare come first. Shivaji Maharaj undertook the noble task of ending unjust rule and building Swaraj in Maharashtra. Before he began, Maharashtra's saints taught love and courage, which we explore next.",
+      "narration_hi": "स्वराज्य का अर्थ है अपना शासन—ऐसी व्यवस्था जिसमें न्याय और जनता का कल्याण सर्वोपरि हो। शिवाजी महाराज ने अन्यायी शासन का अंत कर महाराष्ट्र में स्वराज्य की स्थापना का महान कार्य उठाया। इसके पहले महाराष्ट्र के संतों ने प्रेम और साहस की शिक्षा दी, जिसे हम अगले पाठ में पढ़ेंगे।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_01_s06_b01",
+          "order": 1,
+          "text": "Swaraj means self-government—our own rule where justice and people's welfare come first.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_01_s06_b02",
+          "order": 2,
+          "text": "Shivaji Maharaj undertook the noble task of ending unjust rule and building Swaraj in Maharashtra.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_01_s06_b03",
+          "order": 3,
+          "text": "Before he began, Maharashtra's saints taught love and courage, which we explore next.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 18,
+      "image": {
+        "status": "generated",
+        "url": "/lesson-assets/history/history_chapter_01/scene_06.webp",
+        "thumb_url": "/lesson-assets/history/history_chapter_01/thumbs/scene_06.webp",
+        "meta": {
+          "width": 1344,
+          "height": 756,
+          "aspect_ratio": 1.7778,
+          "bytes": 268138,
+          "sha256": "7aaf5b96df35ec4cec2c2c28923ccb117ba34c0ab34e35b6547e36987d82e3b4",
+          "thumb_width": 320,
+          "thumb_height": 180,
+          "thumb_bytes": 17988,
+          "raw_exists": true
+        }
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_01_s06.en",
+          "duration_ms": 24298
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_01_s06.txt"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "scene_id": "history_chapter_03_s06",
+  "chapter_id": "history_chapter_03",
+  "order": 6,
+  "title": "Maloji and his responsibilities",
+  "printed_pages": "10",
+  "evidence_ids": [
+    "EV_03_10"
+  ],
+  "objective_ids": [
+    "h03_o4",
+    "h03_o8"
+  ],
+  "character_ids": [
+    "maloji_bhosale"
+  ],
+  "alt_text": "Maloji Raje meeting village farmers and scribes inside a sunlit administrative courtyard.",
+  "narration_en": "Malik Amber, the wise Chief Minister of Nizamshah, admired the bravery of Maloji and Vithoji. On his advice, Nizamshah granted Maloji the jagir of Pune and Supe Parganas. This made the Bhonsale family influential and gave them wider responsibilities.",
+  "narration_hi": "निज़ामशाह के योग्य वज़ीर मलिक अंबर मालोजी और विठोजी के पराक्रम से प्रभावित हुए। उनकी सिफ़ारिश पर निज़ामशाह ने मालोजी राजे को पुणे और सुपे परगनों की जागीर दी। इससे भोसले परिवार समृद्ध और जिम्मेदार बना।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_03_s06_b01",
+      "order": 1,
+      "text": "Malik Amber, the wise Chief Minister of Nizamshah, admired the bravery of Maloji and Vithoji.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_03_s06_b02",
+      "order": 2,
+      "text": "On his advice, Nizamshah granted Maloji the jagir of Pune and Supe Parganas.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_03_s06_b03",
+      "order": 3,
+      "text": "This made the Bhonsale family influential and gave them wider responsibilities.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 18,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_03_s06.en",
+      "duration_ms": 23750
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_03_s06.txt"
+}

@@ -1,0 +1,68 @@
+{
+  "scene_id": "history_chapter_17_s11",
+  "chapter_id": "history_chapter_17",
+  "order": 11,
+  "title": "A disciplined, respectful army",
+  "printed_pages": "68",
+  "evidence_ids": [
+    "EV_17_68"
+  ],
+  "objective_ids": [
+    "h17_o10"
+  ],
+  "character_ids": [
+    "shivaji_adult"
+  ],
+  "alt_text": "Disciplined Maratha soldiers marching calmly past safe, smiling villagers and women carrying water pots.",
+  "narration_en": "Shivaji kept strict rules for his soldiers: never harm citizens, never extort money, and avoid alcohol. Women were always to be treated with deep honor and protection. Good character and discipline earned Shivaji lasting respect as the protector of all people.",
+  "narration_hi": "शिवाजी के सैनिकों के लिए कड़े नियम थे—प्रजा को कष्ट न देना, ज़बरन धन न लेना और नशे से दूर रहना। महिलाओं का सम्मान करना अनिवार्य था, इसलिए शिवाजी को 'महिलाओं के रक्षक' के रूप में भी जाना गया। अनुशासन और अच्छे चरित्र ने उन्हें जनता का सच्चा प्रिय नेता बनाया।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_17_s11_b01",
+      "order": 1,
+      "text": "Shivaji kept strict rules for his soldiers: never harm citizens, never extort money, and avoid alcohol.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_17_s11_b02",
+      "order": 2,
+      "text": "Women were always to be treated with deep honor and protection.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_17_s11_b03",
+      "order": 3,
+      "text": "Good character and discipline earned Shivaji lasting respect as the protector of all people.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 19,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_17_s11.en",
+      "duration_ms": 22969
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_17_s11.txt"
+}

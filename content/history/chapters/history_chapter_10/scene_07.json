@@ -1,0 +1,69 @@
+{
+  "scene_id": "history_chapter_10_s07",
+  "chapter_id": "history_chapter_10",
+  "order": 7,
+  "title": "Standing firm across the pass",
+  "printed_pages": "38-40",
+  "evidence_ids": [
+    "EV_10_38",
+    "EV_10_40"
+  ],
+  "objective_ids": [
+    "h10_o5"
+  ],
+  "character_ids": [
+    "baji_prabhu_deshpande"
+  ],
+  "alt_text": "Baji Prabhu and Bandal Mavlas poised bravely across the steep rocky mouth of Ghodkhind under misty light.",
+  "narration_en": "The passage through Ghodkhind was steep, narrow, and zigzag—no large army could rush through at once. Baji Prabhu positioned Bandal soldiers neatly on ledges along both sides of the gorge. United in courage, they stood like an unbreakable stone wall guarding Shivaji's road.",
+  "narration_hi": "घोड़खिंड का रास्ता अत्यंत सँकरा, खड़ी चढ़ाई वाला और घुमावदार था, जहाँ से बड़ी सेना एक साथ नहीं निकल सकती थी। बाजी प्रभू ने बांदल सैनिकों को दोनों ओर ऊँची चट्टानों पर तैनात कर दिया। सभी सैनिक अटूट साहस के साथ एक मज़बूत दीवार बनकर वहाँ डट गए।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_10_s07_b01",
+      "order": 1,
+      "text": "The passage through Ghodkhind was steep, narrow, and zigzag—no large army could rush through at once.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_10_s07_b02",
+      "order": 2,
+      "text": "Baji Prabhu positioned Bandal soldiers neatly on ledges along both sides of the gorge.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_10_s07_b03",
+      "order": 3,
+      "text": "United in courage, they stood like an unbreakable stone wall guarding Shivaji's road.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 20,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_10_s07.en",
+      "duration_ms": 24017
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_10_s07.txt"
+}

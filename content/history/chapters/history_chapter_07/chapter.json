@@ -1,0 +1,661 @@
+{
+  "schema_version": "1.0",
+  "chapter_id": "history_chapter_07",
+  "number": 7,
+  "title": "Swaraj : First Conquest",
+  "printed_pages": "25-28",
+  "physical_pages": "35-38",
+  "visual_palette": "Sahyadri slate basalt, misty ridge teal, dawn amber, warm saffron flag accents.",
+  "editorial_focus": "Show strategic planning, teamwork across communities, honesty with found treasure, and diplomacy; keep fort capture non-violent and inspiring.",
+  "objectives": [
+    {
+      "id": "h07_o1",
+      "label": "Four powers governing Maharashtra"
+    },
+    {
+      "id": "h07_o2",
+      "label": "Strategic importance of hill forts"
+    },
+    {
+      "id": "h07_o3",
+      "label": "Torana Fort and Zunjar/Budhla Machis"
+    },
+    {
+      "id": "h07_o4",
+      "label": "Prachandgad and inclusive fort officers"
+    },
+    {
+      "id": "h07_o5",
+      "label": "Discovery and honest use of mohurs"
+    },
+    {
+      "id": "h07_o6",
+      "label": "Murumbdeo renamed Rajgad as first capital"
+    },
+    {
+      "id": "h07_o7",
+      "label": "Shivaji's diplomatic message to Adilshah"
+    },
+    {
+      "id": "h07_o8",
+      "label": "Kondana, Purandar, and Rohida forts"
+    }
+  ],
+  "scene_count": 9,
+  "quiz_count": 10,
+  "review_status": "needs_review",
+  "scenes": [
+    {
+      "scene_id": "history_chapter_07_s01",
+      "chapter_id": "history_chapter_07",
+      "order": 1,
+      "title": "Four powerful rulers",
+      "printed_pages": "25",
+      "evidence_ids": [
+        "EV_07_25"
+      ],
+      "objective_ids": [
+        "h07_o1"
+      ],
+      "character_ids": [
+        "shivaji_adolescent"
+      ],
+      "alt_text": "Young Shivaji looking out from a misty Sahyadri ridge over hills, valleys, and distant coastal plains.",
+      "narration_en": "Taking the oath at Raireshwar was only the first step on a very difficult path. In those days, Maharashtra was ruled by four strong powers: the Moghuls of Delhi, Adilshah of Bijapur, the Portuguese of Goa, and the Siddi of Janjira. Even with only a small band of loyal Mavlas, Shivaji trusted his firm resolve.",
+      "narration_hi": "रायरेश्वर में शपथ लेना तो बस पहला कदम था, आगे का रास्ता बहुत कठिन था। उस समय महाराष्ट्र पर चार बड़ी शक्तियाँ शासन कर रही थीं—दिल्ली के मुगल, बीजापुर के आदिलशाह, गोवा के पुर्तगाली और जंजीरा के सिद्दी। अपने कुछ ही निष्ठावान मावळा साथियों के साथ भी शिवाजी का हौसला अडिग था।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_07_s01_b01",
+          "order": 1,
+          "text": "Taking the oath at Raireshwar was only the first step on a very difficult path.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_07_s01_b02",
+          "order": 2,
+          "text": "In those days, Maharashtra was ruled by four strong powers: the Moghuls of Delhi, Adilshah of Bijapur, the Portuguese of Goa, and the Siddi of Janjira.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_07_s01_b03",
+          "order": 3,
+          "text": "Even with only a small band of loyal Mavlas, Shivaji trusted his firm resolve.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 25,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_07_s01.en",
+          "duration_ms": 28462
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_07_s01.txt"
+    },
+    {
+      "scene_id": "history_chapter_07_s02",
+      "chapter_id": "history_chapter_07",
+      "order": 2,
+      "title": "Why forts mattered",
+      "printed_pages": "25",
+      "evidence_ids": [
+        "EV_07_25"
+      ],
+      "objective_ids": [
+        "h07_o2"
+      ],
+      "character_ids": [
+        "shivaji_adolescent"
+      ],
+      "alt_text": "A sturdy basalt hill fort standing high above green valleys and winding village roads.",
+      "narration_en": "Shivaji held the jagir of Pune, Supe, Chakan, and Indapur, yet Bijapur officers still controlled its forts. In the hills, whoever held a fort could protect and govern the whole valley below. To build real Swaraj, Shivaji needed a strong hill fort of his own.",
+      "narration_hi": "पुणे, सूपा, चाकण और इंदापुर की जागीर शिवाजी के पास थी, पर वहाँ के किले बीजापुर के अधिकारियों के अधीन थे। पहाड़ी इलाकों में जो किले पर नियंत्रण रखता था, वही नीचे की पूरी घाटी की रक्षा कर पाता था। इसलिए स्वराज्य की नींव रखने के लिए एक मजबूत पहाड़ी किला जीतना ज़रूरी था।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_07_s02_b01",
+          "order": 1,
+          "text": "Shivaji held the jagir of Pune, Supe, Chakan, and Indapur, yet Bijapur officers still controlled its forts.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_07_s02_b02",
+          "order": 2,
+          "text": "In the hills, whoever held a fort could protect and govern the whole valley below.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_07_s02_b03",
+          "order": 3,
+          "text": "To build real Swaraj, Shivaji needed a strong hill fort of his own.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 20,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_07_s02.en",
+          "duration_ms": 24210
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_07_s02.txt"
+    },
+    {
+      "scene_id": "history_chapter_07_s03",
+      "chapter_id": "history_chapter_07",
+      "order": 3,
+      "title": "The steep ridge of Torana",
+      "printed_pages": "25-26",
+      "evidence_ids": [
+        "EV_07_25",
+        "EV_07_26"
+      ],
+      "objective_ids": [
+        "h07_o3"
+      ],
+      "character_ids": [],
+      "alt_text": "Fort Torana perched along steep rocky plateaus with a narrow guarded mountain spur called Zunjar Machi.",
+      "narration_en": "South-west of Pune in the Kanad Valley stood the famous fort of Torana, named after goddess Toranjai. Two natural fortified plateaus—Zunjar Machi and Budhla Machi—made it ideal for defense. Adilshah had neglected the fort, leaving few guards and little ammunition.",
+      "narration_hi": "पुणे के दक्षिण-पश्चिम में कानद घाटी में प्रसिद्ध तोरणा किला था, जिसका नाम देवी तोरणजाई से पड़ा। उसकी दो मजबूत माचियाँ—झुंझार माची और बुधला माची—रक्षा के लिए बहुत उपयोगी थीं। आदिलशाह ने इस किले की अनदेखी कर रखी थी, जिससे वहाँ सैनिक और गोला-बारूद बहुत कम थे।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_07_s03_b01",
+          "order": 1,
+          "text": "South-west of Pune in the Kanad Valley stood the famous fort of Torana, named after goddess Toranjai.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_07_s03_b02",
+          "order": 2,
+          "text": "Two natural fortified plateaus—Zunjar Machi and Budhla Machi—made it ideal for defense.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_07_s03_b03",
+          "order": 3,
+          "text": "Adilshah had neglected the fort, leaving few guards and little ammunition.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 18,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_07_s03.en",
+          "duration_ms": 23837
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_07_s03.txt"
+    },
+    {
+      "scene_id": "history_chapter_07_s04",
+      "chapter_id": "history_chapter_07",
+      "order": 4,
+      "title": "Ascending into Kanad Valley",
+      "printed_pages": "26",
+      "evidence_ids": [
+        "EV_07_26"
+      ],
+      "objective_ids": [
+        "h07_o3",
+        "h07_o4"
+      ],
+      "character_ids": [
+        "shivaji_adolescent",
+        "tanaji_malusare"
+      ],
+      "alt_text": "Young Shivaji, Tanaji Malusare, and agile Mavla companions climbing a misty dawn hill trail toward Torana.",
+      "narration_en": "With a select band of agile Mavlas, Shivaji entered the Kanad Valley and climbed swiftly to Torana. Tanaji Malusare raised the Maratha flag at the main gate, while loyal Yesaji Kank posted guards. The fort was won almost without resistance, and Shivaji renamed it Prachandgad.",
+      "narration_hi": "चुनिंदा फुर्तीले मावळा साथियों के साथ शिवाजी कानद घाटी से होते हुए तेजी से तोरणा पर चढ़ गए। तानाजी मालुसरे ने मुख्य द्वार पर मराठा ध्वज फहराया और येसाजी कंक ने ज़रूरी स्थानों पर पहरा बिठाया। बिना किसी बड़े विरोध के किला जीत लिया गया और शिवाजी ने इसे 'प्रचंडगड' नाम दिया।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_07_s04_b01",
+          "order": 1,
+          "text": "With a select band of agile Mavlas, Shivaji entered the Kanad Valley and climbed swiftly to Torana.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_07_s04_b02",
+          "order": 2,
+          "text": "Tanaji Malusare raised the Maratha flag at the main gate, while loyal Yesaji Kank posted guards.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_07_s04_b03",
+          "order": 3,
+          "text": "The fort was won almost without resistance, and Shivaji renamed it Prachandgad.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 20,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_07_s04.en",
+          "duration_ms": 25010
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_07_s04.txt"
+    },
+    {
+      "scene_id": "history_chapter_07_s05",
+      "chapter_id": "history_chapter_07",
+      "order": 5,
+      "title": "Teamwork across communities",
+      "printed_pages": "26",
+      "evidence_ids": [
+        "EV_07_26"
+      ],
+      "objective_ids": [
+        "h07_o4"
+      ],
+      "character_ids": [
+        "shivaji_adolescent"
+      ],
+      "alt_text": "Diverse Maratha, Brahmin, Prabhu, Koli, Ramoshi, and Mahar fort officials and guards working together peacefully inside Torana courtyard.",
+      "narration_en": "Shivaji carefully organized the fort by appointing a Maratha Killedar, a Brahmin Sabnis, and a Prabhu Karkhanis. The garrison brought together Mavlas, Kolis, Ramoshis, Mahars, and brave people from many communities. In Swaraj, everyone was treated equally without discrimination by caste.",
+      "narration_hi": "शिवाजी ने किले की सुचारु व्यवस्था के लिए मराठा किलेदार, ब्राह्मण सबनीस और प्रभू कारखानीस नियुक्त किए। पहरेदारी में मावळा, कोळी, रामोशी, महार और अनेक समुदायों के बहादुर लोग शामिल थे। स्वराज्य में सभी को समान सम्मान दिया जाता था और जाति के आधार पर कोई भेदभाव नहीं था।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_07_s05_b01",
+          "order": 1,
+          "text": "Shivaji carefully organized the fort by appointing a Maratha Killedar, a Brahmin Sabnis, and a Prabhu Karkhanis.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_07_s05_b02",
+          "order": 2,
+          "text": "The garrison brought together Mavlas, Kolis, Ramoshis, Mahars, and brave people from many communities.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_07_s05_b03",
+          "order": 3,
+          "text": "In Swaraj, everyone was treated equally without discrimination by caste.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 19,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_07_s05.en",
+          "duration_ms": 27212
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_07_s05.txt"
+    },
+    {
+      "scene_id": "history_chapter_07_s06",
+      "chapter_id": "history_chapter_07",
+      "order": 6,
+      "title": "Honest treasure for Swaraj",
+      "printed_pages": "26",
+      "evidence_ids": [
+        "EV_07_26"
+      ],
+      "objective_ids": [
+        "h07_o5"
+      ],
+      "character_ids": [
+        "shivaji_adolescent"
+      ],
+      "alt_text": "Fort repair workers handing four sealed brass pots of gold coins honestly to young Shivaji.",
+      "narration_en": "While repairing Torana's walls, workers uncovered four metal pots brimming with gold mohurs. No worker kept a single coin—they brought every pot straight to Shivaji because it belonged to Swaraj. Gratitude filled the fort as the treasure helped purchase supplies and plan a second stronghold.",
+      "narration_hi": "किले की मरम्मत के दौरान मज़दूरों को सोने की मोहरों से भरे चार बर्तन मिले। किसी ने भी एक सिक्का अपने लिए नहीं रखा और पूरा धन सीधे शिवाजी को सौंप दिया, क्योंकि वह स्वराज्य का धन था। इस अप्रत्याशित सहयोग से किले की सुरक्षा और नए निर्माण की तैयारी आसान हो गई।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_07_s06_b01",
+          "order": 1,
+          "text": "While repairing Torana's walls, workers uncovered four metal pots brimming with gold mohurs.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_07_s06_b02",
+          "order": 2,
+          "text": "No worker kept a single coin—they brought every pot straight to Shivaji because it belonged to Swaraj.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_07_s06_b03",
+          "order": 3,
+          "text": "Gratitude filled the fort as the treasure helped purchase supplies and plan a second stronghold.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 20,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_07_s06.en",
+          "duration_ms": 24652
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_07_s06.txt"
+    },
+    {
+      "scene_id": "history_chapter_07_s07",
+      "chapter_id": "history_chapter_07",
+      "order": 7,
+      "title": "Rajgad, the first capital",
+      "printed_pages": "26-27",
+      "evidence_ids": [
+        "EV_07_26",
+        "EV_07_27"
+      ],
+      "objective_ids": [
+        "h07_o6"
+      ],
+      "character_ids": [],
+      "alt_text": "Stone masons, carpenters, and artisans actively constructing fortifications and courtyards atop Fort Rajgad.",
+      "narration_en": "About fifteen kilometres east of Torana rose the steep, unfinished hill fort of Murumbdeo. Using the treasure from Torana, Shivaji completed its strong walls and named it Rajgad. Masons, carpenters, and artisans built palaces and workshops, making Rajgad Swaraj's first capital.",
+      "narration_hi": "तोरणा से लगभग पंद्रह किलोमीटर पूर्व में मुरुंबदेव की ऊँची पहाड़ी पर एक अधूरा किला था। तोरणा से मिले धन से शिवाजी ने उसकी किलेबंदी पूरी करवाई और उसे 'राजगड' नाम दिया। कारीगरों और मिस्त्रियों ने वहाँ महल और कार्यशालाएँ बनाईं, और राजगड स्वराज्य की पहली राजधानी बना।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_07_s07_b01",
+          "order": 1,
+          "text": "About fifteen kilometres east of Torana rose the steep, unfinished hill fort of Murumbdeo.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_07_s07_b02",
+          "order": 2,
+          "text": "Using the treasure from Torana, Shivaji completed its strong walls and named it Rajgad.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_07_s07_b03",
+          "order": 3,
+          "text": "Masons, carpenters, and artisans built palaces and workshops, making Rajgad Swaraj's first capital.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 19,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_07_s07.en",
+          "duration_ms": 26111
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_07_s07.txt"
+    },
+    {
+      "scene_id": "history_chapter_07_s08",
+      "chapter_id": "history_chapter_07",
+      "order": 8,
+      "title": "Diplomacy with Bijapur",
+      "printed_pages": "27",
+      "evidence_ids": [
+        "EV_07_27"
+      ],
+      "objective_ids": [
+        "h07_o7"
+      ],
+      "character_ids": [
+        "shahaji_raje"
+      ],
+      "alt_text": "Shahaji Raje calmly presenting a diplomatic scroll inside the domed court of Bijapur.",
+      "narration_en": "Jealous local informants complained to Adilshah's collector at Shirval about Shivaji's rapid progress. When Bijapur questioned Shahaji Raje, he calmly replied that Shivaji took the fort to manage the jagir better. Shivaji sent a similar polite message to Bijapur, buying valuable time for young Swaraj.",
+      "narration_hi": "शिवाजी की तेज़ प्रगति से जलने वाले कुछ लोगों ने शिरवल के आदिलशाही अधिकारी से शिकायत कर दी। बीजापुर दरबार के पूछने पर शहाजी राजे ने चतुराई से कहा कि जागीर के बेहतर प्रबंध के लिए शिवाजी ने किला सँभाला होगा। शिवाजी ने भी ऐसा ही विनम्र संदेश भेजकर स्वराज्य के लिए बहुमूल्य समय बचाया।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_07_s08_b01",
+          "order": 1,
+          "text": "Jealous local informants complained to Adilshah's collector at Shirval about Shivaji's rapid progress.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_07_s08_b02",
+          "order": 2,
+          "text": "When Bijapur questioned Shahaji Raje, he calmly replied that Shivaji took the fort to manage the jagir better.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_07_s08_b03",
+          "order": 3,
+          "text": "Shivaji sent a similar polite message to Bijapur, buying valuable time for young Swaraj.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 20,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_07_s08.en",
+          "duration_ms": 26029
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_07_s08.txt"
+    },
+    {
+      "scene_id": "history_chapter_07_s09",
+      "chapter_id": "history_chapter_07",
+      "order": 9,
+      "title": "Swaraj gains strength",
+      "printed_pages": "27",
+      "evidence_ids": [
+        "EV_07_27"
+      ],
+      "objective_ids": [
+        "h07_o8"
+      ],
+      "character_ids": [
+        "shivaji_adolescent"
+      ],
+      "alt_text": "Panoramic dawn view across four neighboring Sahyadri hill forts with saffron flags glowing softly.",
+      "narration_en": "Soon villages across Bara Maval welcomed Shivaji with joy and renewed hope. Using wisdom and skill, Shivaji also secured the strategic forts of Kondana and Purandar. With Rohida joining them next, the young dream of Swaraj was standing on strong stone.",
+      "narration_hi": "जल्द ही बारह मावळ के अनेक गाँवों के पटेल और देशमुख प्रसन्नता से शिवाजी के साथ जुड़ गए। राजनीतिक सूझबूझ से शिवाजी ने कोंडाणा और पुरंदर जैसे महत्वपूर्ण किले भी अपने अधिकार में ले लिए। इसके बाद रोहिडा किला भी स्वराज्य में शामिल हुआ और स्वराज्य की नींव मज़बूत हो गई।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_07_s09_b01",
+          "order": 1,
+          "text": "Soon villages across Bara Maval welcomed Shivaji with joy and renewed hope.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_07_s09_b02",
+          "order": 2,
+          "text": "Using wisdom and skill, Shivaji also secured the strategic forts of Kondana and Purandar.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_07_s09_b03",
+          "order": 3,
+          "text": "With Rohida joining them next, the young dream of Swaraj was standing on strong stone.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 19,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_07_s09.en",
+          "duration_ms": 23008
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_07_s09.txt"
+    }
+  ]
+}

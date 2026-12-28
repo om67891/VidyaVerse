@@ -1,0 +1,11 @@
+{
+  "chapter_id": "history_chapter_02",
+  "youtube_video_id": null,
+  "title": "Work of the Saints",
+  "channel_title": null,
+  "review_status": "needs_review",
+  "made_for_kids": "unknown",
+  "tracking_allowed": false,
+  "status": "PENDING_TEACHER_SELECTION",
+  "note": "No approved static YouTube ID configured in data/production.db chapter_videos. YOUTUBE_API_KEY is unset and Part 1 forbids inventing video IDs or enabling watch tracking unless made_for_kids=='false'."
+}

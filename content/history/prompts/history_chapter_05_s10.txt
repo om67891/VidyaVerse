@@ -1,0 +1,18 @@
+SCENE_ID: history_chapter_05_s10
+CHAPTER: 05 — Shivaji's Education (printed pp. 20)
+SCENE_TITLE: Marriage and a new stage
+PALETTE: Warm schoolroom tones, manuscript textures, green fields after rebuilding.
+
+STYLE:
+Original hand-painted 2D animated storybook illustration inspired by warm gouache and watercolor textures, natural human proportions, expressive respectful faces, detailed 17th-century Maharashtrian basalt forts and tiled-roof villages, soft painterly lighting. 16:9 widescreen, NO text/logos/watermarks/baked-in captions, lower-left third reserved as calm low-detail caption safe area.
+
+CHARACTER_REFERENCES:
+- Shivaji (Youth, age 15-17): Clean ivory and muted saffron angarkha, neatly folded Maratha pagadi, dignified earnest posture.
+- Saibai: Traditional festive red-and-gold nine-yard Maharashtrian wedding saree, modest graceful expression.
+- Rajmata Jijabai (Mature Mentor): Traditional deep maroon and gold nine-yard saree, gentle grey streaks beginning in hair, serene wise posture.
+
+VISUAL_PROMPT:
+Warm sunlit Maratha wedding courtyard decorated simply with marigold garlands and mango leaves; adolescent Shivaji and bride Saibai in red-and-gold saree surrounded respectfully by Jijabai and elders; calm lower-left floor; no text.
+
+NEGATIVE_CONSTRAINTS:
+No text, letters, numbers, Devanagari script, banners with words, logos, watermarks, UI boxes, borders, graphic blood/violence, or modern objects.

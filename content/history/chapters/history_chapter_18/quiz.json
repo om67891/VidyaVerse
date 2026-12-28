@@ -1,0 +1,360 @@
+{
+  "schema_version": "1.0",
+  "chapter_id": "history_chapter_18",
+  "visibility": "SERVER_ONLY_ANSWER_KEYS",
+  "question_count": 10,
+  "questions": [
+    {
+      "id": "history_chapter_18_q01",
+      "question_number": 1,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h18_o1"
+      ],
+      "evidence_ids": [
+        "EV_18_70"
+      ],
+      "prompt": "Who served as the Pradhan in Shivaji's Council of Eight Ministers?",
+      "options": [
+        {
+          "id": "history_chapter_18_q01_o1",
+          "text": "Moro Trimbak Pingle"
+        },
+        {
+          "id": "history_chapter_18_q01_o2",
+          "text": "Hambirrao Mohite"
+        },
+        {
+          "id": "history_chapter_18_q01_o3",
+          "text": "Annaji Datto"
+        },
+        {
+          "id": "history_chapter_18_q01_o4",
+          "text": "Niraji Rawaji"
+        }
+      ],
+      "correct_option_id": "history_chapter_18_q01_o1",
+      "correct_index": 0,
+      "explanation": "Printed p. 70 lists Moro Trimbak Pingle as Pradhan (Administration / Political).",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_18_q02",
+      "question_number": 2,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h18_o1"
+      ],
+      "evidence_ids": [
+        "EV_18_70"
+      ],
+      "prompt": "What department did Hambirrao Mohite lead as Senapati?",
+      "options": [
+        {
+          "id": "history_chapter_18_q02_o1",
+          "text": "Revenue and Accounts"
+        },
+        {
+          "id": "history_chapter_18_q02_o2",
+          "text": "Religious Matters"
+        },
+        {
+          "id": "history_chapter_18_q02_o3",
+          "text": "Foreign Relations"
+        },
+        {
+          "id": "history_chapter_18_q02_o4",
+          "text": "Defence"
+        }
+      ],
+      "correct_option_id": "history_chapter_18_q02_o4",
+      "correct_index": 3,
+      "explanation": "Hambirrao Mohite served as Senapati heading Defence.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_18_q03",
+      "question_number": 3,
+      "type": "mcq",
+      "difficulty": "medium",
+      "objective_ids": [
+        "h18_o1"
+      ],
+      "evidence_ids": [
+        "EV_18_70"
+      ],
+      "prompt": "Who held the office of Nyayadhish (Justice)?",
+      "options": [
+        {
+          "id": "history_chapter_18_q03_o1",
+          "text": "Ramchandra Trimbak Dabir"
+        },
+        {
+          "id": "history_chapter_18_q03_o2",
+          "text": "Dattaji Trimbak Waknis"
+        },
+        {
+          "id": "history_chapter_18_q03_o3",
+          "text": "Moreshwar Panditrao"
+        },
+        {
+          "id": "history_chapter_18_q03_o4",
+          "text": "Niraji Rawaji"
+        }
+      ],
+      "correct_option_id": "history_chapter_18_q03_o4",
+      "correct_index": 3,
+      "explanation": "Printed p. 70 lists Niraji Rawaji as Nyayadhish responsible for Justice.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_18_q04",
+      "question_number": 4,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h18_o3"
+      ],
+      "evidence_ids": [
+        "EV_18_71",
+        "EV_18_78"
+      ],
+      "prompt": "Which fruit trees did the Royal Edict (Adnya-patra) strictly forbid cutting for ships?",
+      "options": [
+        {
+          "id": "history_chapter_18_q04_o1",
+          "text": "Imported foreign logs"
+        },
+        {
+          "id": "history_chapter_18_q04_o2",
+          "text": "Fallen twigs"
+        },
+        {
+          "id": "history_chapter_18_q04_o3",
+          "text": "Dry dead weeds"
+        },
+        {
+          "id": "history_chapter_18_q04_o4",
+          "text": "Mango and jackfruit trees"
+        }
+      ],
+      "correct_option_id": "history_chapter_18_q04_o4",
+      "correct_index": 3,
+      "explanation": "Mango and jackfruit trees are tended by people like children and must not be cut.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_18_q05",
+      "question_number": 5,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h18_o4"
+      ],
+      "evidence_ids": [
+        "EV_18_72"
+      ],
+      "prompt": "How did Shivaji ensure water stayed available on forts even during droughts?",
+      "options": [
+        {
+          "id": "history_chapter_18_q05_o1",
+          "text": "By inspecting water sources and building rainwater tanks and reservoirs"
+        },
+        {
+          "id": "history_chapter_18_q05_o2",
+          "text": "By banning drinking water"
+        },
+        {
+          "id": "history_chapter_18_q05_o3",
+          "text": "By closing the forts in summer"
+        },
+        {
+          "id": "history_chapter_18_q05_o4",
+          "text": "By carrying seawater uphill"
+        }
+      ],
+      "correct_option_id": "history_chapter_18_q05_o1",
+      "correct_index": 0,
+      "explanation": "Tanks and reservoirs were built before monsoon to store rainwater used economically.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_18_q06",
+      "question_number": 6,
+      "type": "mcq",
+      "difficulty": "medium",
+      "objective_ids": [
+        "h18_o5"
+      ],
+      "evidence_ids": [
+        "EV_18_73"
+      ],
+      "prompt": "How did Shivaji help drought-affected peasants and artisans?",
+      "options": [
+        {
+          "id": "history_chapter_18_q06_o1",
+          "text": "Waived taxes, distributed free grain, and started repair works for wages"
+        },
+        {
+          "id": "history_chapter_18_q06_o2",
+          "text": "Raised taxes during drought"
+        },
+        {
+          "id": "history_chapter_18_q06_o3",
+          "text": "Closed village markets"
+        },
+        {
+          "id": "history_chapter_18_q06_o4",
+          "text": "Exported all stored grain"
+        }
+      ],
+      "correct_option_id": "history_chapter_18_q06_o1",
+      "correct_index": 0,
+      "explanation": "Taxes were waived, grain was shared free from State granaries, and repairs gave daily wages.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_18_q07",
+      "question_number": 7,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h18_o6"
+      ],
+      "evidence_ids": [
+        "EV_18_74"
+      ],
+      "prompt": "Where did Veermata Jijabai establish a new peth called 'Jijapur'?",
+      "options": [
+        {
+          "id": "history_chapter_18_q07_o1",
+          "text": "At Agra"
+        },
+        {
+          "id": "history_chapter_18_q07_o2",
+          "text": "At Surat"
+        },
+        {
+          "id": "history_chapter_18_q07_o3",
+          "text": "At Malvan"
+        },
+        {
+          "id": "history_chapter_18_q07_o4",
+          "text": "At Pashan near Pune"
+        }
+      ],
+      "correct_option_id": "history_chapter_18_q07_o4",
+      "correct_index": 3,
+      "explanation": "Printed p. 74 states a new peth 'Jijapur' was founded at Pashan near Pune by Jijabai's orders.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_18_q08",
+      "question_number": 8,
+      "type": "mcq",
+      "difficulty": "medium",
+      "objective_ids": [
+        "h18_o6"
+      ],
+      "evidence_ids": [
+        "EV_18_74"
+      ],
+      "prompt": "Why did Shivaji put higher tax on Portuguese salt and lower tax on Swaraj salt?",
+      "options": [
+        {
+          "id": "history_chapter_18_q08_o1",
+          "text": "To close coastal ports"
+        },
+        {
+          "id": "history_chapter_18_q08_o2",
+          "text": "To help foreign traders only"
+        },
+        {
+          "id": "history_chapter_18_q08_o3",
+          "text": "To stop people from eating food"
+        },
+        {
+          "id": "history_chapter_18_q08_o4",
+          "text": "To make local salt cheaper and encourage trade inside Swaraj"
+        }
+      ],
+      "correct_option_id": "history_chapter_18_q08_o4",
+      "correct_index": 3,
+      "explanation": "Higher tax on imported salt and lower tax on Swaraj salt encouraged local salt trade.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_18_q09",
+      "question_number": 9,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h18_o7"
+      ],
+      "evidence_ids": [
+        "EV_18_74",
+        "EV_18_75"
+      ],
+      "prompt": "What title did Shivaji give brave Mallamma Desai of Belawadi after returning her fortress?",
+      "options": [
+        {
+          "id": "history_chapter_18_q09_o1",
+          "text": "Chandrarao"
+        },
+        {
+          "id": "history_chapter_18_q09_o2",
+          "text": "Sumant"
+        },
+        {
+          "id": "history_chapter_18_q09_o3",
+          "text": "Subhedar"
+        },
+        {
+          "id": "history_chapter_18_q09_o4",
+          "text": "Savitri"
+        }
+      ],
+      "correct_option_id": "history_chapter_18_q09_o4",
+      "correct_index": 3,
+      "explanation": "Impressed by her courage, Shivaji called her his younger sister and gave her the title 'Savitri'.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_18_q10",
+      "question_number": 10,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h18_o8"
+      ],
+      "evidence_ids": [
+        "EV_18_74"
+      ],
+      "prompt": "How was piled-up garbage handled on forts under Shivaji's cleanliness orders?",
+      "options": [
+        {
+          "id": "history_chapter_18_q10_o1",
+          "text": "Dumped inside drinking tanks"
+        },
+        {
+          "id": "history_chapter_18_q10_o2",
+          "text": "Left on roads and markets"
+        },
+        {
+          "id": "history_chapter_18_q10_o3",
+          "text": "Thrown down the fort walls"
+        },
+        {
+          "id": "history_chapter_18_q10_o4",
+          "text": "Burnt on the spot and the ash used as manure for backyard vegetables"
+        }
+      ],
+      "correct_option_id": "history_chapter_18_q10_o4",
+      "correct_index": 3,
+      "explanation": "Printed p. 74 states garbage was not thrown down the fort, but burnt and used as manure.",
+      "review_status": "needs_review"
+    }
+  ]
+}

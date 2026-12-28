@@ -1,0 +1,66 @@
+{
+  "scene_id": "history_chapter_16_s06",
+  "chapter_id": "history_chapter_16",
+  "order": 6,
+  "title": "Winning Fort Vellore",
+  "printed_pages": "61",
+  "evidence_ids": [
+    "EV_16_61"
+  ],
+  "objective_ids": [
+    "h16_o4"
+  ],
+  "character_ids": [],
+  "alt_text": "Distant view of sturdy stone walls and wide moat of Fort Vellore flanked by neighboring green hilltops.",
+  "narration_en": "Next, Shivaji laid siege to the stubborn fort of Vellore. When months passed without success, he positioned his guns smartly on a neighboring hill. Soon Vellore joined Swaraj, bringing vast southern territory under good administration.",
+  "narration_hi": "इसके बाद शिवाजी ने मज़बूत वेल्लोर किले को घेर लिया। कई महीनों तक किला न जीत पाने पर उन्होंने पास की पहाड़ी पर अपनी तोपें चढ़ाईं। शीघ्र ही वेल्लोर जीत लिया गया और दक्षिण का एक बड़ा समृद्ध प्रदेश स्वराज्य में जुड़ गया।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_16_s06_b01",
+      "order": 1,
+      "text": "Next, Shivaji laid siege to the stubborn fort of Vellore.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_16_s06_b02",
+      "order": 2,
+      "text": "When months passed without success, he positioned his guns smartly on a neighboring hill.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_16_s06_b03",
+      "order": 3,
+      "text": "Soon Vellore joined Swaraj, bringing vast southern territory under good administration.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 16,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_16_s06.en",
+      "duration_ms": 20909
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_16_s06.txt"
+}

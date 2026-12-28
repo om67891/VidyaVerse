@@ -1,0 +1,69 @@
+{
+  "scene_id": "history_chapter_08_s06",
+  "chapter_id": "history_chapter_08",
+  "order": 6,
+  "title": "Raigad joins Swaraj",
+  "printed_pages": "30",
+  "evidence_ids": [
+    "EV_08_30"
+  ],
+  "objective_ids": [
+    "h08_o5",
+    "h08_o6"
+  ],
+  "character_ids": [
+    "shivaji_adult"
+  ],
+  "alt_text": "Adult Shivaji standing admiringly on the high rocky plateau of newly renamed Fort Raigad above drifting clouds.",
+  "narration_en": "Winning Javali was a great turning point—it doubled the size of Swaraj! Even Yeshwantrao's soldiers chose to join Shivaji's growing service. Delighted by the strength of mighty Rairi fort, Shivaji gave it a famous new name: Raigad.",
+  "narration_hi": "जावळी की विजय स्वराज्य के इतिहास का बहुत बड़ा मोड़ थी—इससे स्वराज्य की सीमा दोगुनी हो गई। यशवंतराव की सेना भी शिवाजी के साथ जुड़ गई। मज़बूत रायरी किले को पाकर शिवाजी बहुत प्रसन्न हुए और उन्होंने उसका नया नाम 'रायगड' रखा।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_08_s06_b01",
+      "order": 1,
+      "text": "Winning Javali was a great turning point—it doubled the size of Swaraj!",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_08_s06_b02",
+      "order": 2,
+      "text": "Even Yeshwantrao's soldiers chose to join Shivaji's growing service.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_08_s06_b03",
+      "order": 3,
+      "text": "Delighted by the strength of mighty Rairi fort, Shivaji gave it a famous new name: Raigad.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 17,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_08_s06.en",
+      "duration_ms": 21316
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_08_s06.txt"
+}

@@ -1,0 +1,69 @@
+{
+  "scene_id": "history_chapter_13_s06",
+  "chapter_id": "history_chapter_13",
+  "order": 6,
+  "title": "The brilliant escape",
+  "printed_pages": "51",
+  "evidence_ids": [
+    "EV_13_51"
+  ],
+  "objective_ids": [
+    "h13_o6"
+  ],
+  "character_ids": [
+    "shivaji_adult",
+    "sambhaji_child"
+  ],
+  "alt_text": "Lantern-lit quiet evening street outside Agra as covered bamboo baskets leave safely under calm moonlight.",
+  "narration_en": "One evening, loyal Hiroji lay in Shivaji's bed while Madari quietly pretended to tend his feet. Meanwhile, Shivaji and young Sambhaji slipped inside two sweet baskets and passed straight out the gate! Minutes later, Hiroji and Madari walked out calmly too, saying they were going to fetch medicine.",
+  "narration_hi": "एक शाम विश्वस्त हिरोजी शिवाजी के बिस्तर पर लेट गए और मदारी उनके पैर दबाने का अभिनय करने लगे। ठीक उसी समय शिवाजी और बालक संभाजी दो पिटारों में छिपकर पहरेदारों के सामने से बाहर निकल गए! थोड़ी देर बाद हिरोजी और मदारी भी दवा लाने का बहाना बनाकर सुरक्षित निकल आए।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_13_s06_b01",
+      "order": 1,
+      "text": "One evening, loyal Hiroji lay in Shivaji's bed while Madari quietly pretended to tend his feet.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_13_s06_b02",
+      "order": 2,
+      "text": "Meanwhile, Shivaji and young Sambhaji slipped inside two sweet baskets and passed straight out the gate!",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_13_s06_b03",
+      "order": 3,
+      "text": "Minutes later, Hiroji and Madari walked out calmly too, saying they were going to fetch medicine.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 22,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_13_s06.en",
+      "duration_ms": 26261
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_13_s06.txt"
+}

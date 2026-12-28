@@ -1,0 +1,68 @@
+{
+  "scene_id": "history_chapter_06_s04",
+  "chapter_id": "history_chapter_06",
+  "order": 4,
+  "title": "What Swaraj means",
+  "printed_pages": "21-22",
+  "evidence_ids": [
+    "EV_06_21",
+    "EV_06_22"
+  ],
+  "objective_ids": [
+    "h06_o4",
+    "h06_o10"
+  ],
+  "character_ids": [],
+  "alt_text": "Symbolic village scene with open doors, welcoming neighbors, thriving farms, and peace.",
+  "narration_en": "Swaraj was never meant to glorify one ruler alone. It meant self-rule where families lived safely, worked with dignity, and received justice. Respect for all religions and communities stood at the heart of that promise.",
+  "narration_hi": "स्वराज्य का उद्देश्य केवल किसी एक राजा का गौरव बढ़ाना नहीं था। इसका अर्थ था अपना ऐसा शासन जहाँ हर परिवार सुरक्षित रहे, सम्मान से काम करे और न्याय पाए। सभी धर्मों और समुदायों का सम्मान इस संकल्प का मूल आधार था।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_06_s04_b01",
+      "order": 1,
+      "text": "Swaraj was never meant to glorify one ruler alone.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_06_s04_b02",
+      "order": 2,
+      "text": "It meant self-rule where families lived safely, worked with dignity, and received justice.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_06_s04_b03",
+      "order": 3,
+      "text": "Respect for all religions and communities stood at the heart of that promise.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 16,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_06_s04.en",
+      "duration_ms": 19488
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_06_s04.txt"
+}

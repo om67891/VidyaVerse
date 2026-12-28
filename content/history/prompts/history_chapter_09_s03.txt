@@ -1,0 +1,17 @@
+SCENE_ID: history_chapter_09_s03
+CHAPTER: 09 — Pratapgad makes History (printed pp. 32-33)
+SCENE_TITLE: Moving to Pratapgad
+PALETTE: Forest charcoal green, misty cobalt hills, warm ivory shamiana tent, alert golden rim-light.
+
+STYLE:
+Original hand-painted 2D animated storybook illustration inspired by warm gouache and watercolor textures, natural human proportions, expressive respectful faces, detailed 17th-century Maharashtrian basalt forts and tiled-roof villages, soft painterly lighting. 16:9 widescreen, NO text/logos/watermarks/baked-in captions, lower-left third reserved as calm low-detail caption safe area.
+
+CHARACTER_REFERENCES:
+- Chhatrapati Shivaji Maharaj (Adult): Trimmed dark beard, warm ivory/cream angarkha with subtle gold border, rich crimson-and-gold Maratha pagadi, pearl necklace (in Ch 15 coronation: royal maroon and gold ceremonial attire).
+- Rajmata Jijabai (Mature Mentor): Traditional deep maroon and gold nine-yard saree, gentle grey streaks beginning in hair, serene wise posture.
+
+VISUAL_PROMPT:
+Calm lamp-lit terrace at Rajgad; adult Shivaji consulting respectfully with wise Rajmata Jijabai in maroon-and-gold nine-yard saree as misty hills lead toward distant Pratapgad; deep cobalt blue and warm gold light; calm lower-left stone; no text.
+
+NEGATIVE_CONSTRAINTS:
+No text, letters, numbers, Devanagari script, banners with words, logos, watermarks, UI boxes, borders, graphic blood/violence, or modern objects.

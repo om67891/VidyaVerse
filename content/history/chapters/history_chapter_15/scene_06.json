@@ -1,0 +1,69 @@
+{
+  "scene_id": "history_chapter_15_s06",
+  "chapter_id": "history_chapter_15",
+  "order": 6,
+  "title": "Victory to Shiva Chhatrapati!",
+  "printed_pages": "59",
+  "evidence_ids": [
+    "EV_15_59"
+  ],
+  "objective_ids": [
+    "h15_o6"
+  ],
+  "character_ids": [
+    "shivaji_adult",
+    "gagabhatt"
+  ],
+  "alt_text": "Chhatrapati Shivaji Maharaj seated gracefully on the golden throne flanked by ministers and royal umbrella.",
+  "narration_en": "On the golden throne sat Shivaji beside Maharani Soyarabai and Crown Prince Sambhaji, flanked by eight ministers. Holding the pearl-tasseled canopy, Gagabhatt proclaimed: 'Victory be to Shiva Chhatrapati!' From fort after fort, celebratory guns echoed across all of Maharashtra.",
+  "narration_hi": "स्वर्ण सिंहासन पर शिवाजी महाराज के साथ महारानी सोयराबाई और युवराज संभाजी विराजमान थे तथा दोनों ओर अष्टप्रधान खड़े थे। मोतियों की झालर वाला छत्र थामे गागाभट्ट ने घोषणा की—'शककर्ते छत्रपति शिवाजी महाराज की जय!' किले-किले से तोपों की सलामी गूँज उठी।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_15_s06_b01",
+      "order": 1,
+      "text": "On the golden throne sat Shivaji beside Maharani Soyarabai and Crown Prince Sambhaji, flanked by eight ministers.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_15_s06_b02",
+      "order": 2,
+      "text": "Holding the pearl-tasseled canopy, Gagabhatt proclaimed: 'Victory be to Shiva Chhatrapati!'",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_15_s06_b03",
+      "order": 3,
+      "text": "From fort after fort, celebratory guns echoed across all of Maharashtra.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 18,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_15_s06.en",
+      "duration_ms": 24642
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_15_s06.txt"
+}

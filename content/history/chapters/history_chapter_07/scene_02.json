@@ -1,0 +1,68 @@
+{
+  "scene_id": "history_chapter_07_s02",
+  "chapter_id": "history_chapter_07",
+  "order": 2,
+  "title": "Why forts mattered",
+  "printed_pages": "25",
+  "evidence_ids": [
+    "EV_07_25"
+  ],
+  "objective_ids": [
+    "h07_o2"
+  ],
+  "character_ids": [
+    "shivaji_adolescent"
+  ],
+  "alt_text": "A sturdy basalt hill fort standing high above green valleys and winding village roads.",
+  "narration_en": "Shivaji held the jagir of Pune, Supe, Chakan, and Indapur, yet Bijapur officers still controlled its forts. In the hills, whoever held a fort could protect and govern the whole valley below. To build real Swaraj, Shivaji needed a strong hill fort of his own.",
+  "narration_hi": "पुणे, सूपा, चाकण और इंदापुर की जागीर शिवाजी के पास थी, पर वहाँ के किले बीजापुर के अधिकारियों के अधीन थे। पहाड़ी इलाकों में जो किले पर नियंत्रण रखता था, वही नीचे की पूरी घाटी की रक्षा कर पाता था। इसलिए स्वराज्य की नींव रखने के लिए एक मजबूत पहाड़ी किला जीतना ज़रूरी था।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_07_s02_b01",
+      "order": 1,
+      "text": "Shivaji held the jagir of Pune, Supe, Chakan, and Indapur, yet Bijapur officers still controlled its forts.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_07_s02_b02",
+      "order": 2,
+      "text": "In the hills, whoever held a fort could protect and govern the whole valley below.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_07_s02_b03",
+      "order": 3,
+      "text": "To build real Swaraj, Shivaji needed a strong hill fort of his own.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 20,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_07_s02.en",
+      "duration_ms": 24210
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_07_s02.txt"
+}

@@ -1,0 +1,68 @@
+{
+  "scene_id": "history_chapter_11_s04",
+  "chapter_id": "history_chapter_11",
+  "order": 4,
+  "title": "Camped inside Lal Mahal",
+  "printed_pages": "42",
+  "evidence_ids": [
+    "EV_11_42"
+  ],
+  "objective_ids": [
+    "h11_o4"
+  ],
+  "character_ids": [
+    "shaistakhan"
+  ],
+  "alt_text": "Terracotta courtyard of Lal Mahal in Pune surrounded tightly by glowing campfires of thousands of Moghul troops.",
+  "narration_en": "Reaching Pune, Shaistakhan settled right inside Lal Mahal—Shivaji's own childhood home. One year passed, then another, as his soldiers raided farms and harmed nearby villages. Because 75,000 troops camped outside, entering Pune felt almost impossible.",
+  "narration_hi": "पुणे पहुँचकर शाहिस्ताखान ने शिवाजी के अपने निवास लाल महल को ही अपना डेरा बना लिया। एक साल बीता, फिर दूसरा—उसके सैनिक आसपास के गाँवों और फसलों को नुकसान पहुँचाते रहे। बाहर 75,000 सैनिकों का कड़ा पहरा था, जिससे शहर में घुसना असंभव लगता था।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_11_s04_b01",
+      "order": 1,
+      "text": "Reaching Pune, Shaistakhan settled right inside Lal Mahal—Shivaji's own childhood home.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_11_s04_b02",
+      "order": 2,
+      "text": "One year passed, then another, as his soldiers raided farms and harmed nearby villages.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_11_s04_b03",
+      "order": 3,
+      "text": "Because 75,000 troops camped outside, entering Pune felt almost impossible.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 16,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_11_s04.en",
+      "duration_ms": 24870
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_11_s04.txt"
+}

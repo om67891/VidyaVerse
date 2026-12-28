@@ -1,0 +1,71 @@
+{
+  "scene_id": "history_chapter_03_s05",
+  "chapter_id": "history_chapter_03",
+  "order": 5,
+  "title": "The Bhonsale family roots",
+  "printed_pages": "10",
+  "evidence_ids": [
+    "EV_03_10"
+  ],
+  "objective_ids": [
+    "h03_o4",
+    "h03_o5",
+    "h03_o10"
+  ],
+  "character_ids": [
+    "maloji_bhosale",
+    "vithoji_bhosale"
+  ],
+  "alt_text": "Dignified family courtyard portrait vignette showing elder Babaji with sons Maloji and Vithoji.",
+  "narration_en": "Babaji Raje Bhonsale was the Patil of Verul and had two capable sons. The elder son was Maloji Raje, and the younger son was Vithoji Raje. Together, the two brothers built a strong reputation for courage and fairness.",
+  "narration_hi": "बाबाजी राजे भोसले वेरूळ के पाटिल थे और उनके दो योग्य पुत्र थे। बड़े पुत्र मालोजी राजे और छोटे पुत्र विठोजी राजे थे। दोनों भाइयों ने मिलकर साहस और ईमानदारी की बड़ी प्रतिष्ठा कमाई।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_03_s05_b01",
+      "order": 1,
+      "text": "Babaji Raje Bhonsale was the Patil of Verul and had two capable sons.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_03_s05_b02",
+      "order": 2,
+      "text": "The elder son was Maloji Raje, and the younger son was Vithoji Raje.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_03_s05_b03",
+      "order": 3,
+      "text": "Together, the two brothers built a strong reputation for courage and fairness.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 17,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_03_s05.en",
+      "duration_ms": 20002
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_03_s05.txt"
+}

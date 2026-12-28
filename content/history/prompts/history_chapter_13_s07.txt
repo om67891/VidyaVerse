@@ -1,0 +1,17 @@
+SCENE_ID: history_chapter_13_s07
+CHAPTER: 13 — Shivaji gives the slip to the Emperor (printed pp. 51-52)
+SCENE_TITLE: Safe refuge at Mathura
+PALETTE: Agra marble cream, warm courtyard sandstone, dusk slate shadows, bright amber escape lanterns.
+
+STYLE:
+Original hand-painted 2D animated storybook illustration inspired by warm gouache and watercolor textures, natural human proportions, expressive respectful faces, detailed 17th-century Maharashtrian basalt forts and tiled-roof villages, soft painterly lighting. 16:9 widescreen, NO text/logos/watermarks/baked-in captions, lower-left third reserved as calm low-detail caption safe area.
+
+CHARACTER_REFERENCES:
+- Chhatrapati Shivaji Maharaj (Adult): Trimmed dark beard, warm ivory/cream angarkha with subtle gold border, rich crimson-and-gold Maratha pagadi, pearl necklace (in Ch 15 coronation: royal maroon and gold ceremonial attire).
+- Sambhaji (Son of Shivaji, Young Boy): Small cream/amber angarkha and soft Maratha pagadi, distinct younger age from adult Shivaji and NEVER confused with elder half-uncle Sambhaji Shahaji.
+
+VISUAL_PROMPT:
+Peaceful morning courtyard in Mathura near Yamuna river steps; disguised adult Shivaji in simple pilgrim shawl reassuring young boy Sambhaji lovingly before leaving him with trustworthy kind hosts; gentle amber sunrise; calm lower-left stone; no text.
+
+NEGATIVE_CONSTRAINTS:
+No text, letters, numbers, Devanagari script, banners with words, logos, watermarks, UI boxes, borders, graphic blood/violence, or modern objects.

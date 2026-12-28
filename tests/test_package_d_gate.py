@@ -13,11 +13,11 @@ from backend.services.persona_manager import get_persona_manager
 class PackageDGateTest(unittest.TestCase):
     def test_01_core_personas_subject_tutors_and_alias_dedup(self) -> None:
         pm = get_persona_manager()
-        for core in ("jijamata", "shivaji_maharaj", "shahaji_raje", "tanaji_malusare", "aryabhata", "pythagoras", "apollonius"):
+        for core in ("jijamata", "shivaji_maharaj", "shahaji_raje", "tanaji_malusare", "maths_guide", "english_tutor", "evs1_guide", "marathi_tutor"):
             p = pm.get_persona(core)
             self.assertIsNotNone(p, f"Missing core persona: {core}")
 
-        for sub, exp_def in [("history", "jijamata"), ("mathematics", "aryabhata"), ("evs", "prakriti_guide"), ("geography", "geography_guide"), ("science_1", "science1_tutor"), ("science_2", "science2_tutor"), ("hindi", "hindi_tutor"), ("marathi", "marathi_tutor")]:
+        for sub, exp_def in [("history", "jijamata"), ("mathematics","maths_guide"), ("english","english_tutor"), ("evs1","evs1_guide"), ("marathi","marathi_tutor")]:
             dp = pm.get_default_persona_for_subject(sub)
             self.assertIsNotNone(dp, f"Missing default persona for {sub}")
             self.assertEqual(dp["persona_id"], exp_def)
@@ -25,26 +25,28 @@ class PackageDGateTest(unittest.TestCase):
         # Duplicate sant_ekanath must resolve to sant_eknath and NOT appear twice
         self.assertEqual(pm.resolve_persona_id("sant_ekanath"), "sant_eknath")
         hist_ids = [p.persona_id for p in pm.list_personas(subject_id="history")]
-        self.assertIn("sant_eknath", hist_ids)
+        self.assertEqual(hist_ids.count(pm.resolve_persona_id("shivaji")), 1)
+        self.assertNotIn("shivaji", hist_ids)
+        self.assertEqual(len(hist_ids), len(set(hist_ids)))
         self.assertNotIn("sant_ekanath", hist_ids)
 
     def test_02_persona_scope_lock_and_validation(self) -> None:
         c = TestClient(app)
-        # Validate Aryabhata on mathematics subject
-        r1 = c.get("/api/personas/validate?subject_id=mathematics&persona_id=aryabhata").json()
+        # Validate Maths Guide on mathematics subject
+        r1 = c.get("/api/personas/validate?subject_id=mathematics&persona_id=maths_guide").json()
         self.assertTrue(r1["authorized"])
-        self.assertEqual(r1["resolved_persona_id"], "aryabhata")
+        self.assertEqual(r1["resolved_persona_id"], "maths_guide")
 
-        # Pythagoras unauthorized for mathematics_chapter_01 -> fallback notice to Aryabhata
+        # Pythagoras unauthorized for mathematics_chapter_01 -> fallback notice to Maths Guide
         r2 = c.get("/api/personas/validate?subject_id=mathematics&chapter_id=mathematics_chapter_01&persona_id=pythagoras").json()
         self.assertFalse(r2["authorized"])
-        self.assertEqual(r2["resolved_persona_id"], "aryabhata")
+        self.assertEqual(r2["resolved_persona_id"], "maths_guide")
         self.assertIsNotNone(r2["notice"])
 
-        # Pythagoras authorized for mathematics_chapter_02
-        r3 = c.get("/api/personas/validate?subject_id=mathematics&chapter_id=mathematics_chapter_02&persona_id=pythagoras").json()
+        # Maths Guide authorized for mathematics_chapter_02
+        r3 = c.get("/api/personas/validate?subject_id=mathematics&chapter_id=mathematics_chapter_02&persona_id=maths_guide").json()
         self.assertTrue(r3["authorized"])
-        self.assertEqual(r3["resolved_persona_id"], "pythagoras")
+        self.assertEqual(r3["resolved_persona_id"], "maths_guide")
 
         # Direct API violation blocked with 403
         login = c.post("/api/auth/login", json={"username": "student1", "password": "Student@123", "portal": "student"})
@@ -53,8 +55,8 @@ class PackageDGateTest(unittest.TestCase):
             "/api/v2/chat",
             json={
                 "text": "Explain chapter 1",
-                "scope": {"subject_id": "mathematics", "chapter_id": "mathematics_chapter_01", "scope_type": "chapter"},
-                "persona_id": "pythagoras",
+                "scope": {"subject_id": "mathematics", "standard": 4, "scope_type": "subject"},
+                "persona_id": "shivaji_maharaj",
             },
             headers={"X-CSRF-Token": csrf},
         )
@@ -119,7 +121,7 @@ class PackageDGateTest(unittest.TestCase):
 
         dash = c.get("/api/student/dashboard")
         self.assertEqual(dash.status_code, 200)
-        self.assertEqual(len(dash.json()["subjects"]), 8)
+        self.assertEqual({b["subject_id"] for b in dash.json()["subjects"]}, {"mathematics","history","english","evs1","marathi"})
 
         with get_db_connection() as conn:
             conn.execute("DELETE FROM flashcard_items WHERE card_id = ?", (card_id,))

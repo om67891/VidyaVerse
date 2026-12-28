@@ -1,0 +1,70 @@
+{
+  "scene_id": "history_chapter_04_s04",
+  "chapter_id": "history_chapter_04",
+  "order": 4,
+  "title": "Meet his parents",
+  "printed_pages": "13",
+  "evidence_ids": [
+    "EV_04_13"
+  ],
+  "objective_ids": [
+    "h04_o3"
+  ],
+  "character_ids": [
+    "jijabai_young",
+    "shahaji_raje",
+    "shivaji_child"
+  ],
+  "alt_text": "Warm family portrait of Jijabai, Shahaji Raje, and young Shivaji in a sunlit stone courtyard.",
+  "narration_en": "Shivaji's mother was Jijabai, whose strength and values guided him every day. His father was Shahaji Raje, a skilled leader and scholar. Even during troubled times, his parents never neglected his care or learning.",
+  "narration_hi": "शिवाजी की माता जिजाबाई थीं, जिनके संस्कार और साहस ने हर दिन उनका मार्गदर्शन किया। उनके पिता शहाजी राजे एक कुशल सेनानी और विद्वान थे। कठिन समय में भी माता-पिता ने उनकी शिक्षा और परवरिश में कोई कमी नहीं छोड़ी।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_04_s04_b01",
+      "order": 1,
+      "text": "Shivaji's mother was Jijabai, whose strength and values guided him every day.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_04_s04_b02",
+      "order": 2,
+      "text": "His father was Shahaji Raje, a skilled leader and scholar.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_04_s04_b03",
+      "order": 3,
+      "text": "Even during troubled times, his parents never neglected his care or learning.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 15,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_04_s04.en",
+      "duration_ms": 19638
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_04_s04.txt"
+}

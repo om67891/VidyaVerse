@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { FileCheck2 } from "lucide-react";
-import Navbar from "@/components/Navbar";
+
 import QuizLockBanner, { useQuizChatLock } from "@/components/QuizLockBanner";
 import { useAuth } from "@/components/auth/AuthContext";
 import { api } from "@/lib/api";
@@ -51,8 +51,8 @@ export default function StudentTestsPage() {
   });
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#FAF7F0] via-[#FCF9F2] to-[#F4EDE0] flex flex-col">
-      <Navbar />
+    <div className="school-dark flex flex-col">
+
 
       <main className="flex-1 w-full max-w-6xl mx-auto p-4 sm:p-6 lg:p-8 space-y-6">
         <QuizLockBanner lock={quizLock} />
@@ -68,7 +68,7 @@ export default function StudentTestsPage() {
             </p>
           </div>
 
-          <div className="inline-flex p-1 rounded-xl bg-[#EFE6D5] border border-[#E7DEC8] text-xs font-bold">
+          <div className="inline-flex p-1 rounded-xl bg-slate-800 border border-[#E7DEC8] text-xs font-bold">
             {(
               [
                 ["all", "All"],
@@ -81,7 +81,7 @@ export default function StudentTestsPage() {
                 type="button"
                 onClick={() => setTab(key)}
                 className={`px-3.5 py-1.5 rounded-lg transition-colors cursor-pointer ${
-                  tab === key ? "bg-[#FFFDF9] text-[#2A2118] shadow-2xs" : "text-[#6E5F4E] hover:text-[#2A2118]"
+                  tab === key ? "bg-amber-300 text-slate-950 shadow-2xs" : "text-slate-200 hover:text-amber-200"
                 }`}
               >
                 {label}
@@ -126,12 +126,12 @@ export default function StudentTestsPage() {
 
                 {ass.attempt_status === "released" ? (
                   <div className="flex items-center justify-between pt-3 border-t border-[#F3EFE6]">
-                    <span className="text-xs font-bold text-[#047857]">
+                    <span className="text-xs font-bold text-emerald-300">
                       Score: {ass.final_score ?? 0}/{ass.total_marks}
                     </span>
                     <Link
                       href={`/student/assessments/${ass.assessment_id}`}
-                      className="text-xs font-bold text-[#B45309] hover:underline"
+                      className="text-xs font-bold text-amber-300 hover:underline"
                     >
                       View Report
                     </Link>

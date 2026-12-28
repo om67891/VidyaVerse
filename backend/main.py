@@ -108,6 +108,8 @@ app.include_router(assessment_router)
 app.include_router(knowledge_router)
 app.include_router(learning_router)
 app.include_router(media_router)
+from backend.routers.reader import router as reader_router
+app.include_router(reader_router)
 app.include_router(standard4_router)
 app.include_router(tts_router)
 app.include_router(v2_router)
@@ -261,6 +263,8 @@ def chat(request: ChatRequest, user: UserProfile = Depends(require_user)):
         "all",
         "history",
         "mathematics",
+        "english",
+        "evs1",
         "evs",
         "environmental_studies",
         "geography",

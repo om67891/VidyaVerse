@@ -1,0 +1,373 @@
+{
+  "schema_version": "1.0",
+  "edition_id": "balbharati_std4_history_2016_rev_2021_rep",
+  "installed_pdf_sha256": "1a5a39d6fc17aa0798e8b6f3b8905f549ed749b87016cd47645fd0df3146184d",
+  "supplied_pdf_sha256": "140ff5540ab19969d78b608e45e9bff58a70d58c1096ab9ee4e9d2b461cb5f32",
+  "comparison_decision": {
+    "status": "equivalent_chapter_bodies",
+    "summary": "Page-by-page normalized text comparison across all 92 pages confirms all 18 chapter bodies (PDF pp. 11-90, printed pp. 1-80) are textually equivalent (minor punctuation/OCR diffs of 0-18 tokens; major diffs limited to front matter pp. 3-6). Retaining existing src_std4_history index (243 chunks in data/production.db & data/std4_vectors) with dual-hash provenance.",
+    "chapter_18_supplement_note": "Core Chapter 18 is printed pp. 70-77 (PDF pp. 80-87). Printed p. 78 (PDF p. 88) is the 'Royal Edict' for Protection of Environment (Adnya-patra by Ramchandrapant Amatya); printed p. 79 (PDF p. 89) is Fort of Jinji visual note; printed p. 80 (PDF p. 90) is Bhavanidevi - Pratapgad visual note. Included intentionally as supplemental source pages."
+  },
+  "chapters": {
+    "history_chapter_01": {
+      "chapter_number": 1,
+      "title": "Maharashtra before Shivaji",
+      "printed_pages": "1-2",
+      "physical_pages": "11-12",
+      "objectives_total": 10,
+      "objectives_covered": 10,
+      "evidence_ids_cited": [
+        "EV_01_01",
+        "EV_01_02"
+      ],
+      "scenes": 6,
+      "mcqs": 10,
+      "art_ready": 6,
+      "audio_en_ready": 6,
+      "video_status": "PENDING_TEACHER_SELECTION",
+      "teacher_review_status": "needs_review"
+    },
+    "history_chapter_02": {
+      "chapter_number": 2,
+      "title": "Work of the Saints",
+      "printed_pages": "3-7",
+      "physical_pages": "13-17",
+      "objectives_total": 10,
+      "objectives_covered": 10,
+      "evidence_ids_cited": [
+        "EV_02_03",
+        "EV_02_04",
+        "EV_02_05",
+        "EV_02_06",
+        "EV_02_07"
+      ],
+      "scenes": 12,
+      "mcqs": 10,
+      "art_ready": 0,
+      "audio_en_ready": 12,
+      "video_status": "PENDING_TEACHER_SELECTION",
+      "teacher_review_status": "needs_review"
+    },
+    "history_chapter_03": {
+      "chapter_number": 3,
+      "title": "Maratha Sardars - The Famous House of the Bhonsales",
+      "printed_pages": "8-11",
+      "physical_pages": "18-21",
+      "objectives_total": 10,
+      "objectives_covered": 10,
+      "evidence_ids_cited": [
+        "EV_03_08",
+        "EV_03_09",
+        "EV_03_10",
+        "EV_03_11"
+      ],
+      "scenes": 10,
+      "mcqs": 10,
+      "art_ready": 0,
+      "audio_en_ready": 10,
+      "video_status": "PENDING_TEACHER_SELECTION",
+      "teacher_review_status": "needs_review"
+    },
+    "history_chapter_04": {
+      "chapter_number": 4,
+      "title": "Shivaji's Childhood",
+      "printed_pages": "12-16",
+      "physical_pages": "22-26",
+      "objectives_total": 10,
+      "objectives_covered": 10,
+      "evidence_ids_cited": [
+        "EV_04_12",
+        "EV_04_13",
+        "EV_04_14",
+        "EV_04_15",
+        "EV_04_16"
+      ],
+      "scenes": 10,
+      "mcqs": 10,
+      "art_ready": 0,
+      "audio_en_ready": 10,
+      "video_status": "PENDING_TEACHER_SELECTION",
+      "teacher_review_status": "needs_review"
+    },
+    "history_chapter_05": {
+      "chapter_number": 5,
+      "title": "Shivaji's Education",
+      "printed_pages": "17-20",
+      "physical_pages": "27-30",
+      "objectives_total": 10,
+      "objectives_covered": 10,
+      "evidence_ids_cited": [
+        "EV_05_17",
+        "EV_05_18",
+        "EV_05_19",
+        "EV_05_20"
+      ],
+      "scenes": 10,
+      "mcqs": 10,
+      "art_ready": 0,
+      "audio_en_ready": 10,
+      "video_status": "PENDING_TEACHER_SELECTION",
+      "teacher_review_status": "needs_review"
+    },
+    "history_chapter_06": {
+      "chapter_number": 6,
+      "title": "The Oath of Swaraj",
+      "printed_pages": "21-24",
+      "physical_pages": "31-34",
+      "objectives_total": 10,
+      "objectives_covered": 10,
+      "evidence_ids_cited": [
+        "EV_06_21",
+        "EV_06_22",
+        "EV_06_23",
+        "EV_06_24"
+      ],
+      "scenes": 9,
+      "mcqs": 10,
+      "art_ready": 0,
+      "audio_en_ready": 9,
+      "video_status": "PENDING_TEACHER_SELECTION",
+      "teacher_review_status": "needs_review"
+    },
+    "history_chapter_07": {
+      "chapter_number": 7,
+      "title": "Swaraj : First Conquest",
+      "printed_pages": "25-28",
+      "physical_pages": "35-38",
+      "objectives_total": 8,
+      "objectives_covered": 8,
+      "evidence_ids_cited": [
+        "EV_07_25",
+        "EV_07_26",
+        "EV_07_27"
+      ],
+      "scenes": 9,
+      "mcqs": 10,
+      "art_ready": 0,
+      "audio_en_ready": 9,
+      "video_status": "PENDING_TEACHER_SELECTION",
+      "teacher_review_status": "needs_review"
+    },
+    "history_chapter_08": {
+      "chapter_number": 8,
+      "title": "Defeat of Internal Enemies",
+      "printed_pages": "29-31",
+      "physical_pages": "39-41",
+      "objectives_total": 6,
+      "objectives_covered": 6,
+      "evidence_ids_cited": [
+        "EV_08_29",
+        "EV_08_30"
+      ],
+      "scenes": 7,
+      "mcqs": 10,
+      "art_ready": 0,
+      "audio_en_ready": 7,
+      "video_status": "PENDING_TEACHER_SELECTION",
+      "teacher_review_status": "needs_review"
+    },
+    "history_chapter_09": {
+      "chapter_number": 9,
+      "title": "Pratapgad makes History",
+      "printed_pages": "32-36",
+      "physical_pages": "42-46",
+      "objectives_total": 9,
+      "objectives_covered": 9,
+      "evidence_ids_cited": [
+        "EV_09_32",
+        "EV_09_33",
+        "EV_09_34",
+        "EV_09_35",
+        "EV_09_36"
+      ],
+      "scenes": 10,
+      "mcqs": 10,
+      "art_ready": 0,
+      "audio_en_ready": 10,
+      "video_status": "PENDING_TEACHER_SELECTION",
+      "teacher_review_status": "needs_review"
+    },
+    "history_chapter_10": {
+      "chapter_number": 10,
+      "title": "Baji Prabhu and the Memorable Battle of Ghodkhind",
+      "printed_pages": "37-41",
+      "physical_pages": "47-51",
+      "objectives_total": 7,
+      "objectives_covered": 7,
+      "evidence_ids_cited": [
+        "EV_10_37",
+        "EV_10_38",
+        "EV_10_40"
+      ],
+      "scenes": 10,
+      "mcqs": 10,
+      "art_ready": 0,
+      "audio_en_ready": 10,
+      "video_status": "PENDING_TEACHER_SELECTION",
+      "teacher_review_status": "needs_review"
+    },
+    "history_chapter_11": {
+      "chapter_number": 11,
+      "title": "The Discomfiture of Shaistakhan",
+      "printed_pages": "42-44",
+      "physical_pages": "52-54",
+      "objectives_total": 7,
+      "objectives_covered": 7,
+      "evidence_ids_cited": [
+        "EV_11_42",
+        "EV_11_43",
+        "EV_11_44"
+      ],
+      "scenes": 8,
+      "mcqs": 10,
+      "art_ready": 0,
+      "audio_en_ready": 8,
+      "video_status": "PENDING_TEACHER_SELECTION",
+      "teacher_review_status": "needs_review"
+    },
+    "history_chapter_12": {
+      "chapter_number": 12,
+      "title": "The Siege of Purandar and the Treaty with the Moghul Emperor",
+      "printed_pages": "45-49",
+      "physical_pages": "55-59",
+      "objectives_total": 8,
+      "objectives_covered": 8,
+      "evidence_ids_cited": [
+        "EV_12_45",
+        "EV_12_46",
+        "EV_12_47",
+        "EV_12_48"
+      ],
+      "scenes": 10,
+      "mcqs": 10,
+      "art_ready": 0,
+      "audio_en_ready": 10,
+      "video_status": "PENDING_TEACHER_SELECTION",
+      "teacher_review_status": "needs_review"
+    },
+    "history_chapter_13": {
+      "chapter_number": 13,
+      "title": "Shivaji gives the slip to the Emperor",
+      "printed_pages": "50-52",
+      "physical_pages": "60-62",
+      "objectives_total": 7,
+      "objectives_covered": 7,
+      "evidence_ids_cited": [
+        "EV_13_50",
+        "EV_13_51",
+        "EV_13_52"
+      ],
+      "scenes": 8,
+      "mcqs": 10,
+      "art_ready": 0,
+      "audio_en_ready": 8,
+      "video_status": "PENDING_TEACHER_SELECTION",
+      "teacher_review_status": "needs_review"
+    },
+    "history_chapter_14": {
+      "chapter_number": 14,
+      "title": "The Fort is captured but the Lion is dead",
+      "printed_pages": "53-56",
+      "physical_pages": "63-66",
+      "objectives_total": 8,
+      "objectives_covered": 8,
+      "evidence_ids_cited": [
+        "EV_14_53",
+        "EV_14_54",
+        "EV_14_55",
+        "EV_14_56"
+      ],
+      "scenes": 9,
+      "mcqs": 10,
+      "art_ready": 0,
+      "audio_en_ready": 9,
+      "video_status": "PENDING_TEACHER_SELECTION",
+      "teacher_review_status": "needs_review"
+    },
+    "history_chapter_15": {
+      "chapter_number": 15,
+      "title": "A Memorable Ceremony",
+      "printed_pages": "57-59",
+      "physical_pages": "67-69",
+      "objectives_total": 6,
+      "objectives_covered": 6,
+      "evidence_ids_cited": [
+        "EV_15_57",
+        "EV_15_59"
+      ],
+      "scenes": 7,
+      "mcqs": 10,
+      "art_ready": 0,
+      "audio_en_ready": 7,
+      "video_status": "PENDING_TEACHER_SELECTION",
+      "teacher_review_status": "needs_review"
+    },
+    "history_chapter_16": {
+      "chapter_number": 16,
+      "title": "Campaign in the South",
+      "printed_pages": "60-64",
+      "physical_pages": "70-74",
+      "objectives_total": 7,
+      "objectives_covered": 7,
+      "evidence_ids_cited": [
+        "EV_16_60",
+        "EV_16_61",
+        "EV_16_62",
+        "EV_16_64",
+        "EV_18_79"
+      ],
+      "scenes": 10,
+      "mcqs": 10,
+      "art_ready": 0,
+      "audio_en_ready": 10,
+      "video_status": "PENDING_TEACHER_SELECTION",
+      "teacher_review_status": "needs_review"
+    },
+    "history_chapter_17": {
+      "chapter_number": 17,
+      "title": "Management of Forts and the Navy",
+      "printed_pages": "65-69",
+      "physical_pages": "75-79",
+      "objectives_total": 10,
+      "objectives_covered": 10,
+      "evidence_ids_cited": [
+        "EV_17_65",
+        "EV_17_66",
+        "EV_17_67",
+        "EV_17_68"
+      ],
+      "scenes": 11,
+      "mcqs": 10,
+      "art_ready": 0,
+      "audio_en_ready": 11,
+      "video_status": "PENDING_TEACHER_SELECTION",
+      "teacher_review_status": "needs_review"
+    },
+    "history_chapter_18": {
+      "chapter_number": 18,
+      "title": "Management of the Welfare State of Swaraj",
+      "printed_pages": "70-80",
+      "physical_pages": "80-90",
+      "objectives_total": 11,
+      "objectives_covered": 11,
+      "evidence_ids_cited": [
+        "EV_18_70",
+        "EV_18_71",
+        "EV_18_72",
+        "EV_18_73",
+        "EV_18_74",
+        "EV_18_75",
+        "EV_18_76",
+        "EV_18_78",
+        "EV_18_79",
+        "EV_18_80"
+      ],
+      "scenes": 15,
+      "mcqs": 10,
+      "art_ready": 0,
+      "audio_en_ready": 15,
+      "video_status": "PENDING_TEACHER_SELECTION",
+      "teacher_review_status": "needs_review"
+    }
+  }
+}

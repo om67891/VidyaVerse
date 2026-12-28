@@ -1,0 +1,877 @@
+{
+  "schema_version": "1.0",
+  "chapter_id": "history_chapter_02",
+  "number": 2,
+  "title": "Work of the Saints",
+  "printed_pages": "3-7",
+  "physical_pages": "13-17",
+  "visual_palette": "Gentle pilgrimage palette: river blue, golden dawn, muted saffron and soft green.",
+  "editorial_focus": "Include every named saint and their teachings, book titles and locations as supported; respect devotional traditions without stating miracles as verified facts.",
+  "objectives": [
+    {
+      "id": "h02_o1",
+      "label": "Chakradhar Swami"
+    },
+    {
+      "id": "h02_o2",
+      "label": "Mahanubhav sect and Leelacharitra"
+    },
+    {
+      "id": "h02_o3",
+      "label": "Sant Namdeo's keertans"
+    },
+    {
+      "id": "h02_o4",
+      "label": "Namdeo's journey to Punjab and Guru Granth Sahib"
+    },
+    {
+      "id": "h02_o5",
+      "label": "Sant Dnyaneshwar and Dnyaneshwari"
+    },
+    {
+      "id": "h02_o6",
+      "label": "Teaching in simple Marathi"
+    },
+    {
+      "id": "h02_o7",
+      "label": "Sant Eknath's compassion and example"
+    },
+    {
+      "id": "h02_o8",
+      "label": "Sant Tukaram's abhangs and equality"
+    },
+    {
+      "id": "h02_o9",
+      "label": "Samarth Ramdas and Dasbodh"
+    },
+    {
+      "id": "h02_o10",
+      "label": "Shared message of equality and unity"
+    }
+  ],
+  "scene_count": 12,
+  "quiz_count": 10,
+  "review_status": "needs_review",
+  "scenes": [
+    {
+      "scene_id": "history_chapter_02_s01",
+      "chapter_id": "history_chapter_02",
+      "order": 1,
+      "title": "A society in need of kindness",
+      "printed_pages": "3",
+      "evidence_ids": [
+        "EV_02_03"
+      ],
+      "objective_ids": [
+        "h02_o10"
+      ],
+      "character_ids": [],
+      "alt_text": "Villagers gathered peacefully under shade trees listening to a gentle teacher speaking of equality and compassion.",
+      "narration_en": "At a time of unrest, many people felt divided and discouraged. Saints from all walks of life travelled across Maharashtra teaching devotion, equality, and kindness. Their simple songs and good deeds gave ordinary families hope and courage.",
+      "narration_hi": "अशांति के उस समय में समाज बंटा हुआ और निराश महसूस करता था। विभिन्न वर्गों से आए संतों ने पूरे महाराष्ट्र में भक्ति, समानता और दया का संदेश फैलाया। उनके सरल गीतों और अच्छे कार्यों ने साधारण परिवारों को आशा और साहस दिया।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_02_s01_b01",
+          "order": 1,
+          "text": "At a time of unrest, many people felt divided and discouraged.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_02_s01_b02",
+          "order": 2,
+          "text": "Saints from all walks of life travelled across Maharashtra teaching devotion, equality, and kindness.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_02_s01_b03",
+          "order": 3,
+          "text": "Their simple songs and good deeds gave ordinary families hope and courage.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 17,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_02_s01.en",
+          "duration_ms": 21670
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_02_s01.txt"
+    },
+    {
+      "scene_id": "history_chapter_02_s02",
+      "chapter_id": "history_chapter_02",
+      "order": 2,
+      "title": "Chakradhar Swami",
+      "printed_pages": "3",
+      "evidence_ids": [
+        "EV_02_03"
+      ],
+      "objective_ids": [
+        "h02_o1",
+        "h02_o2"
+      ],
+      "character_ids": [
+        "chakradhar_swami"
+      ],
+      "alt_text": "Serene teacher Chakradhar Swami seated beneath a banyan tree addressing men and women followers equally.",
+      "narration_en": "Shri Chakradhar Swami was originally a prince from Gujarat who became an ascetic in Maharashtra. He rejected discrimination based on gender or caste and welcomed both men and women. He founded the Mahanubhav sect, and stories of his life appear in the book Leelacharitra.",
+      "narration_hi": "श्री चक्रधर स्वामी मूल रूप से गुजरात के राजकुमार थे जो संन्यासी बनकर महाराष्ट्र आए। उन्होंने स्त्री-पुरुष या जाति के आधार पर भेदभाव को अस्वीकार किया और सभी को अपनाया। उन्होंने महानुभाव पंथ की स्थापना की, और उनके जीवन के प्रसंग 'लीलाचरित्र' ग्रंथ में संकलित हैं।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_02_s02_b01",
+          "order": 1,
+          "text": "Shri Chakradhar Swami was originally a prince from Gujarat who became an ascetic in Maharashtra.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_02_s02_b02",
+          "order": 2,
+          "text": "He rejected discrimination based on gender or caste and welcomed both men and women.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_02_s02_b03",
+          "order": 3,
+          "text": "He founded the Mahanubhav sect, and stories of his life appear in the book Leelacharitra.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 20,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_02_s02.en",
+          "duration_ms": 23721
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_02_s02.txt"
+    },
+    {
+      "scene_id": "history_chapter_02_s03",
+      "chapter_id": "history_chapter_02",
+      "order": 3,
+      "title": "Sant Namdeo",
+      "printed_pages": "3-4",
+      "evidence_ids": [
+        "EV_02_03",
+        "EV_02_04"
+      ],
+      "objective_ids": [
+        "h02_o3"
+      ],
+      "character_ids": [
+        "sant_namdeo"
+      ],
+      "alt_text": "Sant Namdeo leading a joyful village courtyard keertan with cymbals as families clap and listen.",
+      "narration_en": "Sant Namdeo lived in Narasi village and was a devoted follower of God Vitthal. He performed keertans—devotional songs and stories—to awaken and unite ordinary listeners. Through music, he spread Bhagwat dharma and love across towns and villages.",
+      "narration_hi": "संत नामदेव नरसी गाँव में रहते थे और विट्ठल के महान भक्त थे। उन्होंने भजन और कथाओं के माध्यम से कीर्तन कर लोगों में जागृति और एकता लाई। संगीत के द्वारा उन्होंने भागवत धर्म और प्रेम का संदेश गाँव-गाँव पहुँचाया।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_02_s03_b01",
+          "order": 1,
+          "text": "Sant Namdeo lived in Narasi village and was a devoted follower of God Vitthal.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_02_s03_b02",
+          "order": 2,
+          "text": "He performed keertans—devotional songs and stories—to awaken and unite ordinary listeners.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_02_s03_b03",
+          "order": 3,
+          "text": "Through music, he spread Bhagwat dharma and love across towns and villages.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 17,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_02_s03.en",
+          "duration_ms": 22625
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_02_s03.txt"
+    },
+    {
+      "scene_id": "history_chapter_02_s04",
+      "chapter_id": "history_chapter_02",
+      "order": 4,
+      "title": "Namdeo beyond Maharashtra",
+      "printed_pages": "4",
+      "evidence_ids": [
+        "EV_02_04"
+      ],
+      "objective_ids": [
+        "h02_o4"
+      ],
+      "character_ids": [
+        "sant_namdeo"
+      ],
+      "alt_text": "Sant Namdeo sharing devotional songs respectfully with elders in a peaceful Punjab courtyard surrounded by mustard fields.",
+      "narration_en": "Sant Namdeo travelled far beyond Maharashtra, reaching Punjab in northern India. He composed devotional songs in Hindi so more communities could share his message of equality. Even today, several of his verses are honoured in the Guru Granth Sahib.",
+      "narration_hi": "संत नामदेव महाराष्ट्र से बाहर निकलकर उत्तर भारत के पंजाब तक पहुँचे। उन्होंने हिंदी में भी भक्ति पद रचे ताकि अधिक लोग समानता का संदेश सुन सकें। आज भी उनके कुछ पद सिखों के पवित्र ग्रंथ 'गुरु ग्रंथ साहिब' में सम्मान के साथ संकलित हैं।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_02_s04_b01",
+          "order": 1,
+          "text": "Sant Namdeo travelled far beyond Maharashtra, reaching Punjab in northern India.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_02_s04_b02",
+          "order": 2,
+          "text": "He composed devotional songs in Hindi so more communities could share his message of equality.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_02_s04_b03",
+          "order": 3,
+          "text": "Even today, several of his verses are honoured in the Guru Granth Sahib.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 18,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_02_s04.en",
+          "duration_ms": 21728
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_02_s04.txt"
+    },
+    {
+      "scene_id": "history_chapter_02_s05",
+      "chapter_id": "history_chapter_02",
+      "order": 5,
+      "title": "Dnyaneshwar and his siblings",
+      "printed_pages": "4",
+      "evidence_ids": [
+        "EV_02_04"
+      ],
+      "objective_ids": [
+        "h02_o5"
+      ],
+      "character_ids": [
+        "sant_dnyaneshwar"
+      ],
+      "alt_text": "Young scholar Sant Dnyaneshwar seated peacefully in a courtyard with brothers Nivruttinath, Sopandeo, and sister Muktabai.",
+      "narration_en": "Sant Dnyaneshwar belonged to Apegaon and grew up with brothers Nivruttinath and Sopandeo, and sister Muktabai. Although some unfair people looked down on the siblings, they responded with wisdom and calm grace. Together, they became lasting teachers of brotherhood and kindness.",
+      "narration_hi": "संत ज्ञानेश्वर आपेगाँव के रहने वाले थे और उनके भाई निवृत्तिनाथ व सोपानदेव तथा बहन मुक्ताबाई थे। कुछ संकीर्ण विचारों वाले लोगों ने इन बच्चों को अपमानित किया, फिर भी वे शांत और ज्ञानवान बने रहे। चारों भाई-बहनों ने भाईचारे और करुणा की अमिट शिक्षा दी।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_02_s05_b01",
+          "order": 1,
+          "text": "Sant Dnyaneshwar belonged to Apegaon and grew up with brothers Nivruttinath and Sopandeo, and sister Muktabai.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_02_s05_b02",
+          "order": 2,
+          "text": "Although some unfair people looked down on the siblings, they responded with wisdom and calm grace.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_02_s05_b03",
+          "order": 3,
+          "text": "Together, they became lasting teachers of brotherhood and kindness.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 19,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_02_s05.en",
+          "duration_ms": 23643
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_02_s05.txt"
+    },
+    {
+      "scene_id": "history_chapter_02_s06",
+      "chapter_id": "history_chapter_02",
+      "order": 6,
+      "title": "Learning through Marathi",
+      "printed_pages": "4-5",
+      "evidence_ids": [
+        "EV_02_04",
+        "EV_02_05"
+      ],
+      "objective_ids": [
+        "h02_o5",
+        "h02_o6"
+      ],
+      "character_ids": [
+        "sant_dnyaneshwar"
+      ],
+      "alt_text": "Sant Dnyaneshwar reading from a handwritten manuscript aloud to attentive village families beside a river.",
+      "narration_en": "In earlier times, sacred books were mostly written in Sanskrit, which few villagers could read. Sant Dnyaneshwar wrote the Dnyaneshwari in simple Marathi to open the doors of knowledge for everyone. At a young age, he took Samadhi at Alandi near Pune, where pilgrims still gather each year.",
+      "narration_hi": "उस समय धार्मिक ग्रंथ अधिकतर संस्कृत में लिखे होते थे, जिन्हें साधारण गाँववाले नहीं समझ पाते थे। संत ज्ञानेश्वर ने सरल मराठी में 'ज्ञानेश्वरी' लिखकर सभी के लिए ज्ञान के द्वार खोल दिए। कम आयु में उन्होंने पुणे के पास आलंदी में समाधि ली, जहाँ आज भी लाखों श्रद्धालु जाते हैं।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_02_s06_b01",
+          "order": 1,
+          "text": "In earlier times, sacred books were mostly written in Sanskrit, which few villagers could read.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_02_s06_b02",
+          "order": 2,
+          "text": "Sant Dnyaneshwar wrote the Dnyaneshwari in simple Marathi to open the doors of knowledge for everyone.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_02_s06_b03",
+          "order": 3,
+          "text": "At a young age, he took Samadhi at Alandi near Pune, where pilgrims still gather each year.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 22,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_02_s06.en",
+          "duration_ms": 24788
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_02_s06.txt"
+    },
+    {
+      "scene_id": "history_chapter_02_s07",
+      "chapter_id": "history_chapter_02",
+      "order": 7,
+      "title": "Sant Eknath",
+      "printed_pages": "5",
+      "evidence_ids": [
+        "EV_02_05"
+      ],
+      "objective_ids": [
+        "h02_o7"
+      ],
+      "character_ids": [
+        "sant_eknath"
+      ],
+      "alt_text": "Sant Eknath gently helping a crying child by the sunlit riverbank of the Godavari.",
+      "narration_en": "Sant Eknath lived with deep compassion and taught people to care for every living being. One hot noon near the Godavari river, he heard a poor child crying on the burning sand. He immediately comforted the child and safely returned him to his family.",
+      "narration_hi": "संत एकनाथ ने सभी जीवों से प्रेम और करुणा की शिक्षा दी। एक तपती दोपहर में गोदावरी नदी के किनारे उन्होंने गरम रेत पर एक छोटे बच्चे को रोते हुए देखा। उन्होंने तुरंत बच्चे को गोद में उठाया, उसके आँसू पोंछे और उसे सुरक्षित घर पहुँचाया।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_02_s07_b01",
+          "order": 1,
+          "text": "Sant Eknath lived with deep compassion and taught people to care for every living being.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_02_s07_b02",
+          "order": 2,
+          "text": "One hot noon near the Godavari river, he heard a poor child crying on the burning sand.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_02_s07_b03",
+          "order": 3,
+          "text": "He immediately comforted the child and safely returned him to his family.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 20,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_02_s07.en",
+          "duration_ms": 21190
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_02_s07.txt"
+    },
+    {
+      "scene_id": "history_chapter_02_s08",
+      "chapter_id": "history_chapter_02",
+      "order": 8,
+      "title": "Eknath's teachings",
+      "printed_pages": "5",
+      "evidence_ids": [
+        "EV_02_05"
+      ],
+      "objective_ids": [
+        "h02_o6",
+        "h02_o7"
+      ],
+      "character_ids": [
+        "sant_eknath"
+      ],
+      "alt_text": "Sant Eknath speaking kindly with a diverse circle of village families and holding a manuscript.",
+      "narration_en": "Sant Eknath practised every lesson he preached rather than giving empty advice. Through Marathi songs and stories, he reminded listeners that all people deserve respect. His kindness made learning feel open and welcoming to every family.",
+      "narration_hi": "संत एकनाथ केवल उपदेश नहीं देते थे, बल्कि स्वयं उन पर आचरण भी करते थे। मराठी गीतों और कथाओं के माध्यम से उन्होंने सिखाया कि हर व्यक्ति सम्मान का अधिकारी है। उनके स्नेहपूर्ण व्यवहार ने सभी परिवारों को समानता से जोड़ा।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_02_s08_b01",
+          "order": 1,
+          "text": "Sant Eknath practised every lesson he preached rather than giving empty advice.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_02_s08_b02",
+          "order": 2,
+          "text": "Through Marathi songs and stories, he reminded listeners that all people deserve respect.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_02_s08_b03",
+          "order": 3,
+          "text": "His kindness made learning feel open and welcoming to every family.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 16,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_02_s08.en",
+          "duration_ms": 20904
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_02_s08.txt"
+    },
+    {
+      "scene_id": "history_chapter_02_s09",
+      "chapter_id": "history_chapter_02",
+      "order": 9,
+      "title": "Sant Tukaram and Dehu",
+      "printed_pages": "5-6",
+      "evidence_ids": [
+        "EV_02_05",
+        "EV_02_06"
+      ],
+      "objective_ids": [
+        "h02_o8"
+      ],
+      "character_ids": [
+        "sant_tukaram"
+      ],
+      "alt_text": "Sant Tukaram singing devotional abhangs by the peaceful Indrayani river near Dehu.",
+      "narration_en": "Sant Tukaram lived near the Indrayani river at Dehu and was deeply devoted to Vitthal. He composed heartfelt Marathi poems called abhangs that spoke of pity, forgiveness, and peace of mind. Thousands gathered to hear his keertans, including young Shivaji Maharaj.",
+      "narration_hi": "संत तुकाराम देहू में इंद्रायणी नदी के किनारे रहते थे और विट्ठल के परम भक्त थे। उन्होंने दया, क्षमा और मन की शांति सिखाने वाले सरल मराठी 'अभंग' रचे। उनके कीर्तन सुनने हज़ारों लोग आते थे, जिनमें शिवाजी महाराज भी शामिल थे।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_02_s09_b01",
+          "order": 1,
+          "text": "Sant Tukaram lived near the Indrayani river at Dehu and was deeply devoted to Vitthal.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_02_s09_b02",
+          "order": 2,
+          "text": "He composed heartfelt Marathi poems called abhangs that spoke of pity, forgiveness, and peace of mind.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_02_s09_b03",
+          "order": 3,
+          "text": "Thousands gathered to hear his keertans, including young Shivaji Maharaj.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 19,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_02_s09.en",
+          "duration_ms": 23226
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_02_s09.txt"
+    },
+    {
+      "scene_id": "history_chapter_02_s10",
+      "chapter_id": "history_chapter_02",
+      "order": 10,
+      "title": "Tukaram and compassion",
+      "printed_pages": "6",
+      "evidence_ids": [
+        "EV_02_06"
+      ],
+      "objective_ids": [
+        "h02_o8",
+        "h02_o10"
+      ],
+      "character_ids": [
+        "sant_tukaram"
+      ],
+      "alt_text": "Sant Tukaram gently reassuring relieved village farmers by the river bank.",
+      "narration_en": "According to the textbook account, Sant Tukaram drowned his family's loan papers in the Indrayani river to give relief to poor borrowers. He taught that true devotion lives with those who care for the weak and downtrodden. People still remember Dnyaneshwar and Tukaram together with the chant 'Gyanba-Tukaram'.",
+      "narration_hi": "पाठ्यपुस्तक के अनुसार संत तुकाराम ने गरीब कर्ज़दारों को राहत देने के लिए अपने कर्ज़ के कागज़ इंद्रायणी नदी में बहा दिए। उन्होंने सिखाया कि जो कमजोर और पीड़ितों को अपना मानता है, ईश्वर उसी के साथ रहते हैं। आज भी महाराष्ट्र में लोग श्रद्धा से 'ज्ञानबा-तुकाराम' का जयघोष करते हैं।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_02_s10_b01",
+          "order": 1,
+          "text": "According to the textbook account, Sant Tukaram drowned his family's loan papers in the Indrayani river to give relief to poor borrowers.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_02_s10_b02",
+          "order": 2,
+          "text": "He taught that true devotion lives with those who care for the weak and downtrodden.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_02_s10_b03",
+          "order": 3,
+          "text": "People still remember Dnyaneshwar and Tukaram together with the chant 'Gyanba-Tukaram'.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 22,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_02_s10.en",
+          "duration_ms": 25015
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_02_s10.txt"
+    },
+    {
+      "scene_id": "history_chapter_02_s11",
+      "chapter_id": "history_chapter_02",
+      "order": 11,
+      "title": "Samarth Ramdas",
+      "printed_pages": "6",
+      "evidence_ids": [
+        "EV_02_06"
+      ],
+      "objective_ids": [
+        "h02_o9"
+      ],
+      "character_ids": [
+        "samarth_ramdas"
+      ],
+      "alt_text": "Samarth Ramdas teaching attentive students outside a quiet hillside hermitage in golden sunlight.",
+      "narration_en": "Samarth Ramdas encouraged strength, discipline, and dedicated service to society. He shared practical wisdom through his famous book Dasbodh and inspired active effort. To spread confidence and vitality, he encouraged the building of Hanuman temples across Maharashtra.",
+      "narration_hi": "समर्थ रामदास ने शक्ति, अनुशासन और समाज सेवा का संदेश दिया। उन्होंने अपने प्रसिद्ध ग्रंथ 'दासबोध' के माध्यम से व्यावहारिक ज्ञान और परिश्रम की प्रेरणा दी। लोगों में आत्मबल जगाने के लिए उन्होंने जगह-जगह हनुमान मंदिरों की स्थापना को प्रोत्साहित किया।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_02_s11_b01",
+          "order": 1,
+          "text": "Samarth Ramdas encouraged strength, discipline, and dedicated service to society.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_02_s11_b02",
+          "order": 2,
+          "text": "He shared practical wisdom through his famous book Dasbodh and inspired active effort.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_02_s11_b03",
+          "order": 3,
+          "text": "To spread confidence and vitality, he encouraged the building of Hanuman temples across Maharashtra.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 17,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_02_s11.en",
+          "duration_ms": 24055
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_02_s11.txt"
+    },
+    {
+      "scene_id": "history_chapter_02_s12",
+      "chapter_id": "history_chapter_02",
+      "order": 12,
+      "title": "What the saints gave Maharashtra",
+      "printed_pages": "6-7",
+      "evidence_ids": [
+        "EV_02_06",
+        "EV_02_07"
+      ],
+      "objective_ids": [
+        "h02_o10"
+      ],
+      "character_ids": [],
+      "alt_text": "Pilgrims and village families walking together peacefully along a river road at sunrise.",
+      "narration_en": "Saints from many backgrounds—including Goroba, Sawata, Narhari, Chokhamela, and Shaikh Mahammed—joined this tradition. They brought knowledge, equality, and self-respect into everyday Marathi life. This spirit of unity prepared the people of Maharashtra to welcome Swaraj.",
+      "narration_hi": "गोरोबा, सावता, नरहरि, चोखामेला और शेख महम्मद जैसे अनेक संतों ने इस परंपरा को समृद्ध किया। उन्होंने सरल भाषा में ज्ञान, समानता और आत्मसम्मान का संदेश जन-जन तक पहुँचाया। एकता की इसी भावना ने महाराष्ट्र की जनता को स्वराज्य के लिए तैयार किया।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_02_s12_b01",
+          "order": 1,
+          "text": "Saints from many backgrounds—including Goroba, Sawata, Narhari, Chokhamela, and Shaikh Mahammed—joined this tradition.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_02_s12_b02",
+          "order": 2,
+          "text": "They brought knowledge, equality, and self-respect into everyday Marathi life.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_02_s12_b03",
+          "order": 3,
+          "text": "This spirit of unity prepared the people of Maharashtra to welcome Swaraj.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 16,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_02_s12.en",
+          "duration_ms": 25636
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_02_s12.txt"
+    }
+  ]
+}

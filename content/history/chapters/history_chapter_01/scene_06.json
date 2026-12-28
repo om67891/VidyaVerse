@@ -1,0 +1,78 @@
+{
+  "scene_id": "history_chapter_01_s06",
+  "chapter_id": "history_chapter_01",
+  "order": 6,
+  "title": "Why Swaraj mattered",
+  "printed_pages": "1-2",
+  "evidence_ids": [
+    "EV_01_01",
+    "EV_01_02"
+  ],
+  "objective_ids": [
+    "h01_o1",
+    "h01_o10"
+  ],
+  "character_ids": [],
+  "alt_text": "Peaceful village gathering under a large banyan tree with an open road winding toward green Sahyadri hills and a ridge fort at dawn.",
+  "narration_en": "Swaraj means self-government—our own rule where justice and people's welfare come first. Shivaji Maharaj undertook the noble task of ending unjust rule and building Swaraj in Maharashtra. Before he began, Maharashtra's saints taught love and courage, which we explore next.",
+  "narration_hi": "स्वराज्य का अर्थ है अपना शासन—ऐसी व्यवस्था जिसमें न्याय और जनता का कल्याण सर्वोपरि हो। शिवाजी महाराज ने अन्यायी शासन का अंत कर महाराष्ट्र में स्वराज्य की स्थापना का महान कार्य उठाया। इसके पहले महाराष्ट्र के संतों ने प्रेम और साहस की शिक्षा दी, जिसे हम अगले पाठ में पढ़ेंगे।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_01_s06_b01",
+      "order": 1,
+      "text": "Swaraj means self-government—our own rule where justice and people's welfare come first.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_01_s06_b02",
+      "order": 2,
+      "text": "Shivaji Maharaj undertook the noble task of ending unjust rule and building Swaraj in Maharashtra.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_01_s06_b03",
+      "order": 3,
+      "text": "Before he began, Maharashtra's saints taught love and courage, which we explore next.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 18,
+  "image": {
+    "status": "generated",
+    "url": "/lesson-assets/history/history_chapter_01/scene_06.webp",
+    "thumb_url": "/lesson-assets/history/history_chapter_01/thumbs/scene_06.webp",
+    "meta": {
+      "width": 1344,
+      "height": 756,
+      "aspect_ratio": 1.7778,
+      "bytes": 268138,
+      "sha256": "7aaf5b96df35ec4cec2c2c28923ccb117ba34c0ab34e35b6547e36987d82e3b4",
+      "thumb_width": 320,
+      "thumb_height": 180,
+      "thumb_bytes": 17988,
+      "raw_exists": true
+    }
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_01_s06.en",
+      "duration_ms": 24298
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_01_s06.txt"
+}

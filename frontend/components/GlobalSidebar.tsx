@@ -17,6 +17,7 @@ import {
   X,
 } from "lucide-react";
 import { useAuth } from "@/components/auth/AuthContext";
+import {Frame} from "@/components/std4/Learning";
 import { api } from "@/lib/api";
 
 interface SidebarContextValue {
@@ -138,6 +139,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     </nav>
   );
 
+  if(!isAuthPage && (pathname.startsWith("/subjects") || pathname==="/student/dashboard" || pathname==="/student/notes" || pathname==="/student/news" || pathname==="/student/tests"))return <Frame>{children}</Frame>;
   return (
     <SidebarContext.Provider
       value={{
@@ -146,7 +148,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         toggleMobile: () => setMobileOpen((v) => !v),
       }}
     >
-      <div className="min-h-screen flex w-full bg-[#FAF7F0]">
+      <div className="school-dark min-h-screen flex w-full bg-[#FAF7F0]">
         {showSidebar && (
           <>
             {/* Desktop Global Sidebar */}

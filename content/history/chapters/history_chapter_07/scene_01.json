@@ -1,0 +1,68 @@
+{
+  "scene_id": "history_chapter_07_s01",
+  "chapter_id": "history_chapter_07",
+  "order": 1,
+  "title": "Four powerful rulers",
+  "printed_pages": "25",
+  "evidence_ids": [
+    "EV_07_25"
+  ],
+  "objective_ids": [
+    "h07_o1"
+  ],
+  "character_ids": [
+    "shivaji_adolescent"
+  ],
+  "alt_text": "Young Shivaji looking out from a misty Sahyadri ridge over hills, valleys, and distant coastal plains.",
+  "narration_en": "Taking the oath at Raireshwar was only the first step on a very difficult path. In those days, Maharashtra was ruled by four strong powers: the Moghuls of Delhi, Adilshah of Bijapur, the Portuguese of Goa, and the Siddi of Janjira. Even with only a small band of loyal Mavlas, Shivaji trusted his firm resolve.",
+  "narration_hi": "रायरेश्वर में शपथ लेना तो बस पहला कदम था, आगे का रास्ता बहुत कठिन था। उस समय महाराष्ट्र पर चार बड़ी शक्तियाँ शासन कर रही थीं—दिल्ली के मुगल, बीजापुर के आदिलशाह, गोवा के पुर्तगाली और जंजीरा के सिद्दी। अपने कुछ ही निष्ठावान मावळा साथियों के साथ भी शिवाजी का हौसला अडिग था।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_07_s01_b01",
+      "order": 1,
+      "text": "Taking the oath at Raireshwar was only the first step on a very difficult path.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_07_s01_b02",
+      "order": 2,
+      "text": "In those days, Maharashtra was ruled by four strong powers: the Moghuls of Delhi, Adilshah of Bijapur, the Portuguese of Goa, and the Siddi of Janjira.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_07_s01_b03",
+      "order": 3,
+      "text": "Even with only a small band of loyal Mavlas, Shivaji trusted his firm resolve.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 25,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_07_s01.en",
+      "duration_ms": 28462
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_07_s01.txt"
+}

@@ -1,0 +1,16 @@
+SCENE_ID: history_chapter_10_s08
+CHAPTER: 10 — Baji Prabhu and the Memorable Battle of Ghodkhind (printed pp. 40)
+SCENE_TITLE: Holding the line for Swaraj
+PALETTE: Monsoon indigo, rain-wet dark rock, lantern amber, heroic warm dawn breaking over misty gorge.
+
+STYLE:
+Original hand-painted 2D animated storybook illustration inspired by warm gouache and watercolor textures, natural human proportions, expressive respectful faces, detailed 17th-century Maharashtrian basalt forts and tiled-roof villages, soft painterly lighting. 16:9 widescreen, NO text/logos/watermarks/baked-in captions, lower-left third reserved as calm low-detail caption safe area.
+
+CHARACTER_REFERENCES:
+- Baji Prabhu Deshpande: Resolute veteran Maratha commander with neat grey-flecked moustache, slate-blue and ivory tunic, traditional pagadi.
+
+VISUAL_PROMPT:
+Dynamic yet non-graphic heroic composition inside misty rocky Ghodkhind gorge: Baji Prabhu rallying determined Mavla defenders on high basalt shelves while distant approaching cavalry silhouette stays far down the misty slope; zero blood or graphic injury; calm lower-left stone; no text.
+
+NEGATIVE_CONSTRAINTS:
+No text, letters, numbers, Devanagari script, banners with words, logos, watermarks, UI boxes, borders, graphic blood/violence, or modern objects.

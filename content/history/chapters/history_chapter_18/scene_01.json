@@ -1,0 +1,68 @@
+{
+  "scene_id": "history_chapter_18_s01",
+  "chapter_id": "history_chapter_18",
+  "order": 1,
+  "title": "What is a welfare state?",
+  "printed_pages": "70",
+  "evidence_ids": [
+    "EV_18_70"
+  ],
+  "objective_ids": [
+    "h18_o2"
+  ],
+  "character_ids": [
+    "shivaji_adult"
+  ],
+  "alt_text": "Happy thriving village community of farmers, artisans, women, and children living securely beneath green hills.",
+  "narration_en": "After long struggles, Hindavi Swaraj became a state built truly for its people's welfare. In a welfare state, basic needs like food, clothing, and shelter are cared for, and justice is quick. People felt confident, self-respecting, and proud of their homeland.",
+  "narration_hi": "लंबे संघर्ष के बाद बना हिंदवी स्वराज्य सचमुच प्रजा के कल्याण के लिए चलने वाला राज्य था। कल्याणकारी राज्य में अन्न, वस्त्र और आवास जैसी मूल आवश्यकताएँ पूरी होती हैं और सबको शीघ्र न्याय मिलता है। यहाँ की प्रजा आत्मविश्वास, स्वाभिमान और देशभक्ति से भरी थी।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_18_s01_b01",
+      "order": 1,
+      "text": "After long struggles, Hindavi Swaraj became a state built truly for its people's welfare.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_18_s01_b02",
+      "order": 2,
+      "text": "In a welfare state, basic needs like food, clothing, and shelter are cared for, and justice is quick.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_18_s01_b03",
+      "order": 3,
+      "text": "People felt confident, self-respecting, and proud of their homeland.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 19,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_18_s01.en",
+      "duration_ms": 24269
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_18_s01.txt"
+}

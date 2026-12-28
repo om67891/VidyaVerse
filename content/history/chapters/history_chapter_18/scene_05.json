@@ -1,0 +1,66 @@
+{
+  "scene_id": "history_chapter_18_s05",
+  "chapter_id": "history_chapter_18",
+  "order": 5,
+  "title": "Water tanks on hill forts",
+  "printed_pages": "72",
+  "evidence_ids": [
+    "EV_18_72"
+  ],
+  "objective_ids": [
+    "h18_o4"
+  ],
+  "character_ids": [],
+  "alt_text": "Crystal-clear stone-lined rainwater reservoirs atop a green hill fort reflecting blue monsoon clouds.",
+  "narration_en": "Before building any fort, Shivaji checked whether enough fresh water was available nearby. If springs were scarce, stone tanks and reservoirs were built before monsoon rains arrived. Using stored rainwater carefully kept fort families safe even through dry summers.",
+  "narration_hi": "कोई भी किला बनाने से पहले शिवाजी वहाँ पर्याप्त पानी की उपलब्धता की जाँच करवाते थे। यदि प्राकृतिक जल स्रोत कम होते, तो बारिश आने से पहले ही पत्थरों के तालाब और टंकियाँ बनवाई जाती थीं। जमा किए गए वर्षा जल के किफायती उपयोग से गर्मियों में भी पानी की कमी नहीं होती थी।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_18_s05_b01",
+      "order": 1,
+      "text": "Before building any fort, Shivaji checked whether enough fresh water was available nearby.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_18_s05_b02",
+      "order": 2,
+      "text": "If springs were scarce, stone tanks and reservoirs were built before monsoon rains arrived.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_18_s05_b03",
+      "order": 3,
+      "text": "Using stored rainwater carefully kept fort families safe even through dry summers.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 18,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_18_s05.en",
+      "duration_ms": 22872
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_18_s05.txt"
+}

@@ -1,0 +1,16 @@
+SCENE_ID: history_chapter_03_s04
+CHAPTER: 03 — Maratha Sardars - The Famous House of the Bhonsales (printed pp. 8, 10)
+SCENE_TITLE: Ghrushneshwar at Verul
+PALETTE: Deccan countryside, ochre stone, muted indigo textile accents.
+
+STYLE:
+Original hand-painted 2D animated storybook illustration inspired by warm gouache and watercolor textures, natural human proportions, expressive respectful faces, detailed 17th-century Maharashtrian basalt forts and tiled-roof villages, soft painterly lighting. 16:9 widescreen, NO text/logos/watermarks/baked-in captions, lower-left third reserved as calm low-detail caption safe area.
+
+CHARACTER_REFERENCES:
+- Maloji Raje Bhosale: Elder respected Maratha sardar in ochre/ivory angarkha, traditional white pagadi, calm protective expression.
+
+VISUAL_PROMPT:
+Warm ochre sandstone temple inspired by Ghrushneshwar at Verul amid quiet hills; elder Maloji Raje Bhonsale in ivory angarkha standing respectfully with village masons restoring stone steps; calm lower-left grass; no text.
+
+NEGATIVE_CONSTRAINTS:
+No text, letters, numbers, Devanagari script, banners with words, logos, watermarks, UI boxes, borders, graphic blood/violence, or modern objects.

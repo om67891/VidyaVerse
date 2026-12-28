@@ -1,0 +1,359 @@
+{
+  "schema_version": "1.0",
+  "chapter_id": "history_chapter_15",
+  "visibility": "SERVER_ONLY_ANSWER_KEYS",
+  "question_count": 10,
+  "questions": [
+    {
+      "id": "history_chapter_15_q01",
+      "question_number": 1,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h15_o1"
+      ],
+      "evidence_ids": [
+        "EV_15_57"
+      ],
+      "prompt": "Why did Shivaji decide to have himself formally crowned?",
+      "options": [
+        {
+          "id": "history_chapter_15_q01_o1",
+          "text": "To leave Maharashtra"
+        },
+        {
+          "id": "history_chapter_15_q01_o2",
+          "text": "To abandon the forts"
+        },
+        {
+          "id": "history_chapter_15_q01_o3",
+          "text": "For personal luxury only"
+        },
+        {
+          "id": "history_chapter_15_q01_o4",
+          "text": "So Swaraj would be recognized as a firm, independent, just kingdom by all rulers"
+        }
+      ],
+      "correct_option_id": "history_chapter_15_q01_o4",
+      "correct_index": 3,
+      "explanation": "He did it not for self-glorification, but to give Swaraj firm footing and recognition.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_15_q02",
+      "question_number": 2,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h15_o2"
+      ],
+      "evidence_ids": [
+        "EV_15_57"
+      ],
+      "prompt": "Which fort did Shivaji choose as the capital of his crowned kingdom?",
+      "options": [
+        {
+          "id": "history_chapter_15_q02_o1",
+          "text": "Panhalgad"
+        },
+        {
+          "id": "history_chapter_15_q02_o2",
+          "text": "Pratapgad"
+        },
+        {
+          "id": "history_chapter_15_q02_o3",
+          "text": "Raigad"
+        },
+        {
+          "id": "history_chapter_15_q02_o4",
+          "text": "Sinhagad"
+        }
+      ],
+      "correct_option_id": "history_chapter_15_q02_o3",
+      "correct_index": 2,
+      "explanation": "Raigad was selected as the capital because it was strong and convenient for administration.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_15_q03",
+      "question_number": 3,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h15_o3"
+      ],
+      "evidence_ids": [
+        "EV_15_57"
+      ],
+      "prompt": "Which renowned scholar came from Varanasi to serve as chief priest at the coronation?",
+      "options": [
+        {
+          "id": "history_chapter_15_q03_o1",
+          "text": "Malik Amber"
+        },
+        {
+          "id": "history_chapter_15_q03_o2",
+          "text": "Gagabhatt"
+        },
+        {
+          "id": "history_chapter_15_q03_o3",
+          "text": "Bahirji Naik"
+        },
+        {
+          "id": "history_chapter_15_q03_o4",
+          "text": "Pantaji Gopinath"
+        }
+      ],
+      "correct_option_id": "history_chapter_15_q03_o2",
+      "correct_index": 1,
+      "explanation": "Gagabhatt, originally of Paithan and settled in Varanasi, presided over the coronation.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_15_q04",
+      "question_number": 4,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h15_o3"
+      ],
+      "evidence_ids": [
+        "EV_15_57"
+      ],
+      "prompt": "About how many people gathered at Raigad for the coronation?",
+      "options": [
+        {
+          "id": "history_chapter_15_q04_o1",
+          "text": "Five million people"
+        },
+        {
+          "id": "history_chapter_15_q04_o2",
+          "text": "Two hundred people"
+        },
+        {
+          "id": "history_chapter_15_q04_o3",
+          "text": "Nearly fifty thousand people"
+        },
+        {
+          "id": "history_chapter_15_q04_o4",
+          "text": "Five hundred people"
+        }
+      ],
+      "correct_option_id": "history_chapter_15_q04_o3",
+      "correct_index": 2,
+      "explanation": "Printed p. 57 notes nearly fifty thousand people gathered at Raigad.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_15_q05",
+      "question_number": 5,
+      "type": "mcq",
+      "difficulty": "medium",
+      "objective_ids": [
+        "h15_o4"
+      ],
+      "evidence_ids": [
+        "EV_15_57",
+        "EV_15_59"
+      ],
+      "prompt": "Waters from which seven sacred rivers filled the golden vessel?",
+      "options": [
+        {
+          "id": "history_chapter_15_q05_o1",
+          "text": "Ganga, Sindhu, Yamuna, Godavari, Krishna, Narmada, and Kaveri"
+        },
+        {
+          "id": "history_chapter_15_q05_o2",
+          "text": "Only the Arabian Sea"
+        },
+        {
+          "id": "history_chapter_15_q05_o3",
+          "text": "Only Godavari and Krishna"
+        },
+        {
+          "id": "history_chapter_15_q05_o4",
+          "text": "Indrayani, Nile, Thames, Amazon, Volga, Rhine, and Tapi"
+        }
+      ],
+      "correct_option_id": "history_chapter_15_q05_o1",
+      "correct_index": 0,
+      "explanation": "The vessel held waters of Ganga, Sindhu, Yamuna, Godavari, Krishna, Narmada, Kaveri, and the sea.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_15_q06",
+      "question_number": 6,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h15_o5"
+      ],
+      "evidence_ids": [
+        "EV_15_59"
+      ],
+      "prompt": "What did Shivaji do immediately after the sacred ablution?",
+      "options": [
+        {
+          "id": "history_chapter_15_q06_o1",
+          "text": "He closed the throne hall"
+        },
+        {
+          "id": "history_chapter_15_q06_o2",
+          "text": "He rode straight to Surat"
+        },
+        {
+          "id": "history_chapter_15_q06_o3",
+          "text": "He sailed to Jinji"
+        },
+        {
+          "id": "history_chapter_15_q06_o4",
+          "text": "He bowed before Jijamata and touched her feet"
+        }
+      ],
+      "correct_option_id": "history_chapter_15_q06_o4",
+      "correct_index": 3,
+      "explanation": "Shivaji immediately touched Jijamata's feet; her eyes filled with tears of joy.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_15_q07",
+      "question_number": 7,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h15_o6"
+      ],
+      "evidence_ids": [
+        "EV_15_59"
+      ],
+      "prompt": "In which year did Shivaji's coronation take place?",
+      "options": [
+        {
+          "id": "history_chapter_15_q07_o1",
+          "text": "1675"
+        },
+        {
+          "id": "history_chapter_15_q07_o2",
+          "text": "1647"
+        },
+        {
+          "id": "history_chapter_15_q07_o3",
+          "text": "1665"
+        },
+        {
+          "id": "history_chapter_15_q07_o4",
+          "text": "1674"
+        }
+      ],
+      "correct_option_id": "history_chapter_15_q07_o4",
+      "correct_index": 3,
+      "explanation": "Shivaji's coronation took place in 1674.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_15_q08",
+      "question_number": 8,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h15_o6"
+      ],
+      "evidence_ids": [
+        "EV_15_59"
+      ],
+      "prompt": "What new calendar did Shivaji begin from the year of his coronation?",
+      "options": [
+        {
+          "id": "history_chapter_15_q08_o1",
+          "text": "The Coronation Calendar"
+        },
+        {
+          "id": "history_chapter_15_q08_o2",
+          "text": "The European Calendar"
+        },
+        {
+          "id": "history_chapter_15_q08_o3",
+          "text": "The Moghul Calendar"
+        },
+        {
+          "id": "history_chapter_15_q08_o4",
+          "text": "The Bijapur Calendar"
+        }
+      ],
+      "correct_option_id": "history_chapter_15_q08_o1",
+      "correct_index": 0,
+      "explanation": "From 1674, Shivaji started the Coronation Calendar and struck his own coins.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_15_q09",
+      "question_number": 9,
+      "type": "mcq",
+      "difficulty": "medium",
+      "objective_ids": [
+        "h15_o6"
+      ],
+      "evidence_ids": [
+        "EV_15_59"
+      ],
+      "prompt": "Which English envoy attended the coronation with valuable presents?",
+      "options": [
+        {
+          "id": "history_chapter_15_q09_o1",
+          "text": "Yeshwantrao"
+        },
+        {
+          "id": "history_chapter_15_q09_o2",
+          "text": "Bada Sayyad"
+        },
+        {
+          "id": "history_chapter_15_q09_o3",
+          "text": "Oxinden"
+        },
+        {
+          "id": "history_chapter_15_q09_o4",
+          "text": "Dilerkhan"
+        }
+      ],
+      "correct_option_id": "history_chapter_15_q09_o3",
+      "correct_index": 2,
+      "explanation": "Printed p. 59 mentions the English envoy Oxinden attended the ceremony.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_15_q10",
+      "question_number": 10,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h15_o2"
+      ],
+      "evidence_ids": [
+        "EV_15_57"
+      ],
+      "prompt": "What gift did Shivaji present to goddess Bhavani's temple at Pratapgad before the coronation?",
+      "options": [
+        {
+          "id": "history_chapter_15_q10_o1",
+          "text": "A wooden bridge"
+        },
+        {
+          "id": "history_chapter_15_q10_o2",
+          "text": "A fleet of ships"
+        },
+        {
+          "id": "history_chapter_15_q10_o3",
+          "text": "A silver bell"
+        },
+        {
+          "id": "history_chapter_15_q10_o4",
+          "text": "A golden canopy"
+        }
+      ],
+      "correct_option_id": "history_chapter_15_q10_o4",
+      "correct_index": 3,
+      "explanation": "Shivaji presented a golden canopy to the temple of goddess Bhavani at Pratapgad.",
+      "review_status": "needs_review"
+    }
+  ]
+}

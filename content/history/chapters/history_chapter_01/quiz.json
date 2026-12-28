@@ -1,0 +1,359 @@
+{
+  "schema_version": "1.0",
+  "chapter_id": "history_chapter_01",
+  "visibility": "SERVER_ONLY_ANSWER_KEYS",
+  "question_count": 10,
+  "questions": [
+    {
+      "id": "history_chapter_01_q01",
+      "question_number": 1,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h01_o1"
+      ],
+      "evidence_ids": [
+        "EV_01_01"
+      ],
+      "prompt": "What does the word 'Swaraj' mean?",
+      "options": [
+        {
+          "id": "history_chapter_01_q01_o1",
+          "text": "Self-government, our own rule"
+        },
+        {
+          "id": "history_chapter_01_q01_o2",
+          "text": "Rule by a distant foreign empire"
+        },
+        {
+          "id": "history_chapter_01_q01_o3",
+          "text": "A fortress gate"
+        },
+        {
+          "id": "history_chapter_01_q01_o4",
+          "text": "A market tax on salt"
+        }
+      ],
+      "correct_option_id": "history_chapter_01_q01_o1",
+      "correct_index": 0,
+      "explanation": "Swaraj means self-government—a people's own rule focused on safety, fairness, and welfare.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_01_q02",
+      "question_number": 2,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h01_o2"
+      ],
+      "evidence_ids": [
+        "EV_01_01"
+      ],
+      "prompt": "Which form of government was common in India during Shivaji Maharaj's time?",
+      "options": [
+        {
+          "id": "history_chapter_01_q02_o1",
+          "text": "Global council"
+        },
+        {
+          "id": "history_chapter_01_q02_o2",
+          "text": "Parliamentary republic"
+        },
+        {
+          "id": "history_chapter_01_q02_o3",
+          "text": "Monarchy (rule of kings)"
+        },
+        {
+          "id": "history_chapter_01_q02_o4",
+          "text": "Online voting"
+        }
+      ],
+      "correct_option_id": "history_chapter_01_q02_o3",
+      "correct_index": 2,
+      "explanation": "During the medieval period, monarchy—the rule of kings—prevailed across India.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_01_q03",
+      "question_number": 3,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h01_o3"
+      ],
+      "evidence_ids": [
+        "EV_01_01"
+      ],
+      "prompt": "Which Sultan ruled from Ahmadnagar (Ahilyanagar)?",
+      "options": [
+        {
+          "id": "history_chapter_01_q03_o1",
+          "text": "Adilshah"
+        },
+        {
+          "id": "history_chapter_01_q03_o2",
+          "text": "Kutubshah"
+        },
+        {
+          "id": "history_chapter_01_q03_o3",
+          "text": "Krishnadevaraya"
+        },
+        {
+          "id": "history_chapter_01_q03_o4",
+          "text": "Nizamshah"
+        }
+      ],
+      "correct_option_id": "history_chapter_01_q03_o4",
+      "correct_index": 3,
+      "explanation": "The Nizamshah ruled the kingdom of Ahmadnagar (Ahilyanagar) in the Deccan.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_01_q04",
+      "question_number": 4,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h01_o4"
+      ],
+      "evidence_ids": [
+        "EV_01_01"
+      ],
+      "prompt": "Which city was the seat of Sultan Adilshah?",
+      "options": [
+        {
+          "id": "history_chapter_01_q04_o1",
+          "text": "Bijapur"
+        },
+        {
+          "id": "history_chapter_01_q04_o2",
+          "text": "Pune"
+        },
+        {
+          "id": "history_chapter_01_q04_o3",
+          "text": "Varanasi"
+        },
+        {
+          "id": "history_chapter_01_q04_o4",
+          "text": "Agra"
+        }
+      ],
+      "correct_option_id": "history_chapter_01_q04_o1",
+      "correct_index": 0,
+      "explanation": "Sultan Adilshah ruled from Bijapur.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_01_q05",
+      "question_number": 5,
+      "type": "mcq",
+      "difficulty": "medium",
+      "objective_ids": [
+        "h01_o5"
+      ],
+      "evidence_ids": [
+        "EV_01_01"
+      ],
+      "prompt": "How did constant fighting between rival rulers affect ordinary villagers?",
+      "options": [
+        {
+          "id": "history_chapter_01_q05_o1",
+          "text": "All kings cancelled taxes permanently"
+        },
+        {
+          "id": "history_chapter_01_q05_o2",
+          "text": "Crops were harmed and families lived in fear"
+        },
+        {
+          "id": "history_chapter_01_q05_o3",
+          "text": "Roads became completely quiet and trade doubled"
+        },
+        {
+          "id": "history_chapter_01_q05_o4",
+          "text": "Every family gained free farmland"
+        }
+      ],
+      "correct_option_id": "history_chapter_01_q05_o2",
+      "correct_index": 1,
+      "explanation": "Passing armies damaged crops and brought hardship and uncertainty to village families.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_01_q06",
+      "question_number": 6,
+      "type": "mcq",
+      "difficulty": "medium",
+      "objective_ids": [
+        "h01_o6"
+      ],
+      "evidence_ids": [
+        "EV_01_01"
+      ],
+      "prompt": "How were the Nizamshah and Adilshah related politically before Shivaji Maharaj?",
+      "options": [
+        {
+          "id": "history_chapter_01_q06_o1",
+          "text": "They were separate rival rulers who often fought each other"
+        },
+        {
+          "id": "history_chapter_01_q06_o2",
+          "text": "They shared one capital in Delhi"
+        },
+        {
+          "id": "history_chapter_01_q06_o3",
+          "text": "They were the same single king"
+        },
+        {
+          "id": "history_chapter_01_q06_o4",
+          "text": "They jointly founded Swaraj"
+        }
+      ],
+      "correct_option_id": "history_chapter_01_q06_o1",
+      "correct_index": 0,
+      "explanation": "The Nizamshah of Ahmadnagar and the Adilshah of Bijapur were rival kingdoms that frequently fought one another.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_01_q07",
+      "question_number": 7,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h01_o7"
+      ],
+      "evidence_ids": [
+        "EV_01_01"
+      ],
+      "prompt": "Which ruler in North India is mentioned in the textbook for caring about subjects' welfare?",
+      "options": [
+        {
+          "id": "history_chapter_01_q07_o1",
+          "text": "Siddi Jauhar"
+        },
+        {
+          "id": "history_chapter_01_q07_o2",
+          "text": "Shaistakhan"
+        },
+        {
+          "id": "history_chapter_01_q07_o3",
+          "text": "Sultan Adilshah"
+        },
+        {
+          "id": "history_chapter_01_q07_o4",
+          "text": "Emperor Akbar"
+        }
+      ],
+      "correct_option_id": "history_chapter_01_q07_o4",
+      "correct_index": 3,
+      "explanation": "The textbook gives Akbar in the North and Krishnadevaraya in the South as examples of welfare-minded rulers.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_01_q08",
+      "question_number": 8,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h01_o8"
+      ],
+      "evidence_ids": [
+        "EV_01_01"
+      ],
+      "prompt": "Which ruler in South India is praised for caring about his subjects?",
+      "options": [
+        {
+          "id": "history_chapter_01_q08_o1",
+          "text": "Krishnadevaraya"
+        },
+        {
+          "id": "history_chapter_01_q08_o2",
+          "text": "Fattekhan"
+        },
+        {
+          "id": "history_chapter_01_q08_o3",
+          "text": "Nizamshah"
+        },
+        {
+          "id": "history_chapter_01_q08_o4",
+          "text": "Aurangzeb"
+        }
+      ],
+      "correct_option_id": "history_chapter_01_q08_o1",
+      "correct_index": 0,
+      "explanation": "Krishnadevaraya of Vijayanagar is named as a southern ruler who looked after his subjects.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_01_q09",
+      "question_number": 9,
+      "type": "mcq",
+      "difficulty": "medium",
+      "objective_ids": [
+        "h01_o9"
+      ],
+      "evidence_ids": [
+        "EV_01_01"
+      ],
+      "prompt": "What does 'welfare of the subjects' mean for a good ruler?",
+      "options": [
+        {
+          "id": "history_chapter_01_q09_o1",
+          "text": "Ignoring farmers during hard years"
+        },
+        {
+          "id": "history_chapter_01_q09_o2",
+          "text": "Fighting neighbors every season"
+        },
+        {
+          "id": "history_chapter_01_q09_o3",
+          "text": "Thinking only of royal comfort"
+        },
+        {
+          "id": "history_chapter_01_q09_o4",
+          "text": "Protecting people's safety, fairness, and daily needs"
+        }
+      ],
+      "correct_option_id": "history_chapter_01_q09_o4",
+      "correct_index": 3,
+      "explanation": "Welfare means caring for ordinary citizens' safety, justice, food, and peaceful living.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_01_q10",
+      "question_number": 10,
+      "type": "mcq",
+      "difficulty": "medium",
+      "objective_ids": [
+        "h01_o10"
+      ],
+      "evidence_ids": [
+        "EV_01_01",
+        "EV_01_02"
+      ],
+      "prompt": "Why did Maharashtra need Swaraj at that time?",
+      "options": [
+        {
+          "id": "history_chapter_01_q10_o1",
+          "text": "To stop farmers from planting rice"
+        },
+        {
+          "id": "history_chapter_01_q10_o2",
+          "text": "To give people safety, justice, and self-rule after centuries without freedom"
+        },
+        {
+          "id": "history_chapter_01_q10_o3",
+          "text": "To invite more rival armies into villages"
+        },
+        {
+          "id": "history_chapter_01_q10_o4",
+          "text": "To avoid building any schools or temples"
+        }
+      ],
+      "correct_option_id": "history_chapter_01_q10_o2",
+      "correct_index": 1,
+      "explanation": "After about four hundred years without freedom, Swaraj promised justice, peace, and protection for ordinary people.",
+      "review_status": "needs_review"
+    }
+  ]
+}

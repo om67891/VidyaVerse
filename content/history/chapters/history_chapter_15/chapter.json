@@ -1,0 +1,517 @@
+{
+  "schema_version": "1.0",
+  "chapter_id": "history_chapter_15",
+  "number": 15,
+  "title": "A Memorable Ceremony",
+  "printed_pages": "57-59",
+  "physical_pages": "67-69",
+  "visual_palette": "Ceremonial maroon, gleaming warm gold, ivory silk, marigold saffron, clear blue Raigad sky.",
+  "editorial_focus": "Explain coronation as formal recognition of a just, inclusive Swaraj—not personal vanity—and celebrate Jijabai's thirty-year dream fulfilled in 1674.",
+  "objectives": [
+    {
+      "id": "h15_o1",
+      "label": "Why Shivaji decided to be crowned"
+    },
+    {
+      "id": "h15_o2",
+      "label": "Raigad chosen as Swaraj's capital"
+    },
+    {
+      "id": "h15_o3",
+      "label": "Gagabhatt and preparations"
+    },
+    {
+      "id": "h15_o4",
+      "label": "Sacred waters from seven rivers and the sea"
+    },
+    {
+      "id": "h15_o5",
+      "label": "Bowing to Jijamata after ablution"
+    },
+    {
+      "id": "h15_o6",
+      "label": "1674 coronation, calendar, coins, envoys"
+    }
+  ],
+  "scene_count": 7,
+  "quiz_count": 10,
+  "review_status": "needs_review",
+  "scenes": [
+    {
+      "scene_id": "history_chapter_15_s01",
+      "chapter_id": "history_chapter_15",
+      "order": 1,
+      "title": "Why a coronation mattered",
+      "printed_pages": "57",
+      "evidence_ids": [
+        "EV_15_57"
+      ],
+      "objective_ids": [
+        "h15_o1"
+      ],
+      "character_ids": [
+        "shivaji_adult"
+      ],
+      "alt_text": "Dignified adult Shivaji standing inside a sunlit council hall looking calmly across maps of Swaraj's valleys and forts.",
+      "narration_en": "After decades of courage and sacrifice, Swaraj had grown strong and deeply respected. Shivaji did not seek a crown for personal glory or luxury. He chose to be crowned so rulers everywhere would recognize Swaraj as a true, fair, independent kingdom.",
+      "narration_hi": "वर्षों के साहस और बलिदान के बाद स्वराज्य अब बड़ा और सशक्त बन चुका था। शिवाजी अपने व्यक्तिगत गौरव या सुख के लिए राज्याभिषेक नहीं चाहते थे। वे इसलिए सिंहासनारूढ़ हुए ताकि सभी राजा और राज्य स्वराज्य को एक स्वतंत्र व न्यायप्रिय राज्य के रूप में मान्यता दें।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_15_s01_b01",
+          "order": 1,
+          "text": "After decades of courage and sacrifice, Swaraj had grown strong and deeply respected.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_15_s01_b02",
+          "order": 2,
+          "text": "Shivaji did not seek a crown for personal glory or luxury.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_15_s01_b03",
+          "order": 3,
+          "text": "He chose to be crowned so rulers everywhere would recognize Swaraj as a true, fair, independent kingdom.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 19,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_15_s01.en",
+          "duration_ms": 22717
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_15_s01.txt"
+    },
+    {
+      "scene_id": "history_chapter_15_s02",
+      "chapter_id": "history_chapter_15",
+      "order": 2,
+      "title": "Raigad dressed in joy",
+      "printed_pages": "57",
+      "evidence_ids": [
+        "EV_15_57"
+      ],
+      "objective_ids": [
+        "h15_o2"
+      ],
+      "character_ids": [],
+      "alt_text": "Festive Fort Raigad plateau bustling with welcoming white pavilions, marigold garlands, and joyful guests.",
+      "narration_en": "Shivaji selected mighty Fort Raigad as the capital—strong, central, and easy to govern from. Before the ceremony, he visited Pratapgad and presented a golden canopy to goddess Bhavani's temple. Nearly fifty thousand guests arrived at Raigad, filling colorful tents and shamianas across the hill.",
+      "narration_hi": "शिवाजी ने मज़बूत और सुरक्षित रायगड किले को अपनी राजधानी चुना। समारोह से पहले उन्होंने प्रतापगड जाकर देवी भवानी को सोने का छत्र अर्पित किया। लगभग पचास हज़ार लोग रायगड पहुँचे और पहाड़ी पर दूर-दूर तक तंबू व शामियाने सजे दिखाई दिए।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_15_s02_b01",
+          "order": 1,
+          "text": "Shivaji selected mighty Fort Raigad as the capital—strong, central, and easy to govern from.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_15_s02_b02",
+          "order": 2,
+          "text": "Before the ceremony, he visited Pratapgad and presented a golden canopy to goddess Bhavani's temple.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_15_s02_b03",
+          "order": 3,
+          "text": "Nearly fifty thousand guests arrived at Raigad, filling colorful tents and shamianas across the hill.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 20,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_15_s02.en",
+          "duration_ms": 27289
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_15_s02.txt"
+    },
+    {
+      "scene_id": "history_chapter_15_s03",
+      "chapter_id": "history_chapter_15",
+      "order": 3,
+      "title": "Scholars and golden throne",
+      "printed_pages": "57",
+      "evidence_ids": [
+        "EV_15_57"
+      ],
+      "objective_ids": [
+        "h15_o3"
+      ],
+      "character_ids": [
+        "gagabhatt"
+      ],
+      "alt_text": "Venerable scholar Gagabhatt arriving at Raigad courtyard beside an ornate gem-studded golden throne with a white canopy.",
+      "narration_en": "Renowned scholar Gagabhatt—originally from Paithan and living in Varanasi—arrived as chief priest. A magnificent golden throne studded with gems stood beneath a crisp white royal umbrella. Invitations went out to kings, learned scholars, ministers, Sardars, and even foreign envoys.",
+      "narration_hi": "मूलतः पैठण के और काशी में रहने वाले महान विद्वान गागाभट्ट मुख्य पुरोहित के रूप में रायगड आए। रत्नों से जड़ा भव्य स्वर्ण सिंहासन और श्वेत राजछत्र तैयार किया गया। देश भर के विद्वानों, सरदारों, प्रजाजनों और विदेशी दूतों को निमंत्रण भेजे गए।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_15_s03_b01",
+          "order": 1,
+          "text": "Renowned scholar Gagabhatt—originally from Paithan and living in Varanasi—arrived as chief priest.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_15_s03_b02",
+          "order": 2,
+          "text": "A magnificent golden throne studded with gems stood beneath a crisp white royal umbrella.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_15_s03_b03",
+          "order": 3,
+          "text": "Invitations went out to kings, learned scholars, ministers, Sardars, and even foreign envoys.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 18,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_15_s03.en",
+          "duration_ms": 25631
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_15_s03.txt"
+    },
+    {
+      "scene_id": "history_chapter_15_s04",
+      "chapter_id": "history_chapter_15",
+      "order": 4,
+      "title": "Waters of seven sacred rivers",
+      "printed_pages": "57-59",
+      "evidence_ids": [
+        "EV_15_57",
+        "EV_15_59"
+      ],
+      "objective_ids": [
+        "h15_o4"
+      ],
+      "character_ids": [
+        "shivaji_adult",
+        "gagabhatt"
+      ],
+      "alt_text": "Gagabhatt gently pouring shimmering sacred waters from a perforated golden vessel over Shivaji during the coronation.",
+      "narration_en": "At dawn, joyful music filled Raigad as priests carried golden vessels of ghee, curds, and honey. Gagabhatt lifted a golden vessel filled with waters from seven great rivers—Ganga, Sindhu, Yamuna, Godavari, Krishna, Narmada, Kaveri—and the sea. Tiny glistening streams poured from a hundred holes as sacred chants echoed across the hall.",
+      "narration_hi": "शुभ प्रभात में मंगल वाद्य बज उठे और पुरोहित घी, दही व शहद के कलश लेकर खड़े हुए। गागाभट्ट ने गंगा, सिंधु, यमुना, गोदावरी, कृष्णा, नर्मदा, कावेरी और समुद्र के पवित्र जल से भरा स्वर्ण कलश उठाया। सौ छोटे छेदों से जलधाराएँ बरसते ही मंत्रोच्चार गूँज उठा।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_15_s04_b01",
+          "order": 1,
+          "text": "At dawn, joyful music filled Raigad as priests carried golden vessels of ghee, curds, and honey.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_15_s04_b02",
+          "order": 2,
+          "text": "Gagabhatt lifted a golden vessel filled with waters from seven great rivers—Ganga, Sindhu, Yamuna, Godavari, Krishna, Narmada, Kaveri—and the sea.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_15_s04_b03",
+          "order": 3,
+          "text": "Tiny glistening streams poured from a hundred holes as sacred chants echoed across the hall.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 23,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_15_s04.en",
+          "duration_ms": 31832
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_15_s04.txt"
+    },
+    {
+      "scene_id": "history_chapter_15_s05",
+      "chapter_id": "history_chapter_15",
+      "order": 5,
+      "title": "A mother's dream comes true",
+      "printed_pages": "59",
+      "evidence_ids": [
+        "EV_15_59"
+      ],
+      "objective_ids": [
+        "h15_o5"
+      ],
+      "character_ids": [
+        "shivaji_adult",
+        "jijabai_elder"
+      ],
+      "alt_text": "Newly crowned Shivaji Maharaj bowing tenderly at the feet of silver-haired smiling Jijamata with tears of joy.",
+      "narration_en": "Right after the sacred ablution, Shivaji stood up and bowed straight before his mother, Jijamata. Holding him warmly close, Jijamata's eyes filled with tears of quiet fulfillment. Thirty long years of courage, lessons, and dreams had finally come true.",
+      "narration_hi": "अभिषेक के तुरंत बाद शिवाजी उठे और उन्होंने सीधे अपनी माता जिजाबाई के चरण छुए। माँसाहेब ने उन्हें स्नेह से गले लगा लिया और उनकी आँखों में आनंद के आँसू छलक उठे। तीस वर्षों की उनकी तपस्या और स्वप्न आज साकार हो गया था।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_15_s05_b01",
+          "order": 1,
+          "text": "Right after the sacred ablution, Shivaji stood up and bowed straight before his mother, Jijamata.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_15_s05_b02",
+          "order": 2,
+          "text": "Holding him warmly close, Jijamata's eyes filled with tears of quiet fulfillment.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_15_s05_b03",
+          "order": 3,
+          "text": "Thirty long years of courage, lessons, and dreams had finally come true.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 18,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_15_s05.en",
+          "duration_ms": 23212
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_15_s05.txt"
+    },
+    {
+      "scene_id": "history_chapter_15_s06",
+      "chapter_id": "history_chapter_15",
+      "order": 6,
+      "title": "Victory to Shiva Chhatrapati!",
+      "printed_pages": "59",
+      "evidence_ids": [
+        "EV_15_59"
+      ],
+      "objective_ids": [
+        "h15_o6"
+      ],
+      "character_ids": [
+        "shivaji_adult",
+        "gagabhatt"
+      ],
+      "alt_text": "Chhatrapati Shivaji Maharaj seated gracefully on the golden throne flanked by ministers and royal umbrella.",
+      "narration_en": "On the golden throne sat Shivaji beside Maharani Soyarabai and Crown Prince Sambhaji, flanked by eight ministers. Holding the pearl-tasseled canopy, Gagabhatt proclaimed: 'Victory be to Shiva Chhatrapati!' From fort after fort, celebratory guns echoed across all of Maharashtra.",
+      "narration_hi": "स्वर्ण सिंहासन पर शिवाजी महाराज के साथ महारानी सोयराबाई और युवराज संभाजी विराजमान थे तथा दोनों ओर अष्टप्रधान खड़े थे। मोतियों की झालर वाला छत्र थामे गागाभट्ट ने घोषणा की—'शककर्ते छत्रपति शिवाजी महाराज की जय!' किले-किले से तोपों की सलामी गूँज उठी।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_15_s06_b01",
+          "order": 1,
+          "text": "On the golden throne sat Shivaji beside Maharani Soyarabai and Crown Prince Sambhaji, flanked by eight ministers.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_15_s06_b02",
+          "order": 2,
+          "text": "Holding the pearl-tasseled canopy, Gagabhatt proclaimed: 'Victory be to Shiva Chhatrapati!'",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_15_s06_b03",
+          "order": 3,
+          "text": "From fort after fort, celebratory guns echoed across all of Maharashtra.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 18,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_15_s06.en",
+          "duration_ms": 24642
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_15_s06.txt"
+    },
+    {
+      "scene_id": "history_chapter_15_s07",
+      "chapter_id": "history_chapter_15",
+      "order": 7,
+      "title": "A new era in 1674",
+      "printed_pages": "59",
+      "evidence_ids": [
+        "EV_15_59"
+      ],
+      "objective_ids": [
+        "h15_o6"
+      ],
+      "character_ids": [],
+      "alt_text": "A warm artistic arrangement of commemorative gold coins, an open calendar scroll, and silk gifts beside Raigad ramparts.",
+      "narration_en": "The coronation took place in 1674—marking the birth of the Coronation Calendar (Rajyabhisheka Shaka). Shivaji struck his own royal coins so trade and governance carried Swaraj's proud mark. Envoys such as Oxinden of the English brought gifts, spreading news of Swaraj around the world.",
+      "narration_hi": "सन् 1674 में इस राज्याभिषेक से नया 'राज्याभिषेक शक' पंचांग प्रारंभ हुआ। शिवाजी ने अपने स्वतंत्र सिक्के भी ढाले। अंग्रेज़ दूत ऑक्सिंडेन सहित अनेक विदेशी प्रतिनिधि उपहार लेकर आए और स्वराज्य की कीर्ति दूर-दूर तक फैल गई।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_15_s07_b01",
+          "order": 1,
+          "text": "The coronation took place in 1674—marking the birth of the Coronation Calendar (Rajyabhisheka Shaka).",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_15_s07_b02",
+          "order": 2,
+          "text": "Shivaji struck his own royal coins so trade and governance carried Swaraj's proud mark.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_15_s07_b03",
+          "order": 3,
+          "text": "Envoys such as Oxinden of the English brought gifts, spreading news of Swaraj around the world.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 20,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_15_s07.en",
+          "duration_ms": 26281
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_15_s07.txt"
+    }
+  ]
+}

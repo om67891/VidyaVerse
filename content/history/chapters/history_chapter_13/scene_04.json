@@ -1,0 +1,69 @@
+{
+  "scene_id": "history_chapter_13_s04",
+  "chapter_id": "history_chapter_13",
+  "order": 4,
+  "title": "Trusted helpers remain",
+  "printed_pages": "51",
+  "evidence_ids": [
+    "EV_13_51"
+  ],
+  "objective_ids": [
+    "h13_o4"
+  ],
+  "character_ids": [
+    "shivaji_adult",
+    "sambhaji_child"
+  ],
+  "alt_text": "Shivaji speaking quietly with two loyal servants, Hiroji Farjand and Madari Mehetar, inside a lamp-lit room.",
+  "narration_en": "First, Shivaji won permission to send most of his companions safely back to Maharashtra. Thinking Shivaji was now helpless, the Emperor grew relaxed. Only Sambhaji and two deeply loyal servants—Hiroji Farjand and Madari Mehetar—remained beside him.",
+  "narration_hi": "पहले शिवाजी ने अपने अधिकतर साथियों को सुरक्षित दक्षिण वापस भेजने की अनुमति ले ली। यह देखकर सम्राट को लगा कि शिवाजी अब बिल्कुल अकेले पड़ गए हैं। उनके साथ केवल बालक संभाजी और दो निष्ठावान सेवक—हिरोजी फर्जंद और मदारी मेहतर—रहे।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_13_s04_b01",
+      "order": 1,
+      "text": "First, Shivaji won permission to send most of his companions safely back to Maharashtra.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_13_s04_b02",
+      "order": 2,
+      "text": "Thinking Shivaji was now helpless, the Emperor grew relaxed.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_13_s04_b03",
+      "order": 3,
+      "text": "Only Sambhaji and two deeply loyal servants—Hiroji Farjand and Madari Mehetar—remained beside him.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 16,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_13_s04.en",
+      "duration_ms": 23556
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_13_s04.txt"
+}

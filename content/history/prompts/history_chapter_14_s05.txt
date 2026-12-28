@@ -1,0 +1,16 @@
+SCENE_ID: history_chapter_14_s05
+CHAPTER: 14 — The Fort is captured but the Lion is dead (printed pp. 55)
+SCENE_TITLE: Scaling the sheer cliff
+PALETTE: Deep night indigo, torchlight amber, towering dark basalt cliff, solemn crimson-gold dawn.
+
+STYLE:
+Original hand-painted 2D animated storybook illustration inspired by warm gouache and watercolor textures, natural human proportions, expressive respectful faces, detailed 17th-century Maharashtrian basalt forts and tiled-roof villages, soft painterly lighting. 16:9 widescreen, NO text/logos/watermarks/baked-in captions, lower-left third reserved as calm low-detail caption safe area.
+
+CHARACTER_REFERENCES:
+- Tanaji Malusare: Broad-shouldered loyal Maratha commander in earthen ochre/dark brown tunic, tied pagadi, determined kind expression.
+
+VISUAL_PROMPT:
+Atmospheric starlit indigo night scene at Kondana's steep basalt cliff; five brave climbers already anchored at the rocky summit lowering a thick sturdy hemp rope tied firmly to a strong tree trunk while determined companions climb carefully upward; historically grounded, zero lizards; calm lower-left shadow; no text.
+
+NEGATIVE_CONSTRAINTS:
+No text, letters, numbers, Devanagari script, banners with words, logos, watermarks, UI boxes, borders, graphic blood/violence, or modern objects.

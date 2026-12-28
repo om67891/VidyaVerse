@@ -1,0 +1,185 @@
+"""Private lesson master and deterministic, teacher-reviewable chapter questions."""
+from functools import lru_cache
+from pathlib import Path
+import hashlib
+import json
+import random
+import re
+import wave
+
+from backend.config import settings
+
+ROOT = Path(__file__).resolve().parents[3]
+MASTER = ROOT / "backend/content/history.json"
+CONTENT_CH = ROOT / "content/history/chapters"
+PUBLIC = ROOT / "frontend/public/learning"
+LESSON_ASSETS = ROOT / "frontend/public/lesson-assets/history"
+AUDIO = ROOT / "data/narration"
+
+
+def validate(master):
+    if master["standard"] != 4 or master["subject_id"] != "history":
+        raise ValueError("Wrong curriculum")
+    if len(master["chapters"]) != 18:
+        raise ValueError("Incomplete History book")
+    ids = set()
+    for i,c in enumerate(master["chapters"],1):
+        if c["id"] != f"history_chapter_{i:02d}" or i!=c["number"] or len(c["scenes"])<1:
+            raise ValueError("Invalid chapter identity")
+        for n,s in enumerate(c["scenes"],1):
+            if s["id"] in ids or not re.fullmatch(c["id"]+r"_s\d{2,3}",s["id"]) or s["order"]!=n:
+                raise ValueError("Invalid scene identity")
+            ids.add(s["id"])
+            if not s["image_brief"].strip() or not s["narration"].strip() or " ".join(x["text"] for x in s["caption_segments"])!=s["narration"]:
+                raise ValueError(s["id"])
+            for field in ("image_path","audio_path"):
+                if not re.fullmatch("history/"+c["id"]+"/"+s["id"]+r"\.(webp|mp3)",s[field]):
+                    raise ValueError("Invalid media path")
+        for q in c["checkpoints"]:
+            choices=q["options"]
+            if (q["id"] in ids or not re.fullmatch(c["id"]+r"_q\d+",q["id"]) or
+                not 1<=q["after_scene"]<=len(c["scenes"]) or
+                len({x["id"] for x in choices})!=len(choices) or
+                len({x["text"].strip().casefold() for x in choices})!=len(choices) or
+                q["correct_option_id"] not in {x["id"] for x in choices}):
+                raise ValueError("Invalid question")
+            ids.add(q["id"])
+    return {c["id"]:c for c in master["chapters"]}
+
+
+@lru_cache
+def chapters():
+    return validate(json.loads(MASTER.read_text(encoding="utf8")))
+
+
+def revision(c):
+    return hashlib.sha256(json.dumps(c,sort_keys=True).encode()).hexdigest()[:16]
+
+
+def artwork_info(s, thumb=False):
+    m = re.fullmatch(r"(history_chapter_\d{2})_s(\d{2,3})", s["id"])
+    if m:
+        cid, num = m.group(1), int(m.group(2))
+        sub = (LESSON_ASSETS / cid / "thumbs" / f"scene_{num:02d}.webp") if thumb else (LESSON_ASSETS / cid / f"scene_{num:02d}.webp")
+        if sub.is_file():
+            url = (f"/lesson-assets/history/{cid}/thumbs/scene_{num:02d}.webp" if thumb
+                   else f"/lesson-assets/history/{cid}/scene_{num:02d}.webp")
+            return url, "new_native"
+    name = s["id"] + ("-thumb" if thumb else "") + ".webp"
+    if (PUBLIC / name).is_file():
+        return "/learning/" + name, "legacy_draft"
+    return None, "pending"
+
+
+def artwork(s, thumb=False):
+    url, _ = artwork_info(s, thumb)
+    return url
+
+
+def media(s):
+    key=s["id"]
+    # 1. Check Part 1 measured en-IN WAV + timing JSON first
+    try:
+        t_path = AUDIO / (key + ".en.timing.json")
+        w_path = AUDIO / (key + ".en.wav")
+        if t_path.is_file() and w_path.is_file():
+            meta = json.loads(t_path.read_text(encoding="utf-8-sig"))
+            with wave.open(str(w_path)) as audio:
+                duration = round(1000 * audio.getnframes() / audio.getframerate())
+            ends = meta.get("ends") or [c["end_ms"] for c in meta.get("cues", [])]
+            if (meta.get("transcript") == s["narration"]
+                and len(ends) == len(s["caption_segments"])
+                and all(a < b for a, b in zip([0] + ends, ends))
+                and abs(duration - ends[-1]) < 250):
+                return {
+                    "audio": f"/api/reader/audio/{key}.en",
+                    "ends": ends,
+                    "timing_en": {
+                        "duration_ms": duration,
+                        "cues": meta.get("cues", []),
+                        "ends": ends,
+                        "voice": meta.get("voice"),
+                        "language": "en-IN",
+                        "timing_source": meta.get("timing_source", "measured_per_beat_pcm_concat"),
+                    },
+                    "audio_hi": {
+                        "status": "blocked_no_hindi_voice",
+                        "language": "hi-IN",
+                        "url": None,
+                    },
+                }
+    except (OSError,ValueError,TypeError,KeyError,wave.Error,EOFError):
+        pass
+    # 2. Legacy fallback (.json + .wav)
+    try:
+        meta=json.loads((AUDIO/(key+".json")).read_text(encoding="utf-8-sig"))
+        with wave.open(str(AUDIO/(key+".wav"))) as audio:
+            duration=round(1000*audio.getnframes()/audio.getframerate())
+        ends=meta["ends"]
+        if (meta["transcript"]==s["narration"] and len(ends)==len(s["caption_segments"])
+            and all(a<b for a,b in zip([0]+ends,ends)) and abs(duration-ends[-1])<150):
+            return {"audio":"/api/reader/audio/"+key,"ends":ends,"timing_en":None,"audio_hi":{"status":"blocked_no_hindi_voice","language":"hi-IN","url":None}}
+    except (OSError,ValueError,TypeError,KeyError,wave.Error,EOFError):
+        pass
+    return {"audio":None,"ends":[],"timing_en":None,"audio_hi":{"status":"blocked_no_hindi_voice","language":"hi-IN","url":None}}
+
+
+def questions(c):
+    # Prefer authored textbook-grounded 4-option MCQs from content/history/chapters/{cid}/quiz.json
+    qpath = CONTENT_CH / c["id"] / "quiz.json"
+    if qpath.is_file():
+        qdoc = json.loads(qpath.read_text(encoding="utf-8"))
+        out = []
+        for q in qdoc.get("questions", []):
+            opts = [o["text"] for o in q["options"]]
+            out.append(dict(
+                question_id=q["id"],
+                question_number=q["question_number"],
+                slide_id=c["scenes"][0]["id"],
+                slide_number=1,
+                source_pages=[c["printed_pages"]],
+                prompt=q["prompt"],
+                options=opts,
+                correct_index=q["correct_index"],
+                explanation=q["explanation"],
+                difficulty=q.get("difficulty", "medium"),
+                objective_ids=q.get("objective_ids", []),
+                evidence_ids=q.get("evidence_ids", []),
+            ))
+        if len(out) == 10:
+            return out
+    # Legacy fallback if quiz.json missing
+    words=lambda t:re.findall(r"\b[A-Za-z]{5,}\b",t)
+    pool=sorted(set(w.lower() for s in c["scenes"] for w in words(s["narration"])))
+    items=[]
+    rng=random.Random(revision(c))
+    for n in range(3):
+        for s in c["scenes"]:
+            seg=s["caption_segments"]
+            if n>=len(seg): continue
+            text=seg[n]["text"]
+            tokens=words(text)
+            if not tokens: continue
+            key=max(tokens,key=len)
+            options=rng.sample([w for w in pool if w!=key.lower()],3)+[key.lower()]
+            rng.shuffle(options)
+            items.append(dict(question_id=s["id"]+str(n),question_number=len(items)+1,slide_id=s["id"],
+                 slide_number=s["order"],source_pages=[c["printed_pages"]],prompt=text.replace(key,"____",1),
+                 options=options,correct_index=options.index(key.lower()),explanation=text))
+            if len(items)==10:return items
+    raise ValueError("Insufficient authored text")
+
+
+def reviewed(conn,c):
+    return bool(conn.execute("SELECT 1 FROM reader_reviews WHERE chapter=? AND version=?",
+                             (c["id"],revision(c))).fetchone())
+
+
+def progress(conn,uid,c):
+    rows=conn.execute("""SELECT scene,MAX(done) AS done,MAX(rowid) AS latest FROM reader_events
+        WHERE student=? AND chapter=? AND version=? GROUP BY scene ORDER BY latest""",
+        (uid,c["id"],revision(c))).fetchall()
+    seen=[r["scene"] for r in rows]
+    done=[r["scene"] for r in rows if r["done"]]
+    last=seen[-1] if seen else c["scenes"][0]["id"]
+    return dict(visited=seen,done=done,last=last,unlocked=len(done)==len(c["scenes"]),reviewed=reviewed(conn,c))

@@ -1,0 +1,16 @@
+SCENE_ID: history_chapter_08_s02
+CHAPTER: 08 — Defeat of Internal Enemies (printed pp. 29)
+SCENE_TITLE: Duty before family ties
+PALETTE: Deep emerald jungle green, misty shadows, rugged basalt grey, warm ochre clearing light.
+
+STYLE:
+Original hand-painted 2D animated storybook illustration inspired by warm gouache and watercolor textures, natural human proportions, expressive respectful faces, detailed 17th-century Maharashtrian basalt forts and tiled-roof villages, soft painterly lighting. 16:9 widescreen, NO text/logos/watermarks/baked-in captions, lower-left third reserved as calm low-detail caption safe area.
+
+CHARACTER_REFERENCES:
+- Chhatrapati Shivaji Maharaj (Adult): Trimmed dark beard, warm ivory/cream angarkha with subtle gold border, rich crimson-and-gold Maratha pagadi, pearl necklace (in Ch 15 coronation: royal maroon and gold ceremonial attire).
+
+VISUAL_PROMPT:
+Orderly sunlit stone courtyard at a hill outpost; Shivaji Maharaj standing upright and firm as two mounted messengers carry sealed dispatch orders away; calm disciplined mood, zero combat or violence; calm lower-left stone shadow; no text.
+
+NEGATIVE_CONSTRAINTS:
+No text, letters, numbers, Devanagari script, banners with words, logos, watermarks, UI boxes, borders, graphic blood/violence, or modern objects.

@@ -1,0 +1,69 @@
+{
+  "scene_id": "history_chapter_13_s03",
+  "chapter_id": "history_chapter_13",
+  "order": 3,
+  "title": "Guards around the residence",
+  "printed_pages": "51",
+  "evidence_ids": [
+    "EV_13_51"
+  ],
+  "objective_ids": [
+    "h13_o3"
+  ],
+  "character_ids": [
+    "shivaji_adult",
+    "sambhaji_child"
+  ],
+  "alt_text": "Evening courtyard in Agra where Shivaji and young Sambhaji look calmly past watchful armed guards stationed outside the gate.",
+  "narration_en": "Aurangzeb broke Jaising's promise and posted heavy guards all around Shivaji's residence. Shivaji and young Sambhaji became prisoners in everything but name. Every polite request to return home was turned down—so Shivaji began planning with calm wit.",
+  "narration_hi": "जयसिंह का वचन तोड़कर औरंगज़ेब ने शिवाजी के निवास के चारों ओर कड़ा पहरा बिठा दिया। शिवाजी और छोटे संभाजी राजे लगभग बंदी बन गए थे। महाराष्ट्र लौटने की हर विनती ठुकरा दी गई, तब शिवाजी ने शांत बुद्धि से बाहर निकलने की योजना बनाई।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_13_s03_b01",
+      "order": 1,
+      "text": "Aurangzeb broke Jaising's promise and posted heavy guards all around Shivaji's residence.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_13_s03_b02",
+      "order": 2,
+      "text": "Shivaji and young Sambhaji became prisoners in everything but name.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_13_s03_b03",
+      "order": 3,
+      "text": "Every polite request to return home was turned down—so Shivaji began planning with calm wit.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 17,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_13_s03.en",
+      "duration_ms": 21762
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_13_s03.txt"
+}

@@ -1,0 +1,68 @@
+{
+  "scene_id": "history_chapter_12_s05",
+  "chapter_id": "history_chapter_12",
+  "order": 5,
+  "title": "Murarbaji's fearless stand",
+  "printed_pages": "46",
+  "evidence_ids": [
+    "EV_12_46"
+  ],
+  "objective_ids": [
+    "h12_o4"
+  ],
+  "character_ids": [
+    "murarbaji_deshpande"
+  ],
+  "alt_text": "Murarbaji leading loyal Maratha defenders resolutely out of Purandar's upper gate into sunlit dust.",
+  "narration_en": "With five hundred select Mavlas, Murarbaji opened the upper gate and swept downward toward the camp. So bold and skilled was his defense that even Dilerkhan watched from afar in astonishment. Outnumbered on all sides, Murarbaji never took a step backward.",
+  "narration_hi": "मुरारबाजी ने अपने पाँच सौ चुनिंदा मावळों के साथ ऊपर के किले का द्वार खोला और साहस से आगे बढ़ गए। उनकी अद्भुत वीरता और फुर्ती देखकर खुद दिलेरखान भी हैरान रह गया। चारों ओर से घिर जाने पर भी मुरारबाजी एक कदम पीछे नहीं हटे।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_12_s05_b01",
+      "order": 1,
+      "text": "With five hundred select Mavlas, Murarbaji opened the upper gate and swept downward toward the camp.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_12_s05_b02",
+      "order": 2,
+      "text": "So bold and skilled was his defense that even Dilerkhan watched from afar in astonishment.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_12_s05_b03",
+      "order": 3,
+      "text": "Outnumbered on all sides, Murarbaji never took a step backward.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 19,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_12_s05.en",
+      "duration_ms": 22645
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_12_s05.txt"
+}

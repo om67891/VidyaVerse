@@ -1,0 +1,17 @@
+SCENE_ID: history_chapter_14_s09
+CHAPTER: 14 — The Fort is captured but the Lion is dead (printed pp. 56)
+SCENE_TITLE: Kondana becomes Sinhagad, 1670
+PALETTE: Deep night indigo, torchlight amber, towering dark basalt cliff, solemn crimson-gold dawn.
+
+STYLE:
+Original hand-painted 2D animated storybook illustration inspired by warm gouache and watercolor textures, natural human proportions, expressive respectful faces, detailed 17th-century Maharashtrian basalt forts and tiled-roof villages, soft painterly lighting. 16:9 widescreen, NO text/logos/watermarks/baked-in captions, lower-left third reserved as calm low-detail caption safe area.
+
+CHARACTER_REFERENCES:
+- Chhatrapati Shivaji Maharaj (Adult): Trimmed dark beard, warm ivory/cream angarkha with subtle gold border, rich crimson-and-gold Maratha pagadi, pearl necklace (in Ch 15 coronation: royal maroon and gold ceremonial attire).
+- Rajmata Jijabai (Mature Mentor): Traditional deep maroon and gold nine-yard saree, gentle grey streaks beginning in hair, serene wise posture.
+
+VISUAL_PROMPT:
+Poignant quiet crimson-gold sunrise over Fort Sinhagad's lofty cliffs and stone ramparts above misty valleys; clean saffron flag fluttering steadily against glowing sky; atmosphere of solemn pride and remembrance; calm lower-left stone; no text.
+
+NEGATIVE_CONSTRAINTS:
+No text, letters, numbers, Devanagari script, banners with words, logos, watermarks, UI boxes, borders, graphic blood/violence, or modern objects.

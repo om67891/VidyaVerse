@@ -1,0 +1,16 @@
+SCENE_ID: history_chapter_12_s02
+CHAPTER: 12 — The Siege of Purandar and the Treaty with the Moghul Emperor (printed pp. 45)
+SCENE_TITLE: Two mighty generals arrive
+PALETTE: Sandstone warm cream, siege dust ochre, cool slate fort walls, dignified twilight blue.
+
+STYLE:
+Original hand-painted 2D animated storybook illustration inspired by warm gouache and watercolor textures, natural human proportions, expressive respectful faces, detailed 17th-century Maharashtrian basalt forts and tiled-roof villages, soft painterly lighting. 16:9 widescreen, NO text/logos/watermarks/baked-in captions, lower-left third reserved as calm low-detail caption safe area.
+
+CHARACTER_REFERENCES:
+- Mirza Raje Jaising: Composed Rajput-Mughal elder commander/diplomat in ivory-and-gold court dress, Rajput turban.
+
+VISUAL_PROMPT:
+Warm dusk camp on the Deccan plateau: dignified elder Mirza Raje Jaising in ivory-and-gold Rajput turban examining field scrolls beside a fellow officer with neat royal tents and cannons behind; sandstone cream and dusk ochre; calm lower-left grass; no text.
+
+NEGATIVE_CONSTRAINTS:
+No text, letters, numbers, Devanagari script, banners with words, logos, watermarks, UI boxes, borders, graphic blood/violence, or modern objects.

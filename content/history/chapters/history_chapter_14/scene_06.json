@@ -1,0 +1,68 @@
+{
+  "scene_id": "history_chapter_14_s06",
+  "chapter_id": "history_chapter_14",
+  "order": 6,
+  "title": "Opening Kalyan gate",
+  "printed_pages": "55",
+  "evidence_ids": [
+    "EV_14_55"
+  ],
+  "objective_ids": [
+    "h14_o5"
+  ],
+  "character_ids": [
+    "suryaji_malusare"
+  ],
+  "alt_text": "Heavy wooden doors of Kalyan gate swinging open under amber torchlight as Suryaji's disciplined Mavlas hurry inside.",
+  "narration_en": "At the same hour, Suryaji waited alertly outside the sturdy Kalyan gate. As soon as the alarm drums sounded, Tanaji's men threw the heavy gate open wide. Suryaji's five hundred Mavlas poured up the steps to join the night battle.",
+  "narration_hi": "उसी समय सूर्याजी बाहर कल्याण दरवाज़े पर संकेत की प्रतीक्षा कर रहे थे। किले के भीतर नगाड़ा बजते ही तानाजी के साथियों ने भारी दरवाज़ा खोल दिया। सूर्याजी अपने 500 सैनिकों के साथ तेज़ी से भीतर प्रवेश कर गए।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_14_s06_b01",
+      "order": 1,
+      "text": "At the same hour, Suryaji waited alertly outside the sturdy Kalyan gate.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_14_s06_b02",
+      "order": 2,
+      "text": "As soon as the alarm drums sounded, Tanaji's men threw the heavy gate open wide.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_14_s06_b03",
+      "order": 3,
+      "text": "Suryaji's five hundred Mavlas poured up the steps to join the night battle.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 18,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_14_s06.en",
+      "duration_ms": 20991
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_14_s06.txt"
+}

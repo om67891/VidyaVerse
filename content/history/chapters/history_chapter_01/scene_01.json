@@ -1,0 +1,77 @@
+{
+  "scene_id": "history_chapter_01_s01",
+  "chapter_id": "history_chapter_01",
+  "order": 1,
+  "title": "A village before Swaraj",
+  "printed_pages": "1",
+  "evidence_ids": [
+    "EV_01_01"
+  ],
+  "objective_ids": [
+    "h01_o1",
+    "h01_o9"
+  ],
+  "character_ids": [],
+  "alt_text": "Warm hand-painted 17th-century Maharashtra village at dawn below green Sahyadri hills and a ridge fort, with farmers ploughing and a potter working.",
+  "narration_en": "Long ago, families lived in peaceful villages beneath the green Sahyadri hills. Farmers grew food, artisans made pots and tools, and everyone depended on safety to live well. Every year we celebrate Shivaji Maharaj because he worked for people's safety and self-rule.",
+  "narration_hi": "बहुत समय पहले, हरे-भरे सह्याद्रि पहाड़ों की तलहटी में गाँव के लोग शांति से रहते थे। किसान अन्न उगाते थे, कारीगर बर्तन और औज़ार बनाते थे, और सभी परिवार सुरक्षित जीवन पर निर्भर थे। हर वर्ष हम शिवाजी महाराज को इसलिए याद करते हैं क्योंकि उन्होंने जनता की सुरक्षा और स्वराज्य के लिए काम किया।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_01_s01_b01",
+      "order": 1,
+      "text": "Long ago, families lived in peaceful villages beneath the green Sahyadri hills.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_01_s01_b02",
+      "order": 2,
+      "text": "Farmers grew food, artisans made pots and tools, and everyone depended on safety to live well.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_01_s01_b03",
+      "order": 3,
+      "text": "Every year we celebrate Shivaji Maharaj because he worked for people's safety and self-rule.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 19,
+  "image": {
+    "status": "generated",
+    "url": "/lesson-assets/history/history_chapter_01/scene_01.webp",
+    "thumb_url": "/lesson-assets/history/history_chapter_01/thumbs/scene_01.webp",
+    "meta": {
+      "width": 1344,
+      "height": 756,
+      "aspect_ratio": 1.7778,
+      "bytes": 231230,
+      "sha256": "4f05832d1b567353b0aff985cfc7ab0acf03839483217e98d420f6296729367d",
+      "thumb_width": 320,
+      "thumb_height": 180,
+      "thumb_bytes": 15150,
+      "raw_exists": true
+    }
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_01_s01.en",
+      "duration_ms": 24022
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_01_s01.txt"
+}

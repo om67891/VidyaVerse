@@ -1,0 +1,70 @@
+{
+  "scene_id": "history_chapter_15_s04",
+  "chapter_id": "history_chapter_15",
+  "order": 4,
+  "title": "Waters of seven sacred rivers",
+  "printed_pages": "57-59",
+  "evidence_ids": [
+    "EV_15_57",
+    "EV_15_59"
+  ],
+  "objective_ids": [
+    "h15_o4"
+  ],
+  "character_ids": [
+    "shivaji_adult",
+    "gagabhatt"
+  ],
+  "alt_text": "Gagabhatt gently pouring shimmering sacred waters from a perforated golden vessel over Shivaji during the coronation.",
+  "narration_en": "At dawn, joyful music filled Raigad as priests carried golden vessels of ghee, curds, and honey. Gagabhatt lifted a golden vessel filled with waters from seven great rivers—Ganga, Sindhu, Yamuna, Godavari, Krishna, Narmada, Kaveri—and the sea. Tiny glistening streams poured from a hundred holes as sacred chants echoed across the hall.",
+  "narration_hi": "शुभ प्रभात में मंगल वाद्य बज उठे और पुरोहित घी, दही व शहद के कलश लेकर खड़े हुए। गागाभट्ट ने गंगा, सिंधु, यमुना, गोदावरी, कृष्णा, नर्मदा, कावेरी और समुद्र के पवित्र जल से भरा स्वर्ण कलश उठाया। सौ छोटे छेदों से जलधाराएँ बरसते ही मंत्रोच्चार गूँज उठा।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_15_s04_b01",
+      "order": 1,
+      "text": "At dawn, joyful music filled Raigad as priests carried golden vessels of ghee, curds, and honey.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_15_s04_b02",
+      "order": 2,
+      "text": "Gagabhatt lifted a golden vessel filled with waters from seven great rivers—Ganga, Sindhu, Yamuna, Godavari, Krishna, Narmada, Kaveri—and the sea.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_15_s04_b03",
+      "order": 3,
+      "text": "Tiny glistening streams poured from a hundred holes as sacred chants echoed across the hall.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 23,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_15_s04.en",
+      "duration_ms": 31832
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_15_s04.txt"
+}

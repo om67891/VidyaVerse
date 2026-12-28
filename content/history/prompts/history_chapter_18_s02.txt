@@ -1,0 +1,16 @@
+SCENE_ID: history_chapter_18_s02
+CHAPTER: 18 — Management of the Welfare State of Swaraj (printed pp. 70)
+SCENE_TITLE: Council of eight ministers
+PALETTE: Lush ecological green, clear water blue, warm market saffron, golden heritage sunlight.
+
+STYLE:
+Original hand-painted 2D animated storybook illustration inspired by warm gouache and watercolor textures, natural human proportions, expressive respectful faces, detailed 17th-century Maharashtrian basalt forts and tiled-roof villages, soft painterly lighting. 16:9 widescreen, NO text/logos/watermarks/baked-in captions, lower-left third reserved as calm low-detail caption safe area.
+
+CHARACTER_REFERENCES:
+- Chhatrapati Shivaji Maharaj (Adult): Trimmed dark beard, warm ivory/cream angarkha with subtle gold border, rich crimson-and-gold Maratha pagadi, pearl necklace (in Ch 15 coronation: royal maroon and gold ceremonial attire).
+
+VISUAL_PROMPT:
+Spacious sunlit arched council hall at Raigad; dignified adult Shivaji Maharaj consulting attentively with eight smartly dressed ministers seated in neat order holding blank scrolls and ledgers; cream stone, saffron, warm gold; calm lower-left floor; no text.
+
+NEGATIVE_CONSTRAINTS:
+No text, letters, numbers, Devanagari script, banners with words, logos, watermarks, UI boxes, borders, graphic blood/violence, or modern objects.

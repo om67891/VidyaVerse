@@ -1,0 +1,30 @@
+# Production pilot verification
+
+Local branch `production` from `4th_standard_syllabus` at `c8209e8`. **Pilot only.** Human approval, voice quality, external media and deployment safeguards remain open. Existing configuration, original SQLite database and previous branches were preserved. No commit or push.
+
+| Check | Result and limits |
+| --- | --- |
+| A01 Startup | Migrations ran on a copy. 108 indexed chapters with 1,099 textbook chunks, authenticated catalogue and API health verified. Clean-machine setup and full backup restore untested. |
+| A02 Access | Both demo logins in Chrome. Unauthenticated catalogue returned 401, student review returned 403, sign-out returned to login and invalidated the session. Role and student isolation tested in backend suite. |
+| A03 Routes | All 108 frontend chapter routes returned HTTP 200 and 108/108 authenticated book routes returned PDF signatures. All split page streams compared with the corresponding source. Sampled navigation and refresh in Chrome. |
+| A04 Design | [Dashboard](production/dashboard.png), [library](production/subjects.png), [History](production/history.png), [player](production/player.png). Implemented responsive navy and gold layouts with original art, a collapsible rail and a mobile tutor sheet. Typography, spacing, generated imagery and real data differ from the four references. No horizontal overflow on sampled 1440 and 390 px pages. Full keyboard and contrast audit pending. |
+| A05 Content | 18 draft lessons, 144 scenes, 36 checks and 180 deterministic cloze questions. 144 distinct images (1 handoff sample, 143 generated previews), 144 thumbnails, 0 missing, 0 teacher-approved tests in production. All 294 public WebP files responded with HTTP 200. Generated scene resolution varies and is below release targets. The validator checks IDs, media, option uniqueness and key consistency. Suggested source pages use word overlap. No editorial sign-off. Lesson 18 specifies printed pages 70–77, while its installed split continues to 80. Verify that boundary. |
+| A06 Playback | 144 timed Zira WAVs with matching transcripts. Chrome played scenes 1, 4 and 8 in chapters 1, 9 and 16. Tested replay, 1.25×, captions, fullscreen, previous, auto advance on audio end, tutor pause and optional skip. Used seeking to exercise track endings. No full listening pass, approved Indian-English voice or exhaustive missing-media tests. |
+| A07 Progress | Chrome reload retained 2 visited and 1 understood. Server stores versioned, idempotent scene events. Automated tests cover user isolation and immediate approval/revocation status. Full restart during a quiz untested. |
+| A08 Tests | On a disposable copy, completed all eight scenes and used teacher approval. Active attempt blocked both AI scopes with 423. Submission retry returned the existing result. Chapter tests require human review in the actual installation. |
+| A09 Video | Approval-gated optional embed with fallback. Automated tracking rules tested. No independently reviewed external video playback confirmed. |
+| A10 Chat | [Global](production/global.png) and [subject](production/tutor.png) drawers, four History guides, [mobile](production/mobile-chat.png). Tested scope retrieval and persona restrictions. Legacy API compatibility remains. Cross-session conversation switching and every retry/citation action were not exercised in Chrome. |
+| A11 Groq | Authenticated discovery and 15 live Groq turns with configured openai/gpt-oss-120b. First History turn 14.25 s, subsequent turns 0.86–1.41 s. One local calculation returned 56 in 0.16 s. No deliberate live quota exhaustion. Marathi quality requires review. |
+| A12 Faculty | Chrome on a disposable database confirmed [question and publication](production/assessment.png), [submission](production/submitted.png), [feedback and grading](production/grade.png) and [released score 2/2](production/released.png). Chapter approval control exercised. Backend material and classroom tests passed. Bulk import, editing and full note revocation were not browser-tested. |
+| A13 Operations | 16 concurrent lesson reads, median 188 ms and nearest-rank p95 313 ms. Sample warm working sets were about 180 MiB API and 74 MiB Next.js, excluding peak embedding load. Single Windows workstation, no capacity guarantee. |
+
+## Commands and evidence
+
+- `.venv\Scripts\python.exe scripts\phase1_test.py` ran 49 tests in 43.185 s. Initial run failed with nine failures and two errors including teardown. Corrected legacy grade handling, filtering, reader cleanup, outdated curriculum fixtures and the retrieval failure mock. The 11 targeted checks had eight passes, two failures and one error. The three remaining checks passed on rerun. Two dashboard tests and the reader approval test also passed after final changes. No second full run. Exit codes for detached test processes were unavailable.
+- `node node_modules/eslint/bin/eslint.js .` and `node node_modules/next/dist/bin/next build` in frontend both exited 0, including TypeScript. Playwright drove installed Chrome. Browser evidence includes [mobile dashboard](production/mobile-dashboard.png) and [History list](production/mobile-history.png).
+- `.venv\Scripts\python.exe scripts\validate_learning_assets.py` exited 0 for the installed books and media. Keep the private review queue outside Git.
+- Live examples included “My parents were Jijabai and Shahaji Bhosale.” and “No, Soyarabai was not my mother. She was my wife, while …”. A saints question launched from chapter 1 retrieved chapter 2. These spot checks do not establish factual approval of the entire book.
+
+## Handoff
+
+Use the [Windows startup and recovery guide](../README.md). Review generated drafts with teachers and check textbook permissions. Rotate any credential shared in conversation before further use. Keep demo access restricted to loopback. Run `git status -sb`, `git diff --stat` and `git diff --check`. Inspect new files separately. Only after owner approval, stage reviewed paths explicitly, inspect `git diff --cached`, then use `git commit -m "Prepare VidyaVerse Standard IV pilot"` and `git push -u origin production`.

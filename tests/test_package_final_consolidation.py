@@ -101,7 +101,9 @@ class FinalConsolidationGateTest(unittest.TestCase):
         dash = s_client.get("/api/student/dashboard")
         self.assertEqual(dash.status_code, 200)
         titles = [a["title"] for a in dash.json().get("assigned_assessments", [])]
-        self.assertTrue(any("Pythagoras" in t for t in titles))
+        self.assertTrue(any("Swaraj" in t for t in titles))
+        self.assertFalse(any("Pythagoras" in a["body"] for a in dash.json()["announcements"]))
+        self.assertFalse(any("Pythagoras" in t for t in titles))  # Grade 10 seed is hidden from Std 4
         self.assertEqual(s_client.get("/api/faculty/assessments").status_code, 403)
 
         # Faculty demo login
@@ -158,7 +160,7 @@ class FinalConsolidationGateTest(unittest.TestCase):
 
         # Verify retrieval_error is surfaced explicitly when vector store throws & FTS hits nothing
         hr = HybridRetriever()
-        with patch("backend.services.knowledge.hybrid_retriever.get_v2_cosine_collection", side_effect=OSError("Simulated paging file error")):
+        with patch("backend.services.retrieval_service.embed_query_e5", side_effect=OSError("Simulated paging file error")):
             res = hr.retrieve(query="xyznonexistenttoken999", subject_id="history", chapter_id="history_chapter_06", top_k=3)
         self.assertTrue(res["retrieval_degraded"])
         self.assertIn("OSError", res["vector_error"])
@@ -166,7 +168,7 @@ class FinalConsolidationGateTest(unittest.TestCase):
 
         # Verify orchestrator returns explicit RETRIEVAL_ERROR instead of misleading 'insufficient_evidence'
         s_user = UserProfile(user_id="usr_demo_student", username="student", display_name="Demo Student", role="student", school_id="school_default", standard=4, board_id="maharashtra_ssc")
-        with patch("backend.services.knowledge.hybrid_retriever.get_v2_cosine_collection", side_effect=OSError("Simulated paging file error")):
+        with patch("backend.services.retrieval_service.embed_query_e5", side_effect=OSError("Simulated paging file error")):
             resp = get_orchestrator().process_turn(
                 CanonicalChatRequest(
                     text="xyznonexistenttoken999",

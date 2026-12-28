@@ -1,0 +1,69 @@
+{
+  "scene_id": "history_chapter_10_s06",
+  "chapter_id": "history_chapter_10",
+  "order": 6,
+  "title": "The promise of cannon fire",
+  "printed_pages": "38",
+  "evidence_ids": [
+    "EV_10_38"
+  ],
+  "objective_ids": [
+    "h10_o6"
+  ],
+  "character_ids": [
+    "shivaji_adult",
+    "baji_prabhu_deshpande"
+  ],
+  "alt_text": "Shivaji departing up the misty mountain trail toward Vishalgad while Baji Prabhu bows resolutely behind.",
+  "narration_en": "Moved deeply by Baji Prabhu's loyalty, Shivaji embraced his devoted commander. He made a clear promise: 'As soon as we reach Vishalgad, our guns will boom as a signal.' Only after hearing that signal was Baji Prabhu to leave the pass and follow.",
+  "narration_hi": "बाजी प्रभू की निष्ठा देखकर शिवाजी की आँखों में आँसू आ गए और उन्होंने उन्हें गले से लगा लिया। शिवाजी ने वचन दिया, 'विशाळगड पहुँचते ही हम तोप दागेंगे, वही हमारे सुरक्षित पहुँचने का संकेत होगा।' वह आवाज़ सुनने तक बाजी प्रभू ने दर्रा न छोड़ने का प्रण लिया।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_10_s06_b01",
+      "order": 1,
+      "text": "Moved deeply by Baji Prabhu's loyalty, Shivaji embraced his devoted commander.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_10_s06_b02",
+      "order": 2,
+      "text": "He made a clear promise: 'As soon as we reach Vishalgad, our guns will boom as a signal.'",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_10_s06_b03",
+      "order": 3,
+      "text": "Only after hearing that signal was Baji Prabhu to leave the pass and follow.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 20,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_10_s06.en",
+      "duration_ms": 21612
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_10_s06.txt"
+}

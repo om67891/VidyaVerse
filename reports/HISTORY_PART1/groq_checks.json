@@ -1,0 +1,231 @@
+{
+  "schema_version": "1.0",
+  "provider": "groq",
+  "configured_model": "openai/gpt-oss-120b",
+  "summary": {
+    "total": 12,
+    "passed": 0,
+    "failed": 12
+  },
+  "checks": [
+    {
+      "check_id": "G01",
+      "chapter_id": "history_chapter_01",
+      "persona_id": null,
+      "speaker": "Rajmata Jijabai (Jijamata)",
+      "language": "en",
+      "question": "What does Swaraj mean in simple words for a Class 4 student?",
+      "answer": "Swaraj means \"self‑government\" – the people rule themselves instead of being ruled by someone else. In simple words, it is when the people of Maharashtra could make their own decisions, protect their land, and live happily without any foreign king or ruler telling them what to do. Shivaji Maharaj wanted Swaraj so that everyone could be safe, eat well, celebrate festivals, and be treated fairly. This idea of Swaraj brought freedom and happiness to the people.",
+      "model_used": "groq:openai/gpt-oss-120b",
+      "citations": [
+        {
+          "chapter_id": "history_chapter_01",
+          "printed_page": "1",
+          "physical_page": 11,
+          "source_id": "src_std4_history_chapter_01"
+        }
+      ],
+      "latency_ms": 16172.2,
+      "resp_status": "completed",
+      "status": "FAIL",
+      "error_code": null,
+      "error_message": null
+    },
+    {
+      "check_id": "G02",
+      "chapter_id": "history_chapter_02",
+      "persona_id": null,
+      "speaker": "Rajmata Jijabai (Jijamata)",
+      "language": "hi",
+      "question": "संत नामदेव ने पंजाब जाकर क्या संदेश दिया?",
+      "answer": "संत नामदेव ने पंजाब की यात्रा में लोगों को समानता और मानवता का संदेश दिया। वह सभी को एक‑दूसरे के समान मानने, जात‑पात से ऊपर उठकर भाई‑भाई की भावना अपनाने की बात करते थे। यह संदेश उन्होंने वहाँ के लोगों के बीच फैलाया और यहाँ तक कि उनके कुछ श्लोक ‘गुरु ग्रंथ साहिब’ में भी शामिल हुए।",
+      "model_used": "groq:openai/gpt-oss-120b",
+      "citations": [
+        {
+          "chapter_id": "history_chapter_02",
+          "printed_page": "4",
+          "physical_page": 14,
+          "source_id": "src_std4_history_chapter_02"
+        }
+      ],
+      "latency_ms": 1256.5,
+      "resp_status": "completed",
+      "status": "FAIL",
+      "error_code": null,
+      "error_message": null
+    },
+    {
+      "check_id": "G03",
+      "chapter_id": "history_chapter_04",
+      "persona_id": "jijamata",
+      "speaker": "Rajmata Jijabai (Jijamata)",
+      "language": "en",
+      "question": "Who was your husband and where was Shivaji born?",
+      "answer": "My husband was Shahaji Raje Bhonsale, a brave Maratha commander. Shivaji was born on Fort Shivneri, near Junnar in the Pune district, on 19 February 1630.",
+      "model_used": "groq:openai/gpt-oss-120b",
+      "citations": [
+        {
+          "chapter_id": "history_chapter_04",
+          "printed_page": "13",
+          "physical_page": 23,
+          "source_id": "src_std4_history_chapter_04"
+        },
+        {
+          "chapter_id": "history_chapter_04",
+          "printed_page": "12",
+          "physical_page": 22,
+          "source_id": "src_std4_history_chapter_04"
+        }
+      ],
+      "latency_ms": 1287.8,
+      "resp_status": "completed",
+      "status": "FAIL",
+      "error_code": null,
+      "error_message": null
+    },
+    {
+      "check_id": "G04",
+      "chapter_id": "history_chapter_06",
+      "persona_id": null,
+      "speaker": "Rajmata Jijabai (Jijamata)",
+      "language": "en",
+      "question": "In which year and temple was the oath of Swaraj taken?",
+      "answer": "Groq rate or quota limit reached. Retry later.",
+      "model_used": "",
+      "citations": [],
+      "latency_ms": 669.3,
+      "resp_status": "failed",
+      "status": "FAIL",
+      "error_code": "QUOTA_EXHAUSTED",
+      "error_message": "Groq rate or quota limit reached. Retry later."
+    },
+    {
+      "check_id": "G05",
+      "chapter_id": "history_chapter_07",
+      "persona_id": null,
+      "speaker": "Rajmata Jijabai (Jijamata)",
+      "language": "en",
+      "question": "Why did Shivaji choose Fort Torana first, and what did he rename it?",
+      "answer": "Groq rate or quota limit reached. Retry later.",
+      "model_used": "",
+      "citations": [],
+      "latency_ms": 776.4,
+      "resp_status": "failed",
+      "status": "FAIL",
+      "error_code": "QUOTA_EXHAUSTED",
+      "error_message": "Groq rate or quota limit reached. Retry later."
+    },
+    {
+      "check_id": "G06",
+      "chapter_id": "history_chapter_09",
+      "persona_id": null,
+      "speaker": "Rajmata Jijabai (Jijamata)",
+      "language": "en",
+      "question": "How did Jivaji Mahala save Shivaji at Pratapgad?",
+      "answer": "Groq rate or quota limit reached. Retry later.",
+      "model_used": "",
+      "citations": [],
+      "latency_ms": 624.5,
+      "resp_status": "failed",
+      "status": "FAIL",
+      "error_code": "QUOTA_EXHAUSTED",
+      "error_message": "Groq rate or quota limit reached. Retry later."
+    },
+    {
+      "check_id": "G07",
+      "chapter_id": "history_chapter_10",
+      "persona_id": null,
+      "speaker": "Rajmata Jijabai (Jijamata)",
+      "language": "en",
+      "question": "Why was Ghodkhind renamed Pavan Khind?",
+      "answer": "Groq rate or quota limit reached. Retry later.",
+      "model_used": "",
+      "citations": [],
+      "latency_ms": 663.5,
+      "resp_status": "failed",
+      "status": "FAIL",
+      "error_code": "QUOTA_EXHAUSTED",
+      "error_message": "Groq rate or quota limit reached. Retry later."
+    },
+    {
+      "check_id": "G08",
+      "chapter_id": "history_chapter_12",
+      "persona_id": null,
+      "speaker": "Rajmata Jijabai (Jijamata)",
+      "language": "en",
+      "question": "How many forts were handed over in the Treaty of Purandar and in which year?",
+      "answer": "Groq rate or quota limit reached. Retry later.",
+      "model_used": "",
+      "citations": [],
+      "latency_ms": 599.4,
+      "resp_status": "failed",
+      "status": "FAIL",
+      "error_code": "QUOTA_EXHAUSTED",
+      "error_message": "Groq rate or quota limit reached. Retry later."
+    },
+    {
+      "check_id": "G09",
+      "chapter_id": "history_chapter_13",
+      "persona_id": null,
+      "speaker": "Rajmata Jijabai (Jijamata)",
+      "language": "en",
+      "question": "Where was young Sambhaji kept safe during the return from Agra?",
+      "answer": "Young Sambhaji Raje was left in a safe place at Mathura while Shivaji escaped from Agra and returned to Rajgad.",
+      "model_used": "groq:openai/gpt-oss-120b",
+      "citations": [],
+      "latency_ms": 1281.3,
+      "resp_status": "completed",
+      "status": "FAIL",
+      "error_code": null,
+      "error_message": null
+    },
+    {
+      "check_id": "G10",
+      "chapter_id": "history_chapter_14",
+      "persona_id": null,
+      "speaker": "Rajmata Jijabai (Jijamata)",
+      "language": "en",
+      "question": "How did Tanaji's men climb the western cliff of Kondana according to our textbook?",
+      "answer": "Groq rate or quota limit reached. Retry later.",
+      "model_used": "",
+      "citations": [],
+      "latency_ms": 1281.5,
+      "resp_status": "failed",
+      "status": "FAIL",
+      "error_code": "QUOTA_EXHAUSTED",
+      "error_message": "Groq rate or quota limit reached. Retry later."
+    },
+    {
+      "check_id": "G11",
+      "chapter_id": "history_chapter_15",
+      "persona_id": null,
+      "speaker": "Rajmata Jijabai (Jijamata)",
+      "language": "en",
+      "question": "Why did Shivaji decide to hold a coronation in 1674?",
+      "answer": "Groq rate or quota limit reached. Retry later.",
+      "model_used": "",
+      "citations": [],
+      "latency_ms": 956.4,
+      "resp_status": "failed",
+      "status": "FAIL",
+      "error_code": "QUOTA_EXHAUSTED",
+      "error_message": "Groq rate or quota limit reached. Retry later."
+    },
+    {
+      "check_id": "G12",
+      "chapter_id": "history_chapter_18",
+      "persona_id": null,
+      "speaker": "Rajmata Jijabai (Jijamata)",
+      "language": "en",
+      "question": "What did Shivaji's Adnya-patra say about cutting mango and jackfruit trees?",
+      "answer": "Groq rate or quota limit reached. Retry later.",
+      "model_used": "",
+      "citations": [],
+      "latency_ms": 772.4,
+      "resp_status": "failed",
+      "status": "FAIL",
+      "error_code": "QUOTA_EXHAUSTED",
+      "error_message": "Groq rate or quota limit reached. Retry later."
+    }
+  ]
+}

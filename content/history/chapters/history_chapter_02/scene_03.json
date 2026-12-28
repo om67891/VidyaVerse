@@ -1,0 +1,69 @@
+{
+  "scene_id": "history_chapter_02_s03",
+  "chapter_id": "history_chapter_02",
+  "order": 3,
+  "title": "Sant Namdeo",
+  "printed_pages": "3-4",
+  "evidence_ids": [
+    "EV_02_03",
+    "EV_02_04"
+  ],
+  "objective_ids": [
+    "h02_o3"
+  ],
+  "character_ids": [
+    "sant_namdeo"
+  ],
+  "alt_text": "Sant Namdeo leading a joyful village courtyard keertan with cymbals as families clap and listen.",
+  "narration_en": "Sant Namdeo lived in Narasi village and was a devoted follower of God Vitthal. He performed keertans—devotional songs and stories—to awaken and unite ordinary listeners. Through music, he spread Bhagwat dharma and love across towns and villages.",
+  "narration_hi": "संत नामदेव नरसी गाँव में रहते थे और विट्ठल के महान भक्त थे। उन्होंने भजन और कथाओं के माध्यम से कीर्तन कर लोगों में जागृति और एकता लाई। संगीत के द्वारा उन्होंने भागवत धर्म और प्रेम का संदेश गाँव-गाँव पहुँचाया।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_02_s03_b01",
+      "order": 1,
+      "text": "Sant Namdeo lived in Narasi village and was a devoted follower of God Vitthal.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_02_s03_b02",
+      "order": 2,
+      "text": "He performed keertans—devotional songs and stories—to awaken and unite ordinary listeners.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_02_s03_b03",
+      "order": 3,
+      "text": "Through music, he spread Bhagwat dharma and love across towns and villages.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 17,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_02_s03.en",
+      "duration_ms": 22625
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_02_s03.txt"
+}

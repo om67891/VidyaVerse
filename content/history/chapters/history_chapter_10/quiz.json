@@ -1,0 +1,360 @@
+{
+  "schema_version": "1.0",
+  "chapter_id": "history_chapter_10",
+  "visibility": "SERVER_ONLY_ANSWER_KEYS",
+  "question_count": 10,
+  "questions": [
+    {
+      "id": "history_chapter_10_q01",
+      "question_number": 1,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h10_o1"
+      ],
+      "evidence_ids": [
+        "EV_10_37"
+      ],
+      "prompt": "Which Bijapur Sardar laid a tight siege around Fort Panhala even during the monsoon?",
+      "options": [
+        {
+          "id": "history_chapter_10_q01_o1",
+          "text": "Shaistakhan"
+        },
+        {
+          "id": "history_chapter_10_q01_o2",
+          "text": "Siddi Jauhar"
+        },
+        {
+          "id": "history_chapter_10_q01_o3",
+          "text": "Dilerkhan"
+        },
+        {
+          "id": "history_chapter_10_q01_o4",
+          "text": "Vyankoji Raje"
+        }
+      ],
+      "correct_option_id": "history_chapter_10_q01_o2",
+      "correct_index": 1,
+      "explanation": "Adilshah dispatched Siddi Jauhar, who tightened the siege of Panhalgad even during heavy monsoon rains.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_10_q02",
+      "question_number": 2,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h10_o2"
+      ],
+      "evidence_ids": [
+        "EV_10_37"
+      ],
+      "prompt": "What clever message did Shivaji send Siddi Jauhar to make the besieging guards relax?",
+      "options": [
+        {
+          "id": "history_chapter_10_q02_o1",
+          "text": "That Bijapur had fallen"
+        },
+        {
+          "id": "history_chapter_10_q02_o2",
+          "text": "That he wanted to buy grain"
+        },
+        {
+          "id": "history_chapter_10_q02_o3",
+          "text": "That he had flown to Delhi"
+        },
+        {
+          "id": "history_chapter_10_q02_o4",
+          "text": "That he would shortly surrender the fort"
+        }
+      ],
+      "correct_option_id": "history_chapter_10_q02_o4",
+      "correct_index": 3,
+      "explanation": "Shivaji pretended he would soon surrender, causing the tired enemy troops to relax their watch.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_10_q03",
+      "question_number": 3,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h10_o3"
+      ],
+      "evidence_ids": [
+        "EV_10_37",
+        "EV_10_38"
+      ],
+      "prompt": "Who bravely disguised himself as Shivaji in the decoy palanquin?",
+      "options": [
+        {
+          "id": "history_chapter_10_q03_o1",
+          "text": "Shiva Kashid"
+        },
+        {
+          "id": "history_chapter_10_q03_o2",
+          "text": "Tanaji Malusare"
+        },
+        {
+          "id": "history_chapter_10_q03_o3",
+          "text": "Hiroji Farjand"
+        },
+        {
+          "id": "history_chapter_10_q03_o4",
+          "text": "Murarbaji"
+        }
+      ],
+      "correct_option_id": "history_chapter_10_q03_o1",
+      "correct_index": 0,
+      "explanation": "Shiva Kashid, a brave youth resembling Shivaji, left in the decoy palanquin through Raj-dindi.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_10_q04",
+      "question_number": 4,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h10_o3"
+      ],
+      "evidence_ids": [
+        "EV_10_37"
+      ],
+      "prompt": "Through which gate did Shiva Kashid's decoy palanquin exit Panhala?",
+      "options": [
+        {
+          "id": "history_chapter_10_q04_o1",
+          "text": "Pali Darwaja"
+        },
+        {
+          "id": "history_chapter_10_q04_o2",
+          "text": "Maha Darwaja"
+        },
+        {
+          "id": "history_chapter_10_q04_o3",
+          "text": "Kalyan gate"
+        },
+        {
+          "id": "history_chapter_10_q04_o4",
+          "text": "Raj-dindi"
+        }
+      ],
+      "correct_option_id": "history_chapter_10_q04_o4",
+      "correct_index": 3,
+      "explanation": "The decoy palanquin carrying Shiva Kashid left via the Raj-dindi gate.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_10_q05",
+      "question_number": 5,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h10_o4"
+      ],
+      "evidence_ids": [
+        "EV_10_38"
+      ],
+      "prompt": "Which Sardar led the fast horsemen chasing Shivaji from Panhala?",
+      "options": [
+        {
+          "id": "history_chapter_10_q05_o1",
+          "text": "Afzalkhan"
+        },
+        {
+          "id": "history_chapter_10_q05_o2",
+          "text": "Mirza Raje Jaising"
+        },
+        {
+          "id": "history_chapter_10_q05_o3",
+          "text": "Yeshwantrao Morey"
+        },
+        {
+          "id": "history_chapter_10_q05_o4",
+          "text": "Siddi Masaud"
+        }
+      ],
+      "correct_option_id": "history_chapter_10_q05_o4",
+      "correct_index": 3,
+      "explanation": "Siddi Jauhar immediately sent Sardar Siddi Masaud with a big army in pursuit.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_10_q06",
+      "question_number": 6,
+      "type": "mcq",
+      "difficulty": "medium",
+      "objective_ids": [
+        "h10_o4"
+      ],
+      "evidence_ids": [
+        "EV_10_38"
+      ],
+      "prompt": "Near which stream did the pursuing horsemen catch up at daybreak?",
+      "options": [
+        {
+          "id": "history_chapter_10_q06_o1",
+          "text": "Kaveri river"
+        },
+        {
+          "id": "history_chapter_10_q06_o2",
+          "text": "Pandharpani stream"
+        },
+        {
+          "id": "history_chapter_10_q06_o3",
+          "text": "Indrayani river"
+        },
+        {
+          "id": "history_chapter_10_q06_o4",
+          "text": "Godavari river"
+        }
+      ],
+      "correct_option_id": "history_chapter_10_q06_o2",
+      "correct_index": 1,
+      "explanation": "At daybreak, Siddi Masaud's horsemen caught up at the Pandharpani stream.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_10_q07",
+      "question_number": 7,
+      "type": "mcq",
+      "difficulty": "medium",
+      "objective_ids": [
+        "h10_o5"
+      ],
+      "evidence_ids": [
+        "EV_10_38"
+      ],
+      "prompt": "Which brave army accompanied Shivaji and Baji Prabhu at Ghodkhind?",
+      "options": [
+        {
+          "id": "history_chapter_10_q07_o1",
+          "text": "The Delhi court guard"
+        },
+        {
+          "id": "history_chapter_10_q07_o2",
+          "text": "The Bijapur cavalry"
+        },
+        {
+          "id": "history_chapter_10_q07_o3",
+          "text": "The Bandal Deshmukh army"
+        },
+        {
+          "id": "history_chapter_10_q07_o4",
+          "text": "The Portuguese navy"
+        }
+      ],
+      "correct_option_id": "history_chapter_10_q07_o3",
+      "correct_index": 2,
+      "explanation": "Printed pp. 38 and 40 honor Baji Prabhu and the loyal Bandal soldiers who held Ghodkhind.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_10_q08",
+      "question_number": 8,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h10_o6"
+      ],
+      "evidence_ids": [
+        "EV_10_38"
+      ],
+      "prompt": "Which fort was Shivaji riding toward while Baji Prabhu defended Ghodkhind?",
+      "options": [
+        {
+          "id": "history_chapter_10_q08_o1",
+          "text": "Vishalgad"
+        },
+        {
+          "id": "history_chapter_10_q08_o2",
+          "text": "Torana"
+        },
+        {
+          "id": "history_chapter_10_q08_o3",
+          "text": "Sinhagad"
+        },
+        {
+          "id": "history_chapter_10_q08_o4",
+          "text": "Purandar"
+        }
+      ],
+      "correct_option_id": "history_chapter_10_q08_o1",
+      "correct_index": 0,
+      "explanation": "Shivaji raced onward toward Fort Vishalgad about two hours away.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_10_q09",
+      "question_number": 9,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h10_o6"
+      ],
+      "evidence_ids": [
+        "EV_10_38",
+        "EV_10_40"
+      ],
+      "prompt": "What signal told Baji Prabhu that Shivaji had reached safety?",
+      "options": [
+        {
+          "id": "history_chapter_10_q09_o1",
+          "text": "A bright flag at Panhala"
+        },
+        {
+          "id": "history_chapter_10_q09_o2",
+          "text": "The sound of gunfire (cannons) from Vishalgad"
+        },
+        {
+          "id": "history_chapter_10_q09_o3",
+          "text": "A messenger from Agra"
+        },
+        {
+          "id": "history_chapter_10_q09_o4",
+          "text": "A drum from Bijapur"
+        }
+      ],
+      "correct_option_id": "history_chapter_10_q09_o2",
+      "correct_index": 1,
+      "explanation": "Shivaji promised guns would be fired from Vishalgad as soon as he arrived safely.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_10_q10",
+      "question_number": 10,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h10_o7"
+      ],
+      "evidence_ids": [
+        "EV_10_40"
+      ],
+      "prompt": "By what immortal name is Ghodkhind remembered after Baji Prabhu's sacrifice?",
+      "options": [
+        {
+          "id": "history_chapter_10_q10_o1",
+          "text": "Kalyan Darwaja"
+        },
+        {
+          "id": "history_chapter_10_q10_o2",
+          "text": "Prachandgad"
+        },
+        {
+          "id": "history_chapter_10_q10_o3",
+          "text": "Zunjar Machi"
+        },
+        {
+          "id": "history_chapter_10_q10_o4",
+          "text": "Pavan Khind"
+        }
+      ],
+      "correct_option_id": "history_chapter_10_q10_o4",
+      "correct_index": 3,
+      "explanation": "Ghodkhind became immortal in history as 'Pavan Khind'.",
+      "review_status": "needs_review"
+    }
+  ]
+}

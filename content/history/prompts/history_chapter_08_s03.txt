@@ -1,0 +1,16 @@
+SCENE_ID: history_chapter_08_s03
+CHAPTER: 08 — Defeat of Internal Enemies (printed pp. 29)
+SCENE_TITLE: The dense valley of Javali
+PALETTE: Deep emerald jungle green, misty shadows, rugged basalt grey, warm ochre clearing light.
+
+STYLE:
+Original hand-painted 2D animated storybook illustration inspired by warm gouache and watercolor textures, natural human proportions, expressive respectful faces, detailed 17th-century Maharashtrian basalt forts and tiled-roof villages, soft painterly lighting. 16:9 widescreen, NO text/logos/watermarks/baked-in captions, lower-left third reserved as calm low-detail caption safe area.
+
+CHARACTER_REFERENCES:
+- (Environment / non-named group scene)
+
+VISUAL_PROMPT:
+Sweeping atmospheric painting of the dense emerald forests of Javali valley stretching between steep Sahyadri hills and misty mountain ridges, tall banyan and teak trees filtering shafts of soft daylight; calm shaded lower-left foliage; no text.
+
+NEGATIVE_CONSTRAINTS:
+No text, letters, numbers, Devanagari script, banners with words, logos, watermarks, UI boxes, borders, graphic blood/violence, or modern objects.

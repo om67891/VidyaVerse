@@ -1,0 +1,16 @@
+SCENE_ID: history_chapter_10_s07
+CHAPTER: 10 — Baji Prabhu and the Memorable Battle of Ghodkhind (printed pp. 38-40)
+SCENE_TITLE: Standing firm across the pass
+PALETTE: Monsoon indigo, rain-wet dark rock, lantern amber, heroic warm dawn breaking over misty gorge.
+
+STYLE:
+Original hand-painted 2D animated storybook illustration inspired by warm gouache and watercolor textures, natural human proportions, expressive respectful faces, detailed 17th-century Maharashtrian basalt forts and tiled-roof villages, soft painterly lighting. 16:9 widescreen, NO text/logos/watermarks/baked-in captions, lower-left third reserved as calm low-detail caption safe area.
+
+CHARACTER_REFERENCES:
+- Baji Prabhu Deshpande: Resolute veteran Maratha commander with neat grey-flecked moustache, slate-blue and ivory tunic, traditional pagadi.
+
+VISUAL_PROMPT:
+Heroic wide non-graphic view of Ghodkhind pass: resolute Baji Prabhu Deshpande standing firmly at the narrow rocky choke-point while loyal Bandal Mavlas wait attentively on high ledges holding protective stones above the zigzag path; monsoon clouds clearing slightly; calm lower-left rock; no text.
+
+NEGATIVE_CONSTRAINTS:
+No text, letters, numbers, Devanagari script, banners with words, logos, watermarks, UI boxes, borders, graphic blood/violence, or modern objects.

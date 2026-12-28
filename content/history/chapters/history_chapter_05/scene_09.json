@@ -1,0 +1,68 @@
+{
+  "scene_id": "history_chapter_05_s09",
+  "chapter_id": "history_chapter_05",
+  "order": 9,
+  "title": "The new regime",
+  "printed_pages": "20",
+  "evidence_ids": [
+    "EV_05_20"
+  ],
+  "objective_ids": [
+    "h05_o8"
+  ],
+  "character_ids": [
+    "shivaji_adolescent"
+  ],
+  "alt_text": "Young Shivaji listening fairly to ordinary villagers in an open sunlit courtyard.",
+  "narration_en": "With his advisers' support, Shivaji listened directly to people's problems. Anyone who treated ordinary villagers unfairly was held accountable. For the first time in years, the Mavlas felt a glimpse of future Swaraj.",
+  "narration_hi": "सलाहकारों की मदद से शिवाजी ने सीधे जनता की शिकायतें सुनना शुरू किया। जो कोई गाँववालों के साथ अन्याय करता था, उसे दंडित किया जाता था। वर्षों बाद मावळा लोगों को आने वाले स्वराज्य की पहली झलक दिखाई दी।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_05_s09_b01",
+      "order": 1,
+      "text": "With his advisers' support, Shivaji listened directly to people's problems.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_05_s09_b02",
+      "order": 2,
+      "text": "Anyone who treated ordinary villagers unfairly was held accountable.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_05_s09_b03",
+      "order": 3,
+      "text": "For the first time in years, the Mavlas felt a glimpse of future Swaraj.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 15,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_05_s09.en",
+      "duration_ms": 20002
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_05_s09.txt"
+}

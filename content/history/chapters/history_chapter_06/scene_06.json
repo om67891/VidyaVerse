@@ -1,0 +1,68 @@
+{
+  "scene_id": "history_chapter_06_s06",
+  "chapter_id": "history_chapter_06",
+  "order": 6,
+  "title": "The Maval region",
+  "printed_pages": "23",
+  "evidence_ids": [
+    "EV_06_23"
+  ],
+  "objective_ids": [
+    "h06_o5"
+  ],
+  "character_ids": [
+    "shivaji_adolescent"
+  ],
+  "alt_text": "Scenic view of Maval hills, valleys, and villages with young companions observing paths.",
+  "narration_en": "The valleys around Pune formed the Maval region, rich with hills, passes, and forts. Shivaji explored its hidden trails, valleys, and ridges closely with his friends. Knowing the land helped him understand both its beauty and its communities.",
+  "narration_hi": "पुणे के आसपास की पहाड़ी घाटियाँ मावळ क्षेत्र कहलाती थीं, जो किलों और रास्तों से भरपूर थीं। शिवाजी ने अपने साथियों के साथ इन घाटियों, पगडंडियों और पहाड़ियों का गहरा अध्ययन किया। इससे उन्हें इस भूमि और यहाँ के लोगों की गहरी समझ मिली।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_06_s06_b01",
+      "order": 1,
+      "text": "The valleys around Pune formed the Maval region, rich with hills, passes, and forts.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_06_s06_b02",
+      "order": 2,
+      "text": "Shivaji explored its hidden trails, valleys, and ridges closely with his friends.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_06_s06_b03",
+      "order": 3,
+      "text": "Knowing the land helped him understand both its beauty and its communities.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 17,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_06_s06.en",
+      "duration_ms": 22024
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_06_s06.txt"
+}

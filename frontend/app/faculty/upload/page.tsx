@@ -33,14 +33,11 @@ interface SubjectOption {
 }
 
 const AVAILABLE_SUBJECTS: SubjectOption[] = [
-  { id: "evs", name: "Environmental Studies", defaultClass: 5, icon: "🏺", color: "emerald" },
-  { id: "history", name: "History (Shivachhatrapati)", defaultClass: 4, icon: "⚔️", color: "amber" },
-  { id: "mathematics", name: "Mathematics (Part II)", defaultClass: 10, icon: "📐", color: "blue" },
-  { id: "science_1", name: "Science & Technology 1", defaultClass: 10, icon: "⚛️", color: "cyan" },
-  { id: "science_2", name: "Science & Technology 2", defaultClass: 10, icon: "🧬", color: "teal" },
-  { id: "geography", name: "Geography", defaultClass: 10, icon: "🌍", color: "indigo" },
-  { id: "marathi", name: "Marathi Aksharbharati", defaultClass: 10, icon: "🪶", color: "orange" },
-  { id: "hindi", name: "Hindi Lokbharati", defaultClass: 10, icon: "🪔", color: "rose" },
+  { id: "evs1", name: "EVS 1", defaultClass: 4, icon: "🌱", color: "emerald" },
+  { id: "history", name: "History", defaultClass: 4, icon: "🏰", color: "amber" },
+  { id: "mathematics", name: "Mathematics", defaultClass: 4, icon: "📐", color: "blue" },
+  { id: "english", name: "English", defaultClass: 4, icon: "📖", color: "cyan" },
+  { id: "marathi", name: "Marathi", defaultClass: 4, icon: "🪶", color: "orange" },
 ];
 
 export default function FacultyUploadPage() {
@@ -52,9 +49,9 @@ export default function FacultyUploadPage() {
     if(user) api.getMyClassrooms().then(r => setRooms(r.classrooms as typeof rooms)).catch(() => setErrorMessage("Could not load classrooms."));
   }, [user]);
   // Form State
-  const [selectedSubject, setSelectedSubject] = useState<string>("evs");
-  const [classNumber, setClassNumber] = useState<number>(5);
-  const [chapterNumber, setChapterNumber] = useState<number>(11);
+  const [selectedSubject, setSelectedSubject] = useState<string>("evs1");
+  const [classNumber, setClassNumber] = useState<number>(4);
+  const [chapterNumber, setChapterNumber] = useState<number>(1);
   const [chapterName, setChapterName] = useState<string>("");
   const [file, setFile] = useState<File | null>(null);
   const [dragOver, setDragOver] = useState<boolean>(false);
@@ -114,10 +111,7 @@ export default function FacultyUploadPage() {
     if (found) {
       setClassNumber(found.defaultClass);
       // Sensible default chapter numbers beyond existing textbooks
-      if (subjId === "evs") setChapterNumber(11);
-      else if (subjId === "history") setChapterNumber(19);
-      else if (subjId === "mathematics") setChapterNumber(8);
-      else setChapterNumber(1);
+      setChapterNumber(1);
     }
   };
 

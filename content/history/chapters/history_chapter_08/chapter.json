@@ -1,0 +1,515 @@
+{
+  "schema_version": "1.0",
+  "chapter_id": "history_chapter_08",
+  "number": 8,
+  "title": "Defeat of Internal Enemies",
+  "printed_pages": "29-31",
+  "physical_pages": "39-41",
+  "visual_palette": "Deep emerald jungle green, misty shadows, rugged basalt grey, warm ochre clearing light.",
+  "editorial_focus": "Explain why duty to public welfare outweighed personal family ties; depict Javali's dense forest geography and Rairi becoming Raigad.",
+  "objectives": [
+    {
+      "id": "h08_o1",
+      "label": "Internal opposition from rival Sardars"
+    },
+    {
+      "id": "h08_o2",
+      "label": "Duty above relatives (Supe and Phaltan)"
+    },
+    {
+      "id": "h08_o3",
+      "label": "Javali valley and Chandrarao Morey"
+    },
+    {
+      "id": "h08_o4",
+      "label": "Dispute over Yeshwantrao's promise"
+    },
+    {
+      "id": "h08_o5",
+      "label": "Doubling Swaraj boundaries via Javali"
+    },
+    {
+      "id": "h08_o6",
+      "label": "Rairi renamed Raigad and building Pratapgad"
+    }
+  ],
+  "scene_count": 7,
+  "quiz_count": 10,
+  "review_status": "needs_review",
+  "scenes": [
+    {
+      "scene_id": "history_chapter_08_s01",
+      "chapter_id": "history_chapter_08",
+      "order": 1,
+      "title": "Challenges from within",
+      "printed_pages": "29",
+      "evidence_ids": [
+        "EV_08_29"
+      ],
+      "objective_ids": [
+        "h08_o1"
+      ],
+      "character_ids": [
+        "shivaji_adult"
+      ],
+      "alt_text": "Adult Shivaji reviewing routes with loyal Mavla elders beside a stone rampart.",
+      "narration_en": "Ordinary villagers across the twelve Mavals loved Shivaji and stood firmly behind Swaraj. Yet a few jealous local Sardars and officers tried to obstruct his growing work. To protect innocent families, Shivaji had to stop trouble from inside as well as outside.",
+      "narration_hi": "बारह मावळ के साधारण लोग शिवाजी से गहरा प्रेम करते थे और स्वराज्य के साथ खड़े थे। लेकिन कुछ स्थानीय सरदार उनकी बढ़ती सफलता से ईर्ष्या करते थे और बाधा डालते थे। आम जनता की सुरक्षा के लिए शिवाजी को अंदरूनी विरोधियों को भी रोकना पड़ा।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_08_s01_b01",
+          "order": 1,
+          "text": "Ordinary villagers across the twelve Mavals loved Shivaji and stood firmly behind Swaraj.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_08_s01_b02",
+          "order": 2,
+          "text": "Yet a few jealous local Sardars and officers tried to obstruct his growing work.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_08_s01_b03",
+          "order": 3,
+          "text": "To protect innocent families, Shivaji had to stop trouble from inside as well as outside.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 19,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_08_s01.en",
+          "duration_ms": 23348
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_08_s01.txt"
+    },
+    {
+      "scene_id": "history_chapter_08_s02",
+      "chapter_id": "history_chapter_08",
+      "order": 2,
+      "title": "Duty before family ties",
+      "printed_pages": "29",
+      "evidence_ids": [
+        "EV_08_29"
+      ],
+      "objective_ids": [
+        "h08_o2"
+      ],
+      "character_ids": [
+        "shivaji_adult"
+      ],
+      "alt_text": "Two calm historical vignettes showing Shivaji addressing regional officials firmly in a courtyard.",
+      "narration_en": "Adilshah encouraged Khandoji and Baji Ghorpade to stir trouble near Kondana, but Shivaji drove them out. He even had to oppose his brother-in-law Bajaji Naik Nimbalkar of Phaltan, though that family later supported Swaraj. When his relative Sambhaji Mohite plotted at Supe, Shivaji sent him to Karnatak—duty always came first.",
+      "narration_hi": "आदिलशाह के उकसाने पर खंडोजी और बाजी घोरपडे ने कोंडाणा क्षेत्र में उपद्रव किया, जिन्हें शिवाजी ने हराकर हटा दिया। फलटण के निंबाळकर और सूपा के संबंधी संभाजी मोहिते ने भी विरोध किया, तो शिवाजी ने रिश्तेदारी से पहले कर्तव्य को रखा। बाद में निंबाळकर परिवार स्वराज्य के साथ जुड़ गया।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_08_s02_b01",
+          "order": 1,
+          "text": "Adilshah encouraged Khandoji and Baji Ghorpade to stir trouble near Kondana, but Shivaji drove them out.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_08_s02_b02",
+          "order": 2,
+          "text": "He even had to oppose his brother-in-law Bajaji Naik Nimbalkar of Phaltan, though that family later supported Swaraj.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_08_s02_b03",
+          "order": 3,
+          "text": "When his relative Sambhaji Mohite plotted at Supe, Shivaji sent him to Karnatak—duty always came first.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 23,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_08_s02.en",
+          "duration_ms": 29006
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_08_s02.txt"
+    },
+    {
+      "scene_id": "history_chapter_08_s03",
+      "chapter_id": "history_chapter_08",
+      "order": 3,
+      "title": "The dense valley of Javali",
+      "printed_pages": "29",
+      "evidence_ids": [
+        "EV_08_29"
+      ],
+      "objective_ids": [
+        "h08_o3"
+      ],
+      "character_ids": [],
+      "alt_text": "Thick emerald rainforest covering steep hills around Javali valley where sunlight barely pierces the canopy.",
+      "narration_en": "From Raigad to the Koyna Valley lay the jagir of Javali, held by the Morey family with Adilshah's title 'Chandrarao'. Its jungle grew so thick that sunlight barely reached the forest floor. Because wildlife roamed freely and paths were hidden, few dared challenge Morey in Javali.",
+      "narration_hi": "रायगड से कोयना घाटी तक जावळी की जागीर फैली थी, जिस पर आदिलशाह द्वारा 'चंद्रराव' उपाधि पाए मोरे परिवार का शासन था। यहाँ के जंगल इतने घने थे कि दिन में भी धूप मुश्किल से नीचे पहुँचती थी। कठिन रास्तों और जंगलों के कारण कोई भी मोरे से टकराने का साहस नहीं करता था।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_08_s03_b01",
+          "order": 1,
+          "text": "From Raigad to the Koyna Valley lay the jagir of Javali, held by the Morey family with Adilshah's title 'Chandrarao'.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_08_s03_b02",
+          "order": 2,
+          "text": "Its jungle grew so thick that sunlight barely reached the forest floor.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_08_s03_b03",
+          "order": 3,
+          "text": "Because wildlife roamed freely and paths were hidden, few dared challenge Morey in Javali.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 21,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_08_s03.en",
+          "duration_ms": 23779
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_08_s03.txt"
+    },
+    {
+      "scene_id": "history_chapter_08_s04",
+      "chapter_id": "history_chapter_08",
+      "order": 4,
+      "title": "A broken promise",
+      "printed_pages": "29-30",
+      "evidence_ids": [
+        "EV_08_29",
+        "EV_08_30"
+      ],
+      "objective_ids": [
+        "h08_o4"
+      ],
+      "character_ids": [
+        "shivaji_adult"
+      ],
+      "alt_text": "Messengers exchanging firm written notes between a Sahyadri fort hall and a forested valley estate.",
+      "narration_en": "After Daulatrao Morey died in 1645, Shivaji helped Yeshwantrao Morey become Chandrarao. Yeshwantrao had promised to support Swaraj, yet soon he broke his word and harassed nearby villages. Shivaji sent firm letters asking him to stop claiming kingship and stand by Swaraj, but Yeshwantrao answered rudely.",
+      "narration_hi": "सन् 1645 में दौलतराव मोरे की मृत्यु के बाद शिवाजी ने यशवंतराव को 'चंद्रराव' की गद्दी दिलाने में मदद की थी। यशवंतराव ने स्वराज्य की सहायता का वचन दिया, पर बाद में वादा तोड़कर गाँववालों को सताने लगा। शिवाजी ने सख़्त पत्र भेजकर उसे चेतावनी दी, पर उसने घमंड भरा उत्तर दिया।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_08_s04_b01",
+          "order": 1,
+          "text": "After Daulatrao Morey died in 1645, Shivaji helped Yeshwantrao Morey become Chandrarao.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_08_s04_b02",
+          "order": 2,
+          "text": "Yeshwantrao had promised to support Swaraj, yet soon he broke his word and harassed nearby villages.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_08_s04_b03",
+          "order": 3,
+          "text": "Shivaji sent firm letters asking him to stop claiming kingship and stand by Swaraj, but Yeshwantrao answered rudely.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 21,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_08_s04.en",
+          "duration_ms": 30033
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_08_s04.txt"
+    },
+    {
+      "scene_id": "history_chapter_08_s05",
+      "chapter_id": "history_chapter_08",
+      "order": 5,
+      "title": "Campaign in Javali and Rairi",
+      "printed_pages": "30",
+      "evidence_ids": [
+        "EV_08_30"
+      ],
+      "objective_ids": [
+        "h08_o5"
+      ],
+      "character_ids": [
+        "shivaji_adult"
+      ],
+      "alt_text": "Disciplined Maratha troops advancing cautiously along a forest trail toward the distant towering rock of Fort Rairi.",
+      "narration_en": "Because Javali stood in thick jungle and was guarded by strong Fort Rairi, Shivaji prepared carefully. After a month-long struggle, Yeshwantrao retreated to Rairi with his family. Shivaji then surrounded Rairi; after three months of siege, Yeshwantrao surrendered.",
+      "narration_hi": "घने जंगल और अभेद्य रायरी किले के कारण जावळी पर अभियान बहुत कठिन था, इसलिए शिवाजी ने पूरी तैयारी की। लगभग एक महीने के संघर्ष के बाद यशवंतराव रायरी किले की ओर चला गया। शिवाजी ने रायरी को घेर लिया और तीन महीने बाद यशवंतराव को हार माननी पड़ी।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_08_s05_b01",
+          "order": 1,
+          "text": "Because Javali stood in thick jungle and was guarded by strong Fort Rairi, Shivaji prepared carefully.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_08_s05_b02",
+          "order": 2,
+          "text": "After a month-long struggle, Yeshwantrao retreated to Rairi with his family.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_08_s05_b03",
+          "order": 3,
+          "text": "Shivaji then surrounded Rairi; after three months of siege, Yeshwantrao surrendered.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 17,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_08_s05.en",
+          "duration_ms": 23391
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_08_s05.txt"
+    },
+    {
+      "scene_id": "history_chapter_08_s06",
+      "chapter_id": "history_chapter_08",
+      "order": 6,
+      "title": "Raigad joins Swaraj",
+      "printed_pages": "30",
+      "evidence_ids": [
+        "EV_08_30"
+      ],
+      "objective_ids": [
+        "h08_o5",
+        "h08_o6"
+      ],
+      "character_ids": [
+        "shivaji_adult"
+      ],
+      "alt_text": "Adult Shivaji standing admiringly on the high rocky plateau of newly renamed Fort Raigad above drifting clouds.",
+      "narration_en": "Winning Javali was a great turning point—it doubled the size of Swaraj! Even Yeshwantrao's soldiers chose to join Shivaji's growing service. Delighted by the strength of mighty Rairi fort, Shivaji gave it a famous new name: Raigad.",
+      "narration_hi": "जावळी की विजय स्वराज्य के इतिहास का बहुत बड़ा मोड़ थी—इससे स्वराज्य की सीमा दोगुनी हो गई। यशवंतराव की सेना भी शिवाजी के साथ जुड़ गई। मज़बूत रायरी किले को पाकर शिवाजी बहुत प्रसन्न हुए और उन्होंने उसका नया नाम 'रायगड' रखा।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_08_s06_b01",
+          "order": 1,
+          "text": "Winning Javali was a great turning point—it doubled the size of Swaraj!",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_08_s06_b02",
+          "order": 2,
+          "text": "Even Yeshwantrao's soldiers chose to join Shivaji's growing service.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_08_s06_b03",
+          "order": 3,
+          "text": "Delighted by the strength of mighty Rairi fort, Shivaji gave it a famous new name: Raigad.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 17,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_08_s06.en",
+          "duration_ms": 21316
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_08_s06.txt"
+    },
+    {
+      "scene_id": "history_chapter_08_s07",
+      "chapter_id": "history_chapter_08",
+      "order": 7,
+      "title": "A watchtower on Bhorpya hill",
+      "printed_pages": "30",
+      "evidence_ids": [
+        "EV_08_30"
+      ],
+      "objective_ids": [
+        "h08_o6"
+      ],
+      "character_ids": [],
+      "alt_text": "A newly built basalt hill fort rising gracefully on forested Bhorpya hill overlooking deep green valleys.",
+      "narration_en": "To protect the newly won Javali valley, Shivaji built a brand-new fort on nearby Bhorpya hill. That fort was named Pratapgad—a stronghold built with foresight and care. Soon, Pratapgad would become the stage for one of Maharashtra's most famous moments.",
+      "narration_hi": "नई जीती गई जावळी घाटी की रक्षा के लिए शिवाजी ने पास ही भोरप्या पहाड़ी पर एक नया किला बनवाया। इस किले का नाम 'प्रतापगड' रखा गया। शीघ्र ही यही प्रतापगड महाराष्ट्र के इतिहास की एक बहुत प्रसिद्ध घटना का साक्षी बनने वाला था।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_08_s07_b01",
+          "order": 1,
+          "text": "To protect the newly won Javali valley, Shivaji built a brand-new fort on nearby Bhorpya hill.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_08_s07_b02",
+          "order": 2,
+          "text": "That fort was named Pratapgad—a stronghold built with foresight and care.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_08_s07_b03",
+          "order": 3,
+          "text": "Soon, Pratapgad would become the stage for one of Maharashtra's most famous moments.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 18,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_08_s07.en",
+          "duration_ms": 22121
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_08_s07.txt"
+    }
+  ]
+}

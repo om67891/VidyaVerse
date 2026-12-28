@@ -1,0 +1,68 @@
+{
+  "scene_id": "history_chapter_10_s09",
+  "chapter_id": "history_chapter_10",
+  "order": 9,
+  "title": "The welcome boom from Vishalgad",
+  "printed_pages": "40",
+  "evidence_ids": [
+    "EV_10_40"
+  ],
+  "objective_ids": [
+    "h10_o6"
+  ],
+  "character_ids": [
+    "shivaji_adult"
+  ],
+  "alt_text": "Golden sunlight breaking through clouds over distant Fort Vishalgad as a signal cannon puff rises into the sky.",
+  "narration_en": "Through heavy resistance at the foot of Vishalgad, Shivaji finally reached the safe fort walls. At once, the signal cannons boomed across the echoing Sahyadri valleys. Hearing that sound at last, Baji Prabhu smiled peacefully—his sacred duty was fulfilled.",
+  "narration_hi": "विशाळगड की तलहटी के घेरे को भी पार करके शिवाजी अंततः सुरक्षित किले पर पहुँच गए। तुरंत तोपों की गड़गड़ाहट पूरी सह्याद्रि घाटी में गूँज उठी। उस शुभ ध्वनि को सुनकर बाजी प्रभू को अपार संतोष हुआ—उनका कर्तव्य पूरा हो चुका था।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_10_s09_b01",
+      "order": 1,
+      "text": "Through heavy resistance at the foot of Vishalgad, Shivaji finally reached the safe fort walls.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_10_s09_b02",
+      "order": 2,
+      "text": "At once, the signal cannons boomed across the echoing Sahyadri valleys.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_10_s09_b03",
+      "order": 3,
+      "text": "Hearing that sound at last, Baji Prabhu smiled peacefully—his sacred duty was fulfilled.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 18,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_10_s09.en",
+      "duration_ms": 23158
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_10_s09.txt"
+}

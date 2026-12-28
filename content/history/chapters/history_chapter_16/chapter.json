@@ -1,0 +1,730 @@
+{
+  "schema_version": "1.0",
+  "chapter_id": "history_chapter_16",
+  "number": 16,
+  "title": "Campaign in the South",
+  "printed_pages": "60-64",
+  "physical_pages": "70-74",
+  "visual_palette": "Deccan terracotta, Golconda burgundy-gold, eastern coast turquoise, solemn evening slate.",
+  "editorial_focus": "Honor Maasaheb's passing respectfully (17 June 1674), celebrate respectful diplomacy with Kutubshah, explain southern forts (Jinji, Vellore), Vyankoji's reconciliation letter, and Shivaji's peaceful legacy (3 April 1680).",
+  "objectives": [
+    {
+      "id": "h16_o1",
+      "label": "Passing of Jijabai on 17 June 1674"
+    },
+    {
+      "id": "h16_o2",
+      "label": "Strategic reasons for southern campaign"
+    },
+    {
+      "id": "h16_o3",
+      "label": "Royal welcome by Kutubshah of Golconda"
+    },
+    {
+      "id": "h16_o4",
+      "label": "Capturing Jinji and Vellore forts"
+    },
+    {
+      "id": "h16_o5",
+      "label": "Meeting step-brother Vyankoji Raje"
+    },
+    {
+      "id": "h16_o6",
+      "label": "Generous letter to Vyankoji and Deepabai"
+    },
+    {
+      "id": "h16_o7",
+      "label": "Final campaign and passing on 3 April 1680"
+    }
+  ],
+  "scene_count": 10,
+  "quiz_count": 10,
+  "review_status": "needs_review",
+  "scenes": [
+    {
+      "scene_id": "history_chapter_16_s01",
+      "chapter_id": "history_chapter_16",
+      "order": 1,
+      "title": "Farewell to Maasaheb",
+      "printed_pages": "60",
+      "evidence_ids": [
+        "EV_16_60"
+      ],
+      "objective_ids": [
+        "h16_o1"
+      ],
+      "character_ids": [
+        "shivaji_adult",
+        "jijabai_elder"
+      ],
+      "alt_text": "Peaceful golden-lit shrine-like terrace remembering silver-haired Maasaheb Jijabai with gentle flowers and soft oil lamps.",
+      "narration_en": "The joy of the coronation lasted only a short while. On 17 June 1674, beloved Maasaheb Jijabai passed away peacefully. Shivaji lost not only his mother, but his lifelong guide and guru.",
+      "narration_hi": "राज्याभिषेक की खुशी बहुत समय तक नहीं रही। 17 जून 1674 को पूजनीय माँसाहेब जिजाबाई का निधन हो गया। शिवाजी महाराज ने केवल अपनी माता को ही नहीं, बल्कि अपने पूरे जीवन की मार्गदर्शक और गुरु को खो दिया।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_16_s01_b01",
+          "order": 1,
+          "text": "The joy of the coronation lasted only a short while.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_16_s01_b02",
+          "order": 2,
+          "text": "On 17 June 1674, beloved Maasaheb Jijabai passed away peacefully.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_16_s01_b03",
+          "order": 3,
+          "text": "Shivaji lost not only his mother, but his lifelong guide and guru.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 15,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_16_s01.en",
+          "duration_ms": 19716
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_16_s01.txt"
+    },
+    {
+      "scene_id": "history_chapter_16_s02",
+      "chapter_id": "history_chapter_16",
+      "order": 2,
+      "title": "Why look south?",
+      "printed_pages": "60",
+      "evidence_ids": [
+        "EV_16_60"
+      ],
+      "objective_ids": [
+        "h16_o2"
+      ],
+      "character_ids": [
+        "shivaji_adult"
+      ],
+      "alt_text": "Adult Shivaji studying southern routes across rolling Deccan plateaus with attentive ministers.",
+      "narration_en": "Though deeply grieved, Shivaji had to safeguard the kingdom against Aurangzeb in the north. A strong southern base would help defend Swaraj if northern armies attacked. He also wished to meet his step-brother Vyankoji Raje, who looked after Shahaji's Tanjavur jagir.",
+      "narration_hi": "गहरे शोक के बाद भी शिवाजी को उत्तर से आने वाले मुगल खतरे से स्वराज्य की रक्षा करनी थी। दक्षिण में एक मज़बूत आधार बनाने से भविष्य में बड़ी सुरक्षा मिल सकती थी। साथ ही वे अपने सौतेले भाई व्यंकोजी राजे से मिलकर तंजावुर जागीर का विषय प्रेम से सुलझाना चाहते थे।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_16_s02_b01",
+          "order": 1,
+          "text": "Though deeply grieved, Shivaji had to safeguard the kingdom against Aurangzeb in the north.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_16_s02_b02",
+          "order": 2,
+          "text": "A strong southern base would help defend Swaraj if northern armies attacked.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_16_s02_b03",
+          "order": 3,
+          "text": "He also wished to meet his step-brother Vyankoji Raje, who looked after Shahaji's Tanjavur jagir.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 19,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_16_s02.en",
+          "duration_ms": 22567
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_16_s02.txt"
+    },
+    {
+      "scene_id": "history_chapter_16_s03",
+      "chapter_id": "history_chapter_16",
+      "order": 3,
+      "title": "Royal welcome in Golconda",
+      "printed_pages": "60-61",
+      "evidence_ids": [
+        "EV_16_60",
+        "EV_16_61"
+      ],
+      "objective_ids": [
+        "h16_o3"
+      ],
+      "character_ids": [
+        "shivaji_adult",
+        "kutubshah"
+      ],
+      "alt_text": "Crowds showering flower petals from terraced rooftops as Shivaji enters the grand archways of Golconda.",
+      "narration_en": "Abulhasan Kutubshah of Golconda warmly invited Shivaji to visit his capital. Stories of Shivaji's bravery were famous across India, so citizens lined the streets. From rooftops all along the road, people happily showered him with flower petals.",
+      "narration_hi": "गोलकुंडा के अबुलहसन कुतुबशाह ने शिवाजी को सादर अपनी राजधानी आमंत्रित किया। शिवाजी के साहस की कहानियाँ पूरे देश में प्रसिद्ध थीं, इसलिए सड़कों पर जनता की भीड़ उमड़ पड़ी। लोगों ने घरों की छतों से फूलों की वर्षा करके उनका भव्य स्वागत किया।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_16_s03_b01",
+          "order": 1,
+          "text": "Abulhasan Kutubshah of Golconda warmly invited Shivaji to visit his capital.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_16_s03_b02",
+          "order": 2,
+          "text": "Stories of Shivaji's bravery were famous across India, so citizens lined the streets.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_16_s03_b03",
+          "order": 3,
+          "text": "From rooftops all along the road, people happily showered him with flower petals.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 17,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_16_s03.en",
+          "duration_ms": 22135
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_16_s03.txt"
+    },
+    {
+      "scene_id": "history_chapter_16_s04",
+      "chapter_id": "history_chapter_16",
+      "order": 4,
+      "title": "Seated as an equal",
+      "printed_pages": "60-61",
+      "evidence_ids": [
+        "EV_16_60",
+        "EV_16_61"
+      ],
+      "objective_ids": [
+        "h16_o3"
+      ],
+      "character_ids": [
+        "shivaji_adult",
+        "kutubshah"
+      ],
+      "alt_text": "Gracious Sultan Kutubshah greeting Shivaji respectfully halfway down the pavilion steps beside twin royal seats.",
+      "narration_en": "Kutubshah walked halfway down the hall to welcome Shivaji himself. He seated Shivaji right beside him on an equal throne and pledged full support. This respectful friendship helped secure the long journey ahead.",
+      "narration_hi": "कुतुबशाह स्वयं आधा रास्ता चलकर शिवाजी का स्वागत करने आए। उन्होंने शिवाजी को अपने बराबर के सिंहासन पर बैठाया और दक्षिण अभियान में पूरा सहयोग देने का वचन दिया। इस सम्मानपूर्ण मित्रता से आगे का मार्ग आसान हुआ।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_16_s04_b01",
+          "order": 1,
+          "text": "Kutubshah walked halfway down the hall to welcome Shivaji himself.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_16_s04_b02",
+          "order": 2,
+          "text": "He seated Shivaji right beside him on an equal throne and pledged full support.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_16_s04_b03",
+          "order": 3,
+          "text": "This respectful friendship helped secure the long journey ahead.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 15,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_16_s04.en",
+          "duration_ms": 17864
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_16_s04.txt"
+    },
+    {
+      "scene_id": "history_chapter_16_s05",
+      "chapter_id": "history_chapter_16",
+      "order": 5,
+      "title": "Fort of Jinji on the east coast",
+      "printed_pages": "61, 79",
+      "evidence_ids": [
+        "EV_16_61",
+        "EV_18_79"
+      ],
+      "objective_ids": [
+        "h16_o4"
+      ],
+      "character_ids": [
+        "shivaji_adult"
+      ],
+      "alt_text": "Mighty hilltop fortifications and stone watchtowers of Fort Jinji rising above sunny green southern plains.",
+      "narration_en": "Reaching the eastern coast south of Chennai, Shivaji captured the mighty fort of Jinji. Big and strong as Raigad, Jinji gave Swaraj a powerful southern base. Drawing on Shahaji Raje's early training, Shivaji reinforced Jinji's walls—later protecting Rajaram Maharaj for seven years!",
+      "narration_hi": "चेन्नई के दक्षिण में पूर्वी तट पर पहुँचकर शिवाजी ने विशाल जिंजी किला जीत लिया। रायगड जितना ही मज़बूत जिंजी स्वराज्य का बड़ा दक्षिणी आधार बना। शहाजी राजे से मिली सीख का उपयोग कर शिवाजी ने इसकी दीवारें और मज़बूत करवाईं, जिसने बाद में राजाराम महाराज की सात साल रक्षा की।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_16_s05_b01",
+          "order": 1,
+          "text": "Reaching the eastern coast south of Chennai, Shivaji captured the mighty fort of Jinji.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_16_s05_b02",
+          "order": 2,
+          "text": "Big and strong as Raigad, Jinji gave Swaraj a powerful southern base.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_16_s05_b03",
+          "order": 3,
+          "text": "Drawing on Shahaji Raje's early training, Shivaji reinforced Jinji's walls—later protecting Rajaram Maharaj for seven years!",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 19,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_16_s05.en",
+          "duration_ms": 26358
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_16_s05.txt"
+    },
+    {
+      "scene_id": "history_chapter_16_s06",
+      "chapter_id": "history_chapter_16",
+      "order": 6,
+      "title": "Winning Fort Vellore",
+      "printed_pages": "61",
+      "evidence_ids": [
+        "EV_16_61"
+      ],
+      "objective_ids": [
+        "h16_o4"
+      ],
+      "character_ids": [],
+      "alt_text": "Distant view of sturdy stone walls and wide moat of Fort Vellore flanked by neighboring green hilltops.",
+      "narration_en": "Next, Shivaji laid siege to the stubborn fort of Vellore. When months passed without success, he positioned his guns smartly on a neighboring hill. Soon Vellore joined Swaraj, bringing vast southern territory under good administration.",
+      "narration_hi": "इसके बाद शिवाजी ने मज़बूत वेल्लोर किले को घेर लिया। कई महीनों तक किला न जीत पाने पर उन्होंने पास की पहाड़ी पर अपनी तोपें चढ़ाईं। शीघ्र ही वेल्लोर जीत लिया गया और दक्षिण का एक बड़ा समृद्ध प्रदेश स्वराज्य में जुड़ गया।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_16_s06_b01",
+          "order": 1,
+          "text": "Next, Shivaji laid siege to the stubborn fort of Vellore.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_16_s06_b02",
+          "order": 2,
+          "text": "When months passed without success, he positioned his guns smartly on a neighboring hill.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_16_s06_b03",
+          "order": 3,
+          "text": "Soon Vellore joined Swaraj, bringing vast southern territory under good administration.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 16,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_16_s06.en",
+          "duration_ms": 20909
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_16_s06.txt"
+    },
+    {
+      "scene_id": "history_chapter_16_s07",
+      "chapter_id": "history_chapter_16",
+      "order": 7,
+      "title": "Meeting Vyankoji Raje",
+      "printed_pages": "61-62",
+      "evidence_ids": [
+        "EV_16_61",
+        "EV_16_62"
+      ],
+      "objective_ids": [
+        "h16_o5"
+      ],
+      "character_ids": [
+        "shivaji_adult",
+        "vyankoji_raje"
+      ],
+      "alt_text": "Shivaji welcoming his half-brother Vyankoji Raje courteously inside a sunlit southern garden pavilion.",
+      "narration_en": "Shivaji invited his step-brother Vyankoji Raje to meet warmly and discuss Shahaji Raje's jagir. He honored Vyankoji greatly and appealed for him to join the noble work of Swaraj. Yet Vyankoji grew uneasy, slipped back to Tanjavur overnight, and briefly clashed with Shivaji's troops.",
+      "narration_hi": "शिवाजी ने अपने सौतेले भाई व्यंकोजी राजे को बड़े सम्मान से मिलने बुलाया और शहाजी राजे की जागीर पर प्रेम से बात की। उन्होंने व्यंकोजी से स्वराज्य के कार्य में साथ देने का आग्रह किया। पर व्यंकोजी बिना बताए रात को तंजावुर लौट गए और उनकी सेना ने झड़प की, जिसमें उन्हें हार मिली।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_16_s07_b01",
+          "order": 1,
+          "text": "Shivaji invited his step-brother Vyankoji Raje to meet warmly and discuss Shahaji Raje's jagir.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_16_s07_b02",
+          "order": 2,
+          "text": "He honored Vyankoji greatly and appealed for him to join the noble work of Swaraj.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_16_s07_b03",
+          "order": 3,
+          "text": "Yet Vyankoji grew uneasy, slipped back to Tanjavur overnight, and briefly clashed with Shivaji's troops.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 20,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_16_s07.en",
+          "duration_ms": 25200
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_16_s07.txt"
+    },
+    {
+      "scene_id": "history_chapter_16_s08",
+      "chapter_id": "history_chapter_16",
+      "order": 8,
+      "title": "A generous letter of brotherhood",
+      "printed_pages": "62",
+      "evidence_ids": [
+        "EV_16_62"
+      ],
+      "objective_ids": [
+        "h16_o6"
+      ],
+      "character_ids": [
+        "shivaji_adult"
+      ],
+      "alt_text": "Shivaji writing a calm thoughtful letter on cream parchment beside a brass lamp and rolled silk gift.",
+      "narration_en": "Though hurt by Vyankoji's attack, Shivaji answered with forgiveness and generosity. He gave Vyankoji territory south of Jinji and gifted a share of Karnatak to Deepabai, Vyankoji's wife. In his letter he advised gently: 'Do not trust enemies; follow the path of courage!'",
+      "narration_hi": "व्यंकोजी के व्यवहार से दुखी होने के बावजूद शिवाजी ने उदारता और भाईचारे से उत्तर दिया। उन्होंने जिंजी के दक्षिण का प्रदेश व्यंकोजी को और कर्नाटक का एक छोटा भाग उनकी पत्नी दीपाबाई को सम्मानपूर्वक दे दिया। पत्र में उन्होंने सीख दी—'शत्रुओं पर विश्वास मत करो, साहस के मार्ग पर चलो!'",
+      "captions": [
+        {
+          "beat_id": "history_chapter_16_s08_b01",
+          "order": 1,
+          "text": "Though hurt by Vyankoji's attack, Shivaji answered with forgiveness and generosity.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_16_s08_b02",
+          "order": 2,
+          "text": "He gave Vyankoji territory south of Jinji and gifted a share of Karnatak to Deepabai, Vyankoji's wife.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_16_s08_b03",
+          "order": 3,
+          "text": "In his letter he advised gently: 'Do not trust enemies; follow the path of courage!'",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 20,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_16_s08.en",
+          "duration_ms": 24506
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_16_s08.txt"
+    },
+    {
+      "scene_id": "history_chapter_16_s09",
+      "chapter_id": "history_chapter_16",
+      "order": 9,
+      "title": "Thirty-five years without rest",
+      "printed_pages": "62",
+      "evidence_ids": [
+        "EV_16_62"
+      ],
+      "objective_ids": [
+        "h16_o7"
+      ],
+      "character_ids": [
+        "shivaji_adult"
+      ],
+      "alt_text": "Fifty-year-old Shivaji gazing peacefully across the sea horizon beside Konkan coastal forts at golden dusk.",
+      "narration_en": "Returning to Raigad, Shivaji had barely rested before starting a naval campaign against Janjira. At fifty years old, he had worked tirelessly for thirty-five continuous years. From forts and ships to farmers' rights, he poured his whole life into his people.",
+      "narration_hi": "रायगड लौटने के बाद भी उन्हें आराम नहीं मिला और वे जंजीरा के विरुद्ध नौसैनिक अभियान में जुट गए। पचास वर्ष की आयु तक उन्होंने लगभग पैंतीस साल बिना रुके दिन-रात काम किया। किलों, नौसेना और किसानों की भलाई के लिए उन्होंने अपना पूरा जीवन समर्पित कर दिया।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_16_s09_b01",
+          "order": 1,
+          "text": "Returning to Raigad, Shivaji had barely rested before starting a naval campaign against Janjira.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_16_s09_b02",
+          "order": 2,
+          "text": "At fifty years old, he had worked tirelessly for thirty-five continuous years.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_16_s09_b03",
+          "order": 3,
+          "text": "From forts and ships to farmers' rights, he poured his whole life into his people.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 19,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_16_s09.en",
+          "duration_ms": 22979
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_16_s09.txt"
+    },
+    {
+      "scene_id": "history_chapter_16_s10",
+      "chapter_id": "history_chapter_16",
+      "order": 10,
+      "title": "The people's protector lives on",
+      "printed_pages": "62, 64",
+      "evidence_ids": [
+        "EV_16_62",
+        "EV_16_64"
+      ],
+      "objective_ids": [
+        "h16_o7"
+      ],
+      "character_ids": [],
+      "alt_text": "Serene evening silhouette of the stone Samadhi memorial of Chhatrapati Shivaji Maharaj at Fort Raigad.",
+      "narration_en": "On 3 April 1680, Chhatrapati Shivaji Maharaj passed away at Raigad, plunging the land in sorrow. Yet the values of Swaraj—justice, courage, equality, and care for every citizen—never faded. Today his Samadhi at Raigad reminds us how one noble life can uplift millions.",
+      "narration_hi": "3 अप्रैल 1680 को रायगड पर छत्रपति शिवाजी महाराज का निधन हो गया और पूरी प्रजा शोक में डूब गई। लेकिन स्वराज्य के उनके आदर्श—न्याय, साहस, समानता और जनकल्याण—हमेशा जीवित रहे। आज भी रायगड की उनकी समाधि हमें हर दिन अच्छा कार्य करने की प्रेरणा देती है।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_16_s10_b01",
+          "order": 1,
+          "text": "On 3 April 1680, Chhatrapati Shivaji Maharaj passed away at Raigad, plunging the land in sorrow.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_16_s10_b02",
+          "order": 2,
+          "text": "Yet the values of Swaraj—justice, courage, equality, and care for every citizen—never faded.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_16_s10_b03",
+          "order": 3,
+          "text": "Today his Samadhi at Raigad reminds us how one noble life can uplift millions.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 20,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_16_s10.en",
+          "duration_ms": 27105
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_16_s10.txt"
+    }
+  ]
+}

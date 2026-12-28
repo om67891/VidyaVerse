@@ -1,0 +1,17 @@
+SCENE_ID: history_chapter_05_s01
+CHAPTER: 05 — Shivaji's Education (printed pp. 17)
+SCENE_TITLE: Learning begins
+PALETTE: Warm schoolroom tones, manuscript textures, green fields after rebuilding.
+
+STYLE:
+Original hand-painted 2D animated storybook illustration inspired by warm gouache and watercolor textures, natural human proportions, expressive respectful faces, detailed 17th-century Maharashtrian basalt forts and tiled-roof villages, soft painterly lighting. 16:9 widescreen, NO text/logos/watermarks/baked-in captions, lower-left third reserved as calm low-detail caption safe area.
+
+CHARACTER_REFERENCES:
+- Shivaji (Boy, age 7-12): Warm ivory cotton angarkha, small saffron-gold turban/pagadi, dhoti, bright curious eyes.
+- Shahaji Raje Bhosale: Dignified Deccan sardar angarkha in muted indigo/cream, tall Maratha turban with gold trim, neat moustache/beard.
+
+VISUAL_PROMPT:
+Warm sunlit open pavilion classroom in Bangalore; seven-year-old Shivaji in ivory angarkha attentively studying palm-leaf manuscripts with an elder tutor while Shahaji Raje watches proudly; calm lower-left floor; no text.
+
+NEGATIVE_CONSTRAINTS:
+No text, letters, numbers, Devanagari script, banners with words, logos, watermarks, UI boxes, borders, graphic blood/violence, or modern objects.

@@ -1,0 +1,76 @@
+{
+  "scene_id": "history_chapter_01_s04",
+  "chapter_id": "history_chapter_01",
+  "order": 4,
+  "title": "When conflict harms people",
+  "printed_pages": "1",
+  "evidence_ids": [
+    "EV_01_01"
+  ],
+  "objective_ids": [
+    "h01_o5"
+  ],
+  "character_ids": [],
+  "alt_text": "Worried village families beside dry, neglected farmland with an abandoned wooden plough in soft overcast light.",
+  "narration_en": "Constant wars between rival rulers made everyday life hard for ordinary villagers. When armies moved across fields, crops were harmed and families feared losing their homes. People felt helpless because no ruler stood up for their justice and safety.",
+  "narration_hi": "शासकों के लगातार युद्धों ने साधारण गाँववालों का जीवन कठिन बना दिया था। जब सेनाएँ खेतों से होकर गुज़रती थीं, तो फसलें नष्ट हो जाती थीं और परिवार अपने घरों को लेकर चिंतित रहते थे। कोई भी शासक उनके न्याय और सुरक्षा के लिए खड़ा नहीं होता था।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_01_s04_b01",
+      "order": 1,
+      "text": "Constant wars between rival rulers made everyday life hard for ordinary villagers.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_01_s04_b02",
+      "order": 2,
+      "text": "When armies moved across fields, crops were harmed and families feared losing their homes.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_01_s04_b03",
+      "order": 3,
+      "text": "People felt helpless because no ruler stood up for their justice and safety.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 18,
+  "image": {
+    "status": "generated",
+    "url": "/lesson-assets/history/history_chapter_01/scene_04.webp",
+    "thumb_url": "/lesson-assets/history/history_chapter_01/thumbs/scene_04.webp",
+    "meta": {
+      "width": 1344,
+      "height": 756,
+      "aspect_ratio": 1.7778,
+      "bytes": 235674,
+      "sha256": "033486d6e84107a939f80a73d4450fe82d89927732dd7b2117cf9e6d4173f368",
+      "thumb_width": 320,
+      "thumb_height": 180,
+      "thumb_bytes": 13408,
+      "raw_exists": true
+    }
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_01_s04.en",
+      "duration_ms": 21772
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_01_s04.txt"
+}

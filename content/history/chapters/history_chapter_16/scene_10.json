@@ -1,0 +1,67 @@
+{
+  "scene_id": "history_chapter_16_s10",
+  "chapter_id": "history_chapter_16",
+  "order": 10,
+  "title": "The people's protector lives on",
+  "printed_pages": "62, 64",
+  "evidence_ids": [
+    "EV_16_62",
+    "EV_16_64"
+  ],
+  "objective_ids": [
+    "h16_o7"
+  ],
+  "character_ids": [],
+  "alt_text": "Serene evening silhouette of the stone Samadhi memorial of Chhatrapati Shivaji Maharaj at Fort Raigad.",
+  "narration_en": "On 3 April 1680, Chhatrapati Shivaji Maharaj passed away at Raigad, plunging the land in sorrow. Yet the values of Swaraj—justice, courage, equality, and care for every citizen—never faded. Today his Samadhi at Raigad reminds us how one noble life can uplift millions.",
+  "narration_hi": "3 अप्रैल 1680 को रायगड पर छत्रपति शिवाजी महाराज का निधन हो गया और पूरी प्रजा शोक में डूब गई। लेकिन स्वराज्य के उनके आदर्श—न्याय, साहस, समानता और जनकल्याण—हमेशा जीवित रहे। आज भी रायगड की उनकी समाधि हमें हर दिन अच्छा कार्य करने की प्रेरणा देती है।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_16_s10_b01",
+      "order": 1,
+      "text": "On 3 April 1680, Chhatrapati Shivaji Maharaj passed away at Raigad, plunging the land in sorrow.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_16_s10_b02",
+      "order": 2,
+      "text": "Yet the values of Swaraj—justice, courage, equality, and care for every citizen—never faded.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_16_s10_b03",
+      "order": 3,
+      "text": "Today his Samadhi at Raigad reminds us how one noble life can uplift millions.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 20,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_16_s10.en",
+      "duration_ms": 27105
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_16_s10.txt"
+}

@@ -459,6 +459,22 @@ def _build_suggested_actions(
     return actions
 
 
+def _global_subject(text):
+    for subject,pattern in (
+        ("mathematics",r"\d\s*[-+÷*/×x=]|fractions?|math|area of|rectangle|triangle|multiply|division|गणित"),
+        ("history",r"shivaj|swaraj|forts?\b|maharaj|jijabai|sambhaji|afzal|maratha|इतिहास|शिवाजी"),
+        ("english",r"english|grammar|verbs?|noun|adjective|tenses?"),
+        ("marathi",r"marathi|मराठी|व्याकरण"),
+        ("evs1",r"water|cycle|evs|weather|animals?|plants?|rain|food|air|environment|पाणी")):
+        if re.search(pattern,text,re.I):
+            return subject
+    return None
+
+
+NEUTRAL = dict(persona_id="global_guide",display_name="VidyaVerse",subject_id="global",
+               short_description="A neutral Standard IV school tutor. Answer across subjects. Never assume a historical identity.")
+
+
 class UnifiedOrchestrator:
     _guards = [threading.Lock() for _ in range(256)]
 
@@ -526,7 +542,10 @@ class UnifiedOrchestrator:
             if not req.scope:
                 raise ValueError("scope is required to create a new conversation.")
             sub_id = canonical_subject_id_for_api(req.scope.subject_id)
-            subj_obj = get_subject(sub_id)
+            global_chat = sub_id=="global"
+            if global_chat and (req.scope.chapter_id or req.scope.launch_chapter_id or req.persona_id not in (None,"global_guide")):
+                raise PermissionError("Global chat has a neutral guide.")
+            subj_obj = get_subject("english" if global_chat else sub_id)
             if not subj_obj:
                 raise ValueError(f"Subject '{req.scope.subject_id}' is not registered.")
 
@@ -544,7 +563,7 @@ class UnifiedOrchestrator:
                 chat_scope = "subject"
 
             req_pid = (req.persona_id or "").strip()
-            persona = pm.get_persona(req_pid) if req_pid else pm.get_default_persona_for_subject(sub_id)
+            persona = NEUTRAL if global_chat else pm.get_persona(req_pid) if req_pid else pm.get_default_persona_for_subject(sub_id)
             if not persona:
                 raise ValueError(f"Persona '{req_pid}' is not registered.")
             # Resolve canonical alias if applicable
@@ -573,10 +592,17 @@ class UnifiedOrchestrator:
 
         conv_id = conv["conversation_id"]
         sub_id = canonical_subject_id_for_api(conv["subject_id"])
-        subj_obj = get_subject(sub_id)
+        global_chat = sub_id=="global"
+        routed = _global_subject(req.text) if global_chat else None
+        if global_chat:
+            prior=repo.get_recent_messages(conv_id,limit=6)
+            if not routed and re.search(r"(?i)\b(it|that|previous|another|more|example|they|he|she|why)\b",req.text):
+                routed=next((topic for m in reversed(prior) if m["role"]=="user" and (topic:=_global_subject(m["content"]))),None)
+            sub_id=routed or "global"
+        subj_obj = get_subject(sub_id if sub_id!="global" else "english")
         chap_id = conv.get("chapter_id")
         chap_obj = get_chapter(chap_id) if chap_id else None
-        valid, persona, _ = pm.validate_persona_for_scope(conv["persona_id"], sub_id, chap_id)
+        valid, persona, _ = (True, NEUTRAL, None) if global_chat else pm.validate_persona_for_scope(conv["persona_id"], sub_id, chap_id)
         if not valid or not subj_obj or (chap_id and (not chap_obj or canonical_subject_id_for_api(chap_obj.subject_id) != sub_id)):
             raise PermissionError("Invalid saved scope or guide.")
         if req.scope and (req.scope.standard not in (None, subj_obj.standard) or req.scope.board_id != "maharashtra_ssc"):
@@ -590,6 +616,10 @@ class UnifiedOrchestrator:
             scope_type="chapter" if chap_id else "subject",
         )
 
+        if scope.launch_chapter_id:
+            origin=get_chapter(scope.launch_chapter_id)
+            if not origin or origin.subject_id != sub_id:
+                raise PermissionError("Chapter origin does not match subject.")
         # 2. Strictly load (or generate from chapter PDF if missing) ALL approved embeddings for chapter-wise chats
         chapter_context_status: Optional[dict[str, Any]] = None
         if chap_id:
@@ -729,7 +759,7 @@ class UnifiedOrchestrator:
                 use_full_chapter_context=bool(chap_id),
                 max_chapter_context_chars=12000,
             )
-            if should_retrieve
+            if should_retrieve and sub_id!="global"
             else {"chunks": [], "citations": [], "entity_facts": [], "evidence_sufficient": True}
         )
         chapter_context_status = rag_res.get("chapter_embedding_stats") or state.get("chapter_context_status")
@@ -778,7 +808,7 @@ class UnifiedOrchestrator:
         prompt_msgs = _build_layered_prompt(
             persona=persona,
             scope=scope,
-            subject_name=subj_obj.name if subj_obj else sub_id.title(),
+            subject_name="General school questions" if sub_id=="global" else subj_obj.name,
             chapter_title=chap_obj.title if chap_obj else None,
             language=plan.language,
             length_pref=plan.length_preference,
@@ -791,6 +821,11 @@ class UnifiedOrchestrator:
             summary_text=conv.get("summary_text", ""),
         )
 
+        if persona["persona_id"]=="global_guide":
+            prompt_msgs[0]["content"] += " You are the neutral VidyaVerse tutor across school subjects. For general knowledge use no textbook markers."
+        if scope.launch_chapter_id:
+            origin=get_chapter(scope.launch_chapter_id)
+            prompt_msgs[0]["content"] += f" The learner opened from {origin.title}. This is only a hint. Answer across the subject."
         for message in prompt_msgs:
             message["content"] = sanitize_log_text(message["content"])
         manifest_citations = []
@@ -818,7 +853,7 @@ class UnifiedOrchestrator:
                     category=safety_block.category,
                     language=plan.language,
                     chapter_title=chap_obj.title if chap_obj else None,
-                    subject_name=subj_obj.name if subj_obj else sub_id.title(),
+                    subject_name="General school questions" if sub_id=="global" else subj_obj.name,
                 )
             elif state["chronology"] and any(v["type"]=="timeline" for v in visual_specs):
                 prov_used = "local"
@@ -1082,7 +1117,7 @@ class UnifiedOrchestrator:
             conversation_id=conv_id,
             speaker_persona_id=persona["persona_id"],
             speaker_display_name=persona.get("display_name", persona["persona_id"]),
-            scope=scope,
+            scope=scope.model_copy(update={"subject_id":"global"}) if persona["persona_id"]=="global_guide" else scope,
             mode=mode,
             blocks=blocks,
             citations=verified_citations,

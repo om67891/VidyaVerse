@@ -19,6 +19,7 @@ interface RichMarkdownProps {
   content: string;
   isUser?: boolean;
   subjectId?: string;
+  dark?: boolean;
 }
 
 // ── Token types ────────────────────────────────────────────────────────────────
@@ -158,13 +159,13 @@ function parseBlocks(md: string): Block[] {
 
 // ── Inline Renderer ────────────────────────────────────────────────────────────
 
-function renderInline(text: string, isUser: boolean): React.ReactNode[] {
+function renderInline(text: string, isUser: boolean, dark = false): React.ReactNode[] {
   // Handle **bold**, *italic*, `code`, and line breaks
   const parts = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`|\n)/g);
   return parts.map((part, idx) => {
     if (part.startsWith("**") && part.endsWith("**")) {
       return (
-        <strong key={idx} style={{ fontWeight: 700, color: isUser ? "#FFFFFF" : "#0F172A" }}>
+        <strong key={idx} style={{ fontWeight: 700, color: isUser ? "#FFFFFF" : dark ? "#FFE1AE" : "#0F172A" }}>
           {part.slice(2, -2)}
         </strong>
       );
@@ -179,11 +180,11 @@ function renderInline(text: string, isUser: boolean): React.ReactNode[] {
           style={{
             fontFamily: "'Fira Code', 'Cascadia Code', monospace",
             fontSize: "0.85em",
-            background: isUser ? "rgba(255,255,255,0.2)" : "#F1F5F9",
-            color: isUser ? "#FFFFFF" : "#DC2626",
+            background: isUser ? "rgba(255,255,255,0.2)" : dark ? "#0E192B" : "#F1F5F9",
+            color: isUser ? "#FFFFFF" : dark ? "#7CE8CF" : "#DC2626",
             borderRadius: "4px",
             padding: "0.1em 0.35em",
-            border: isUser ? "1px solid rgba(255,255,255,0.3)" : "1px solid #E2E8F0",
+            border: isUser ? "1px solid rgba(255,255,255,0.3)" : dark ? "1px solid #2B3B52" : "1px solid #E2E8F0",
           }}
         >
           {part.slice(1, -1)}
@@ -199,7 +200,10 @@ function renderInline(text: string, isUser: boolean): React.ReactNode[] {
 
 // ── Subject accent color helper ─────────────────────────────────────────────
 
-function getSubjectAccent(subjectId?: string) {
+function getSubjectAccent(subjectId?: string, dark = false) {
+  if (dark) {
+    return { color: "#F4BC66", bg: "rgba(244,188,102,0.12)", border: "rgba(244,188,102,0.38)" };
+  }
   if (!subjectId) return { color: "#2563EB", bg: "#EFF6FF", border: "#BFDBFE" };
   const id = subjectId.toLowerCase();
   if (id.includes("hist")) return { color: "#B45309", bg: "#FEF3C7", border: "#FCD34D" };
@@ -210,32 +214,32 @@ function getSubjectAccent(subjectId?: string) {
 
 // ── Block Renderer ────────────────────────────────────────────────────────────
 
-function renderBlock(block: Block, idx: number, isUser: boolean, subjectId?: string): React.ReactNode {
-  const accent = getSubjectAccent(subjectId);
+function renderBlock(block: Block, idx: number, isUser: boolean, subjectId?: string, dark = false): React.ReactNode {
+  const accent = getSubjectAccent(subjectId, dark);
 
   switch (block.type) {
     case "heading": {
-      const sizes = ["1.2rem", "1.05rem", "0.95rem", "0.9rem", "0.88rem", "0.85rem"];
+      const sizes = ["1.18rem", "1.05rem", "0.96rem", "0.92rem", "0.88rem", "0.85rem"];
       return (
         <div
           key={idx}
           style={{
             fontSize: sizes[block.level - 1] || "0.9rem",
             fontWeight: 700,
-            color: isUser ? "#FFFFFF" : "#0F172A",
-            marginTop: idx > 0 ? "0.85rem" : 0,
-            marginBottom: "0.3rem",
-            lineHeight: 1.3,
+            color: isUser ? "#FFFFFF" : dark ? "#F4BC66" : "#0F172A",
+            marginTop: idx > 0 ? "0.75rem" : 0,
+            marginBottom: "0.28rem",
+            lineHeight: 1.32,
             borderBottom: block.level <= 2 && !isUser ? `1px solid ${accent.border}` : "none",
-            paddingBottom: block.level <= 2 && !isUser ? "0.3rem" : "0",
+            paddingBottom: block.level <= 2 && !isUser ? "0.26rem" : "0",
           }}
         >
-          {block.level <= 2 && !isUser && (
+          {block.level <= 2 && !isUser && !dark && (
             <span style={{ color: accent.color, marginRight: "0.4rem" }}>
               {"#".repeat(block.level)}
             </span>
           )}
-          {renderInline(block.text, isUser)}
+          {renderInline(block.text, isUser, dark)}
         </div>
       );
     }
@@ -245,13 +249,13 @@ function renderBlock(block: Block, idx: number, isUser: boolean, subjectId?: str
         <p
           key={idx}
           style={{
-            margin: "0.3rem 0",
+            margin: "0.28rem 0",
             lineHeight: 1.6,
-            color: isUser ? "#FFFFFF" : "var(--text-primary)",
+            color: isUser ? "#FFFFFF" : dark ? "#F3ECD9" : "var(--text-primary)",
             fontSize: "0.92rem",
           }}
         >
-          {renderInline(block.text, isUser)}
+          {renderInline(block.text, isUser, dark)}
         </p>
       );
 
@@ -349,7 +353,7 @@ function renderBlock(block: Block, idx: number, isUser: boolean, subjectId?: str
                 alignItems: "flex-start",
                 gap: "0.5rem",
                 fontSize: "0.9rem",
-                color: isUser ? "rgba(255,255,255,0.95)" : "var(--text-secondary)",
+                color: isUser ? "rgba(255,255,255,0.95)" : dark ? "#E8EEF7" : "var(--text-secondary)",
                 lineHeight: 1.5,
               }}
             >
@@ -363,7 +367,7 @@ function renderBlock(block: Block, idx: number, isUser: boolean, subjectId?: str
               >
                 •
               </span>
-              <span>{renderInline(item, isUser)}</span>
+              <span>{renderInline(item, isUser, dark)}</span>
             </li>
           ))}
         </ul>
@@ -390,7 +394,7 @@ function renderBlock(block: Block, idx: number, isUser: boolean, subjectId?: str
                 alignItems: "flex-start",
                 gap: "0.6rem",
                 fontSize: "0.9rem",
-                color: isUser ? "rgba(255,255,255,0.95)" : "var(--text-secondary)",
+                color: isUser ? "rgba(255,255,255,0.95)" : dark ? "#E8EEF7" : "var(--text-secondary)",
                 lineHeight: 1.5,
               }}
             >
@@ -413,7 +417,7 @@ function renderBlock(block: Block, idx: number, isUser: boolean, subjectId?: str
               >
                 {iIdx + 1}
               </span>
-              <span style={{ flex: 1 }}>{renderInline(item, isUser)}</span>
+              <span style={{ flex: 1 }}>{renderInline(item, isUser, dark)}</span>
             </li>
           ))}
         </ol>
@@ -431,11 +435,11 @@ function renderBlock(block: Block, idx: number, isUser: boolean, subjectId?: str
             borderRadius: "0 8px 8px 0",
             fontSize: "0.88rem",
             fontStyle: "italic",
-            color: isUser ? "rgba(255,255,255,0.9)" : accent.color,
+            color: isUser ? "rgba(255,255,255,0.9)" : dark ? "#FFE1AE" : accent.color,
             lineHeight: 1.55,
           }}
         >
-          {renderInline(block.text, isUser)}
+          {renderInline(block.text, isUser, dark)}
         </div>
       );
 
@@ -445,7 +449,7 @@ function renderBlock(block: Block, idx: number, isUser: boolean, subjectId?: str
           key={idx}
           style={{
             border: "none",
-            borderTop: `1px solid ${isUser ? "rgba(255,255,255,0.25)" : "#E2E8F0"}`,
+            borderTop: `1px solid ${isUser ? "rgba(255,255,255,0.25)" : dark ? "#2B3B52" : "#E2E8F0"}`,
             margin: "0.6rem 0",
           }}
         />
@@ -455,7 +459,7 @@ function renderBlock(block: Block, idx: number, isUser: boolean, subjectId?: str
       return (
         <div
           key={idx}
-          style={{ margin: "0.5rem 0", overflowX: "auto", borderRadius: "10px", border: "1px solid #E2E8F0" }}
+          style={{ margin: "0.5rem 0", overflowX: "auto", borderRadius: "10px", border: dark ? "1px solid #2B3B52" : "1px solid #E2E8F0" }}
         >
           <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.85rem" }}>
             <thead>
@@ -479,17 +483,17 @@ function renderBlock(block: Block, idx: number, isUser: boolean, subjectId?: str
             </thead>
             <tbody>
               {block.rows.map((row, rIdx) => (
-                <tr key={rIdx} style={{ background: rIdx % 2 === 0 ? "white" : "#F8FAFC" }}>
+                <tr key={rIdx} style={{ background: dark ? (rIdx % 2 === 0 ? "#111E30" : "#162439") : (rIdx % 2 === 0 ? "white" : "#F8FAFC") }}>
                   {row.map((cell, cIdx) => (
                     <td
                       key={cIdx}
                       style={{
                         padding: "0.45rem 0.85rem",
-                        color: "#475569",
-                        borderBottom: rIdx < block.rows.length - 1 ? "1px solid #F1F5F9" : "none",
+                        color: dark ? "#E8EEF7" : "#475569",
+                        borderBottom: rIdx < block.rows.length - 1 ? (dark ? "1px solid #22324A" : "1px solid #F1F5F9") : "none",
                       }}
                     >
-                      {renderInline(cell, false)}
+                      {renderInline(cell, false, dark)}
                     </td>
                   ))}
                 </tr>
@@ -506,16 +510,16 @@ function renderBlock(block: Block, idx: number, isUser: boolean, subjectId?: str
 
 // ── Main Component ─────────────────────────────────────────────────────────────
 
-export default function RichMarkdown({ content, isUser = false, subjectId }: RichMarkdownProps) {
+export default function RichMarkdown({ content, isUser = false, subjectId, dark = false }: RichMarkdownProps) {
   const blocks = parseBlocks(content);
 
   if (blocks.length === 0) {
-    return <span style={{ color: isUser ? "#FFFFFF" : "var(--text-primary)", fontSize: "0.92rem" }}>{content}</span>;
+    return <span style={{ color: isUser ? "#FFFFFF" : dark ? "#F3ECD9" : "var(--text-primary)", fontSize: "0.92rem" }}>{content}</span>;
   }
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "0.05rem" }}>
-      {blocks.map((block, idx) => renderBlock(block, idx, isUser, subjectId))}
+      {blocks.map((block, idx) => renderBlock(block, idx, isUser, subjectId, dark))}
     </div>
   );
 }

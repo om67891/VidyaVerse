@@ -304,6 +304,8 @@ def verify_and_download_book(
             doc.close()
             if n_pages < 5:
                 raise RuntimeError(f"Corrupt or incomplete PDF ({n_pages} pages) from {url}")
+            if pdf_path.exists() and _sha256_bytes(pdf_path.read_bytes()) != _sha256_bytes(data):
+                raise ValueError("Source edition changed. Import into a new dataset.")
             pdf_path.write_bytes(data)
             return True, pdf_path, _sha256_bytes(data), n_pages, None
         except Exception as exc:
@@ -394,6 +396,10 @@ def import_standard4_textbooks(
     total_chapters = 0
     total_chunks = 0
 
+    previous = {}
+    if settings.std4_manifest_path.exists():
+        previous = {row["subject_key"]: row["checksum"] for row in
+                    json.loads(settings.std4_manifest_path.read_bytes())["subjects"]}
     for book in STD4_BOOKS:
         sub_key = book["subject_key"]
         ok, pdf_path, sha, page_count, err = verify_and_download_book(
@@ -403,6 +409,8 @@ def import_standard4_textbooks(
             manifest["failures"].append({"subject_key": sub_key, "url": book["source_url"], "error": err})
             continue
 
+        if previous.get(sub_key, sha) != sha:
+            raise ValueError(f"{sub_key} changed. Use a new dataset to prevent stale chapters and embeddings.")
         doc = pymupdf.open(pdf_path)
         cover_rel = _render_cover_image(doc, sub_key)
         offset = int(book["page_offset"])
@@ -462,6 +470,12 @@ def import_standard4_textbooks(
                 manifest["failures"].append({"subject_key": sub_key, "chapter_id": cid, "error": f"Invalid PDF range {pdf_start}-{pdf_end}"})
                 continue
 
+            split = dest_dir / "chapters" / f"{cid}.pdf"
+            split.parent.mkdir(exist_ok=True)
+            if not split.exists():
+                with pymupdf.open() as part:
+                    part.insert_pdf(doc, from_page=pdf_start-1, to_page=pdf_end-1)
+                    part.save(split, garbage=3, deflate=True)
             pages_payload: list[dict[str, Any]] = []
             ocr_used = False
             total_chars = 0
@@ -721,7 +735,10 @@ def import_standard4_textbooks(
             }
         )
 
-    settings.std4_manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+    if not manifest["failures"]:
+        staged = settings.std4_manifest_path.with_suffix(".json.tmp")
+        staged.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+        staged.replace(settings.std4_manifest_path)
     return {
         "subjects_imported": [s["subject_key"] for s in manifest["subjects"]],
         "chapters_imported": total_chapters,

@@ -1,0 +1,16 @@
+SCENE_ID: history_chapter_10_s03
+CHAPTER: 10 — Baji Prabhu and the Memorable Battle of Ghodkhind (printed pp. 37-38)
+SCENE_TITLE: Shiva Kashid's great courage
+PALETTE: Monsoon indigo, rain-wet dark rock, lantern amber, heroic warm dawn breaking over misty gorge.
+
+STYLE:
+Original hand-painted 2D animated storybook illustration inspired by warm gouache and watercolor textures, natural human proportions, expressive respectful faces, detailed 17th-century Maharashtrian basalt forts and tiled-roof villages, soft painterly lighting. 16:9 widescreen, NO text/logos/watermarks/baked-in captions, lower-left third reserved as calm low-detail caption safe area.
+
+CHARACTER_REFERENCES:
+- Shiva Kashid: Courageous companion in simple rain-damp Maratha cotton dress and pagadi, noble calm bearing.
+
+VISUAL_PROMPT:
+Noble dignified rain-drenched night scene outside Panhala's Raj-dindi gate: courageous Shiva Kashid standing tall and calm beside the decoy palanquin under flickering amber torches as guards gather around him in surprise; zero violence; calm lower-left wet stone; no text.
+
+NEGATIVE_CONSTRAINTS:
+No text, letters, numbers, Devanagari script, banners with words, logos, watermarks, UI boxes, borders, graphic blood/violence, or modern objects.

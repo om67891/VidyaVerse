@@ -1,0 +1,16 @@
+SCENE_ID: history_chapter_18_s05
+CHAPTER: 18 — Management of the Welfare State of Swaraj (printed pp. 72)
+SCENE_TITLE: Water tanks on hill forts
+PALETTE: Lush ecological green, clear water blue, warm market saffron, golden heritage sunlight.
+
+STYLE:
+Original hand-painted 2D animated storybook illustration inspired by warm gouache and watercolor textures, natural human proportions, expressive respectful faces, detailed 17th-century Maharashtrian basalt forts and tiled-roof villages, soft painterly lighting. 16:9 widescreen, NO text/logos/watermarks/baked-in captions, lower-left third reserved as calm low-detail caption safe area.
+
+CHARACTER_REFERENCES:
+- (Environment / non-named group scene)
+
+VISUAL_PROMPT:
+Fresh clear view of stone-stepped rainwater reservoir tanks carved neatly into basalt rock atop a Sahyadri fort, brimful of sparkling sky-blue water feeding neat stone channels; lush green hillsides and distant sky; calm lower-left rock; no text.
+
+NEGATIVE_CONSTRAINTS:
+No text, letters, numbers, Devanagari script, banners with words, logos, watermarks, UI boxes, borders, graphic blood/violence, or modern objects.

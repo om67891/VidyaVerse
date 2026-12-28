@@ -1,0 +1,67 @@
+{
+  "scene_id": "history_chapter_18_s06",
+  "chapter_id": "history_chapter_18",
+  "order": 6,
+  "title": "Bunds and canals for villages",
+  "printed_pages": "72-73",
+  "evidence_ids": [
+    "EV_18_72",
+    "EV_18_73"
+  ],
+  "objective_ids": [
+    "h18_o4"
+  ],
+  "character_ids": [],
+  "alt_text": "Village farmers happily irrigating lush green fields with clean water flowing from a sturdy stone bund and canal.",
+  "narration_en": "Near villages, Shivaji ordered sturdy bunds for drinking water and dug canals to irrigate farms. Steady water helped crops flourish and raised every farming family's earnings. Even today, Maharashtra draws inspiration from water-care efforts like these.",
+  "narration_hi": "गाँवों के पास पीने के पानी के लिए बाँध बनवाए गए और खेती के लिए नहरें खुदवाई गईं। पर्याप्त पानी मिलने से फसलें बढ़ीं और किसानों की आय में सुधार हुआ। जल संरक्षण की यह दूरदर्शी सोच आज भी हमें रास्ता दिखाती है।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_18_s06_b01",
+      "order": 1,
+      "text": "Near villages, Shivaji ordered sturdy bunds for drinking water and dug canals to irrigate farms.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_18_s06_b02",
+      "order": 2,
+      "text": "Steady water helped crops flourish and raised every farming family's earnings.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_18_s06_b03",
+      "order": 3,
+      "text": "Even today, Maharashtra draws inspiration from water-care efforts like these.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 16,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_18_s06.en",
+      "duration_ms": 22383
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_18_s06.txt"
+}

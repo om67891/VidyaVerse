@@ -1,0 +1,68 @@
+{
+  "scene_id": "history_chapter_11_s07",
+  "chapter_id": "history_chapter_11",
+  "order": 7,
+  "title": "Escape through the window",
+  "printed_pages": "44",
+  "evidence_ids": [
+    "EV_11_44"
+  ],
+  "objective_ids": [
+    "h11_o6"
+  ],
+  "character_ids": [
+    "shaistakhan"
+  ],
+  "alt_text": "Frightened Shaistakhan hurrying outward across a moonlit balcony sill above a shadowy garden courtyard.",
+  "narration_en": "Startled awake, terrified Shaistakhan scrambled toward the window to escape into the dark. As Shivaji swung at the window, Shaistakhan lost three fingers—barely escaping with his life. Raising a clever shout to confuse the camp, Shivaji and his men slipped safely back to Sinhagad.",
+  "narration_hi": "अचानक जागकर घबराया शाहिस्ताखान जान बचाने के लिए खिड़की की ओर भागा। खिड़की से निकलते समय उसकी तीन उँगलियाँ कट गईं और वह किसी तरह बच निकला। भ्रम पैदा करने के लिए चिल्लाते हुए शिवाजी और उनके साथी अँधेरे का लाभ उठाकर सुरक्षित सिंहगड पहुँच गए।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_11_s07_b01",
+      "order": 1,
+      "text": "Startled awake, terrified Shaistakhan scrambled toward the window to escape into the dark.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_11_s07_b02",
+      "order": 2,
+      "text": "As Shivaji swung at the window, Shaistakhan lost three fingers—barely escaping with his life.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_11_s07_b03",
+      "order": 3,
+      "text": "Raising a clever shout to confuse the camp, Shivaji and his men slipped safely back to Sinhagad.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 20,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_11_s07.en",
+      "duration_ms": 25427
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_11_s07.txt"
+}

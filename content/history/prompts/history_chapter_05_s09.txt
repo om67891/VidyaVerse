@@ -1,0 +1,16 @@
+SCENE_ID: history_chapter_05_s09
+CHAPTER: 05 — Shivaji's Education (printed pp. 20)
+SCENE_TITLE: The new regime
+PALETTE: Warm schoolroom tones, manuscript textures, green fields after rebuilding.
+
+STYLE:
+Original hand-painted 2D animated storybook illustration inspired by warm gouache and watercolor textures, natural human proportions, expressive respectful faces, detailed 17th-century Maharashtrian basalt forts and tiled-roof villages, soft painterly lighting. 16:9 widescreen, NO text/logos/watermarks/baked-in captions, lower-left third reserved as calm low-detail caption safe area.
+
+CHARACTER_REFERENCES:
+- Shivaji (Youth, age 15-17): Clean ivory and muted saffron angarkha, neatly folded Maratha pagadi, dignified earnest posture.
+
+VISUAL_PROMPT:
+Daylight open stone courtyard in Pune where ordinary farmers and villagers speak comfortably to young Shivaji seated modestly with scribes listening fairly; calm lower-left floor; no text.
+
+NEGATIVE_CONSTRAINTS:
+No text, letters, numbers, Devanagari script, banners with words, logos, watermarks, UI boxes, borders, graphic blood/violence, or modern objects.

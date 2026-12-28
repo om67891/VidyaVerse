@@ -1,0 +1,69 @@
+{
+  "scene_id": "history_chapter_17_s09",
+  "chapter_id": "history_chapter_17",
+  "order": 9,
+  "title": "Father of the Indian Navy",
+  "printed_pages": "68",
+  "evidence_ids": [
+    "EV_17_68"
+  ],
+  "objective_ids": [
+    "h17_o8",
+    "h17_o9"
+  ],
+  "character_ids": [
+    "shivaji_adult"
+  ],
+  "alt_text": "Skilled coastal Koli, Bhandari, and Agari sailors standing proudly beside Shivaji along a sun-drenched harbor quay.",
+  "narration_en": "Skilled sailors from coastal communities—Koli, Bhandari, and Agari—formed the heart of the navy. Able leaders like Daulatkhan, Maynak Bhandari, Lai Patil, Daryasarang, and Tukoji Angre led the seas. Because this navy was the first of its kind in medieval India, Shivaji is called the Father of the Indian Navy!",
+  "narration_hi": "कोळी, भंडारी और आगरी जैसे तटीय समुदायों के कुशल नाविक स्वराज्य नौसेना की असली ताकत थे। दौलतखान, मायनाक भंडारी, लाय पाटील, दर्यासारंग और तुकोजी आंग्रे जैसे वीर इसके प्रमुख नेतृत्वकर्ता रहे। मध्ययुगीन भारत में सबसे पहले स्वतंत्र नौसेना खड़ी करने के कारण शिवाजी को 'भारतीय नौसेना के जनक' कहा जाता है।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_17_s09_b01",
+      "order": 1,
+      "text": "Skilled sailors from coastal communities—Koli, Bhandari, and Agari—formed the heart of the navy.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_17_s09_b02",
+      "order": 2,
+      "text": "Able leaders like Daulatkhan, Maynak Bhandari, Lai Patil, Daryasarang, and Tukoji Angre led the seas.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_17_s09_b03",
+      "order": 3,
+      "text": "Because this navy was the first of its kind in medieval India, Shivaji is called the Father of the Indian Navy!",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 22,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_17_s09.en",
+      "duration_ms": 28608
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_17_s09.txt"
+}

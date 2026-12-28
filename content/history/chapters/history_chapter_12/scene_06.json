@@ -1,0 +1,69 @@
+{
+  "scene_id": "history_chapter_12_s06",
+  "chapter_id": "history_chapter_12",
+  "order": 6,
+  "title": "Loyalty cannot be bought",
+  "printed_pages": "46-47",
+  "evidence_ids": [
+    "EV_12_46",
+    "EV_12_47"
+  ],
+  "objective_ids": [
+    "h12_o5"
+  ],
+  "character_ids": [
+    "murarbaji_deshpande"
+  ],
+  "alt_text": "Proud Murarbaji refusing Dilerkhan's gesture of riches and safety with calm unbroken dignity.",
+  "narration_en": "Admiring his skill, Dilerkhan halted his troops and offered Murarbaji safety, honors, and a rich jagir. Murarbaji answered proudly: 'We are loyal servants of Shivaji Maharaj! Who wants your jagir?' He laid down his life for Purandar—and inspired his comrades to keep fighting without fear.",
+  "narration_hi": "दिलेरखान ने उनकी वीरता देखकर युद्ध रुकवाया और मुगल सेवा में शामिल होने पर सुरक्षा तथा जागीर देने का लालच दिया। मुरारबाजी ने गर्व से उत्तर दिया, 'हम शिवाजी महाराज के निष्ठावान सेवक हैं, हमें आपकी जागीर नहीं चाहिए!' वे किले की रक्षा करते हुए अमर हो गए।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_12_s06_b01",
+      "order": 1,
+      "text": "Admiring his skill, Dilerkhan halted his troops and offered Murarbaji safety, honors, and a rich jagir.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_12_s06_b02",
+      "order": 2,
+      "text": "Murarbaji answered proudly: 'We are loyal servants of Shivaji Maharaj! Who wants your jagir?'",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_12_s06_b03",
+      "order": 3,
+      "text": "He laid down his life for Purandar—and inspired his comrades to keep fighting without fear.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 20,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_12_s06.en",
+      "duration_ms": 26868
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_12_s06.txt"
+}

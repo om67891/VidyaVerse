@@ -13,7 +13,7 @@ from backend.services.knowledge.sanitizer import clean_extracted_text, detect_pr
 
 class PackageBGateTest(unittest.TestCase):
     def test_01_eight_subjects_and_authentic_standards(self) -> None:
-        subs = get_all_subjects()
+        subs = get_all_subjects(include_legacy=True)
         sub_ids = {s.subject_id for s in subs}
         for expected in ("history", "mathematics", "evs", "geography", "science_1", "science_2", "hindi", "marathi"):
             self.assertIn(expected, sub_ids)

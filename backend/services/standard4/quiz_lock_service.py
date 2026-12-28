@@ -368,30 +368,46 @@ def start_or_resume_quiz_attempt(student_id: str, subject_id: str, chapter_id: s
                 f"You already have an active quiz in {other_active['subject_id']} ({other_active['chapter_id']}). Finish that quiz first."
             )
 
-        # Verify server-owned eligibility: all 10 distinct slides viewed on pinned version
-        state = conn.execute(
-            "SELECT pinned_deck_version FROM chapter_learning_state WHERE student_id = ? AND chapter_id = ?",
-            (student_id, cid),
-        ).fetchone()
-        pinned_ver = int(state["pinned_deck_version"]) if state else 1
-        viewed_rows = conn.execute(
-            "SELECT DISTINCT slide_number FROM chapter_slide_progress WHERE student_id = ? AND chapter_id = ? AND deck_version = ?",
-            (student_id, cid, pinned_ver),
-        ).fetchall()
-        viewed_nums = {int(r[0]) for r in viewed_rows if 1 <= int(r[0]) <= 10}
-        missing = [n for n in range(1, 11) if n not in viewed_nums]
-        if missing:
-            raise PermissionError(
-                f"View all 10 slides before starting the quiz. Missing slides: {', '.join(str(x) for x in missing)}."
-            )
+        from backend.services.standard4.reader import chapters,progress,questions as reader_questions,revision
+        story=chapters().get(cid)
+        if story:
+            state=progress(conn,student_id,story)
+            if not state["unlocked"] or not state["reviewed"]:
+                raise PermissionError("Finish the lesson and wait for teacher review.")
+            pinned_ver=1
+        else:
+            # Verify server-owned eligibility: all 10 distinct slides viewed on pinned version
+            state = conn.execute(
+                "SELECT pinned_deck_version FROM chapter_learning_state WHERE student_id = ? AND chapter_id = ?",
+                (student_id, cid),
+            ).fetchone()
+            pinned_ver = int(state["pinned_deck_version"]) if state else 1
+            viewed_rows = conn.execute(
+                "SELECT DISTINCT slide_number FROM chapter_slide_progress WHERE student_id = ? AND chapter_id = ? AND deck_version = ?",
+                (student_id, cid, pinned_ver),
+            ).fetchall()
+            viewed_nums = {int(r[0]) for r in viewed_rows if 1 <= int(r[0]) <= 10}
+            missing = [n for n in range(1, 11) if n not in viewed_nums]
+            if missing:
+                raise PermissionError(
+                    f"View all 10 slides before starting the quiz. Missing slides: {', '.join(str(x) for x in missing)}."
+                )
 
-    quiz = get_or_create_chapter_quiz(sub_key, cid, deck_version=pinned_ver)
-    questions = quiz["questions"]
+
+    if story:
+        quiz={"deck_version":pinned_ver,"quiz_id":"story_"+cid+"_"+revision(story)}
+        questions=reader_questions(story)
+    else:
+        quiz=get_or_create_chapter_quiz(sub_key,cid,deck_version=pinned_ver)
+        questions=quiz["questions"]
     validate_quiz_questions(questions)
 
     att_id = f"cqa_{uuid.uuid4().hex[:12]}"
     now = _utcnow()
     with get_db_connection() as conn:
+        conn.execute("BEGIN IMMEDIATE")
+        if conn.execute("SELECT 1 FROM chapter_quiz_attempts WHERE student_id=? AND status='in_progress'",(student_id,)).fetchone():
+            raise PermissionError("An attempt is already active. Resume it.")
         conn.execute(
             """
             INSERT INTO chapter_quiz_attempts

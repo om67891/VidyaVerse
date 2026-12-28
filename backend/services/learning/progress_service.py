@@ -179,7 +179,10 @@ def get_student_dashboard_summary(student_id: str) -> dict[str, Any]:
             SELECT tf.feedback_id, tf.subject_id, tf.message, tf.recommended_action_json, tf.acknowledged, tf.created_at, u.display_name AS faculty_name
             FROM teacher_feedback tf
             JOIN users u ON u.user_id = tf.faculty_id
-            WHERE tf.student_id = ?
+            JOIN classrooms fc ON fc.classroom_id = tf.classroom_id
+            JOIN classroom_enrollments fe ON fe.classroom_id = fc.classroom_id AND fe.student_id = tf.student_id
+            WHERE tf.student_id = ? AND fc.is_active = 1
+              AND fc.standard = (SELECT standard FROM users WHERE user_id = tf.student_id)
             ORDER BY tf.created_at DESC LIMIT 10
             """,
             (student_id,),
@@ -191,7 +194,8 @@ def get_student_dashboard_summary(student_id: str) -> dict[str, Any]:
             FROM announcements a
             JOIN classrooms c ON c.classroom_id = a.classroom_id
             JOIN classroom_enrollments ce ON ce.classroom_id = a.classroom_id
-            WHERE ce.student_id = ?
+            WHERE ce.student_id = ? AND c.is_active = 1
+              AND c.standard = (SELECT standard FROM users WHERE user_id = ce.student_id)
             ORDER BY a.created_at DESC LIMIT 10
             """,
             (student_id,),
@@ -204,7 +208,7 @@ def get_student_dashboard_summary(student_id: str) -> dict[str, Any]:
             FROM assessments ass
             JOIN classroom_enrollments ce ON ce.classroom_id = ass.classroom_id
             LEFT JOIN assessment_attempts att ON att.assessment_id = ass.assessment_id AND att.student_id = ?
-            WHERE ce.student_id = ? AND ass.status = 'published'
+            WHERE ce.student_id = ? AND ass.status = 'published' AND ass.standard = (SELECT standard FROM users WHERE user_id = ce.student_id)
             ORDER BY ass.created_at DESC LIMIT 12
             """,
             (student_id, student_id),

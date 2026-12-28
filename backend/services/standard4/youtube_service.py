@@ -412,7 +412,7 @@ def faculty_save_chapter_video(
     if verify_with_api and meta.get("api_verified") and review_status == "approved" and (not eff_embed or not eff_in):
         eff_status = "blocked"
     # Strict rule: NEVER allow tracking unless explicitly confirmed made_for_kids == 'false' and approved
-    eff_track = 1 if (eff_status == "approved" and eff_embed and eff_in and eff_mfk == "false") else 0
+    eff_track = 1 if (meta.get("api_verified") and meta.get("made_for_kids")=="false" and eff_status == "approved" and eff_embed and eff_in and eff_mfk == "false") else 0
 
     with get_db_connection() as conn:
         conn.execute(

@@ -1,0 +1,16 @@
+SCENE_ID: history_chapter_02_s02
+CHAPTER: 02 — Work of the Saints (printed pp. 3)
+SCENE_TITLE: Chakradhar Swami
+PALETTE: Gentle pilgrimage palette: river blue, golden dawn, muted saffron and soft green.
+
+STYLE:
+Original hand-painted 2D animated storybook illustration inspired by warm gouache and watercolor textures, natural human proportions, expressive respectful faces, detailed 17th-century Maharashtrian basalt forts and tiled-roof villages, soft painterly lighting. 16:9 widescreen, NO text/logos/watermarks/baked-in captions, lower-left third reserved as calm low-detail caption safe area.
+
+CHARACTER_REFERENCES:
+- Chakradhar Swami: Peaceful wandering teacher in simple muted ochre/white robe, calm compassionate smile.
+
+VISUAL_PROMPT:
+Respectful portrait of Chakradhar Swami in simple muted ochre/white robe seated beneath a banyan tree with men and women followers listening equally; gentle dawn light; calm lower-left grass; no text.
+
+NEGATIVE_CONSTRAINTS:
+No text, letters, numbers, Devanagari script, banners with words, logos, watermarks, UI boxes, borders, graphic blood/violence, or modern objects.

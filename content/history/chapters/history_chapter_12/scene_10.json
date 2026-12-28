@@ -1,0 +1,69 @@
+{
+  "scene_id": "history_chapter_12_s10",
+  "chapter_id": "history_chapter_12",
+  "order": 10,
+  "title": "An invitation to Agra",
+  "printed_pages": "48",
+  "evidence_ids": [
+    "EV_12_48"
+  ],
+  "objective_ids": [
+    "h12_o8"
+  ],
+  "character_ids": [
+    "shivaji_adult",
+    "mirza_raja_jaising"
+  ],
+  "alt_text": "Dusk silhouette of Shivaji looking north along a long road stretching toward distant horizons.",
+  "narration_en": "After the treaty, Jaising suggested Shivaji visit Aurangzeb in Agra and guaranteed his safe return. Shivaji knew the Emperor could not be trusted easily, yet weighed the risk carefully. With steady courage, he agreed to journey north—straight into an unforgettable test of wit.",
+  "narration_hi": "संधि के बाद जयसिंह ने शिवाजी को आगरा जाकर औरंगज़ेब से मिलने का सुझाव दिया और सुरक्षित लौटने का भरोसा दिलाया। शिवाजी जानते थे कि सम्राट पर आँख बंद कर विश्वास नहीं किया जा सकता, फिर भी उन्होंने सावधानी के साथ यह चुनौती स्वीकार की।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_12_s10_b01",
+      "order": 1,
+      "text": "After the treaty, Jaising suggested Shivaji visit Aurangzeb in Agra and guaranteed his safe return.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_12_s10_b02",
+      "order": 2,
+      "text": "Shivaji knew the Emperor could not be trusted easily, yet weighed the risk carefully.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_12_s10_b03",
+      "order": 3,
+      "text": "With steady courage, he agreed to journey north—straight into an unforgettable test of wit.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 20,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_12_s10.en",
+      "duration_ms": 24453
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_12_s10.txt"
+}

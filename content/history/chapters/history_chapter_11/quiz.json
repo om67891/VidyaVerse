@@ -1,0 +1,358 @@
+{
+  "schema_version": "1.0",
+  "chapter_id": "history_chapter_11",
+  "visibility": "SERVER_ONLY_ANSWER_KEYS",
+  "question_count": 10,
+  "questions": [
+    {
+      "id": "history_chapter_11_q01",
+      "question_number": 1,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h11_o1"
+      ],
+      "evidence_ids": [
+        "EV_11_42"
+      ],
+      "prompt": "Who sent Shaistakhan with a huge army against Shivaji?",
+      "options": [
+        {
+          "id": "history_chapter_11_q01_o1",
+          "text": "Emperor Aurangzeb"
+        },
+        {
+          "id": "history_chapter_11_q01_o2",
+          "text": "Siddi Jauhar"
+        },
+        {
+          "id": "history_chapter_11_q01_o3",
+          "text": "Kutubshah"
+        },
+        {
+          "id": "history_chapter_11_q01_o4",
+          "text": "Sultan Adilshah"
+        }
+      ],
+      "correct_option_id": "history_chapter_11_q01_o1",
+      "correct_index": 0,
+      "explanation": "Enraged by Shivaji's raids in Moghul lands, Aurangzeb sent his uncle Shaistakhan.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_11_q02",
+      "question_number": 2,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h11_o2"
+      ],
+      "evidence_ids": [
+        "EV_11_42"
+      ],
+      "prompt": "Which swift horses helped Maratha soldiers travel lightly across mountain passes?",
+      "options": [
+        {
+          "id": "history_chapter_11_q02_o1",
+          "text": "Royal elephants"
+        },
+        {
+          "id": "history_chapter_11_q02_o2",
+          "text": "Arabian camels"
+        },
+        {
+          "id": "history_chapter_11_q02_o3",
+          "text": "Sea ships"
+        },
+        {
+          "id": "history_chapter_11_q02_o4",
+          "text": "Bhimthadi ponies"
+        }
+      ],
+      "correct_option_id": "history_chapter_11_q02_o4",
+      "correct_index": 3,
+      "explanation": "Maratha troops moved rapidly through hills and valleys on swift Bhimthadi ponies.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_11_q03",
+      "question_number": 3,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h11_o3"
+      ],
+      "evidence_ids": [
+        "EV_11_42"
+      ],
+      "prompt": "Which brave officer defended Fort Chakan for two months against Shaistakhan?",
+      "options": [
+        {
+          "id": "history_chapter_11_q03_o1",
+          "text": "Firangoji Narsala"
+        },
+        {
+          "id": "history_chapter_11_q03_o2",
+          "text": "Tanaji Malusare"
+        },
+        {
+          "id": "history_chapter_11_q03_o3",
+          "text": "Baji Prabhu"
+        },
+        {
+          "id": "history_chapter_11_q03_o4",
+          "text": "Murarbaji Deshpande"
+        }
+      ],
+      "correct_option_id": "history_chapter_11_q03_o1",
+      "correct_index": 0,
+      "explanation": "Firangoji Narsala defended Chakan for two months and refused the offer to join the Moghuls.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_11_q04",
+      "question_number": 4,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h11_o4"
+      ],
+      "evidence_ids": [
+        "EV_11_42"
+      ],
+      "prompt": "Which building in Pune did Shaistakhan make his headquarters?",
+      "options": [
+        {
+          "id": "history_chapter_11_q04_o1",
+          "text": "Lal Mahal"
+        },
+        {
+          "id": "history_chapter_11_q04_o2",
+          "text": "Shaniwar Wada"
+        },
+        {
+          "id": "history_chapter_11_q04_o3",
+          "text": "Agra Fort"
+        },
+        {
+          "id": "history_chapter_11_q04_o4",
+          "text": "Sindhudurg"
+        }
+      ],
+      "correct_option_id": "history_chapter_11_q04_o1",
+      "correct_index": 0,
+      "explanation": "Shaistakhan made Shivaji's own Pune residence, Lal Mahal, his headquarters.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_11_q05",
+      "question_number": 5,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h11_o5"
+      ],
+      "evidence_ids": [
+        "EV_11_43"
+      ],
+      "prompt": "On which date did Shivaji carry out the surprise night raid on Lal Mahal?",
+      "options": [
+        {
+          "id": "history_chapter_11_q05_o1",
+          "text": "17 June 1674"
+        },
+        {
+          "id": "history_chapter_11_q05_o2",
+          "text": "19 February 1630"
+        },
+        {
+          "id": "history_chapter_11_q05_o3",
+          "text": "3 April 1680"
+        },
+        {
+          "id": "history_chapter_11_q05_o4",
+          "text": "5 April 1663"
+        }
+      ],
+      "correct_option_id": "history_chapter_11_q05_o4",
+      "correct_index": 3,
+      "explanation": "Printed p. 43 gives the exact date: the night of 5 April 1663.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_11_q06",
+      "question_number": 6,
+      "type": "mcq",
+      "difficulty": "medium",
+      "objective_ids": [
+        "h11_o5"
+      ],
+      "evidence_ids": [
+        "EV_11_43"
+      ],
+      "prompt": "How did Shivaji and his men enter Pune unnoticed on that night?",
+      "options": [
+        {
+          "id": "history_chapter_11_q06_o1",
+          "text": "By sailing up a river"
+        },
+        {
+          "id": "history_chapter_11_q06_o2",
+          "text": "By flying kites over walls"
+        },
+        {
+          "id": "history_chapter_11_q06_o3",
+          "text": "By joining a passing marriage procession"
+        },
+        {
+          "id": "history_chapter_11_q06_o4",
+          "text": "By wearing Moghul royal crowns"
+        }
+      ],
+      "correct_option_id": "history_chapter_11_q06_o3",
+      "correct_index": 2,
+      "explanation": "They blended into a passing wedding procession with music and fireworks before turning toward Lal Mahal.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_11_q07",
+      "question_number": 7,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h11_o6"
+      ],
+      "evidence_ids": [
+        "EV_11_44"
+      ],
+      "prompt": "What happened to Shaistakhan as he tried to escape through the window?",
+      "options": [
+        {
+          "id": "history_chapter_11_q07_o1",
+          "text": "He crossed the sea"
+        },
+        {
+          "id": "history_chapter_11_q07_o2",
+          "text": "He captured Shivaji"
+        },
+        {
+          "id": "history_chapter_11_q07_o3",
+          "text": "He lost three fingers"
+        },
+        {
+          "id": "history_chapter_11_q07_o4",
+          "text": "He became king of Pune"
+        }
+      ],
+      "correct_option_id": "history_chapter_11_q07_o3",
+      "correct_index": 2,
+      "explanation": "Shivaji's sword stroke cut off three fingers as Shaistakhan jumped out of the window.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_11_q08",
+      "question_number": 8,
+      "type": "mcq",
+      "difficulty": "medium",
+      "objective_ids": [
+        "h11_o6"
+      ],
+      "evidence_ids": [
+        "EV_11_44"
+      ],
+      "prompt": "To which fort did Shivaji and his men escape safely after leaving Lal Mahal?",
+      "options": [
+        {
+          "id": "history_chapter_11_q08_o1",
+          "text": "Jinji"
+        },
+        {
+          "id": "history_chapter_11_q08_o2",
+          "text": "Torana"
+        },
+        {
+          "id": "history_chapter_11_q08_o3",
+          "text": "Sinhagad"
+        },
+        {
+          "id": "history_chapter_11_q08_o4",
+          "text": "Raigad"
+        }
+      ],
+      "correct_option_id": "history_chapter_11_q08_o3",
+      "correct_index": 2,
+      "explanation": "In the confusion outside Lal Mahal, Shivaji and his men slipped away safely to Sinhagad.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_11_q09",
+      "question_number": 9,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h11_o7"
+      ],
+      "evidence_ids": [
+        "EV_11_44"
+      ],
+      "prompt": "Where did furious Emperor Aurangzeb transfer Shaistakhan after this incident?",
+      "options": [
+        {
+          "id": "history_chapter_11_q09_o1",
+          "text": "Punjab"
+        },
+        {
+          "id": "history_chapter_11_q09_o2",
+          "text": "Bengal"
+        },
+        {
+          "id": "history_chapter_11_q09_o3",
+          "text": "Goa"
+        },
+        {
+          "id": "history_chapter_11_q09_o4",
+          "text": "Karnataka"
+        }
+      ],
+      "correct_option_id": "history_chapter_11_q09_o2",
+      "correct_index": 1,
+      "explanation": "Shaistakhan lost the Emperor's favor and was transferred to Bengal.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_11_q10",
+      "question_number": 10,
+      "type": "mcq",
+      "difficulty": "medium",
+      "objective_ids": [
+        "h11_o2"
+      ],
+      "evidence_ids": [
+        "EV_11_42"
+      ],
+      "prompt": "Which town did Shaistakhan capture on his way toward Pune before laying siege to Purandar?",
+      "options": [
+        {
+          "id": "history_chapter_11_q10_o1",
+          "text": "Jinji and Vellore"
+        },
+        {
+          "id": "history_chapter_11_q10_o2",
+          "text": "Paithan and Verul"
+        },
+        {
+          "id": "history_chapter_11_q10_o3",
+          "text": "Rajapur and Malvan"
+        },
+        {
+          "id": "history_chapter_11_q10_o4",
+          "text": "Saswad (along with Shirval and Shivapur)"
+        }
+      ],
+      "correct_option_id": "history_chapter_11_q10_o4",
+      "correct_index": 3,
+      "explanation": "Printed p. 42 states he captured Shirval, Shivapur, and Saswad before besieging Purandar.",
+      "review_status": "needs_review"
+    }
+  ]
+}

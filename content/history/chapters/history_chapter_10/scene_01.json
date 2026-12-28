@@ -1,0 +1,66 @@
+{
+  "scene_id": "history_chapter_10_s01",
+  "chapter_id": "history_chapter_10",
+  "order": 1,
+  "title": "Panhala under monsoon siege",
+  "printed_pages": "37",
+  "evidence_ids": [
+    "EV_10_37"
+  ],
+  "objective_ids": [
+    "h10_o1"
+  ],
+  "character_ids": [],
+  "alt_text": "Fort Panhala surrounded in heavy monsoon rain by glowing tents of Siddi Jauhar's besieging camp far below.",
+  "narration_en": "Right after Pratapgad, Shivaji captured the mighty fort of Panhala from Bijapur. Furious, Adilshah sent disciplined yet ruthless general Siddi Jauhar with a huge army. Even when heavy monsoon rains arrived, Siddi Jauhar tightened the siege until food began running low.",
+  "narration_hi": "प्रतापगड के तुरंत बाद शिवाजी ने बीजापुर से मज़बूत पन्हाळा किला जीत लिया। क्रोधित आदिलशाह ने विशाल सेना के साथ सिद्दी जौहर को भेजा। भारी बारिश आने पर भी सिद्दी जौहर ने घेरा नहीं उठाया, बल्कि और कड़ा कर दिया, जिससे किले में रसद कम होने लगी।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_10_s01_b01",
+      "order": 1,
+      "text": "Right after Pratapgad, Shivaji captured the mighty fort of Panhala from Bijapur.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_10_s01_b02",
+      "order": 2,
+      "text": "Furious, Adilshah sent disciplined yet ruthless general Siddi Jauhar with a huge army.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_10_s01_b03",
+      "order": 3,
+      "text": "Even when heavy monsoon rains arrived, Siddi Jauhar tightened the siege until food began running low.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 19,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_10_s01.en",
+      "duration_ms": 24138
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_10_s01.txt"
+}

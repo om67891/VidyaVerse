@@ -1,0 +1,16 @@
+SCENE_ID: history_chapter_03_s10
+CHAPTER: 03 — Maratha Sardars - The Famous House of the Bhonsales (printed pp. 10-11)
+SCENE_TITLE: Shahaji's changing times
+PALETTE: Deccan countryside, ochre stone, muted indigo textile accents.
+
+STYLE:
+Original hand-painted 2D animated storybook illustration inspired by warm gouache and watercolor textures, natural human proportions, expressive respectful faces, detailed 17th-century Maharashtrian basalt forts and tiled-roof villages, soft painterly lighting. 16:9 widescreen, NO text/logos/watermarks/baked-in captions, lower-left third reserved as calm low-detail caption safe area.
+
+CHARACTER_REFERENCES:
+- Shahaji Raje Bhosale: Dignified Deccan sardar angarkha in muted indigo/cream, tall Maratha turban with gold trim, neat moustache/beard.
+
+VISUAL_PROMPT:
+Single panoramic evening illustration: a dignified Maratha leader watching distant arched Deccan court lights on one side and calm green Sahyadri hill forts on the other; indigo and amber dusk sky; calm lower-left meadow; no text.
+
+NEGATIVE_CONSTRAINTS:
+No text, letters, numbers, Devanagari script, banners with words, logos, watermarks, UI boxes, borders, graphic blood/violence, or modern objects.

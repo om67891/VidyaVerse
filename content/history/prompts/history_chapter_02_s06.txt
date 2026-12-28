@@ -1,0 +1,16 @@
+SCENE_ID: history_chapter_02_s06
+CHAPTER: 02 — Work of the Saints (printed pp. 4-5)
+SCENE_TITLE: Learning through Marathi
+PALETTE: Gentle pilgrimage palette: river blue, golden dawn, muted saffron and soft green.
+
+STYLE:
+Original hand-painted 2D animated storybook illustration inspired by warm gouache and watercolor textures, natural human proportions, expressive respectful faces, detailed 17th-century Maharashtrian basalt forts and tiled-roof villages, soft painterly lighting. 16:9 widescreen, NO text/logos/watermarks/baked-in captions, lower-left third reserved as calm low-detail caption safe area.
+
+CHARACTER_REFERENCES:
+- Sant Dnyaneshwar: Young serene scholar-saint in simple white dhoti and shawl, seated by manuscripts.
+
+VISUAL_PROMPT:
+Young Sant Dnyaneshwar seated by a traditional manuscript under a carved wooden verandah overlooking a gentle river, attentive farmers and children listening; no readable letters in image; calm lower-left stone floor.
+
+NEGATIVE_CONSTRAINTS:
+No text, letters, numbers, Devanagari script, banners with words, logos, watermarks, UI boxes, borders, graphic blood/violence, or modern objects.

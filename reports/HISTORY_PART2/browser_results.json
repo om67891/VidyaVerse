@@ -1,0 +1,142 @@
+{
+  "schema_version": "2.0",
+  "base_url": "http://127.0.0.1:3000",
+  "summary": {
+    "total": 20,
+    "passed": 18,
+    "failed": 2,
+    "console_errors": 0,
+    "failed_requests": 0
+  },
+  "checks": [
+    {
+      "check": "B01_five_subject_cards",
+      "status": "PASS",
+      "detail": [
+        "English 40 chapters · 0%",
+        "Marathi 23 chapters · 0%",
+        "Mathematics 14 chapters · 0%",
+        "EVS 1 13 chapters · 0%",
+        "History 18 chapters · 0%"
+      ]
+    },
+    {
+      "check": "B01_exact_chapter_counts",
+      "status": "PASS",
+      "detail": [
+        "40 chapters",
+        "23 chapters",
+        "14 chapters",
+        "13 chapters",
+        "18 chapters"
+      ]
+    },
+    {
+      "check": "B01_sidebar_extended_fade",
+      "status": "PASS",
+      "detail": {
+        "width": 224,
+        "beforeHeight": "465.906px",
+        "beforeBg": "url(\"http://127.0.0.1:3000/learning/history.webp\")"
+      }
+    },
+    {
+      "check": "B03_title_not_clipped_under_header",
+      "status": "PASS",
+      "detail": {
+        "h1Top": 137.609375,
+        "mastBottom": 68,
+        "h1Text": "Maharashtra before Shivaji"
+      }
+    },
+    {
+      "check": "B03_scene_count_1_of_6",
+      "status": "FAIL",
+      "detail": "Scene 1 of 6 check"
+    },
+    {
+      "check": "B03_autoplay_default_on",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "check": "B05_hindi_audio_disabled_honestly",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "check": "B05_hindi_script_in_transcript",
+      "status": "PASS",
+      "detail": "len=356"
+    },
+    {
+      "check": "B04_ch01_6_thumbnails",
+      "status": "PASS",
+      "detail": 6
+    },
+    {
+      "check": "B04_ch01_jump_scene_6",
+      "status": "PASS",
+      "detail": "Scene 6 of 6"
+    },
+    {
+      "check": "B06_no_persona_preselected",
+      "status": "PASS",
+      "detail": 0
+    },
+    {
+      "check": "B06_composer_disabled_until_persona_picked",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "check": "B06_composer_enabled_after_selecting_jijamata",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "check": "B07_global_ai_no_history_picker",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "check": "B07_global_ai_high_contrast_text",
+      "status": "PASS",
+      "detail": {
+        "color": "rgb(243, 236, 217)",
+        "bg": "rgb(27, 45, 67)",
+        "text": "Hello! I’m VidyaVerse, your friendly Class 4 tutor. How can I help you with your studies today?\n\nExplore an example\nExplore in depth"
+      }
+    },
+    {
+      "check": "B05_ch18_15_scenes",
+      "status": "PASS",
+      "detail": 15
+    },
+    {
+      "check": "B05_ch18_s01_legacy_draft_pill",
+      "status": "FAIL",
+      "detail": false
+    },
+    {
+      "check": "B05_ch18_s15_honest_pending",
+      "status": "PASS",
+      "detail": "ILLUSTRATION PENDING · READING MODE A lasting inspiration  Forts like Rajgad, Jinji in Tamil Nadu, and shrines like Prat"
+    },
+    {
+      "check": "B10_mobile_ch01_no_overflow",
+      "status": "PASS",
+      "detail": {
+        "sw": 390,
+        "iw": 390
+      }
+    },
+    {
+      "check": "B11_faculty_review_honest_asset_counts",
+      "status": "PASS",
+      "detail": "History · Review chapter tests  Review all ten questions against the textbook before releasing the test to demo students. Approving questions does not auto-publish pending artwork or Hindi audio.  Choose chapter Maharash"
+    }
+  ],
+  "console_errors": [],
+  "failed_requests": []
+}

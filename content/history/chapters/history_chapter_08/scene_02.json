@@ -1,0 +1,68 @@
+{
+  "scene_id": "history_chapter_08_s02",
+  "chapter_id": "history_chapter_08",
+  "order": 2,
+  "title": "Duty before family ties",
+  "printed_pages": "29",
+  "evidence_ids": [
+    "EV_08_29"
+  ],
+  "objective_ids": [
+    "h08_o2"
+  ],
+  "character_ids": [
+    "shivaji_adult"
+  ],
+  "alt_text": "Two calm historical vignettes showing Shivaji addressing regional officials firmly in a courtyard.",
+  "narration_en": "Adilshah encouraged Khandoji and Baji Ghorpade to stir trouble near Kondana, but Shivaji drove them out. He even had to oppose his brother-in-law Bajaji Naik Nimbalkar of Phaltan, though that family later supported Swaraj. When his relative Sambhaji Mohite plotted at Supe, Shivaji sent him to Karnatak—duty always came first.",
+  "narration_hi": "आदिलशाह के उकसाने पर खंडोजी और बाजी घोरपडे ने कोंडाणा क्षेत्र में उपद्रव किया, जिन्हें शिवाजी ने हराकर हटा दिया। फलटण के निंबाळकर और सूपा के संबंधी संभाजी मोहिते ने भी विरोध किया, तो शिवाजी ने रिश्तेदारी से पहले कर्तव्य को रखा। बाद में निंबाळकर परिवार स्वराज्य के साथ जुड़ गया।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_08_s02_b01",
+      "order": 1,
+      "text": "Adilshah encouraged Khandoji and Baji Ghorpade to stir trouble near Kondana, but Shivaji drove them out.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_08_s02_b02",
+      "order": 2,
+      "text": "He even had to oppose his brother-in-law Bajaji Naik Nimbalkar of Phaltan, though that family later supported Swaraj.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_08_s02_b03",
+      "order": 3,
+      "text": "When his relative Sambhaji Mohite plotted at Supe, Shivaji sent him to Karnatak—duty always came first.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 23,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_08_s02.en",
+      "duration_ms": 29006
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_08_s02.txt"
+}

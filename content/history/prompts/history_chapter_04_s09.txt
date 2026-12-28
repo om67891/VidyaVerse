@@ -1,0 +1,18 @@
+SCENE_ID: history_chapter_04_s09
+CHAPTER: 04 — Shivaji's Childhood (printed pp. 15)
+SCENE_TITLE: Life in Karnatak
+PALETTE: Sunlit Shivneri, nurturing amber interiors, playful green courtyard.
+
+STYLE:
+Original hand-painted 2D animated storybook illustration inspired by warm gouache and watercolor textures, natural human proportions, expressive respectful faces, detailed 17th-century Maharashtrian basalt forts and tiled-roof villages, soft painterly lighting. 16:9 widescreen, NO text/logos/watermarks/baked-in captions, lower-left third reserved as calm low-detail caption safe area.
+
+CHARACTER_REFERENCES:
+- Jijabai (Young Mother): Dignified traditional nine-yard Maharashtrian cotton/silk saree in deep maroon/cream with modest gold border, bindi, calm warm expression.
+- Shivaji (Boy, age 7-12): Warm ivory cotton angarkha, small saffron-gold turban/pagadi, dhoti, bright curious eyes.
+- Shahaji Raje Bhosale: Dignified Deccan sardar angarkha in muted indigo/cream, tall Maratha turban with gold trim, neat moustache/beard.
+
+VISUAL_PROMPT:
+Warm sunlit southern Indian landscape inspired by 17th-century Bangalore with coconut palms, lush gardens, and carved stone courtyard pavilions; family arriving peacefully on a tree-lined road; calm lower-left meadow; no text.
+
+NEGATIVE_CONSTRAINTS:
+No text, letters, numbers, Devanagari script, banners with words, logos, watermarks, UI boxes, borders, graphic blood/violence, or modern objects.

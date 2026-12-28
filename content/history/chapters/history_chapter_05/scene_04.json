@@ -1,0 +1,67 @@
+{
+  "scene_id": "history_chapter_05_s04",
+  "chapter_id": "history_chapter_05",
+  "order": 4,
+  "title": "Pune after unrest",
+  "printed_pages": "17-18",
+  "evidence_ids": [
+    "EV_05_17",
+    "EV_05_18"
+  ],
+  "objective_ids": [
+    "h05_o6"
+  ],
+  "character_ids": [],
+  "alt_text": "Quiet, neglected farmland and cracked empty stone houses representing Pune before restoration.",
+  "narration_en": "When Jijabai and Shivaji returned to Pune, years of conflict had left the town in ruins. Fields lay empty, temples had fallen silent, and frightened families had fled. Rebuilding Pune became their very first test of real governance.",
+  "narration_hi": "जब जिजाबाई और शिवाजी पुणे लौटे, तो वर्षों के संघर्ष से नगर उजड़ चुका था। खेत सूने पड़े थे, मंदिर खंडहर हो गए थे और डरे हुए लोग गाँव छोड़कर चले गए थे। पुणे को फिर से बसाना उनके शासन की पहली बड़ी परीक्षा थी।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_05_s04_b01",
+      "order": 1,
+      "text": "When Jijabai and Shivaji returned to Pune, years of conflict had left the town in ruins.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_05_s04_b02",
+      "order": 2,
+      "text": "Fields lay empty, temples had fallen silent, and frightened families had fled.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_05_s04_b03",
+      "order": 3,
+      "text": "Rebuilding Pune became their very first test of real governance.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 17,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_05_s04.en",
+      "duration_ms": 21335
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_05_s04.txt"
+}

@@ -1,0 +1,359 @@
+{
+  "schema_version": "1.0",
+  "chapter_id": "history_chapter_16",
+  "visibility": "SERVER_ONLY_ANSWER_KEYS",
+  "question_count": 10,
+  "questions": [
+    {
+      "id": "history_chapter_16_q01",
+      "question_number": 1,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h16_o1"
+      ],
+      "evidence_ids": [
+        "EV_16_60"
+      ],
+      "prompt": "On which date did Maasaheb Jijabai pass away?",
+      "options": [
+        {
+          "id": "history_chapter_16_q01_o1",
+          "text": "17 June 1674"
+        },
+        {
+          "id": "history_chapter_16_q01_o2",
+          "text": "19 February 1630"
+        },
+        {
+          "id": "history_chapter_16_q01_o3",
+          "text": "3 April 1680"
+        },
+        {
+          "id": "history_chapter_16_q01_o4",
+          "text": "5 April 1663"
+        }
+      ],
+      "correct_option_id": "history_chapter_16_q01_o1",
+      "correct_index": 0,
+      "explanation": "A short while after the coronation, on 17 June 1674, Maasaheb passed away.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_16_q02",
+      "question_number": 2,
+      "type": "mcq",
+      "difficulty": "medium",
+      "objective_ids": [
+        "h16_o2"
+      ],
+      "evidence_ids": [
+        "EV_16_60"
+      ],
+      "prompt": "What was the main strategic reason Shivaji planned the Southern campaign?",
+      "options": [
+        {
+          "id": "history_chapter_16_q02_o1",
+          "text": "To create a strong southern base to resist Moghul attacks from the north"
+        },
+        {
+          "id": "history_chapter_16_q02_o2",
+          "text": "To conquer Europe"
+        },
+        {
+          "id": "history_chapter_16_q02_o3",
+          "text": "To fight the saints"
+        },
+        {
+          "id": "history_chapter_16_q02_o4",
+          "text": "To leave Raigad permanently"
+        }
+      ],
+      "correct_option_id": "history_chapter_16_q02_o1",
+      "correct_index": 0,
+      "explanation": "Shivaji wanted a powerful base in the South to withstand Aurangzeb's threat from the North.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_16_q03",
+      "question_number": 3,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h16_o3"
+      ],
+      "evidence_ids": [
+        "EV_16_60"
+      ],
+      "prompt": "Which ruler of Golconda welcomed Shivaji warmly as an equal?",
+      "options": [
+        {
+          "id": "history_chapter_16_q03_o1",
+          "text": "Aurangzeb"
+        },
+        {
+          "id": "history_chapter_16_q03_o2",
+          "text": "Adilshah"
+        },
+        {
+          "id": "history_chapter_16_q03_o3",
+          "text": "Siddi Jauhar"
+        },
+        {
+          "id": "history_chapter_16_q03_o4",
+          "text": "Abulhasan Kutubshah"
+        }
+      ],
+      "correct_option_id": "history_chapter_16_q03_o4",
+      "correct_index": 3,
+      "explanation": "Abulhasan Kutubshah of Golconda invited and honored Shivaji warmly.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_16_q04",
+      "question_number": 4,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h16_o3"
+      ],
+      "evidence_ids": [
+        "EV_16_60"
+      ],
+      "prompt": "What was the capital of Kutubshah's kingdom?",
+      "options": [
+        {
+          "id": "history_chapter_16_q04_o1",
+          "text": "Bijapur"
+        },
+        {
+          "id": "history_chapter_16_q04_o2",
+          "text": "Tanjavur"
+        },
+        {
+          "id": "history_chapter_16_q04_o3",
+          "text": "Surat"
+        },
+        {
+          "id": "history_chapter_16_q04_o4",
+          "text": "Golconda"
+        }
+      ],
+      "correct_option_id": "history_chapter_16_q04_o4",
+      "correct_index": 3,
+      "explanation": "Golconda was the capital of Kutubshah's kingdom.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_16_q05",
+      "question_number": 5,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h16_o4"
+      ],
+      "evidence_ids": [
+        "EV_16_61",
+        "EV_18_79"
+      ],
+      "prompt": "Which mighty southern fort south of Chennai did Shivaji capture and strengthen?",
+      "options": [
+        {
+          "id": "history_chapter_16_q05_o1",
+          "text": "Fort Chakan"
+        },
+        {
+          "id": "history_chapter_16_q05_o2",
+          "text": "Fort Jinji"
+        },
+        {
+          "id": "history_chapter_16_q05_o3",
+          "text": "Fort Shivneri"
+        },
+        {
+          "id": "history_chapter_16_q05_o4",
+          "text": "Fort Torana"
+        }
+      ],
+      "correct_option_id": "history_chapter_16_q05_o2",
+      "correct_index": 1,
+      "explanation": "Shivaji captured Jinji (now in Tamil Nadu) and strengthened its walls.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_16_q06",
+      "question_number": 6,
+      "type": "mcq",
+      "difficulty": "medium",
+      "objective_ids": [
+        "h16_o4"
+      ],
+      "evidence_ids": [
+        "EV_16_61"
+      ],
+      "prompt": "How did Shivaji succeed in capturing the strong fort of Vellore?",
+      "options": [
+        {
+          "id": "history_chapter_16_q06_o1",
+          "text": "By training guns on the fort from a neighboring hill"
+        },
+        {
+          "id": "history_chapter_16_q06_o2",
+          "text": "By digging under the ocean"
+        },
+        {
+          "id": "history_chapter_16_q06_o3",
+          "text": "By bribing Kutubshah"
+        },
+        {
+          "id": "history_chapter_16_q06_o4",
+          "text": "By sending sweet baskets"
+        }
+      ],
+      "correct_option_id": "history_chapter_16_q06_o1",
+      "correct_index": 0,
+      "explanation": "After several months of siege, Shivaji trained guns on Vellore from a neighboring hill.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_16_q07",
+      "question_number": 7,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h16_o5"
+      ],
+      "evidence_ids": [
+        "EV_16_60"
+      ],
+      "prompt": "Which Jagir in the South was Vyankoji Raje looking after?",
+      "options": [
+        {
+          "id": "history_chapter_16_q07_o1",
+          "text": "Supe Jagir"
+        },
+        {
+          "id": "history_chapter_16_q07_o2",
+          "text": "Javali Jagir"
+        },
+        {
+          "id": "history_chapter_16_q07_o3",
+          "text": "Pune Jagir"
+        },
+        {
+          "id": "history_chapter_16_q07_o4",
+          "text": "Tanjavur Jagir"
+        }
+      ],
+      "correct_option_id": "history_chapter_16_q07_o4",
+      "correct_index": 3,
+      "explanation": "Vyankoji Raje looked after Shahaji Raje's Tanjavur Jagir in the South.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_16_q08",
+      "question_number": 8,
+      "type": "mcq",
+      "difficulty": "medium",
+      "objective_ids": [
+        "h16_o6"
+      ],
+      "evidence_ids": [
+        "EV_16_62"
+      ],
+      "prompt": "How did Shivaji treat Vyankoji and his wife Deepabai after the conflict?",
+      "options": [
+        {
+          "id": "history_chapter_16_q08_o1",
+          "text": "He graciously granted land south of Jinji and a gift for Deepabai"
+        },
+        {
+          "id": "history_chapter_16_q08_o2",
+          "text": "He refused to write"
+        },
+        {
+          "id": "history_chapter_16_q08_o3",
+          "text": "He confiscated every village"
+        },
+        {
+          "id": "history_chapter_16_q08_o4",
+          "text": "He exiled them to Agra"
+        }
+      ],
+      "correct_option_id": "history_chapter_16_q08_o1",
+      "correct_index": 0,
+      "explanation": "Shivaji conferred territory south of Jinji on Vyankoji and gifted a part of Karnatak to Deepabai.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_16_q09",
+      "question_number": 9,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h16_o7"
+      ],
+      "evidence_ids": [
+        "EV_16_62"
+      ],
+      "prompt": "On which date did Chhatrapati Shivaji Maharaj pass away?",
+      "options": [
+        {
+          "id": "history_chapter_16_q09_o1",
+          "text": "5 April 1663"
+        },
+        {
+          "id": "history_chapter_16_q09_o2",
+          "text": "19 February 1630"
+        },
+        {
+          "id": "history_chapter_16_q09_o3",
+          "text": "17 June 1674"
+        },
+        {
+          "id": "history_chapter_16_q09_o4",
+          "text": "3 April 1680"
+        }
+      ],
+      "correct_option_id": "history_chapter_16_q09_o4",
+      "correct_index": 3,
+      "explanation": "On 3 April 1680, Shivaji Maharaj passed away at Raigad.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_16_q10",
+      "question_number": 10,
+      "type": "mcq",
+      "difficulty": "medium",
+      "objective_ids": [
+        "h16_o4"
+      ],
+      "evidence_ids": [
+        "EV_18_79"
+      ],
+      "prompt": "Who later defended Fort Jinji safely for nearly seven years because Shivaji strengthened it?",
+      "options": [
+        {
+          "id": "history_chapter_16_q10_o1",
+          "text": "Shiva Kashid"
+        },
+        {
+          "id": "history_chapter_16_q10_o2",
+          "text": "Yeshwantrao Morey"
+        },
+        {
+          "id": "history_chapter_16_q10_o3",
+          "text": "Dadaji Konddev"
+        },
+        {
+          "id": "history_chapter_16_q10_o4",
+          "text": "Rajaram Maharaj"
+        }
+      ],
+      "correct_option_id": "history_chapter_16_q10_o4",
+      "correct_index": 3,
+      "explanation": "Printed p. 79 explains Rajaram Maharaj defended Jinji for nearly seven years against Moghul siege.",
+      "review_status": "needs_review"
+    }
+  ]
+}

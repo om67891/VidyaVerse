@@ -1,0 +1,191 @@
+{
+  "schema_version": "2.0",
+  "original_raw_preserved": "reports/HISTORY_PART1/groq_checks.json",
+  "configured_model": "openai/gpt-oss-120b",
+  "provider": "groq",
+  "summary": {
+    "total": 12,
+    "transport_passed": 4,
+    "grounding_passed": 3,
+    "grounding_uncited": 1,
+    "blocked_quota": 8,
+    "transport_failed": 0
+  },
+  "checks": [
+    {
+      "check_id": "G01",
+      "chapter_id": "history_chapter_01",
+      "language": "en",
+      "persona_id": null,
+      "speaker": "Rajmata Jijabai (Jijamata)",
+      "latency_ms": 16172.2,
+      "resp_status": "completed",
+      "error_code": null,
+      "transport_status": "PASS",
+      "grounding_status": "PASS",
+      "citations_count": 1,
+      "printed_pages": [
+        "1"
+      ]
+    },
+    {
+      "check_id": "G02",
+      "chapter_id": "history_chapter_02",
+      "language": "hi",
+      "persona_id": null,
+      "speaker": "Rajmata Jijabai (Jijamata)",
+      "latency_ms": 1256.5,
+      "resp_status": "completed",
+      "error_code": null,
+      "transport_status": "PASS",
+      "grounding_status": "PASS",
+      "citations_count": 1,
+      "printed_pages": [
+        "4"
+      ]
+    },
+    {
+      "check_id": "G03",
+      "chapter_id": "history_chapter_04",
+      "language": "en",
+      "persona_id": "jijamata",
+      "speaker": "Rajmata Jijabai (Jijamata)",
+      "latency_ms": 1287.8,
+      "resp_status": "completed",
+      "error_code": null,
+      "transport_status": "PASS",
+      "grounding_status": "PASS",
+      "citations_count": 2,
+      "printed_pages": [
+        "13",
+        "12"
+      ]
+    },
+    {
+      "check_id": "G04",
+      "chapter_id": "history_chapter_06",
+      "language": "en",
+      "persona_id": null,
+      "speaker": "Rajmata Jijabai (Jijamata)",
+      "latency_ms": 669.3,
+      "resp_status": "failed",
+      "error_code": "QUOTA_EXHAUSTED",
+      "transport_status": "BLOCKED_QUOTA",
+      "grounding_status": "BLOCKED_QUOTA",
+      "citations_count": 0,
+      "printed_pages": []
+    },
+    {
+      "check_id": "G05",
+      "chapter_id": "history_chapter_07",
+      "language": "en",
+      "persona_id": null,
+      "speaker": "Rajmata Jijabai (Jijamata)",
+      "latency_ms": 776.4,
+      "resp_status": "failed",
+      "error_code": "QUOTA_EXHAUSTED",
+      "transport_status": "BLOCKED_QUOTA",
+      "grounding_status": "BLOCKED_QUOTA",
+      "citations_count": 0,
+      "printed_pages": []
+    },
+    {
+      "check_id": "G06",
+      "chapter_id": "history_chapter_09",
+      "language": "en",
+      "persona_id": null,
+      "speaker": "Rajmata Jijabai (Jijamata)",
+      "latency_ms": 624.5,
+      "resp_status": "failed",
+      "error_code": "QUOTA_EXHAUSTED",
+      "transport_status": "BLOCKED_QUOTA",
+      "grounding_status": "BLOCKED_QUOTA",
+      "citations_count": 0,
+      "printed_pages": []
+    },
+    {
+      "check_id": "G07",
+      "chapter_id": "history_chapter_10",
+      "language": "en",
+      "persona_id": null,
+      "speaker": "Rajmata Jijabai (Jijamata)",
+      "latency_ms": 663.5,
+      "resp_status": "failed",
+      "error_code": "QUOTA_EXHAUSTED",
+      "transport_status": "BLOCKED_QUOTA",
+      "grounding_status": "BLOCKED_QUOTA",
+      "citations_count": 0,
+      "printed_pages": []
+    },
+    {
+      "check_id": "G08",
+      "chapter_id": "history_chapter_12",
+      "language": "en",
+      "persona_id": null,
+      "speaker": "Rajmata Jijabai (Jijamata)",
+      "latency_ms": 599.4,
+      "resp_status": "failed",
+      "error_code": "QUOTA_EXHAUSTED",
+      "transport_status": "BLOCKED_QUOTA",
+      "grounding_status": "BLOCKED_QUOTA",
+      "citations_count": 0,
+      "printed_pages": []
+    },
+    {
+      "check_id": "G09",
+      "chapter_id": "history_chapter_13",
+      "language": "en",
+      "persona_id": null,
+      "speaker": "Rajmata Jijabai (Jijamata)",
+      "latency_ms": 1281.3,
+      "resp_status": "completed",
+      "error_code": null,
+      "transport_status": "PASS",
+      "grounding_status": "FAIL_UNCITED",
+      "citations_count": 0,
+      "printed_pages": []
+    },
+    {
+      "check_id": "G10",
+      "chapter_id": "history_chapter_14",
+      "language": "en",
+      "persona_id": null,
+      "speaker": "Rajmata Jijabai (Jijamata)",
+      "latency_ms": 1281.5,
+      "resp_status": "failed",
+      "error_code": "QUOTA_EXHAUSTED",
+      "transport_status": "BLOCKED_QUOTA",
+      "grounding_status": "BLOCKED_QUOTA",
+      "citations_count": 0,
+      "printed_pages": []
+    },
+    {
+      "check_id": "G11",
+      "chapter_id": "history_chapter_15",
+      "language": "en",
+      "persona_id": null,
+      "speaker": "Rajmata Jijabai (Jijamata)",
+      "latency_ms": 956.4,
+      "resp_status": "failed",
+      "error_code": "QUOTA_EXHAUSTED",
+      "transport_status": "BLOCKED_QUOTA",
+      "grounding_status": "BLOCKED_QUOTA",
+      "citations_count": 0,
+      "printed_pages": []
+    },
+    {
+      "check_id": "G12",
+      "chapter_id": "history_chapter_18",
+      "language": "en",
+      "persona_id": null,
+      "speaker": "Rajmata Jijabai (Jijamata)",
+      "latency_ms": 772.4,
+      "resp_status": "failed",
+      "error_code": "QUOTA_EXHAUSTED",
+      "transport_status": "BLOCKED_QUOTA",
+      "grounding_status": "BLOCKED_QUOTA",
+      "citations_count": 0,
+      "printed_pages": []
+    }
+  ]
+}

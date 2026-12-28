@@ -1,0 +1,70 @@
+{
+  "scene_id": "history_chapter_16_s07",
+  "chapter_id": "history_chapter_16",
+  "order": 7,
+  "title": "Meeting Vyankoji Raje",
+  "printed_pages": "61-62",
+  "evidence_ids": [
+    "EV_16_61",
+    "EV_16_62"
+  ],
+  "objective_ids": [
+    "h16_o5"
+  ],
+  "character_ids": [
+    "shivaji_adult",
+    "vyankoji_raje"
+  ],
+  "alt_text": "Shivaji welcoming his half-brother Vyankoji Raje courteously inside a sunlit southern garden pavilion.",
+  "narration_en": "Shivaji invited his step-brother Vyankoji Raje to meet warmly and discuss Shahaji Raje's jagir. He honored Vyankoji greatly and appealed for him to join the noble work of Swaraj. Yet Vyankoji grew uneasy, slipped back to Tanjavur overnight, and briefly clashed with Shivaji's troops.",
+  "narration_hi": "शिवाजी ने अपने सौतेले भाई व्यंकोजी राजे को बड़े सम्मान से मिलने बुलाया और शहाजी राजे की जागीर पर प्रेम से बात की। उन्होंने व्यंकोजी से स्वराज्य के कार्य में साथ देने का आग्रह किया। पर व्यंकोजी बिना बताए रात को तंजावुर लौट गए और उनकी सेना ने झड़प की, जिसमें उन्हें हार मिली।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_16_s07_b01",
+      "order": 1,
+      "text": "Shivaji invited his step-brother Vyankoji Raje to meet warmly and discuss Shahaji Raje's jagir.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_16_s07_b02",
+      "order": 2,
+      "text": "He honored Vyankoji greatly and appealed for him to join the noble work of Swaraj.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_16_s07_b03",
+      "order": 3,
+      "text": "Yet Vyankoji grew uneasy, slipped back to Tanjavur overnight, and briefly clashed with Shivaji's troops.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 20,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_16_s07.en",
+      "duration_ms": 25200
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_16_s07.txt"
+}

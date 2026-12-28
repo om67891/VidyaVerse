@@ -1,0 +1,68 @@
+{
+  "scene_id": "history_chapter_11_s05",
+  "chapter_id": "history_chapter_11",
+  "order": 5,
+  "title": "A wedding procession at night",
+  "printed_pages": "43",
+  "evidence_ids": [
+    "EV_11_43"
+  ],
+  "objective_ids": [
+    "h11_o5"
+  ],
+  "character_ids": [
+    "shivaji_adult"
+  ],
+  "alt_text": "Festive moonlit marriage procession carrying marigold torches and palanquins along narrow Pune lanes.",
+  "narration_en": "Shivaji knew every door, corridor, and secret window of Lal Mahal because he had grown up there. On the night of 5 April 1663, a lively wedding procession passed through Pune with lights and music. Blending calmly into the crowd, Shivaji and his trusted followers slipped quietly toward Lal Mahal.",
+  "narration_hi": "लाल महल शिवाजी का अपना घर था, इसलिए वे उसका हर दरवाज़ा, खिड़की और रास्ता अच्छी तरह जानते थे। 5 अप्रैल 1663 की रात को पुणे की गलियों से एक धूमधाम भरी बारात गुज़र रही थी। भीड़ में घुलकर शिवाजी और उनके विश्वस्त साथी चुपचाप लाल महल की ओर बढ़ गए।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_11_s05_b01",
+      "order": 1,
+      "text": "Shivaji knew every door, corridor, and secret window of Lal Mahal because he had grown up there.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_11_s05_b02",
+      "order": 2,
+      "text": "On the night of 5 April 1663, a lively wedding procession passed through Pune with lights and music.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_11_s05_b03",
+      "order": 3,
+      "text": "Blending calmly into the crowd, Shivaji and his trusted followers slipped quietly toward Lal Mahal.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 23,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_11_s05.en",
+      "duration_ms": 27925
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_11_s05.txt"
+}

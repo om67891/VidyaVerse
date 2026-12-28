@@ -159,6 +159,13 @@ def get_faculty_std4_progress_report(
             else:
                 bucket["unassigned_whole_book"] += 1
 
+        from backend.services.standard4.reader import chapters, revision
+        seen_map = {}
+        for visit in conn.execute(f"SELECT DISTINCT student,chapter,version,scene FROM reader_events WHERE student IN ({stu_ph})",tuple(stu_ids)):
+            book=chapters().get(visit["chapter"])
+            if book and revision(book)==visit["version"]:
+                seen_map.setdefault((visit["student"],visit["chapter"]),set()).add(visit["scene"])
+
     rows: list[dict[str, Any]] = []
     for stu in students_list:
         sid = stu["student_id"]
@@ -170,6 +177,10 @@ def get_faculty_std4_progress_report(
                 ver = int(st["pinned_deck_version"]) if st else 1
                 sp_list = slide_prog_map.get((sid, ch.chapter_id, ver), [])
                 distinct_slides = len({int(x["slide_number"]) for x in sp_list if 1 <= int(x["slide_number"]) <= 10})
+                total_scenes = 10
+                if ch.chapter_id in chapters():
+                    total_scenes=len(chapters()[ch.chapter_id]["scenes"])
+                    distinct_slides=len(seen_map.get((sid,ch.chapter_id),set()))
                 active_per_slide = {str(x["slide_number"]): int(x["active_seconds"]) for x in sp_list}
                 total_slide_sec = sum(active_per_slide.values())
 
@@ -180,7 +191,7 @@ def get_faculty_std4_progress_report(
                 completed = bool(st and st["completed"])
                 if completed:
                     c_status = "completed"
-                elif distinct_slides == 10:
+                elif st and st["quiz_unlocked"]:
                     c_status = "quiz_ready"
                 elif distinct_slides > 0 or has_active_quiz:
                     c_status = "in_progress"
@@ -216,7 +227,7 @@ def get_faculty_std4_progress_report(
                         "chapter_title": ch.title,
                         "completion_pct": float(st["completion_pct"]) if st else 0.0,
                         "completion_status": c_status,
-                        "distinct_slides_viewed": distinct_slides,
+                        "distinct_slides_viewed": distinct_slides, "scene_count":total_scenes,
                         "last_slide_number": int(st["last_slide_number"]) if st else 0,
                         "active_seconds_per_slide": active_per_slide,
                         "total_slide_seconds": total_slide_sec,

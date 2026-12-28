@@ -1,0 +1,66 @@
+{
+  "scene_id": "history_chapter_17_s03",
+  "chapter_id": "history_chapter_17",
+  "order": 3,
+  "title": "Skilled builders of Swaraj",
+  "printed_pages": "65",
+  "evidence_ids": [
+    "EV_17_65"
+  ],
+  "objective_ids": [
+    "h17_o3"
+  ],
+  "character_ids": [],
+  "alt_text": "Master architects and stone masons fitting strong basalt blocks along a rising coastal and hill fort wall.",
+  "narration_en": "Expert architects like Hiroji Indulkar and Arjoji Yadav helped build Shivaji's great forts. New forts such as Rajgad, Pratapgad, and Sindhudurg rose with strong, lasting stonework. Older forts like Torana, Vijaydurg, and Rangna were carefully repaired for future generations.",
+  "narration_hi": "हिरोजी इंदुलकर और अर्जोजी यादव जैसे कुशल विशेषज्ञों ने शिवाजी के लिए शानदार किले बनवाए। राजगड, प्रतापगड और सिंधुदुर्ग जैसे नए किले मज़बूत पत्थरों से तैयार किए गए। वहीं तोरणा, विजयदुर्ग और रांगणा जैसे पुराने किलों की मरम्मत भी करवाई गई।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_17_s03_b01",
+      "order": 1,
+      "text": "Expert architects like Hiroji Indulkar and Arjoji Yadav helped build Shivaji's great forts.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_17_s03_b02",
+      "order": 2,
+      "text": "New forts such as Rajgad, Pratapgad, and Sindhudurg rose with strong, lasting stonework.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_17_s03_b03",
+      "order": 3,
+      "text": "Older forts like Torana, Vijaydurg, and Rangna were carefully repaired for future generations.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 18,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_17_s03.en",
+      "duration_ms": 25524
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_17_s03.txt"
+}

@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { Users, Calendar, BarChart3, Megaphone, Sparkles, UploadCloud, FileCheck2, Download, UserPlus } from "lucide-react";
 import Navbar from "@/components/Navbar";
+import TestReview from "@/components/std4/TestReview";
 import FacultyStd4Panel from "@/components/std4/FacultyStd4Panel";
 import { useAuth } from "@/components/auth/AuthContext";
 import { api } from "@/lib/api";
@@ -165,6 +166,7 @@ export default function FacultyPortalPage() {
           </div>
         )}
 
+        <TestReview/>
         <FacultyStd4Panel classroomId={selectedCls} />
 
         {/* Analytics Overview + Roster */}

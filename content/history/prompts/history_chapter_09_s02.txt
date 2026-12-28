@@ -1,0 +1,16 @@
+SCENE_ID: history_chapter_09_s02
+CHAPTER: 09 — Pratapgad makes History (printed pp. 32)
+SCENE_TITLE: Afzalkhan steps forward
+PALETTE: Forest charcoal green, misty cobalt hills, warm ivory shamiana tent, alert golden rim-light.
+
+STYLE:
+Original hand-painted 2D animated storybook illustration inspired by warm gouache and watercolor textures, natural human proportions, expressive respectful faces, detailed 17th-century Maharashtrian basalt forts and tiled-roof villages, soft painterly lighting. 16:9 widescreen, NO text/logos/watermarks/baked-in captions, lower-left third reserved as calm low-detail caption safe area.
+
+CHARACTER_REFERENCES:
+- Afzalkhan: Respectful historical Adilshahi court general in dark teal-and-gold long robe (jama), tall Bijapur turban; zero caricature or demonization.
+
+VISUAL_PROMPT:
+Tall, broad-shouldered Adilshahi general Afzalkhan in dark teal-and-gold long jama robe and Bijapur turban bowing respectfully as he accepts a ceremonial betel-leaf salver in the domed Bijapur court; dignified non-caricatured portrayal; calm lower-left floor; no text.
+
+NEGATIVE_CONSTRAINTS:
+No text, letters, numbers, Devanagari script, banners with words, logos, watermarks, UI boxes, borders, graphic blood/violence, or modern objects.

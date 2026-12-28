@@ -1,0 +1,69 @@
+{
+  "scene_id": "history_chapter_11_s01",
+  "chapter_id": "history_chapter_11",
+  "order": 1,
+  "title": "A huge army marches south",
+  "printed_pages": "42",
+  "evidence_ids": [
+    "EV_11_42"
+  ],
+  "objective_ids": [
+    "h11_o1",
+    "h11_o2"
+  ],
+  "character_ids": [
+    "shaistakhan"
+  ],
+  "alt_text": "Shaistakhan's vast Moghul camp and elephants advancing slowly along plains toward distant Maharashtra hills.",
+  "narration_en": "After Bijapur finally recognized Shivaji's independent kingdom, peace returned briefly to the south. But Moghul raids from the north kept harming Maharashtra, so Shivaji struck back into Aurangzeb's territory. Angered, Emperor Aurangzeb sent his uncle Shaistakhan with 75,000 soldiers to capture Pune.",
+  "narration_hi": "बीजापुर द्वारा स्वराज्य को मान्यता देने के बाद दक्षिण में थोड़ी शांति हुई, पर उत्तर से मुगल हमले जारी रहे। जवाब में शिवाजी ने मुगल क्षेत्र पर धावा बोला, जिससे क्रोधित औरंगज़ेब ने अपने मामा शाहिस्ताखान को 75,000 की विशाल सेना के साथ पुणे भेजा।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_11_s01_b01",
+      "order": 1,
+      "text": "After Bijapur finally recognized Shivaji's independent kingdom, peace returned briefly to the south.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_11_s01_b02",
+      "order": 2,
+      "text": "But Moghul raids from the north kept harming Maharashtra, so Shivaji struck back into Aurangzeb's territory.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_11_s01_b03",
+      "order": 3,
+      "text": "Angered, Emperor Aurangzeb sent his uncle Shaistakhan with 75,000 soldiers to capture Pune.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 19,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_11_s01.en",
+      "duration_ms": 27134
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_11_s01.txt"
+}

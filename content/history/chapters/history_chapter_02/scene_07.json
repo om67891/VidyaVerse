@@ -1,0 +1,68 @@
+{
+  "scene_id": "history_chapter_02_s07",
+  "chapter_id": "history_chapter_02",
+  "order": 7,
+  "title": "Sant Eknath",
+  "printed_pages": "5",
+  "evidence_ids": [
+    "EV_02_05"
+  ],
+  "objective_ids": [
+    "h02_o7"
+  ],
+  "character_ids": [
+    "sant_eknath"
+  ],
+  "alt_text": "Sant Eknath gently helping a crying child by the sunlit riverbank of the Godavari.",
+  "narration_en": "Sant Eknath lived with deep compassion and taught people to care for every living being. One hot noon near the Godavari river, he heard a poor child crying on the burning sand. He immediately comforted the child and safely returned him to his family.",
+  "narration_hi": "संत एकनाथ ने सभी जीवों से प्रेम और करुणा की शिक्षा दी। एक तपती दोपहर में गोदावरी नदी के किनारे उन्होंने गरम रेत पर एक छोटे बच्चे को रोते हुए देखा। उन्होंने तुरंत बच्चे को गोद में उठाया, उसके आँसू पोंछे और उसे सुरक्षित घर पहुँचाया।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_02_s07_b01",
+      "order": 1,
+      "text": "Sant Eknath lived with deep compassion and taught people to care for every living being.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_02_s07_b02",
+      "order": 2,
+      "text": "One hot noon near the Godavari river, he heard a poor child crying on the burning sand.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_02_s07_b03",
+      "order": 3,
+      "text": "He immediately comforted the child and safely returned him to his family.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 20,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_02_s07.en",
+      "duration_ms": 21190
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_02_s07.txt"
+}

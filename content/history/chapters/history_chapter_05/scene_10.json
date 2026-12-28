@@ -1,0 +1,70 @@
+{
+  "scene_id": "history_chapter_05_s10",
+  "chapter_id": "history_chapter_05",
+  "order": 10,
+  "title": "Marriage and a new stage",
+  "printed_pages": "20",
+  "evidence_ids": [
+    "EV_05_20"
+  ],
+  "objective_ids": [
+    "h05_o10"
+  ],
+  "character_ids": [
+    "shivaji_adolescent",
+    "saibai",
+    "jijabai_mature"
+  ],
+  "alt_text": "Respectful festive Maratha wedding courtyard depicting Shivaji and Saibai with family blessings.",
+  "narration_en": "As Shivaji stepped into youth, he married Saibai from the Nimbalkar family. With education, restored Pune, and loyal companions beside him, he was ready for bigger duties. Next, we visit the forest temple of Raireshwar where young friends took an unforgettable oath.",
+  "narration_hi": "युवावस्था में प्रवेश करते हुए शिवाजी का विवाह निंबाळकर परिवार की सईबाई से हुआ। शिक्षा, पुनः बसे पुणे और निष्ठावान साथियों के बल पर वे बड़े कर्तव्य के लिए तैयार थे। अगले पाठ में हम रायरेश्वर मंदिर चलेंगे, जहाँ स्वराज्य की अमर शपथ ली गई।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_05_s10_b01",
+      "order": 1,
+      "text": "As Shivaji stepped into youth, he married Saibai from the Nimbalkar family.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_05_s10_b02",
+      "order": 2,
+      "text": "With education, restored Pune, and loyal companions beside him, he was ready for bigger duties.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_05_s10_b03",
+      "order": 3,
+      "text": "Next, we visit the forest temple of Raireshwar where young friends took an unforgettable oath.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 19,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_05_s10.en",
+      "duration_ms": 23998
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_05_s10.txt"
+}

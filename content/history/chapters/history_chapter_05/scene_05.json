@@ -1,0 +1,69 @@
+{
+  "scene_id": "history_chapter_05_s05",
+  "chapter_id": "history_chapter_05",
+  "order": 5,
+  "title": "Dadaji Konddev",
+  "printed_pages": "18",
+  "evidence_ids": [
+    "EV_05_18"
+  ],
+  "objective_ids": [
+    "h05_o5",
+    "h05_o6"
+  ],
+  "character_ids": [
+    "dadaji_konddev"
+  ],
+  "alt_text": "Dadaji Konddev speaking respectfully with farmers while holding revenue ledgers.",
+  "narration_en": "Dadaji Konddev, Subhedar of Kondana, looked after the Pune jagir faithfully. He was strict, honest, and efficient, winning respect for fairness. To help farmers restart, he granted concessions in land taxes.",
+  "narration_hi": "कोंडाणा के सूबेदार दादाजी कोंडदेव ने निष्ठा के साथ पुणे जागीर की देखभाल की। वे कठोर, ईमानदार और कुशल प्रशासक थे। किसानों को फिर से खेती शुरू करने में मदद करने के लिए उन्होंने लगान में छूट दी।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_05_s05_b01",
+      "order": 1,
+      "text": "Dadaji Konddev, Subhedar of Kondana, looked after the Pune jagir faithfully.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_05_s05_b02",
+      "order": 2,
+      "text": "He was strict, honest, and efficient, winning respect for fairness.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_05_s05_b03",
+      "order": 3,
+      "text": "To help farmers restart, he granted concessions in land taxes.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 14,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_05_s05.en",
+      "duration_ms": 20865
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_05_s05.txt"
+}

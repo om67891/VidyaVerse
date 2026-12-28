@@ -1,0 +1,69 @@
+{
+  "scene_id": "history_chapter_18_s10",
+  "chapter_id": "history_chapter_18",
+  "order": 10,
+  "title": "Honor for Mallamma Desai",
+  "printed_pages": "74-75",
+  "evidence_ids": [
+    "EV_18_74",
+    "EV_18_75"
+  ],
+  "objective_ids": [
+    "h18_o7"
+  ],
+  "character_ids": [
+    "shivaji_adult"
+  ],
+  "alt_text": "Shivaji Maharaj honoring courageous Mallamma Desai respectfully inside a sunlit courtyard.",
+  "narration_en": "During war, Shivaji strictly ordered that women and children in enemy camps never be harmed. When brave Mallamma Desai fiercely defended her Belawadi fortress, Shivaji deeply admired her courage. He honored her as his younger sister, called her 'Savitri', and returned her fortress with full respect.",
+  "narration_hi": "युद्ध के समय भी शत्रु पक्ष की महिलाओं और बच्चों को कोई कष्ट न हो, इसका शिवाजी ने सख़्त आदेश दिया था। कर्नाटक के बेलवडी किले की रक्षा करते हुए वीरांगना मल्लम्मा देसाई ने अद्भुत साहस दिखाया। शिवाजी ने उन्हें छोटी बहन मानकर 'सावित्री' उपाधि दी और उनका किला सम्मानपूर्वक लौटा दिया।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_18_s10_b01",
+      "order": 1,
+      "text": "During war, Shivaji strictly ordered that women and children in enemy camps never be harmed.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_18_s10_b02",
+      "order": 2,
+      "text": "When brave Mallamma Desai fiercely defended her Belawadi fortress, Shivaji deeply admired her courage.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_18_s10_b03",
+      "order": 3,
+      "text": "He honored her as his younger sister, called her 'Savitri', and returned her fortress with full respect.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 21,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_18_s10.en",
+      "duration_ms": 26625
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_18_s10.txt"
+}

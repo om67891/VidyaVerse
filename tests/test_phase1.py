@@ -117,7 +117,7 @@ class Submission(unittest.TestCase):
         self.assertEqual(c.post("/api/v2/chat",json=bad).status_code,403)
         bad=dict(req,scope=dict(subject_id="history",chapter_id="mathematics_chapter_01"))
         self.assertIn(c.post("/api/v2/chat",json=bad).status_code,[400,403])
-        q=dict(scope={"subject_id":"mathematics"},text="Find the hypotenuse if legs are 6 and 8 cm",persona_id="aryabhata")
+        q=dict(scope={"subject_id":"mathematics"},text="Find the hypotenuse if legs are 6 and 8 cm",persona_id="maths_guide")
         r=c.post("/api/v2/chat",json=q).json()
         self.assertEqual(r["blocks"][2]["payload"]["hypotenuse"],10)
         self.assertEqual(r["blocks"][1]["payload"]["steps"][1],"c² = 6² + 8² = 100")
@@ -145,7 +145,7 @@ class Submission(unittest.TestCase):
                     pages=[c.physical_page for c in r["citations"]], degraded=r["retrieval_degraded"],
                     scoped=all(c.chapter_id==ch.chapter_id for c in r["citations"]),available=ch.available))
         Path("reports/SUBMISSION_PHASE1/corpus.json").write_text(json.dumps(rows,indent=2,ensure_ascii=False),encoding="utf8")
-        self.assertEqual(len(rows),112)
+        self.assertEqual(len(rows),108)
         self.assertEqual([r["chapter"] for r in rows if not (r["available"] and r["pages"] and all(r["pages"]) and r["scoped"] and not r["degraded"])],[])
 
     def test_material(self):
@@ -160,7 +160,7 @@ class Submission(unittest.TestCase):
         attachment=c.post("/api/attachments/upload",files=files)
         self.assertIn("hypotenuse",attachment.json()["extracted_text"])
         self.assertEqual(c.post("/api/attachments/upload",files={"file":("bad.pdf",b"x","application/pdf")}).status_code,400)
-        r=f.post("/api/faculty/upload",data=dict(subject_id="mathematics",class_number=10,chapter_number=2,chapter_name="Revision notes",background="false",classroom_id="cls_demo_std10"),files=files)
+        r=f.post("/api/faculty/upload",data=dict(subject_id="mathematics",class_number=4,chapter_number=2,chapter_name="Revision notes",background="false",classroom_id="cls_demo_std4"),files=files)
         self.assertEqual(r.status_code,200,r.text[:250])
         self.assertEqual(r.json()["status"],"indexed",r.json()["message"])
         self.assertEqual(r.json()["resource"]["chapter_id"],"mathematics_chapter_02")
@@ -197,7 +197,7 @@ class Submission(unittest.TestCase):
             draft=f.post(path,json=req)
             self.assertEqual(draft.status_code,200,draft.text[:160])
             self.assertEqual(draft.json()["citation"]["chapter_id"],req["chapter_id"])
-        chat=c.post("/api/v2/chat",json=dict(scope=req,persona_id="aryabhata",text="Quiz me")).json()
+        chat=c.post("/api/v2/chat",json=dict(scope=req,persona_id="maths_guide",text="Quiz me")).json()
         self.assertEqual(chat["blocks"][-1]["type"],"quiz")
         path="/api/student/revision/"+req["chapter_id"]
         item=c.get(path).json()["items"][0]

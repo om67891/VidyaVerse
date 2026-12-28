@@ -1,0 +1,360 @@
+{
+  "schema_version": "1.0",
+  "chapter_id": "history_chapter_04",
+  "visibility": "SERVER_ONLY_ANSWER_KEYS",
+  "question_count": 10,
+  "questions": [
+    {
+      "id": "history_chapter_04_q01",
+      "question_number": 1,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h04_o1"
+      ],
+      "evidence_ids": [
+        "EV_04_13"
+      ],
+      "prompt": "When was Shivaji Maharaj born according to the textbook?",
+      "options": [
+        {
+          "id": "history_chapter_04_q01_o1",
+          "text": "5 April 1663"
+        },
+        {
+          "id": "history_chapter_04_q01_o2",
+          "text": "6 June 1674"
+        },
+        {
+          "id": "history_chapter_04_q01_o3",
+          "text": "3 April 1680"
+        },
+        {
+          "id": "history_chapter_04_q01_o4",
+          "text": "19 February 1630"
+        }
+      ],
+      "correct_option_id": "history_chapter_04_q01_o4",
+      "correct_index": 3,
+      "explanation": "Shivaji was born on 19 February 1630 (Phalgun Vadya Tritiya, Shaka 1551).",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_04_q02",
+      "question_number": 2,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h04_o2"
+      ],
+      "evidence_ids": [
+        "EV_04_12",
+        "EV_04_13"
+      ],
+      "prompt": "At which fort was Shivaji born?",
+      "options": [
+        {
+          "id": "history_chapter_04_q02_o1",
+          "text": "Fort Surat"
+        },
+        {
+          "id": "history_chapter_04_q02_o2",
+          "text": "Fort Shivneri near Junnar"
+        },
+        {
+          "id": "history_chapter_04_q02_o3",
+          "text": "Fort Panhala"
+        },
+        {
+          "id": "history_chapter_04_q02_o4",
+          "text": "Fort Jinji"
+        }
+      ],
+      "correct_option_id": "history_chapter_04_q02_o2",
+      "correct_index": 1,
+      "explanation": "Shivaji was born on Fort Shivneri near Junnar in Pune district.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_04_q03",
+      "question_number": 3,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h04_o3"
+      ],
+      "evidence_ids": [
+        "EV_04_12",
+        "EV_04_13"
+      ],
+      "prompt": "Who were Shivaji Maharaj's parents?",
+      "options": [
+        {
+          "id": "history_chapter_04_q03_o1",
+          "text": "Muktabai and Namdeo"
+        },
+        {
+          "id": "history_chapter_04_q03_o2",
+          "text": "Umabai and Maloji Raje"
+        },
+        {
+          "id": "history_chapter_04_q03_o3",
+          "text": "Jijabai and Shahaji Raje"
+        },
+        {
+          "id": "history_chapter_04_q03_o4",
+          "text": "Saibai and Tanaji"
+        }
+      ],
+      "correct_option_id": "history_chapter_04_q03_o3",
+      "correct_index": 2,
+      "explanation": "Jijabai was Shivaji's mother and Shahaji Raje Bhonsale was his father.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_04_q04",
+      "question_number": 4,
+      "type": "mcq",
+      "difficulty": "medium",
+      "objective_ids": [
+        "h04_o4"
+      ],
+      "evidence_ids": [
+        "EV_04_12"
+      ],
+      "prompt": "Why did Shahaji Raje send Jijabai to Fort Shivneri?",
+      "options": [
+        {
+          "id": "history_chapter_04_q04_o1",
+          "text": "It had a busy trade port"
+        },
+        {
+          "id": "history_chapter_04_q04_o2",
+          "text": "It was beside the sea near Goa"
+        },
+        {
+          "id": "history_chapter_04_q04_o3",
+          "text": "It was a strong, safe fort with steep cliffs under Vijayraj's protection"
+        },
+        {
+          "id": "history_chapter_04_q04_o4",
+          "text": "It was the capital of Agra"
+        }
+      ],
+      "correct_option_id": "history_chapter_04_q04_o3",
+      "correct_index": 2,
+      "explanation": "Shivneri had steep cliffs, massive doors, and was safely commanded by Bhonsale relative Vijayraj.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_04_q05",
+      "question_number": 5,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h04_o5"
+      ],
+      "evidence_ids": [
+        "EV_04_13"
+      ],
+      "prompt": "What kind of stories did Jijabai tell Shivaji each evening?",
+      "options": [
+        {
+          "id": "history_chapter_04_q05_o1",
+          "text": "Merchant recipes from Europe"
+        },
+        {
+          "id": "history_chapter_04_q05_o2",
+          "text": "Stories about modern airplanes"
+        },
+        {
+          "id": "history_chapter_04_q05_o3",
+          "text": "Stories of Rama, Krishna, Bhim, Abhimanyu, and saints' songs"
+        },
+        {
+          "id": "history_chapter_04_q05_o4",
+          "text": "Only court tax tables"
+        }
+      ],
+      "correct_option_id": "history_chapter_04_q05_o3",
+      "correct_index": 2,
+      "explanation": "Jijabai inspired Shivaji with stories of brave heroes and devotional songs of saints.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_04_q06",
+      "question_number": 6,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h04_o6"
+      ],
+      "evidence_ids": [
+        "EV_04_13"
+      ],
+      "prompt": "What games did young Shivaji play with his friends?",
+      "options": [
+        {
+          "id": "history_chapter_04_q06_o1",
+          "text": "Digital chess"
+        },
+        {
+          "id": "history_chapter_04_q06_o2",
+          "text": "Ice hockey"
+        },
+        {
+          "id": "history_chapter_04_q06_o3",
+          "text": "Video games"
+        },
+        {
+          "id": "history_chapter_04_q06_o4",
+          "text": "Traditional outdoor games like running and hide-and-seek"
+        }
+      ],
+      "correct_option_id": "history_chapter_04_q06_o4",
+      "correct_index": 3,
+      "explanation": "Shivaji played lively traditional outdoor games across the hills and courtyards with Mavla children.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_04_q07",
+      "question_number": 7,
+      "type": "mcq",
+      "difficulty": "medium",
+      "objective_ids": [
+        "h04_o7"
+      ],
+      "evidence_ids": [
+        "EV_04_13"
+      ],
+      "prompt": "How did Shivaji's childhood friendships help him later?",
+      "options": [
+        {
+          "id": "history_chapter_04_q07_o1",
+          "text": "He never saw his friends again"
+        },
+        {
+          "id": "history_chapter_04_q07_o2",
+          "text": "They prevented him from learning"
+        },
+        {
+          "id": "history_chapter_04_q07_o3",
+          "text": "They built lifelong trust and loyalty among his companions"
+        },
+        {
+          "id": "history_chapter_04_q07_o4",
+          "text": "They kept him inside Pune forever"
+        }
+      ],
+      "correct_option_id": "history_chapter_04_q07_o3",
+      "correct_index": 2,
+      "explanation": "Playing together built deep bonds of loyalty and teamwork with the Mavlas.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_04_q08",
+      "question_number": 8,
+      "type": "mcq",
+      "difficulty": "medium",
+      "objective_ids": [
+        "h04_o8"
+      ],
+      "evidence_ids": [
+        "EV_04_15"
+      ],
+      "prompt": "In which year did Shahaji Raje sign a peace treaty with the Mughals?",
+      "options": [
+        {
+          "id": "history_chapter_04_q08_o1",
+          "text": "1665"
+        },
+        {
+          "id": "history_chapter_04_q08_o2",
+          "text": "1645"
+        },
+        {
+          "id": "history_chapter_04_q08_o3",
+          "text": "1674"
+        },
+        {
+          "id": "history_chapter_04_q08_o4",
+          "text": "1636"
+        }
+      ],
+      "correct_option_id": "history_chapter_04_q08_o4",
+      "correct_index": 3,
+      "explanation": "After fighting the joint Mughal and Adilshahi forces, Shahaji Raje signed a peace treaty in 1636.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_04_q09",
+      "question_number": 9,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h04_o9"
+      ],
+      "evidence_ids": [
+        "EV_04_15"
+      ],
+      "prompt": "To which southern city did Shahaji Raje move Jijabai and Shivaji?",
+      "options": [
+        {
+          "id": "history_chapter_04_q09_o1",
+          "text": "Delhi"
+        },
+        {
+          "id": "history_chapter_04_q09_o2",
+          "text": "Bangalore (in Karnatak)"
+        },
+        {
+          "id": "history_chapter_04_q09_o3",
+          "text": "Surat"
+        },
+        {
+          "id": "history_chapter_04_q09_o4",
+          "text": "Panipat"
+        }
+      ],
+      "correct_option_id": "history_chapter_04_q09_o2",
+      "correct_index": 1,
+      "explanation": "Adilshah sent Shahaji Raje to Karnatak, where the family lived in Bangalore.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_04_q10",
+      "question_number": 10,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h04_o10"
+      ],
+      "evidence_ids": [
+        "EV_04_13"
+      ],
+      "prompt": "Which value best summarizes what Jijabai taught young Shivaji?",
+      "options": [
+        {
+          "id": "history_chapter_04_q10_o1",
+          "text": "Caring only for palaces"
+        },
+        {
+          "id": "history_chapter_04_q10_o2",
+          "text": "Courage, fairness, and respect for people"
+        },
+        {
+          "id": "history_chapter_04_q10_o3",
+          "text": "Avoiding hard work"
+        },
+        {
+          "id": "history_chapter_04_q10_o4",
+          "text": "Pride in harming neighbors"
+        }
+      ],
+      "correct_option_id": "history_chapter_04_q10_o2",
+      "correct_index": 1,
+      "explanation": "Jijabai shaped Shivaji's character with courage, devotion, justice, and concern for ordinary people.",
+      "review_status": "needs_review"
+    }
+  ]
+}

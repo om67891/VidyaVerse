@@ -1,0 +1,17 @@
+SCENE_ID: history_chapter_12_s03
+CHAPTER: 12 — The Siege of Purandar and the Treaty with the Moghul Emperor (printed pp. 45-46)
+SCENE_TITLE: A sorrowful loss in 1664
+PALETTE: Sandstone warm cream, siege dust ochre, cool slate fort walls, dignified twilight blue.
+
+STYLE:
+Original hand-painted 2D animated storybook illustration inspired by warm gouache and watercolor textures, natural human proportions, expressive respectful faces, detailed 17th-century Maharashtrian basalt forts and tiled-roof villages, soft painterly lighting. 16:9 widescreen, NO text/logos/watermarks/baked-in captions, lower-left third reserved as calm low-detail caption safe area.
+
+CHARACTER_REFERENCES:
+- Chhatrapati Shivaji Maharaj (Adult): Trimmed dark beard, warm ivory/cream angarkha with subtle gold border, rich crimson-and-gold Maratha pagadi, pearl necklace (in Ch 15 coronation: royal maroon and gold ceremonial attire).
+- Rajmata Jijabai (Mature Mentor): Traditional deep maroon and gold nine-yard saree, gentle grey streaks beginning in hair, serene wise posture.
+
+VISUAL_PROMPT:
+Tender quiet twilight chamber inside Rajgad; adult Shivaji gently placing a comforting arm around grieving Rajmata Jijabai seated beside a soft flickering lamp as twilight blue fills the window arches; deep respect and family warmth; calm lower-left floor; no text.
+
+NEGATIVE_CONSTRAINTS:
+No text, letters, numbers, Devanagari script, banners with words, logos, watermarks, UI boxes, borders, graphic blood/violence, or modern objects.

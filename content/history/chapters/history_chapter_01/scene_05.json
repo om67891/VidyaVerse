@@ -1,0 +1,81 @@
+{
+  "scene_id": "history_chapter_01_s05",
+  "chapter_id": "history_chapter_01",
+  "order": 5,
+  "title": "Rulers who cared for people",
+  "printed_pages": "1",
+  "evidence_ids": [
+    "EV_01_01"
+  ],
+  "objective_ids": [
+    "h01_o7",
+    "h01_o8",
+    "h01_o9"
+  ],
+  "character_ids": [
+    "akbar",
+    "krishnadevaraya"
+  ],
+  "alt_text": "Two separate arched architectural alcoves showing Akbar in a northern garden courtyard and Krishnadevaraya in a southern temple courtyard.",
+  "narration_en": "Not every medieval ruler ignored ordinary citizens. In the North, Emperor Akbar worked to look after his subjects' welfare. In the South, King Krishnadevaraya of Vijayanagar also cared for learning and his people.",
+  "narration_hi": "मध्ययुग के सभी राजा आम जनता की अनदेखी नहीं करते थे। उत्तर भारत में सम्राट अकबर ने अपनी प्रजा के कल्याण का ध्यान रखा। दक्षिण भारत में विजयनगर के राजा कृष्णदेवराय ने भी विद्या और जनता की भलाई को महत्व दिया।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_01_s05_b01",
+      "order": 1,
+      "text": "Not every medieval ruler ignored ordinary citizens.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_01_s05_b02",
+      "order": 2,
+      "text": "In the North, Emperor Akbar worked to look after his subjects' welfare.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_01_s05_b03",
+      "order": 3,
+      "text": "In the South, King Krishnadevaraya of Vijayanagar also cared for learning and his people.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 15,
+  "image": {
+    "status": "generated",
+    "url": "/lesson-assets/history/history_chapter_01/scene_05.webp",
+    "thumb_url": "/lesson-assets/history/history_chapter_01/thumbs/scene_05.webp",
+    "meta": {
+      "width": 1344,
+      "height": 756,
+      "aspect_ratio": 1.7778,
+      "bytes": 221932,
+      "sha256": "7d3b119deef80d7d9f195a0b01d0fec32463e3b5ea23eed35e47f349bea8b8e3",
+      "thumb_width": 320,
+      "thumb_height": 180,
+      "thumb_bytes": 13982,
+      "raw_exists": true
+    }
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_01_s05.en",
+      "duration_ms": 19032
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_01_s05.txt"
+}

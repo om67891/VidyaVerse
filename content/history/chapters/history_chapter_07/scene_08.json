@@ -1,0 +1,68 @@
+{
+  "scene_id": "history_chapter_07_s08",
+  "chapter_id": "history_chapter_07",
+  "order": 8,
+  "title": "Diplomacy with Bijapur",
+  "printed_pages": "27",
+  "evidence_ids": [
+    "EV_07_27"
+  ],
+  "objective_ids": [
+    "h07_o7"
+  ],
+  "character_ids": [
+    "shahaji_raje"
+  ],
+  "alt_text": "Shahaji Raje calmly presenting a diplomatic scroll inside the domed court of Bijapur.",
+  "narration_en": "Jealous local informants complained to Adilshah's collector at Shirval about Shivaji's rapid progress. When Bijapur questioned Shahaji Raje, he calmly replied that Shivaji took the fort to manage the jagir better. Shivaji sent a similar polite message to Bijapur, buying valuable time for young Swaraj.",
+  "narration_hi": "शिवाजी की तेज़ प्रगति से जलने वाले कुछ लोगों ने शिरवल के आदिलशाही अधिकारी से शिकायत कर दी। बीजापुर दरबार के पूछने पर शहाजी राजे ने चतुराई से कहा कि जागीर के बेहतर प्रबंध के लिए शिवाजी ने किला सँभाला होगा। शिवाजी ने भी ऐसा ही विनम्र संदेश भेजकर स्वराज्य के लिए बहुमूल्य समय बचाया।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_07_s08_b01",
+      "order": 1,
+      "text": "Jealous local informants complained to Adilshah's collector at Shirval about Shivaji's rapid progress.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_07_s08_b02",
+      "order": 2,
+      "text": "When Bijapur questioned Shahaji Raje, he calmly replied that Shivaji took the fort to manage the jagir better.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_07_s08_b03",
+      "order": 3,
+      "text": "Shivaji sent a similar polite message to Bijapur, buying valuable time for young Swaraj.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 20,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_07_s08.en",
+      "duration_ms": 26029
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_07_s08.txt"
+}

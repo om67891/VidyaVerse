@@ -74,23 +74,31 @@ def _expand_crosslingual_query(query: str, subject_id: str) -> str:
             ("शिवाजी", "शिवराय", "shivaji"): "Shivaji Maharaj",
             ("जन्म", "janm", "janma", "born", "birth"): "born birth birthplace Shivneri 1630",
             ("जीजाबाई", "जिजामाता", "jijabai", "jijamata"): "Jijabai Jijamata mother",
-            ("शहाजी", "shahaji"): "Shahaji Raje father",
+            ("शहाजी", "shahaji"): "Shahaji Raje father Verul Bangalore",
+            ("मालोजी", "विठोजी", "maloji", "vithoji", "वेरूळ", "verul"): "Maloji Vithoji Bhonsale Verul Ghrushneshwar",
             ("किल्ला", "दुर्ग", "गड", "killa"): "fort hill",
-            ("शिवनेरी", "shivneri"): "Shivneri fort birth",
-            ("रायगड", "raigad"): "Raigad coronation capital",
-            ("तोरणा", "torana"): "Torana fort",
-            ("प्रतापगड", "pratapgad"): "Pratapgad Afzalkhan",
-            ("पुरंदर", "purandar"): "Purandar treaty Murarbaji",
-            ("स्वराज्य", "swarajya", "swaraj"): "Swaraj Raireshwar oath",
-            ("तानाजी", "tanaji"): "Tanaji Malusare Kondhana Sinhagad",
-            ("बाजीप्रभू", "बाजी प्रभू", "baji prabhu"): "Baji Prabhu Pavankhind Ghodkhind",
-            ("अफझलखान", "अफजल", "afzal"): "Afzalkhan Pratapgad",
-            ("शायिस्तेखान", "शाहिस्तेखान", "shaista"): "Shaistakhan Lal Mahal",
-            ("आग्रा", "agra"): "Agra Aurangzeb escape",
-            ("संत", "तुकाराम", "ज्ञानेश्वर", "नामदेव", "एकनाथ", "रामदास"): "saints Tukaram Dnyaneshwar Namdeo Eknath Ramdas",
-            ("राज्याभिषेक", "coronation"): "coronation Raigad 1674",
-            ("पाणी", "water"): "water rain river conservation",
-            ("प्राणी", "animal", "वनस्पती", "plant"): "animals plants habitat",
+            ("शिवनेरी", "shivneri"): "Shivneri fort birth Junnar",
+            ("रायगड", "raigad", "रायरी", "rairi"): "Raigad Rairi coronation capital",
+            ("तोरणा", "प्रचंडगड", "torana"): "Torana Prachandgad Zunjar Machi",
+            ("राजगड", "मुरुंबदेव", "rajgad"): "Rajgad Murumbdeo capital",
+            ("प्रतापगड", "pratapgad"): "Pratapgad Afzalkhan Bhorpya",
+            ("जावळी", "मोरे", "javali", "morey"): "Javali Morey Chandrarao Rairi",
+            ("पुरंदर", "मुरारबाजी", "पुरंधर", "purandar", "murarbaji"): "Purandar treaty Murarbaji Dilerkhan",
+            ("जयसिंह", "जयसिंग", "jaising"): "Mirza Raje Jaising treaty Purandar",
+            ("सूरत", "सुरत", "surat"): "Surat trade raid",
+            ("स्वराज्य", "swarajya", "swaraj", "रायरेश्वर"): "Swaraj Raireshwar oath Rajmudra",
+            ("तानाजी", "सूर्याजी", "कोंडाणा", "सिंहगड", "tanaji", "kondana", "sinhagad"): "Tanaji Suryaji Malusare Kondana Sinhagad Udaybhan Umrathe",
+            ("बाजीप्रभू", "बाजी प्रभू", "घोडखिंड", "पावनखिंड", "पन्हाळा", "baji prabhu", "panhala"): "Baji Prabhu Pavan Khind Ghodkhind Panhala Vishalgad Siddi Jauhar Shiva Kashid",
+            ("अफझलखान", "अफजल", "अफ़ज़लखान", "जीवाजी", "afzal"): "Afzalkhan Pratapgad Pantaji Gopinath Jivaji Mahala",
+            ("शायिस्तेखान", "शाहिस्तेखान", "लाल महल", "चाकण", "फिरंगोजी", "shaista"): "Shaistakhan Lal Mahal Chakan Firangoji Bhimthadi",
+            ("आग्रा", "औरंगजेब", "औरंगज़ेब", "मथुरा", "संभाजी", "agra"): "Agra Aurangzeb escape Sambhaji Hiroji Madari Mathura",
+            ("संत", "तुकाराम", "ज्ञानेश्वर", "नामदेव", "एकनाथ", "रामदास", "चक्रधर", "महानुभाव"): "saints Chakradhar Mahanubhav Leelacharitra Namdeo Dnyaneshwar Eknath Tukaram Ramdas",
+            ("राज्याभिषेक", "गागाभट्ट", "coronation"): "coronation Raigad Gagabhatt 1674 coins calendar",
+            ("जिंजी", "वेल्लोर", "गोलकुंडा", "कुतुबशहा", "व्यंकोजी", "तंजावुर", "jinji", "vellore", "golconda", "vyankoji"): "Jinji Vellore Golconda Kutubshah Vyankoji Tanjavur Deepabai",
+            ("नौसेना", "आरमार", "सिंधुदुर्ग", "खांदेरी", "किलेदार", "सबनीस", "कारखानीस", "बहिर्जी", "navy"): "navy Sindhudurg Khanderi Killedar Sabnis Karkhanis Bahirji Naik gurab galbat",
+            ("अष्टप्रधान", "कल्याणकारी", "आज्ञापत्र", "मल्लम्मा", "राजापूर", "पर्यावरण", "स्वच्छता", "अकाल"): "Ashtapradhan welfare Adnya-patra mango jackfruit water bunds drought Mallamma Desai Rajapur Jijapur",
+            ("पाणी", "जल", "water"): "water rain river bunds canals reservoirs conservation",
+            ("प्राणी", "animal", "वनस्पती", "plant", "पेड़", "वृक्ष"): "animals plants trees mango jackfruit forest habitat",
         }
         for keys, en_add in term_map.items():
             if any(k in q or k in ql for k in keys):
@@ -225,7 +233,7 @@ class HybridRetriever:
                     JOIN source_documents sd ON sd.source_id = tc.source_id
                     WHERE textbook_chunks_fts MATCH ?
                       AND tc.subject_id = ?
-                      AND sd.approval_status = 'approved'
+                      AND sd.approval_status = 'approved' AND (tc.standard != 4 OR substr(tc.source_id,1,9)='src_std4_')
                 """
                 params: list[Any] = [fts_q, api_sub]
                 if exact_chapter:
@@ -374,7 +382,7 @@ class HybridRetriever:
                     SELECT tc.chunk_id, tc.source_id, tc.subject_id, tc.chapter_id, tc.physical_page, tc.printed_page, tc.content, tc.metadata_json
                     FROM textbook_chunks tc
                     JOIN source_documents sd ON sd.source_id = tc.source_id
-                    WHERE tc.subject_id = ? AND sd.approval_status = 'approved'
+                    WHERE tc.subject_id = ? AND sd.approval_status = 'approved' AND (tc.standard != 4 OR substr(tc.source_id,1,9)='src_std4_')
                 """
                 ov_params: list[Any] = [api_sub]
                 if exact_chapter:
@@ -401,8 +409,23 @@ class HybridRetriever:
         used_relaxed = False
         top_sim = max((float(x.get("cosine_sim") or 0.0) for x in fused), default=0.0)
         if not is_overview and (not fused or (top_sim < settings.rag_min_cosine_similarity and not fts_order)):
-            # Retry once with broader substring LIKE match in textbook_chunks (non-authoritative fallback)
-            tokens = [t for t in re.findall(r"[\w\u0900-\u097F]{4,}", search_query or "") if t.lower() not in {"what", "explain", "about", "tell", "born", "birth"}]
+            # Retry once with broader substring LIKE match in textbook_chunks (stopword-filtered, standard-scoped)
+            _like_stop = {
+                "what", "which", "where", "when", "whose", "whom", "with", "from",
+                "that", "this", "these", "those", "they", "them", "their", "have",
+                "does", "were", "been", "into", "about", "explain", "tell", "born",
+                "birth", "write", "give", "name", "describe", "show", "chapter",
+                "lesson", "taught", "teach", "did", "made", "make", "done", "does",
+                "many", "much", "some", "also", "very", "after", "before", "under",
+                "over", "between", "through", "during", "only", "both", "each",
+                "कौन", "कहाँ", "कब", "कैसे", "क्या", "किसने", "किसे", "क्यों", "था", "थी", "थे", "है", "हैं", "और", "के", "का", "की",
+            }
+            tokens = [
+                t for t in re.findall(r"[\w\u0900-\u097F]{4,}", search_query or "")
+                if t.lower() not in _like_stop
+            ]
+            # Prefer specific proper/ASCII expanded terms or longer tokens over generic ones
+            tokens = sorted(dict.fromkeys(tokens), key=lambda w: (0 if w.isascii() else 1, -len(w)))
             if tokens:
                 used_relaxed = True
                 with get_db_connection() as conn:
@@ -410,9 +433,14 @@ class HybridRetriever:
                         SELECT tc.chunk_id, tc.content, tc.metadata_json
                         FROM textbook_chunks tc
                         JOIN source_documents sd ON sd.source_id = tc.source_id
-                        WHERE tc.subject_id = ? AND sd.approval_status = 'approved' AND tc.content LIKE ?
+                        WHERE tc.subject_id = ? AND sd.approval_status = 'approved'
+                          AND (tc.standard != 4 OR substr(tc.source_id,1,9)='src_std4_')
+                          AND tc.content LIKE ?
                     """
                     r_params: list[Any] = [api_sub, f"%{tokens[0]}%"]
+                    if standard is not None:
+                        r_sql += " AND tc.standard = ?"
+                        r_params.append(standard)
                     if exact_chapter:
                         r_sql += " AND tc.chapter_id = ?"
                         r_params.append(exact_chapter)
@@ -468,7 +496,7 @@ class HybridRetriever:
                     SELECT tc.* FROM textbook_chunks tc JOIN source_documents sd ON sd.source_id=tc.source_id
                     WHERE tc.chunk_id=? AND tc.subject_id=? AND sd.approval_status='approved' AND sd.classroom_id IS NULL
                 """, (item["chunk_id"], api_sub)).fetchone()
-                if not row or (exact_chapter and row["chapter_id"] != exact_chapter):
+                if not row or (standard==4 and not row["source_id"].startswith("src_std4_")) or (exact_chapter and row["chapter_id"] != exact_chapter):
                     continue
                 if (standard and row["standard"] != standard) or (board_id and row["board_id"] != board_id):
                     continue
@@ -477,9 +505,34 @@ class HybridRetriever:
                 allowed.append(item)
         selected = allowed
         entity_facts = lookup_entity_facts(query=query, subject_id=api_sub, persona_id=persona_id)
-
-        entity_facts = [f for f in entity_facts if f.get("evidence_chunk_id") and
-                        (not exact_chapter or f.get("chapter_id") == exact_chapter)]
+        verified_facts = []
+        if entity_facts:
+            with get_db_connection() as conn:
+                for f in entity_facts:
+                    ev_cid = f.get("evidence_chunk_id")
+                    if not ev_cid:
+                        continue
+                    if exact_chapter and f.get("chapter_id") != exact_chapter:
+                        continue
+                    row = conn.execute(
+                        """
+                        SELECT tc.standard, tc.source_id, tc.chapter_id
+                        FROM textbook_chunks tc
+                        JOIN source_documents sd ON sd.source_id = tc.source_id
+                        WHERE tc.chunk_id = ? AND tc.subject_id = ? AND sd.approval_status = 'approved'
+                        """,
+                        (ev_cid, api_sub),
+                    ).fetchone()
+                    if not row:
+                        continue
+                    if standard == 4 and (row["standard"] != 4 or not str(row["source_id"]).startswith("src_std4_")):
+                        continue
+                    if standard is not None and row["standard"] != standard:
+                        continue
+                    if exact_chapter and row["chapter_id"] != exact_chapter:
+                        continue
+                    verified_facts.append(f)
+        entity_facts = verified_facts
         # Deduplicate real source pages when building CitationItems
         citations: list[CitationItem] = []
         seen_pages: set[tuple[str, Any]] = set()

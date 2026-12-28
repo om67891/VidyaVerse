@@ -1,0 +1,17 @@
+SCENE_ID: history_chapter_15_s04
+CHAPTER: 15 — A Memorable Ceremony (printed pp. 57-59)
+SCENE_TITLE: Waters of seven sacred rivers
+PALETTE: Ceremonial maroon, gleaming warm gold, ivory silk, marigold saffron, clear blue Raigad sky.
+
+STYLE:
+Original hand-painted 2D animated storybook illustration inspired by warm gouache and watercolor textures, natural human proportions, expressive respectful faces, detailed 17th-century Maharashtrian basalt forts and tiled-roof villages, soft painterly lighting. 16:9 widescreen, NO text/logos/watermarks/baked-in captions, lower-left third reserved as calm low-detail caption safe area.
+
+CHARACTER_REFERENCES:
+- Chhatrapati Shivaji Maharaj (Adult): Trimmed dark beard, warm ivory/cream angarkha with subtle gold border, rich crimson-and-gold Maratha pagadi, pearl necklace (in Ch 15 coronation: royal maroon and gold ceremonial attire).
+- Gagabhatt: Distinguished elder Vedic scholar from Varanasi in crisp white/ivory dhoti and angavastra shawl, holding ritual texts.
+
+VISUAL_PROMPT:
+Radiant golden morning pavilion: Gagabhatt in crisp ivory shawl holding a gleaming pierced golden vessel dripping fine glittering streams of water gently above dignified adult Shivaji seated serenely in royal maroon-and-gold attire; soft flower petals floating, music mood; calm lower-left carpet; no text.
+
+NEGATIVE_CONSTRAINTS:
+No text, letters, numbers, Devanagari script, banners with words, logos, watermarks, UI boxes, borders, graphic blood/violence, or modern objects.

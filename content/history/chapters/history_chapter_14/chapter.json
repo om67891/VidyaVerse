@@ -1,0 +1,671 @@
+{
+  "schema_version": "1.0",
+  "chapter_id": "history_chapter_14",
+  "number": 14,
+  "title": "The Fort is captured but the Lion is dead",
+  "printed_pages": "53-56",
+  "physical_pages": "63-66",
+  "visual_palette": "Deep night indigo, torchlight amber, towering dark basalt cliff, solemn crimson-gold dawn.",
+  "editorial_focus": "Honor Tanaji's devotion, Suryaji's leadership, and note the textbook says five or six men climbed first and dropped a rope (do NOT present the Ghorpad monitor-lizard legend as verified fact).",
+  "objectives": [
+    {
+      "id": "h14_o1",
+      "label": "Jijamata's wish to recapture Kondana"
+    },
+    {
+      "id": "h14_o2",
+      "label": "Tanaji Malusare of Umrathe"
+    },
+    {
+      "id": "h14_o3",
+      "label": "Prioritizing Kondana over Raiba's wedding"
+    },
+    {
+      "id": "h14_o4",
+      "label": "Udaybhan guarding the two main gates"
+    },
+    {
+      "id": "h14_o5",
+      "label": "Tanaji and Suryaji's two-pronged plan"
+    },
+    {
+      "id": "h14_o6",
+      "label": "Scaling the western cliff by rope"
+    },
+    {
+      "id": "h14_o7",
+      "label": "Suryaji rallying the Mavlas"
+    },
+    {
+      "id": "h14_o8",
+      "label": "Kondana renamed Sinhagad in 1670"
+    }
+  ],
+  "scene_count": 9,
+  "quiz_count": 10,
+  "review_status": "needs_review",
+  "scenes": [
+    {
+      "scene_id": "history_chapter_14_s01",
+      "chapter_id": "history_chapter_14",
+      "order": 1,
+      "title": "Jijamata's wish for Kondana",
+      "printed_pages": "53",
+      "evidence_ids": [
+        "EV_14_53"
+      ],
+      "objective_ids": [
+        "h14_o1"
+      ],
+      "character_ids": [
+        "jijabai_mature",
+        "shivaji_adult"
+      ],
+      "alt_text": "Jijamata and Shivaji standing at a high terrace looking sadly toward distant Fort Kondana in Moghul hands.",
+      "narration_en": "Even after Agra, the twenty-three forts from the treaty still remained with the Moghuls. Strong Fort Kondana weighed heavily on Jijamata's heart—it was unsafe in enemy hands. Shivaji agreed completely and wondered who could lead such a daring mission.",
+      "narration_hi": "आगरा से लौटने के बाद भी पुरंदर की संधि वाले तेईस किले मुगलों के पास ही थे। उनमें कोंडाणा किला सबसे मज़बूत था और जिजाबाई का मन उसके लिए चिंतित रहता था। शिवाजी भी कोंडाणा वापस लेना चाहते थे और ऐसे वीर की तलाश में थे जो यह कठिन अभियान सँभाल सके।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_14_s01_b01",
+          "order": 1,
+          "text": "Even after Agra, the twenty-three forts from the treaty still remained with the Moghuls.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_14_s01_b02",
+          "order": 2,
+          "text": "Strong Fort Kondana weighed heavily on Jijamata's heart—it was unsafe in enemy hands.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_14_s01_b03",
+          "order": 3,
+          "text": "Shivaji agreed completely and wondered who could lead such a daring mission.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 18,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_14_s01.en",
+          "duration_ms": 22092
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_14_s01.txt"
+    },
+    {
+      "scene_id": "history_chapter_14_s02",
+      "chapter_id": "history_chapter_14",
+      "order": 2,
+      "title": "Wedding preparations at Umrathe",
+      "printed_pages": "53-54",
+      "evidence_ids": [
+        "EV_14_53",
+        "EV_14_54"
+      ],
+      "objective_ids": [
+        "h14_o2",
+        "h14_o3"
+      ],
+      "character_ids": [
+        "tanaji_malusare"
+      ],
+      "alt_text": "Festive village courtyard in Umrathe decorated with mango leaves as proud father Tanaji prepares wedding invitations.",
+      "narration_en": "Tanaji Malusare, Shivaji's loyal friend from Umrathe near Mahad, was preparing for his son Raiba's wedding. With only four days left, he travelled with Shelarmama to invite Shivaji and Maasaheb personally. He carried joyful festival plans—yet his love for Swaraj burned even brighter.",
+      "narration_hi": "कोंकण के महाड के पास उमरठे गाँव के तानाजी मालुसरे अपने पुत्र रायबा के विवाह की तैयारी में व्यस्त थे। विवाह में केवल चार दिन बचे थे, तब वे शेलारमामा के साथ शिवाजी और माँसाहेब को निमंत्रण देने पहुँचे। उनके मन में उत्सव की खुशी भी थी और स्वराज्य के प्रति अपार निष्ठा भी।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_14_s02_b01",
+          "order": 1,
+          "text": "Tanaji Malusare, Shivaji's loyal friend from Umrathe near Mahad, was preparing for his son Raiba's wedding.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_14_s02_b02",
+          "order": 2,
+          "text": "With only four days left, he travelled with Shelarmama to invite Shivaji and Maasaheb personally.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_14_s02_b03",
+          "order": 3,
+          "text": "He carried joyful festival plans—yet his love for Swaraj burned even brighter.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 20,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_14_s02.en",
+          "duration_ms": 25408
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_14_s02.txt"
+    },
+    {
+      "scene_id": "history_chapter_14_s03",
+      "chapter_id": "history_chapter_14",
+      "order": 3,
+      "title": "Kondana's marriage first",
+      "printed_pages": "54",
+      "evidence_ids": [
+        "EV_14_54"
+      ],
+      "objective_ids": [
+        "h14_o3"
+      ],
+      "character_ids": [
+        "shivaji_adult",
+        "tanaji_malusare",
+        "jijabai_mature"
+      ],
+      "alt_text": "Tanaji respectfully kneeling to ask Shivaji's blessing to lead the Kondana campaign before Raiba's wedding.",
+      "narration_en": "Hearing Shivaji could not attend Raiba's wedding because of the Kondana campaign, Tanaji spoke at once. 'Maharaj, while Tanaji lives, you must not risk yourself! First let me wed Kondana; Raiba's wedding can wait!' Taking their blessings with pride, Tanaji took full command of the campaign.",
+      "narration_hi": "जब तानाजी ने सुना कि कोंडाणा अभियान के कारण शिवाजी रायबा के विवाह में नहीं आ सकेंगे, तो उन्होंने तुरंत कहा, 'महाराज, तानाजी के जीवित रहते आप यह जोखिम क्यों उठाएँ? पहले कोंडाणा का विवाह होगा, रायबा का विवाह बाद में होगा!' उनका आशीर्वाद लेकर तानाजी अभियान पर निकल पड़े।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_14_s03_b01",
+          "order": 1,
+          "text": "Hearing Shivaji could not attend Raiba's wedding because of the Kondana campaign, Tanaji spoke at once.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_14_s03_b02",
+          "order": 2,
+          "text": "'Maharaj, while Tanaji lives, you must not risk yourself! First let me wed Kondana; Raiba's wedding can wait!'",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_14_s03_b03",
+          "order": 3,
+          "text": "Taking their blessings with pride, Tanaji took full command of the campaign.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 21,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_14_s03.en",
+          "duration_ms": 26728
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_14_s03.txt"
+    },
+    {
+      "scene_id": "history_chapter_14_s04",
+      "chapter_id": "history_chapter_14",
+      "order": 4,
+      "title": "A clever night plan",
+      "printed_pages": "54-55",
+      "evidence_ids": [
+        "EV_14_54",
+        "EV_14_55"
+      ],
+      "objective_ids": [
+        "h14_o4",
+        "h14_o5"
+      ],
+      "character_ids": [
+        "tanaji_malusare",
+        "suryaji_malusare"
+      ],
+      "alt_text": "Tanaji and younger brother Suryaji examining the dark steep western cliff of Kondana from forested shadows.",
+      "narration_en": "Vigorous Rajput officer Udaybhan guarded Kondana's two main gates heavily. Tanaji quietly spotted one unguarded spot—the sheer steep cliff on the western side. Plan set: Tanaji and 300 Mavlas would climb the cliff, open Kalyan gate, and welcome Suryaji's 500 men.",
+      "narration_hi": "किलेदार उदयभान के सैनिकों ने कोंडाणा के दोनों मुख्य द्वारों पर कड़ा पहरा रखा था। निरीक्षण के बाद तानाजी ने पश्चिमी दिशा की खड़ी और बिना पहरे वाली चट्टान चुनी। योजना तय हुई: तानाजी 300 मावळों के साथ चट्टान चढ़कर कल्याण दरवाज़ा खोलेंगे और सूर्याजी 500 सैनिकों के साथ भीतर आएँगे।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_14_s04_b01",
+          "order": 1,
+          "text": "Vigorous Rajput officer Udaybhan guarded Kondana's two main gates heavily.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_14_s04_b02",
+          "order": 2,
+          "text": "Tanaji quietly spotted one unguarded spot—the sheer steep cliff on the western side.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_14_s04_b03",
+          "order": 3,
+          "text": "Plan set: Tanaji and 300 Mavlas would climb the cliff, open Kalyan gate, and welcome Suryaji's 500 men.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 19,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_14_s04.en",
+          "duration_ms": 25912
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_14_s04.txt"
+    },
+    {
+      "scene_id": "history_chapter_14_s05",
+      "chapter_id": "history_chapter_14",
+      "order": 5,
+      "title": "Scaling the sheer cliff",
+      "printed_pages": "55",
+      "evidence_ids": [
+        "EV_14_55"
+      ],
+      "objective_ids": [
+        "h14_o6"
+      ],
+      "character_ids": [
+        "tanaji_malusare"
+      ],
+      "alt_text": "Determined Mavlas carefully climbing a thick hemp rope anchored to a sturdy tree atop Kondana's dark western precipice.",
+      "narration_en": "Under a quiet dark sky filled with crickets, five or six skilled climbers scaled the sheer cliff by handholds. Reaching the top safely, they tied a thick rope to a strong tree and lowered it down. One by one, Tanaji and his three hundred Mavlas climbed silently into the fort.",
+      "narration_hi": "अँधेरी रात में झींगुरों की आवाज़ के बीच पाँच-छह फुर्तीले मावळा चट्टानों के सहारे सबसे पहले ऊपर चढ़ गए। शिखर पर पहुँचकर उन्होंने मज़बूत पेड़ से मोटा रस्सा बाँधकर नीचे लटका दिया। उसी रस्से के सहारे तानाजी और उनके 300 साथी चुपचाप किले पर चढ़ गए।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_14_s05_b01",
+          "order": 1,
+          "text": "Under a quiet dark sky filled with crickets, five or six skilled climbers scaled the sheer cliff by handholds.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_14_s05_b02",
+          "order": 2,
+          "text": "Reaching the top safely, they tied a thick rope to a strong tree and lowered it down.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_14_s05_b03",
+          "order": 3,
+          "text": "One by one, Tanaji and his three hundred Mavlas climbed silently into the fort.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 23,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_14_s05.en",
+          "duration_ms": 24196
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_14_s05.txt"
+    },
+    {
+      "scene_id": "history_chapter_14_s06",
+      "chapter_id": "history_chapter_14",
+      "order": 6,
+      "title": "Opening Kalyan gate",
+      "printed_pages": "55",
+      "evidence_ids": [
+        "EV_14_55"
+      ],
+      "objective_ids": [
+        "h14_o5"
+      ],
+      "character_ids": [
+        "suryaji_malusare"
+      ],
+      "alt_text": "Heavy wooden doors of Kalyan gate swinging open under amber torchlight as Suryaji's disciplined Mavlas hurry inside.",
+      "narration_en": "At the same hour, Suryaji waited alertly outside the sturdy Kalyan gate. As soon as the alarm drums sounded, Tanaji's men threw the heavy gate open wide. Suryaji's five hundred Mavlas poured up the steps to join the night battle.",
+      "narration_hi": "उसी समय सूर्याजी बाहर कल्याण दरवाज़े पर संकेत की प्रतीक्षा कर रहे थे। किले के भीतर नगाड़ा बजते ही तानाजी के साथियों ने भारी दरवाज़ा खोल दिया। सूर्याजी अपने 500 सैनिकों के साथ तेज़ी से भीतर प्रवेश कर गए।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_14_s06_b01",
+          "order": 1,
+          "text": "At the same hour, Suryaji waited alertly outside the sturdy Kalyan gate.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_14_s06_b02",
+          "order": 2,
+          "text": "As soon as the alarm drums sounded, Tanaji's men threw the heavy gate open wide.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_14_s06_b03",
+          "order": 3,
+          "text": "Suryaji's five hundred Mavlas poured up the steps to join the night battle.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 18,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_14_s06.en",
+          "duration_ms": 20991
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_14_s06.txt"
+    },
+    {
+      "scene_id": "history_chapter_14_s07",
+      "chapter_id": "history_chapter_14",
+      "order": 7,
+      "title": "Lion-hearted courage",
+      "printed_pages": "55",
+      "evidence_ids": [
+        "EV_14_55"
+      ],
+      "objective_ids": [
+        "h14_o7"
+      ],
+      "character_ids": [
+        "tanaji_malusare"
+      ],
+      "alt_text": "Heroic non-graphic silhouette of Tanaji standing firmly under dancing amber torches atop Kondana's ramparts.",
+      "narration_en": "Under the glow of dancing torches, Tanaji stood courageously against Udaybhan. Even when his shield broke, he wrapped his upper garment around his forearm and stood unshaken. Both brave commanders fell in the fierce night struggle atop the mountain.",
+      "narration_hi": "नाचती मशालों की रोशनी में तानाजी पूरी वीरता के साथ उदयभान के सामने डटे रहे। ढाल टूट जाने पर भी उन्होंने अपना उपरना हाथ पर लपेटकर साहस से मुकाबला जारी रखा। उस भीषण रात्रि संघर्ष में दोनों बहादुर योद्धा वीरगति को प्राप्त हुए।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_14_s07_b01",
+          "order": 1,
+          "text": "Under the glow of dancing torches, Tanaji stood courageously against Udaybhan.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_14_s07_b02",
+          "order": 2,
+          "text": "Even when his shield broke, he wrapped his upper garment around his forearm and stood unshaken.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_14_s07_b03",
+          "order": 3,
+          "text": "Both brave commanders fell in the fierce night struggle atop the mountain.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 18,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_14_s07.en",
+          "duration_ms": 21379
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_14_s07.txt"
+    },
+    {
+      "scene_id": "history_chapter_14_s08",
+      "chapter_id": "history_chapter_14",
+      "order": 8,
+      "title": "Suryaji rallies the Mavlas",
+      "printed_pages": "55-56",
+      "evidence_ids": [
+        "EV_14_55",
+        "EV_14_56"
+      ],
+      "objective_ids": [
+        "h14_o7"
+      ],
+      "character_ids": [
+        "suryaji_malusare"
+      ],
+      "alt_text": "Resolute Suryaji standing firmly beside a cut rope at dawn above the cliff urging discouraged comrades forward.",
+      "narration_en": "Heartbroken at losing Tanaji, the stunned Mavlas began retreating toward the cliff. Hiding his own grief, brother Suryaji cut the climbing rope so nobody could turn back. 'Do not leave your father's battle unfinished!' he cried—and together they won the fort.",
+      "narration_hi": "तानाजी के गिरने से हताश मावळा पीछे हटने लगे, तब सूर्याजी ने अपना दुख दबाकर आगे का रास्ता सँभाला। उन्होंने चढ़ने वाला रस्सा काट दिया और दृढ़ स्वर में कहा, 'अपने पिता जैसे नेता का संघर्ष अधूरा मत छोड़ो!' उनके शब्दों ने सैनिकों में नया जोश भर दिया और किला जीत लिया गया।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_14_s08_b01",
+          "order": 1,
+          "text": "Heartbroken at losing Tanaji, the stunned Mavlas began retreating toward the cliff.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_14_s08_b02",
+          "order": 2,
+          "text": "Hiding his own grief, brother Suryaji cut the climbing rope so nobody could turn back.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_14_s08_b03",
+          "order": 3,
+          "text": "'Do not leave your father's battle unfinished!' he cried—and together they won the fort.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 19,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_14_s08.en",
+          "duration_ms": 23086
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_14_s08.txt"
+    },
+    {
+      "scene_id": "history_chapter_14_s09",
+      "chapter_id": "history_chapter_14",
+      "order": 9,
+      "title": "Kondana becomes Sinhagad, 1670",
+      "printed_pages": "56",
+      "evidence_ids": [
+        "EV_14_56"
+      ],
+      "objective_ids": [
+        "h14_o8"
+      ],
+      "character_ids": [
+        "shivaji_adult",
+        "jijabai_mature"
+      ],
+      "alt_text": "Golden solemn sunrise glowing over Fort Sinhagad's summit ramparts as a saffron flag flutters proudly.",
+      "narration_en": "When news reached Rajgad in 1670, joy and sorrow filled the hearts of Shivaji and Jijamata. In grief, Shivaji spoke the immortal words: 'The fort is won, but the lion is dead!' Forever after, Kondana was named Sinhagad—and Shivaji himself visited Umrathe for Raiba's wedding.",
+      "narration_hi": "सन् 1670 में जब यह समाचार राजगड पहुँचा, तो विजय की खुशी और तानाजी को खोने का गहरा दुख साथ आया। शिवाजी महाराज ने कहा, 'गड आला, पण सिंह गेला—किला तो मिल गया, पर हमारा सिंह चला गया!' उसी दिन से कोंडाणा का नाम 'सिंहगड' पड़ा और शिवाजी स्वयं उमरठे जाकर रायबा का विवाह करवा आए।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_14_s09_b01",
+          "order": 1,
+          "text": "When news reached Rajgad in 1670, joy and sorrow filled the hearts of Shivaji and Jijamata.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_14_s09_b02",
+          "order": 2,
+          "text": "In grief, Shivaji spoke the immortal words: 'The fort is won, but the lion is dead!'",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_14_s09_b03",
+          "order": 3,
+          "text": "Forever after, Kondana was named Sinhagad—and Shivaji himself visited Umrathe for Raiba's wedding.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 20,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_14_s09.en",
+          "duration_ms": 28317
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_14_s09.txt"
+    }
+  ]
+}

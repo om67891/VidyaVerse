@@ -1,0 +1,361 @@
+{
+  "schema_version": "1.0",
+  "chapter_id": "history_chapter_03",
+  "visibility": "SERVER_ONLY_ANSWER_KEYS",
+  "question_count": 10,
+  "questions": [
+    {
+      "id": "history_chapter_03_q01",
+      "question_number": 1,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h03_o1"
+      ],
+      "evidence_ids": [
+        "EV_03_08"
+      ],
+      "prompt": "What was a Maratha Sardar?",
+      "options": [
+        {
+          "id": "history_chapter_03_q01_o1",
+          "text": "A forest woodcutter"
+        },
+        {
+          "id": "history_chapter_03_q01_o2",
+          "text": "A temple drummer only"
+        },
+        {
+          "id": "history_chapter_03_q01_o3",
+          "text": "A leader who served a Sultan with his own loyal troops"
+        },
+        {
+          "id": "history_chapter_03_q01_o4",
+          "text": "A shipbuilder in Europe"
+        }
+      ],
+      "correct_option_id": "history_chapter_03_q01_o3",
+      "correct_index": 2,
+      "explanation": "A Sardar was a noble leader commanding troops in a Sultan's service, often granted land revenue rights called a jagir.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_03_q02",
+      "question_number": 2,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h03_o2"
+      ],
+      "evidence_ids": [
+        "EV_03_10"
+      ],
+      "prompt": "In which village did the Bhonsale family hold Patil rights?",
+      "options": [
+        {
+          "id": "history_chapter_03_q02_o1",
+          "text": "Verul"
+        },
+        {
+          "id": "history_chapter_03_q02_o2",
+          "text": "Jinji"
+        },
+        {
+          "id": "history_chapter_03_q02_o3",
+          "text": "Surat"
+        },
+        {
+          "id": "history_chapter_03_q02_o4",
+          "text": "Mathura"
+        }
+      ],
+      "correct_option_id": "history_chapter_03_q02_o1",
+      "correct_index": 0,
+      "explanation": "Babaji Raje and Maloji Raje Bhonsale held the Patil rights of Verul.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_03_q03",
+      "question_number": 3,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h03_o3"
+      ],
+      "evidence_ids": [
+        "EV_03_10",
+        "EV_03_11"
+      ],
+      "prompt": "Who restored the Ghrushneshwar temple at Verul?",
+      "options": [
+        {
+          "id": "history_chapter_03_q03_o1",
+          "text": "Siddi Jauhar"
+        },
+        {
+          "id": "history_chapter_03_q03_o2",
+          "text": "Maloji Raje Bhonsale"
+        },
+        {
+          "id": "history_chapter_03_q03_o3",
+          "text": "Mirza Raje Jaising"
+        },
+        {
+          "id": "history_chapter_03_q03_o4",
+          "text": "Afzalkhan"
+        }
+      ],
+      "correct_option_id": "history_chapter_03_q03_o2",
+      "correct_index": 1,
+      "explanation": "Maloji Raje Bhonsale restored the Ghrushneshwar temple at Verul to its original condition.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_03_q04",
+      "question_number": 4,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h03_o4"
+      ],
+      "evidence_ids": [
+        "EV_03_10"
+      ],
+      "prompt": "Which Vazir of Nizamshah recommended Maloji Raje for a jagir?",
+      "options": [
+        {
+          "id": "history_chapter_03_q04_o1",
+          "text": "Malik Amber"
+        },
+        {
+          "id": "history_chapter_03_q04_o2",
+          "text": "Dilerkhan"
+        },
+        {
+          "id": "history_chapter_03_q04_o3",
+          "text": "Shaistakhan"
+        },
+        {
+          "id": "history_chapter_03_q04_o4",
+          "text": "Fattekhan"
+        }
+      ],
+      "correct_option_id": "history_chapter_03_q04_o1",
+      "correct_index": 0,
+      "explanation": "Malik Amber, the capable Chief Minister of Nizamshah, recommended Maloji Raje.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_03_q05",
+      "question_number": 5,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h03_o5"
+      ],
+      "evidence_ids": [
+        "EV_03_10"
+      ],
+      "prompt": "Who was the younger brother of Maloji Raje Bhonsale?",
+      "options": [
+        {
+          "id": "history_chapter_03_q05_o1",
+          "text": "Vithoji Raje"
+        },
+        {
+          "id": "history_chapter_03_q05_o2",
+          "text": "Sharifji Raje"
+        },
+        {
+          "id": "history_chapter_03_q05_o3",
+          "text": "Tanaji Malusare"
+        },
+        {
+          "id": "history_chapter_03_q05_o4",
+          "text": "Sambhaji"
+        }
+      ],
+      "correct_option_id": "history_chapter_03_q05_o1",
+      "correct_index": 0,
+      "explanation": "Babaji Raje Bhonsale had two sons: Maloji (elder) and Vithoji (younger).",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_03_q06",
+      "question_number": 6,
+      "type": "mcq",
+      "difficulty": "medium",
+      "objective_ids": [
+        "h03_o6"
+      ],
+      "evidence_ids": [
+        "EV_03_10"
+      ],
+      "prompt": "From which family did Maloji Raje's wife Umabai come?",
+      "options": [
+        {
+          "id": "history_chapter_03_q06_o1",
+          "text": "Ghorpades of Mudhol"
+        },
+        {
+          "id": "history_chapter_03_q06_o2",
+          "text": "Nimbalkars of Phaltan"
+        },
+        {
+          "id": "history_chapter_03_q06_o3",
+          "text": "Moreys of Javali"
+        },
+        {
+          "id": "history_chapter_03_q06_o4",
+          "text": "Jadhavs of Sindkhed"
+        }
+      ],
+      "correct_option_id": "history_chapter_03_q06_o2",
+      "correct_index": 1,
+      "explanation": "Umabai belonged to the Nimbalkar house of Phaltan.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_03_q07",
+      "question_number": 7,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h03_o7"
+      ],
+      "evidence_ids": [
+        "EV_03_10"
+      ],
+      "prompt": "Who were the two sons of Maloji Raje and Umabai?",
+      "options": [
+        {
+          "id": "history_chapter_03_q07_o1",
+          "text": "Shivaji and Sambhaji"
+        },
+        {
+          "id": "history_chapter_03_q07_o2",
+          "text": "Babaji and Vithoji"
+        },
+        {
+          "id": "history_chapter_03_q07_o3",
+          "text": "Shahaji Raje and Sharifji Raje"
+        },
+        {
+          "id": "history_chapter_03_q07_o4",
+          "text": "Tanaji and Suryaji"
+        }
+      ],
+      "correct_option_id": "history_chapter_03_q07_o3",
+      "correct_index": 2,
+      "explanation": "Maloji Raje and Umabai had two sons: Shahaji Raje and Sharifji Raje.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_03_q08",
+      "question_number": 8,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h03_o8"
+      ],
+      "evidence_ids": [
+        "EV_03_10",
+        "EV_03_11"
+      ],
+      "prompt": "Which jagir was bestowed upon Maloji Raje by Nizamshah?",
+      "options": [
+        {
+          "id": "history_chapter_03_q08_o1",
+          "text": "Bijapur and Golconda"
+        },
+        {
+          "id": "history_chapter_03_q08_o2",
+          "text": "Pune and Supe Parganas"
+        },
+        {
+          "id": "history_chapter_03_q08_o3",
+          "text": "Jinji and Vellore"
+        },
+        {
+          "id": "history_chapter_03_q08_o4",
+          "text": "Agra and Mathura"
+        }
+      ],
+      "correct_option_id": "history_chapter_03_q08_o2",
+      "correct_index": 1,
+      "explanation": "On Malik Amber's advice, Nizamshah conferred the jagir of Pune and Supe Parganas on Maloji Raje.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_03_q09",
+      "question_number": 9,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h03_o9"
+      ],
+      "evidence_ids": [
+        "EV_03_10",
+        "EV_03_11"
+      ],
+      "prompt": "Who was Jijabai's father?",
+      "options": [
+        {
+          "id": "history_chapter_03_q09_o1",
+          "text": "Chandrarao Morey of Javali"
+        },
+        {
+          "id": "history_chapter_03_q09_o2",
+          "text": "Babaji Raje Bhonsale"
+        },
+        {
+          "id": "history_chapter_03_q09_o3",
+          "text": "Lakhujirao Jadhav of Sindkhed"
+        },
+        {
+          "id": "history_chapter_03_q09_o4",
+          "text": "Baji Prabhu Deshpande"
+        }
+      ],
+      "correct_option_id": "history_chapter_03_q09_o3",
+      "correct_index": 2,
+      "explanation": "Jijabai was the daughter of Lakhujirao Jadhav of Sindkhed.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_03_q10",
+      "question_number": 10,
+      "type": "mcq",
+      "difficulty": "medium",
+      "objective_ids": [
+        "h03_o10"
+      ],
+      "evidence_ids": [
+        "EV_03_10"
+      ],
+      "prompt": "Who were Shivaji Maharaj's paternal grandparents?",
+      "options": [
+        {
+          "id": "history_chapter_03_q10_o1",
+          "text": "Lakhujirao and Jijabai"
+        },
+        {
+          "id": "history_chapter_03_q10_o2",
+          "text": "Shahaji and Sharifji"
+        },
+        {
+          "id": "history_chapter_03_q10_o3",
+          "text": "Vithoji and Saibai"
+        },
+        {
+          "id": "history_chapter_03_q10_o4",
+          "text": "Maloji Raje and Umabai"
+        }
+      ],
+      "correct_option_id": "history_chapter_03_q10_o4",
+      "correct_index": 3,
+      "explanation": "Maloji Raje and Umabai were Shahaji Raje's parents, making them Shivaji Maharaj's paternal grandparents.",
+      "review_status": "needs_review"
+    }
+  ]
+}

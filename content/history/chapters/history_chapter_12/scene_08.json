@@ -1,0 +1,71 @@
+{
+  "scene_id": "history_chapter_12_s08",
+  "chapter_id": "history_chapter_12",
+  "order": 8,
+  "title": "Meeting Mirza Raje Jaising",
+  "printed_pages": "47-48",
+  "evidence_ids": [
+    "EV_12_47",
+    "EV_12_48"
+  ],
+  "objective_ids": [
+    "h12_o6",
+    "h12_o7"
+  ],
+  "character_ids": [
+    "shivaji_adult",
+    "mirza_raja_jaising"
+  ],
+  "alt_text": "Shivaji Maharaj and elder diplomat Mirza Raje Jaising seated respectfully in conversation inside an open royal pavilion.",
+  "narration_en": "Shivaji went personally to speak with Mirza Raje Jaising, appealing for peace across the land. A shrewd diplomat, Jaising persuaded Shivaji to sign a formal treaty with Emperor Aurangzeb. Both leaders treated each other with calm respect inside the meeting pavilion.",
+  "narration_hi": "शिवाजी स्वयं मिर्ज़ा राजे जयसिंह से मिलने गए और कहा कि इन युद्धों से जनता बहुत कष्ट उठा रही है। चतुर कूटनीतिज्ञ जयसिंह ने शिवाजी को मुगल सम्राट के साथ संधि करने के लिए राज़ी किया। दोनों नेताओं ने आपसी सम्मान के साथ बातचीत की।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_12_s08_b01",
+      "order": 1,
+      "text": "Shivaji went personally to speak with Mirza Raje Jaising, appealing for peace across the land.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_12_s08_b02",
+      "order": 2,
+      "text": "A shrewd diplomat, Jaising persuaded Shivaji to sign a formal treaty with Emperor Aurangzeb.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_12_s08_b03",
+      "order": 3,
+      "text": "Both leaders treated each other with calm respect inside the meeting pavilion.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 19,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_12_s08.en",
+      "duration_ms": 22863
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_12_s08.txt"
+}

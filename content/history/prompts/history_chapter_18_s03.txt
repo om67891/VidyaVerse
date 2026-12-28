@@ -1,0 +1,16 @@
+SCENE_ID: history_chapter_18_s03
+CHAPTER: 18 — Management of the Welfare State of Swaraj (printed pp. 70)
+SCENE_TITLE: Ministers and their duties
+PALETTE: Lush ecological green, clear water blue, warm market saffron, golden heritage sunlight.
+
+STYLE:
+Original hand-painted 2D animated storybook illustration inspired by warm gouache and watercolor textures, natural human proportions, expressive respectful faces, detailed 17th-century Maharashtrian basalt forts and tiled-roof villages, soft painterly lighting. 16:9 widescreen, NO text/logos/watermarks/baked-in captions, lower-left third reserved as calm low-detail caption safe area.
+
+CHARACTER_REFERENCES:
+- (Environment / non-named group scene)
+
+VISUAL_PROMPT:
+Warm architectural courtyard gallery showing four calm governance duties side by side: scribe sealing correspondence, accountant writing revenue ledger, elder judge listening fairly to two villagers, and guard chief overseeing neat fort patrol; zero text boxes; calm lower-left paving.
+
+NEGATIVE_CONSTRAINTS:
+No text, letters, numbers, Devanagari script, banners with words, logos, watermarks, UI boxes, borders, graphic blood/violence, or modern objects.

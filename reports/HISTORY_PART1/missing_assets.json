@@ -1,0 +1,1497 @@
+{
+  "schema_version": "1.0",
+  "artwork_missing_count": 165,
+  "artwork_missing": [
+    {
+      "scene_id": "history_chapter_02_s01",
+      "chapter_id": "history_chapter_02",
+      "title": "A society in need of kindness",
+      "prompt_file": "content/history/prompts/history_chapter_02_s01.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_02_s02",
+      "chapter_id": "history_chapter_02",
+      "title": "Chakradhar Swami",
+      "prompt_file": "content/history/prompts/history_chapter_02_s02.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_02_s03",
+      "chapter_id": "history_chapter_02",
+      "title": "Sant Namdeo",
+      "prompt_file": "content/history/prompts/history_chapter_02_s03.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_02_s04",
+      "chapter_id": "history_chapter_02",
+      "title": "Namdeo beyond Maharashtra",
+      "prompt_file": "content/history/prompts/history_chapter_02_s04.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_02_s05",
+      "chapter_id": "history_chapter_02",
+      "title": "Dnyaneshwar and his siblings",
+      "prompt_file": "content/history/prompts/history_chapter_02_s05.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_02_s06",
+      "chapter_id": "history_chapter_02",
+      "title": "Learning through Marathi",
+      "prompt_file": "content/history/prompts/history_chapter_02_s06.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_02_s07",
+      "chapter_id": "history_chapter_02",
+      "title": "Sant Eknath",
+      "prompt_file": "content/history/prompts/history_chapter_02_s07.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_02_s08",
+      "chapter_id": "history_chapter_02",
+      "title": "Eknath's teachings",
+      "prompt_file": "content/history/prompts/history_chapter_02_s08.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_02_s09",
+      "chapter_id": "history_chapter_02",
+      "title": "Sant Tukaram and Dehu",
+      "prompt_file": "content/history/prompts/history_chapter_02_s09.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_02_s10",
+      "chapter_id": "history_chapter_02",
+      "title": "Tukaram and compassion",
+      "prompt_file": "content/history/prompts/history_chapter_02_s10.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_02_s11",
+      "chapter_id": "history_chapter_02",
+      "title": "Samarth Ramdas",
+      "prompt_file": "content/history/prompts/history_chapter_02_s11.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_02_s12",
+      "chapter_id": "history_chapter_02",
+      "title": "What the saints gave Maharashtra",
+      "prompt_file": "content/history/prompts/history_chapter_02_s12.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_03_s01",
+      "chapter_id": "history_chapter_03",
+      "title": "A period of unrest",
+      "prompt_file": "content/history/prompts/history_chapter_03_s01.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_03_s02",
+      "chapter_id": "history_chapter_03",
+      "title": "The Maratha Sardars",
+      "prompt_file": "content/history/prompts/history_chapter_03_s02.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_03_s03",
+      "chapter_id": "history_chapter_03",
+      "title": "The tradition of bravery",
+      "prompt_file": "content/history/prompts/history_chapter_03_s03.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_03_s04",
+      "chapter_id": "history_chapter_03",
+      "title": "Ghrushneshwar at Verul",
+      "prompt_file": "content/history/prompts/history_chapter_03_s04.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_03_s05",
+      "chapter_id": "history_chapter_03",
+      "title": "The Bhonsale family roots",
+      "prompt_file": "content/history/prompts/history_chapter_03_s05.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_03_s06",
+      "chapter_id": "history_chapter_03",
+      "title": "Maloji and his responsibilities",
+      "prompt_file": "content/history/prompts/history_chapter_03_s06.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_03_s07",
+      "chapter_id": "history_chapter_03",
+      "title": "Umabai and her sons",
+      "prompt_file": "content/history/prompts/history_chapter_03_s07.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_03_s08",
+      "chapter_id": "history_chapter_03",
+      "title": "Shahaji Raje",
+      "prompt_file": "content/history/prompts/history_chapter_03_s08.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_03_s09",
+      "chapter_id": "history_chapter_03",
+      "title": "Jijabai and the Jadhav family",
+      "prompt_file": "content/history/prompts/history_chapter_03_s09.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_03_s10",
+      "chapter_id": "history_chapter_03",
+      "title": "Shahaji's changing times",
+      "prompt_file": "content/history/prompts/history_chapter_03_s10.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_04_s01",
+      "chapter_id": "history_chapter_04",
+      "title": "The unsettled Deccan",
+      "prompt_file": "content/history/prompts/history_chapter_04_s01.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_04_s02",
+      "chapter_id": "history_chapter_04",
+      "title": "Fort Shivneri",
+      "prompt_file": "content/history/prompts/history_chapter_04_s02.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_04_s03",
+      "chapter_id": "history_chapter_04",
+      "title": "Birth of Shivaji",
+      "prompt_file": "content/history/prompts/history_chapter_04_s03.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_04_s04",
+      "chapter_id": "history_chapter_04",
+      "title": "Meet his parents",
+      "prompt_file": "content/history/prompts/history_chapter_04_s04.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_04_s05",
+      "chapter_id": "history_chapter_04",
+      "title": "Stories that shaped values",
+      "prompt_file": "content/history/prompts/history_chapter_04_s05.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_04_s06",
+      "chapter_id": "history_chapter_04",
+      "title": "Growing up with friends",
+      "prompt_file": "content/history/prompts/history_chapter_04_s06.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_04_s07",
+      "chapter_id": "history_chapter_04",
+      "title": "Shahaji's responsibilities",
+      "prompt_file": "content/history/prompts/history_chapter_04_s07.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_04_s08",
+      "chapter_id": "history_chapter_04",
+      "title": "A changing Nizamshahi",
+      "prompt_file": "content/history/prompts/history_chapter_04_s08.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_04_s09",
+      "chapter_id": "history_chapter_04",
+      "title": "Life in Karnatak",
+      "prompt_file": "content/history/prompts/history_chapter_04_s09.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_04_s10",
+      "chapter_id": "history_chapter_04",
+      "title": "Childhood lessons",
+      "prompt_file": "content/history/prompts/history_chapter_04_s10.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_05_s01",
+      "chapter_id": "history_chapter_05",
+      "title": "Learning begins",
+      "prompt_file": "content/history/prompts/history_chapter_05_s01.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_05_s02",
+      "chapter_id": "history_chapter_05",
+      "title": "Books and languages",
+      "prompt_file": "content/history/prompts/history_chapter_05_s02.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_05_s03",
+      "chapter_id": "history_chapter_05",
+      "title": "Practical skills",
+      "prompt_file": "content/history/prompts/history_chapter_05_s03.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_05_s04",
+      "chapter_id": "history_chapter_05",
+      "title": "Pune after unrest",
+      "prompt_file": "content/history/prompts/history_chapter_05_s04.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_05_s05",
+      "chapter_id": "history_chapter_05",
+      "title": "Dadaji Konddev",
+      "prompt_file": "content/history/prompts/history_chapter_05_s05.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_05_s06",
+      "chapter_id": "history_chapter_05",
+      "title": "Rebuilding the countryside",
+      "prompt_file": "content/history/prompts/history_chapter_05_s06.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_05_s07",
+      "chapter_id": "history_chapter_05",
+      "title": "Jijabai's lessons",
+      "prompt_file": "content/history/prompts/history_chapter_05_s07.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_05_s08",
+      "chapter_id": "history_chapter_05",
+      "title": "Learning from advisers",
+      "prompt_file": "content/history/prompts/history_chapter_05_s08.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_05_s09",
+      "chapter_id": "history_chapter_05",
+      "title": "The new regime",
+      "prompt_file": "content/history/prompts/history_chapter_05_s09.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_05_s10",
+      "chapter_id": "history_chapter_05",
+      "title": "Marriage and a new stage",
+      "prompt_file": "content/history/prompts/history_chapter_05_s10.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_06_s01",
+      "chapter_id": "history_chapter_06",
+      "title": "Raireshwar landscape",
+      "prompt_file": "content/history/prompts/history_chapter_06_s01.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_06_s02",
+      "chapter_id": "history_chapter_06",
+      "title": "A conversation about people's lives",
+      "prompt_file": "content/history/prompts/history_chapter_06_s02.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_06_s03",
+      "chapter_id": "history_chapter_06",
+      "title": "The oath in 1645",
+      "prompt_file": "content/history/prompts/history_chapter_06_s03.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_06_s04",
+      "chapter_id": "history_chapter_06",
+      "title": "What Swaraj means",
+      "prompt_file": "content/history/prompts/history_chapter_06_s04.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_06_s05",
+      "chapter_id": "history_chapter_06",
+      "title": "Jijabai's encouragement",
+      "prompt_file": "content/history/prompts/history_chapter_06_s05.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_06_s06",
+      "chapter_id": "history_chapter_06",
+      "title": "The Maval region",
+      "prompt_file": "content/history/prompts/history_chapter_06_s06.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_06_s07",
+      "chapter_id": "history_chapter_06",
+      "title": "Friends and cooperation",
+      "prompt_file": "content/history/prompts/history_chapter_06_s07.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_06_s08",
+      "chapter_id": "history_chapter_06",
+      "title": "The royal seal",
+      "prompt_file": "content/history/prompts/history_chapter_06_s08.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_06_s09",
+      "chapter_id": "history_chapter_06",
+      "title": "From promise to action",
+      "prompt_file": "content/history/prompts/history_chapter_06_s09.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_07_s01",
+      "chapter_id": "history_chapter_07",
+      "title": "Four powerful rulers",
+      "prompt_file": "content/history/prompts/history_chapter_07_s01.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_07_s02",
+      "chapter_id": "history_chapter_07",
+      "title": "Why forts mattered",
+      "prompt_file": "content/history/prompts/history_chapter_07_s02.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_07_s03",
+      "chapter_id": "history_chapter_07",
+      "title": "The steep ridge of Torana",
+      "prompt_file": "content/history/prompts/history_chapter_07_s03.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_07_s04",
+      "chapter_id": "history_chapter_07",
+      "title": "Ascending into Kanad Valley",
+      "prompt_file": "content/history/prompts/history_chapter_07_s04.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_07_s05",
+      "chapter_id": "history_chapter_07",
+      "title": "Teamwork across communities",
+      "prompt_file": "content/history/prompts/history_chapter_07_s05.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_07_s06",
+      "chapter_id": "history_chapter_07",
+      "title": "Honest treasure for Swaraj",
+      "prompt_file": "content/history/prompts/history_chapter_07_s06.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_07_s07",
+      "chapter_id": "history_chapter_07",
+      "title": "Rajgad, the first capital",
+      "prompt_file": "content/history/prompts/history_chapter_07_s07.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_07_s08",
+      "chapter_id": "history_chapter_07",
+      "title": "Diplomacy with Bijapur",
+      "prompt_file": "content/history/prompts/history_chapter_07_s08.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_07_s09",
+      "chapter_id": "history_chapter_07",
+      "title": "Swaraj gains strength",
+      "prompt_file": "content/history/prompts/history_chapter_07_s09.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_08_s01",
+      "chapter_id": "history_chapter_08",
+      "title": "Challenges from within",
+      "prompt_file": "content/history/prompts/history_chapter_08_s01.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_08_s02",
+      "chapter_id": "history_chapter_08",
+      "title": "Duty before family ties",
+      "prompt_file": "content/history/prompts/history_chapter_08_s02.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_08_s03",
+      "chapter_id": "history_chapter_08",
+      "title": "The dense valley of Javali",
+      "prompt_file": "content/history/prompts/history_chapter_08_s03.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_08_s04",
+      "chapter_id": "history_chapter_08",
+      "title": "A broken promise",
+      "prompt_file": "content/history/prompts/history_chapter_08_s04.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_08_s05",
+      "chapter_id": "history_chapter_08",
+      "title": "Campaign in Javali and Rairi",
+      "prompt_file": "content/history/prompts/history_chapter_08_s05.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_08_s06",
+      "chapter_id": "history_chapter_08",
+      "title": "Raigad joins Swaraj",
+      "prompt_file": "content/history/prompts/history_chapter_08_s06.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_08_s07",
+      "chapter_id": "history_chapter_08",
+      "title": "A watchtower on Bhorpya hill",
+      "prompt_file": "content/history/prompts/history_chapter_08_s07.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_09_s01",
+      "chapter_id": "history_chapter_09",
+      "title": "Anxiety in Bijapur court",
+      "prompt_file": "content/history/prompts/history_chapter_09_s01.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_09_s02",
+      "chapter_id": "history_chapter_09",
+      "title": "Afzalkhan steps forward",
+      "prompt_file": "content/history/prompts/history_chapter_09_s02.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_09_s03",
+      "chapter_id": "history_chapter_09",
+      "title": "Moving to Pratapgad",
+      "prompt_file": "content/history/prompts/history_chapter_09_s03.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_09_s04",
+      "chapter_id": "history_chapter_09",
+      "title": "Afzalkhan's tactics",
+      "prompt_file": "content/history/prompts/history_chapter_09_s04.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_09_s05",
+      "chapter_id": "history_chapter_09",
+      "title": "A cautious reply",
+      "prompt_file": "content/history/prompts/history_chapter_09_s05.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_09_s06",
+      "chapter_id": "history_chapter_09",
+      "title": "Every precaution taken",
+      "prompt_file": "content/history/prompts/history_chapter_09_s06.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_09_s07",
+      "chapter_id": "history_chapter_09",
+      "title": "Rules of the shamiana",
+      "prompt_file": "content/history/prompts/history_chapter_09_s07.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_09_s08",
+      "chapter_id": "history_chapter_09",
+      "title": "The fateful meeting",
+      "prompt_file": "content/history/prompts/history_chapter_09_s08.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_09_s09",
+      "chapter_id": "history_chapter_09",
+      "title": "Because of Jiva, Shiva was saved",
+      "prompt_file": "content/history/prompts/history_chapter_09_s09.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_09_s10",
+      "chapter_id": "history_chapter_09",
+      "title": "Fame echoes through Sahyadri",
+      "prompt_file": "content/history/prompts/history_chapter_09_s10.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_10_s01",
+      "chapter_id": "history_chapter_10",
+      "title": "Panhala under monsoon siege",
+      "prompt_file": "content/history/prompts/history_chapter_10_s01.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_10_s02",
+      "chapter_id": "history_chapter_10",
+      "title": "A clever plan of two palanquins",
+      "prompt_file": "content/history/prompts/history_chapter_10_s02.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_10_s03",
+      "chapter_id": "history_chapter_10",
+      "title": "Shiva Kashid's great courage",
+      "prompt_file": "content/history/prompts/history_chapter_10_s03.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_10_s04",
+      "chapter_id": "history_chapter_10",
+      "title": "Racing through the storm",
+      "prompt_file": "content/history/prompts/history_chapter_10_s04.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_10_s05",
+      "chapter_id": "history_chapter_10",
+      "title": "The narrow pass of Ghodkhind",
+      "prompt_file": "content/history/prompts/history_chapter_10_s05.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_10_s06",
+      "chapter_id": "history_chapter_10",
+      "title": "The promise of cannon fire",
+      "prompt_file": "content/history/prompts/history_chapter_10_s06.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_10_s07",
+      "chapter_id": "history_chapter_10",
+      "title": "Standing firm across the pass",
+      "prompt_file": "content/history/prompts/history_chapter_10_s07.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_10_s08",
+      "chapter_id": "history_chapter_10",
+      "title": "Holding the line for Swaraj",
+      "prompt_file": "content/history/prompts/history_chapter_10_s08.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_10_s09",
+      "chapter_id": "history_chapter_10",
+      "title": "The welcome boom from Vishalgad",
+      "prompt_file": "content/history/prompts/history_chapter_10_s09.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_10_s10",
+      "chapter_id": "history_chapter_10",
+      "title": "Immortal Pavan Khind",
+      "prompt_file": "content/history/prompts/history_chapter_10_s10.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_11_s01",
+      "chapter_id": "history_chapter_11",
+      "title": "A huge army marches south",
+      "prompt_file": "content/history/prompts/history_chapter_11_s01.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_11_s02",
+      "chapter_id": "history_chapter_11",
+      "title": "Swift riders on Bhimthadi ponies",
+      "prompt_file": "content/history/prompts/history_chapter_11_s02.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_11_s03",
+      "chapter_id": "history_chapter_11",
+      "title": "Steadfast Firangoji Narsala",
+      "prompt_file": "content/history/prompts/history_chapter_11_s03.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_11_s04",
+      "chapter_id": "history_chapter_11",
+      "title": "Camped inside Lal Mahal",
+      "prompt_file": "content/history/prompts/history_chapter_11_s04.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_11_s05",
+      "chapter_id": "history_chapter_11",
+      "title": "A wedding procession at night",
+      "prompt_file": "content/history/prompts/history_chapter_11_s05.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_11_s06",
+      "chapter_id": "history_chapter_11",
+      "title": "Inside his own home",
+      "prompt_file": "content/history/prompts/history_chapter_11_s06.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_11_s07",
+      "chapter_id": "history_chapter_11",
+      "title": "Escape through the window",
+      "prompt_file": "content/history/prompts/history_chapter_11_s07.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_11_s08",
+      "chapter_id": "history_chapter_11",
+      "title": "Sent away to Bengal",
+      "prompt_file": "content/history/prompts/history_chapter_11_s08.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_12_s01",
+      "chapter_id": "history_chapter_12",
+      "title": "The rich port of Surat",
+      "prompt_file": "content/history/prompts/history_chapter_12_s01.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_12_s02",
+      "chapter_id": "history_chapter_12",
+      "title": "Two mighty generals arrive",
+      "prompt_file": "content/history/prompts/history_chapter_12_s02.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_12_s03",
+      "chapter_id": "history_chapter_12",
+      "title": "A sorrowful loss in 1664",
+      "prompt_file": "content/history/prompts/history_chapter_12_s03.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_12_s04",
+      "chapter_id": "history_chapter_12",
+      "title": "Siege of strong Purandar",
+      "prompt_file": "content/history/prompts/history_chapter_12_s04.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_12_s05",
+      "chapter_id": "history_chapter_12",
+      "title": "Murarbaji's fearless stand",
+      "prompt_file": "content/history/prompts/history_chapter_12_s05.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_12_s06",
+      "chapter_id": "history_chapter_12",
+      "title": "Loyalty cannot be bought",
+      "prompt_file": "content/history/prompts/history_chapter_12_s06.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_12_s07",
+      "chapter_id": "history_chapter_12",
+      "title": "Choosing people over pride",
+      "prompt_file": "content/history/prompts/history_chapter_12_s07.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_12_s08",
+      "chapter_id": "history_chapter_12",
+      "title": "Meeting Mirza Raje Jaising",
+      "prompt_file": "content/history/prompts/history_chapter_12_s08.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_12_s09",
+      "chapter_id": "history_chapter_12",
+      "title": "Terms of the Treaty of Purandar",
+      "prompt_file": "content/history/prompts/history_chapter_12_s09.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_12_s10",
+      "chapter_id": "history_chapter_12",
+      "title": "An invitation to Agra",
+      "prompt_file": "content/history/prompts/history_chapter_12_s10.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_13_s01",
+      "chapter_id": "history_chapter_13",
+      "title": "Leaving Swaraj in safe hands",
+      "prompt_file": "content/history/prompts/history_chapter_13_s01.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_13_s02",
+      "chapter_id": "history_chapter_13",
+      "title": "The Emperor's grand Darbar",
+      "prompt_file": "content/history/prompts/history_chapter_13_s02.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_13_s03",
+      "chapter_id": "history_chapter_13",
+      "title": "Guards around the residence",
+      "prompt_file": "content/history/prompts/history_chapter_13_s03.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_13_s04",
+      "chapter_id": "history_chapter_13",
+      "title": "Trusted helpers remain",
+      "prompt_file": "content/history/prompts/history_chapter_13_s04.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_13_s05",
+      "chapter_id": "history_chapter_13",
+      "title": "Huge baskets of sweets",
+      "prompt_file": "content/history/prompts/history_chapter_13_s05.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_13_s06",
+      "chapter_id": "history_chapter_13",
+      "title": "The brilliant escape",
+      "prompt_file": "content/history/prompts/history_chapter_13_s06.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_13_s07",
+      "chapter_id": "history_chapter_13",
+      "title": "Safe refuge at Mathura",
+      "prompt_file": "content/history/prompts/history_chapter_13_s07.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_13_s08",
+      "chapter_id": "history_chapter_13",
+      "title": "Home again at Rajgad, 1666",
+      "prompt_file": "content/history/prompts/history_chapter_13_s08.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_14_s01",
+      "chapter_id": "history_chapter_14",
+      "title": "Jijamata's wish for Kondana",
+      "prompt_file": "content/history/prompts/history_chapter_14_s01.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_14_s02",
+      "chapter_id": "history_chapter_14",
+      "title": "Wedding preparations at Umrathe",
+      "prompt_file": "content/history/prompts/history_chapter_14_s02.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_14_s03",
+      "chapter_id": "history_chapter_14",
+      "title": "Kondana's marriage first",
+      "prompt_file": "content/history/prompts/history_chapter_14_s03.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_14_s04",
+      "chapter_id": "history_chapter_14",
+      "title": "A clever night plan",
+      "prompt_file": "content/history/prompts/history_chapter_14_s04.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_14_s05",
+      "chapter_id": "history_chapter_14",
+      "title": "Scaling the sheer cliff",
+      "prompt_file": "content/history/prompts/history_chapter_14_s05.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_14_s06",
+      "chapter_id": "history_chapter_14",
+      "title": "Opening Kalyan gate",
+      "prompt_file": "content/history/prompts/history_chapter_14_s06.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_14_s07",
+      "chapter_id": "history_chapter_14",
+      "title": "Lion-hearted courage",
+      "prompt_file": "content/history/prompts/history_chapter_14_s07.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_14_s08",
+      "chapter_id": "history_chapter_14",
+      "title": "Suryaji rallies the Mavlas",
+      "prompt_file": "content/history/prompts/history_chapter_14_s08.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_14_s09",
+      "chapter_id": "history_chapter_14",
+      "title": "Kondana becomes Sinhagad, 1670",
+      "prompt_file": "content/history/prompts/history_chapter_14_s09.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_15_s01",
+      "chapter_id": "history_chapter_15",
+      "title": "Why a coronation mattered",
+      "prompt_file": "content/history/prompts/history_chapter_15_s01.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_15_s02",
+      "chapter_id": "history_chapter_15",
+      "title": "Raigad dressed in joy",
+      "prompt_file": "content/history/prompts/history_chapter_15_s02.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_15_s03",
+      "chapter_id": "history_chapter_15",
+      "title": "Scholars and golden throne",
+      "prompt_file": "content/history/prompts/history_chapter_15_s03.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_15_s04",
+      "chapter_id": "history_chapter_15",
+      "title": "Waters of seven sacred rivers",
+      "prompt_file": "content/history/prompts/history_chapter_15_s04.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_15_s05",
+      "chapter_id": "history_chapter_15",
+      "title": "A mother's dream comes true",
+      "prompt_file": "content/history/prompts/history_chapter_15_s05.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_15_s06",
+      "chapter_id": "history_chapter_15",
+      "title": "Victory to Shiva Chhatrapati!",
+      "prompt_file": "content/history/prompts/history_chapter_15_s06.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_15_s07",
+      "chapter_id": "history_chapter_15",
+      "title": "A new era in 1674",
+      "prompt_file": "content/history/prompts/history_chapter_15_s07.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_16_s01",
+      "chapter_id": "history_chapter_16",
+      "title": "Farewell to Maasaheb",
+      "prompt_file": "content/history/prompts/history_chapter_16_s01.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_16_s02",
+      "chapter_id": "history_chapter_16",
+      "title": "Why look south?",
+      "prompt_file": "content/history/prompts/history_chapter_16_s02.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_16_s03",
+      "chapter_id": "history_chapter_16",
+      "title": "Royal welcome in Golconda",
+      "prompt_file": "content/history/prompts/history_chapter_16_s03.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_16_s04",
+      "chapter_id": "history_chapter_16",
+      "title": "Seated as an equal",
+      "prompt_file": "content/history/prompts/history_chapter_16_s04.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_16_s05",
+      "chapter_id": "history_chapter_16",
+      "title": "Fort of Jinji on the east coast",
+      "prompt_file": "content/history/prompts/history_chapter_16_s05.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_16_s06",
+      "chapter_id": "history_chapter_16",
+      "title": "Winning Fort Vellore",
+      "prompt_file": "content/history/prompts/history_chapter_16_s06.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_16_s07",
+      "chapter_id": "history_chapter_16",
+      "title": "Meeting Vyankoji Raje",
+      "prompt_file": "content/history/prompts/history_chapter_16_s07.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_16_s08",
+      "chapter_id": "history_chapter_16",
+      "title": "A generous letter of brotherhood",
+      "prompt_file": "content/history/prompts/history_chapter_16_s08.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_16_s09",
+      "chapter_id": "history_chapter_16",
+      "title": "Thirty-five years without rest",
+      "prompt_file": "content/history/prompts/history_chapter_16_s09.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_16_s10",
+      "chapter_id": "history_chapter_16",
+      "title": "The people's protector lives on",
+      "prompt_file": "content/history/prompts/history_chapter_16_s10.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_17_s01",
+      "chapter_id": "history_chapter_17",
+      "title": "What is management skill?",
+      "prompt_file": "content/history/prompts/history_chapter_17_s01.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_17_s02",
+      "chapter_id": "history_chapter_17",
+      "title": "Three types of forts",
+      "prompt_file": "content/history/prompts/history_chapter_17_s02.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_17_s03",
+      "chapter_id": "history_chapter_17",
+      "title": "Skilled builders of Swaraj",
+      "prompt_file": "content/history/prompts/history_chapter_17_s03.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_17_s04",
+      "chapter_id": "history_chapter_17",
+      "title": "Three officers on every fort",
+      "prompt_file": "content/history/prompts/history_chapter_17_s04.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_17_s05",
+      "chapter_id": "history_chapter_17",
+      "title": "Protecting cannons from monsoon",
+      "prompt_file": "content/history/prompts/history_chapter_17_s05.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_17_s06",
+      "chapter_id": "history_chapter_17",
+      "title": "Why Swaraj needed a navy",
+      "prompt_file": "content/history/prompts/history_chapter_17_s06.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_17_s07",
+      "chapter_id": "history_chapter_17",
+      "title": "Ships of the Swaraj navy",
+      "prompt_file": "content/history/prompts/history_chapter_17_s07.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_17_s08",
+      "chapter_id": "history_chapter_17",
+      "title": "Mighty sea forts",
+      "prompt_file": "content/history/prompts/history_chapter_17_s08.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_17_s09",
+      "chapter_id": "history_chapter_17",
+      "title": "Father of the Indian Navy",
+      "prompt_file": "content/history/prompts/history_chapter_17_s09.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_17_s10",
+      "chapter_id": "history_chapter_17",
+      "title": "Quiet eyes and swift tactics",
+      "prompt_file": "content/history/prompts/history_chapter_17_s10.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_17_s11",
+      "chapter_id": "history_chapter_17",
+      "title": "A disciplined, respectful army",
+      "prompt_file": "content/history/prompts/history_chapter_17_s11.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_18_s01",
+      "chapter_id": "history_chapter_18",
+      "title": "What is a welfare state?",
+      "prompt_file": "content/history/prompts/history_chapter_18_s01.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_18_s02",
+      "chapter_id": "history_chapter_18",
+      "title": "Council of eight ministers",
+      "prompt_file": "content/history/prompts/history_chapter_18_s02.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_18_s03",
+      "chapter_id": "history_chapter_18",
+      "title": "Ministers and their duties",
+      "prompt_file": "content/history/prompts/history_chapter_18_s03.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_18_s04",
+      "chapter_id": "history_chapter_18",
+      "title": "Protecting mango and jackfruit trees",
+      "prompt_file": "content/history/prompts/history_chapter_18_s04.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_18_s05",
+      "chapter_id": "history_chapter_18",
+      "title": "Water tanks on hill forts",
+      "prompt_file": "content/history/prompts/history_chapter_18_s05.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_18_s06",
+      "chapter_id": "history_chapter_18",
+      "title": "Bunds and canals for villages",
+      "prompt_file": "content/history/prompts/history_chapter_18_s06.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_18_s07",
+      "chapter_id": "history_chapter_18",
+      "title": "Kind help in drought years",
+      "prompt_file": "content/history/prompts/history_chapter_18_s07.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_18_s08",
+      "chapter_id": "history_chapter_18",
+      "title": "Cargo ships and trade ports",
+      "prompt_file": "content/history/prompts/history_chapter_18_s08.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_18_s09",
+      "chapter_id": "history_chapter_18",
+      "title": "Markets, Jijapur, and local salt",
+      "prompt_file": "content/history/prompts/history_chapter_18_s09.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_18_s10",
+      "chapter_id": "history_chapter_18",
+      "title": "Honor for Mallamma Desai",
+      "prompt_file": "content/history/prompts/history_chapter_18_s10.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_18_s11",
+      "chapter_id": "history_chapter_18",
+      "title": "Cleanliness and smart care",
+      "prompt_file": "content/history/prompts/history_chapter_18_s11.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_18_s12",
+      "chapter_id": "history_chapter_18",
+      "title": "What Hindavi Swaraj means",
+      "prompt_file": "content/history/prompts/history_chapter_18_s12.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_18_s13",
+      "chapter_id": "history_chapter_18",
+      "title": "Respect for every faith",
+      "prompt_file": "content/history/prompts/history_chapter_18_s13.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_18_s14",
+      "chapter_id": "history_chapter_18",
+      "title": "Honoring scholars and saints",
+      "prompt_file": "content/history/prompts/history_chapter_18_s14.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    },
+    {
+      "scene_id": "history_chapter_18_s15",
+      "chapter_id": "history_chapter_18",
+      "title": "A lasting inspiration",
+      "prompt_file": "content/history/prompts/history_chapter_18_s15.txt",
+      "reason": "BLOCKED_CAPACITY",
+      "detail": "image-generator (gemini-nano-banana-3) returned HTTP 503 UNAVAILABLE: No capacity available on server (2026-12-28)."
+    }
+  ],
+  "audio_hi_blocked_count": 171,
+  "audio_hi_blocker": "No local hi-IN voice (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent.",
+  "audio_hi_blocked_chapters": [
+    "history_chapter_01",
+    "history_chapter_02",
+    "history_chapter_03",
+    "history_chapter_04",
+    "history_chapter_05",
+    "history_chapter_06",
+    "history_chapter_07",
+    "history_chapter_08",
+    "history_chapter_09",
+    "history_chapter_10",
+    "history_chapter_11",
+    "history_chapter_12",
+    "history_chapter_13",
+    "history_chapter_14",
+    "history_chapter_15",
+    "history_chapter_16",
+    "history_chapter_17",
+    "history_chapter_18"
+  ],
+  "youtube_videos_pending_count": 18,
+  "youtube_videos": [
+    {
+      "chapter_id": "history_chapter_01",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "history_chapter_02",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "history_chapter_03",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "history_chapter_04",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "history_chapter_05",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "history_chapter_06",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "history_chapter_07",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "history_chapter_08",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "history_chapter_09",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "history_chapter_10",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "history_chapter_11",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "history_chapter_12",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "history_chapter_13",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "history_chapter_14",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "history_chapter_15",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "history_chapter_16",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "history_chapter_17",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    },
+    {
+      "chapter_id": "history_chapter_18",
+      "status": "PENDING_TEACHER_SELECTION",
+      "youtube_video_id": null,
+      "made_for_kids": "unknown",
+      "tracking_allowed": false,
+      "reason": "No approved YouTube ID configured; YOUTUBE_API_KEY unset. Never invent video IDs."
+    }
+  ],
+  "teacher_reviews_pending_count": 18,
+  "note": "No chapters were auto-approved in reader_reviews. No fake artwork, English-for-Hindi audio, or invented YouTube IDs were created."
+}

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./production.css";
+import "./reader.css";
 import { AuthProvider } from "@/components/auth/AuthContext";
 import { ToastProvider } from "@/components/ui/ToastContext";
 import { AppShell } from "@/components/GlobalSidebar";
@@ -7,7 +9,7 @@ import { AppShell } from "@/components/GlobalSidebar";
 export const metadata: Metadata = {
   title: "VidyaVerse — Interactive Learning Hub",
   description:
-    "Persona-driven, curriculum-grounded teaching, learning, and assessment platform for Standards 4–10.",
+    "Persona-driven, curriculum-grounded teaching, learning, and assessment platform for Standard IV.",
 };
 
 export default function RootLayout({

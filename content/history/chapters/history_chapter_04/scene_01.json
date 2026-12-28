@@ -1,0 +1,69 @@
+{
+  "scene_id": "history_chapter_04_s01",
+  "chapter_id": "history_chapter_04",
+  "order": 1,
+  "title": "The unsettled Deccan",
+  "printed_pages": "12",
+  "evidence_ids": [
+    "EV_04_12"
+  ],
+  "objective_ids": [
+    "h04_o4"
+  ],
+  "character_ids": [
+    "shahaji_raje",
+    "jijabai_young"
+  ],
+  "alt_text": "Shahaji Raje and Jijabai looking out toward steep distant hills during unsettled times.",
+  "narration_en": "These were very unsettled days across the Deccan as Mughal armies marched South. Shahaji Raje's town of Pune was badly damaged during the conflict. He worried most about finding a peaceful, safe home for Jijabai.",
+  "narration_hi": "वे दक्कन के बहुत अस्थिर दिन थे जब उत्तर से मुग़ल सेनाएँ दक्षिण की ओर आ रही थीं। संघर्ष में शहाजी राजे का पुणे नगर भी बुरी तरह क्षतिग्रस्त हुआ था। उन्हें सबसे बड़ी चिंता जिजाबाई के लिए एक सुरक्षित और शांत स्थान खोजने की थी।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_04_s01_b01",
+      "order": 1,
+      "text": "These were very unsettled days across the Deccan as Mughal armies marched South.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_04_s01_b02",
+      "order": 2,
+      "text": "Shahaji Raje's town of Pune was badly damaged during the conflict.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_04_s01_b03",
+      "order": 3,
+      "text": "He worried most about finding a peaceful, safe home for Jijabai.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 16,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_04_s01.en",
+      "duration_ms": 19251
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_04_s01.txt"
+}

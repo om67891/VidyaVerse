@@ -1,0 +1,16 @@
+SCENE_ID: history_chapter_11_s06
+CHAPTER: 11 — The Discomfiture of Shaistakhan (printed pp. 43-44)
+SCENE_TITLE: Inside his own home
+PALETTE: Deep midnight blue, glowing festival marigold lanterns, terracotta Lal Mahal walls, moonlight silver.
+
+STYLE:
+Original hand-painted 2D animated storybook illustration inspired by warm gouache and watercolor textures, natural human proportions, expressive respectful faces, detailed 17th-century Maharashtrian basalt forts and tiled-roof villages, soft painterly lighting. 16:9 widescreen, NO text/logos/watermarks/baked-in captions, lower-left third reserved as calm low-detail caption safe area.
+
+CHARACTER_REFERENCES:
+- Chhatrapati Shivaji Maharaj (Adult): Trimmed dark beard, warm ivory/cream angarkha with subtle gold border, rich crimson-and-gold Maratha pagadi, pearl necklace (in Ch 15 coronation: royal maroon and gold ceremonial attire).
+
+VISUAL_PROMPT:
+Suspenseful quiet moonlit interior of terracotta-and-wood Lal Mahal courtyard; soft silver moonlight streaming through carved arches as Shivaji and two quiet companions glide calmly past sleeping courtyard pillars; non-violent atmospheric composition; calm lower-left shadow; no text.
+
+NEGATIVE_CONSTRAINTS:
+No text, letters, numbers, Devanagari script, banners with words, logos, watermarks, UI boxes, borders, graphic blood/violence, or modern objects.

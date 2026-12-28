@@ -1,0 +1,68 @@
+{
+  "scene_id": "history_chapter_14_s07",
+  "chapter_id": "history_chapter_14",
+  "order": 7,
+  "title": "Lion-hearted courage",
+  "printed_pages": "55",
+  "evidence_ids": [
+    "EV_14_55"
+  ],
+  "objective_ids": [
+    "h14_o7"
+  ],
+  "character_ids": [
+    "tanaji_malusare"
+  ],
+  "alt_text": "Heroic non-graphic silhouette of Tanaji standing firmly under dancing amber torches atop Kondana's ramparts.",
+  "narration_en": "Under the glow of dancing torches, Tanaji stood courageously against Udaybhan. Even when his shield broke, he wrapped his upper garment around his forearm and stood unshaken. Both brave commanders fell in the fierce night struggle atop the mountain.",
+  "narration_hi": "नाचती मशालों की रोशनी में तानाजी पूरी वीरता के साथ उदयभान के सामने डटे रहे। ढाल टूट जाने पर भी उन्होंने अपना उपरना हाथ पर लपेटकर साहस से मुकाबला जारी रखा। उस भीषण रात्रि संघर्ष में दोनों बहादुर योद्धा वीरगति को प्राप्त हुए।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_14_s07_b01",
+      "order": 1,
+      "text": "Under the glow of dancing torches, Tanaji stood courageously against Udaybhan.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_14_s07_b02",
+      "order": 2,
+      "text": "Even when his shield broke, he wrapped his upper garment around his forearm and stood unshaken.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_14_s07_b03",
+      "order": 3,
+      "text": "Both brave commanders fell in the fierce night struggle atop the mountain.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 18,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_14_s07.en",
+      "duration_ms": 21379
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_14_s07.txt"
+}

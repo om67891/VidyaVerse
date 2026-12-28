@@ -1,0 +1,16 @@
+SCENE_ID: history_chapter_01_s02
+CHAPTER: 01 — Maharashtra before Shivaji (printed pp. 1)
+SCENE_TITLE: Government in medieval India
+PALETTE: Village greens, earthen ochre, soft dawn, subdued contrast during conflict.
+
+STYLE:
+Original hand-painted 2D animated storybook illustration inspired by warm gouache and watercolor textures, natural human proportions, expressive respectful faces, detailed 17th-century Maharashtrian basalt forts and tiled-roof villages, soft painterly lighting. 16:9 widescreen, NO text/logos/watermarks/baked-in captions, lower-left third reserved as calm low-detail caption safe area.
+
+CHARACTER_REFERENCES:
+- (Environment / non-named group scene)
+
+VISUAL_PROMPT:
+17th-century stone palace courtyard with monarch listening to ordinary village elders and farmers carrying baskets and scrolls; warm sandstone ochre and muted indigo; calm shaded lower-left floor; no text.
+
+NEGATIVE_CONSTRAINTS:
+No text, letters, numbers, Devanagari script, banners with words, logos, watermarks, UI boxes, borders, graphic blood/violence, or modern objects.

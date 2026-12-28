@@ -1,0 +1,70 @@
+{
+  "scene_id": "history_chapter_07_s04",
+  "chapter_id": "history_chapter_07",
+  "order": 4,
+  "title": "Ascending into Kanad Valley",
+  "printed_pages": "26",
+  "evidence_ids": [
+    "EV_07_26"
+  ],
+  "objective_ids": [
+    "h07_o3",
+    "h07_o4"
+  ],
+  "character_ids": [
+    "shivaji_adolescent",
+    "tanaji_malusare"
+  ],
+  "alt_text": "Young Shivaji, Tanaji Malusare, and agile Mavla companions climbing a misty dawn hill trail toward Torana.",
+  "narration_en": "With a select band of agile Mavlas, Shivaji entered the Kanad Valley and climbed swiftly to Torana. Tanaji Malusare raised the Maratha flag at the main gate, while loyal Yesaji Kank posted guards. The fort was won almost without resistance, and Shivaji renamed it Prachandgad.",
+  "narration_hi": "चुनिंदा फुर्तीले मावळा साथियों के साथ शिवाजी कानद घाटी से होते हुए तेजी से तोरणा पर चढ़ गए। तानाजी मालुसरे ने मुख्य द्वार पर मराठा ध्वज फहराया और येसाजी कंक ने ज़रूरी स्थानों पर पहरा बिठाया। बिना किसी बड़े विरोध के किला जीत लिया गया और शिवाजी ने इसे 'प्रचंडगड' नाम दिया।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_07_s04_b01",
+      "order": 1,
+      "text": "With a select band of agile Mavlas, Shivaji entered the Kanad Valley and climbed swiftly to Torana.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_07_s04_b02",
+      "order": 2,
+      "text": "Tanaji Malusare raised the Maratha flag at the main gate, while loyal Yesaji Kank posted guards.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_07_s04_b03",
+      "order": 3,
+      "text": "The fort was won almost without resistance, and Shivaji renamed it Prachandgad.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 20,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_07_s04.en",
+      "duration_ms": 25010
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_07_s04.txt"
+}

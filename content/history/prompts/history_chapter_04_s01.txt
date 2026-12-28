@@ -1,0 +1,17 @@
+SCENE_ID: history_chapter_04_s01
+CHAPTER: 04 — Shivaji's Childhood (printed pp. 12)
+SCENE_TITLE: The unsettled Deccan
+PALETTE: Sunlit Shivneri, nurturing amber interiors, playful green courtyard.
+
+STYLE:
+Original hand-painted 2D animated storybook illustration inspired by warm gouache and watercolor textures, natural human proportions, expressive respectful faces, detailed 17th-century Maharashtrian basalt forts and tiled-roof villages, soft painterly lighting. 16:9 widescreen, NO text/logos/watermarks/baked-in captions, lower-left third reserved as calm low-detail caption safe area.
+
+CHARACTER_REFERENCES:
+- Shahaji Raje Bhosale: Dignified Deccan sardar angarkha in muted indigo/cream, tall Maratha turban with gold trim, neat moustache/beard.
+- Jijabai (Young Mother): Dignified traditional nine-yard Maharashtrian cotton/silk saree in deep maroon/cream with modest gold border, bindi, calm warm expression.
+
+VISUAL_PROMPT:
+Wide Deccan landscape at sunset, worried Maratha couple standing on a terrace looking toward strong distant hills seeking safe shelter; amber and slate blue; calm lower-left foreground; no text or violence.
+
+NEGATIVE_CONSTRAINTS:
+No text, letters, numbers, Devanagari script, banners with words, logos, watermarks, UI boxes, borders, graphic blood/violence, or modern objects.

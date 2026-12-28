@@ -1,0 +1,68 @@
+{
+  "scene_id": "history_chapter_12_s04",
+  "chapter_id": "history_chapter_12",
+  "order": 4,
+  "title": "Siege of strong Purandar",
+  "printed_pages": "46",
+  "evidence_ids": [
+    "EV_12_46"
+  ],
+  "objective_ids": [
+    "h12_o4"
+  ],
+  "character_ids": [
+    "murarbaji_deshpande"
+  ],
+  "alt_text": "Fort Purandar rising high over swirling dust clouds as Murarbaji stands watchfully along the upper stone bastion.",
+  "narration_en": "Dilerkhan knew Shivaji stayed strong as long as Purandar stood free, so he besieged the great fort. Purandar was entrusted to Murarbaji Deshpande—a fearless, determined commander. When heavy cannonballs damaged the lower bastion, Murarbaji pulled his loyal men calmly to the upper fort.",
+  "narration_hi": "दिलेरखान जानता था कि पुरंदर किले के रहते शिवाजी को हराना कठिन है, इसलिए उसने किले को घेर लिया। किले की रक्षा मुरारबाजी देशपांडे कर रहे थे जो अत्यंत निडर और दृढ़ निश्चयी थे। निचली माची को नुकसान पहुँचने पर भी मुरारबाजी ऊपर के किले में डटकर रक्षा करते रहे।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_12_s04_b01",
+      "order": 1,
+      "text": "Dilerkhan knew Shivaji stayed strong as long as Purandar stood free, so he besieged the great fort.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_12_s04_b02",
+      "order": 2,
+      "text": "Purandar was entrusted to Murarbaji Deshpande—a fearless, determined commander.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_12_s04_b03",
+      "order": 3,
+      "text": "When heavy cannonballs damaged the lower bastion, Murarbaji pulled his loyal men calmly to the upper fort.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 20,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_12_s04.en",
+      "duration_ms": 25360
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_12_s04.txt"
+}

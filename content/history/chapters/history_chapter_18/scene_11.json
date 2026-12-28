@@ -1,0 +1,66 @@
+{
+  "scene_id": "history_chapter_18_s11",
+  "chapter_id": "history_chapter_18",
+  "order": 11,
+  "title": "Cleanliness and smart care",
+  "printed_pages": "74",
+  "evidence_ids": [
+    "EV_18_74"
+  ],
+  "objective_ids": [
+    "h18_o8"
+  ],
+  "character_ids": [],
+  "alt_text": "Clean tidy stone village home framed by protective nirgudi bushes and thriving backyard vegetable beds.",
+  "narration_en": "Shivaji cared deeply about hygiene inside every home, market, and fort street. Families were advised to plant nirgudi-bush fences to keep pests away and sweep streets daily. Garbage was never tossed down fort cliffs—it was burned carefully and the ash nourished backyard vegetables!",
+  "narration_hi": "शिवाजी घरों, बाज़ारों और किले की सड़कों की सफ़ाई पर बहुत ध्यान देते थे। कीड़ों व चूहों से बचाव के लिए घर के चारों ओर निर्गुडी की बाड़ लगाने की सलाह दी जाती थी। कचरा किले से नीचे नहीं फेंका जाता था, बल्कि जलाकर उसकी राख का उपयोग घर की सब्ज़ियों के लिए खाद के रूप में होता था।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_18_s11_b01",
+      "order": 1,
+      "text": "Shivaji cared deeply about hygiene inside every home, market, and fort street.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_18_s11_b02",
+      "order": 2,
+      "text": "Families were advised to plant nirgudi-bush fences to keep pests away and sweep streets daily.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_18_s11_b03",
+      "order": 3,
+      "text": "Garbage was never tossed down fort cliffs—it was burned carefully and the ash nourished backyard vegetables!",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 20,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_18_s11.en",
+      "duration_ms": 25467
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_18_s11.txt"
+}

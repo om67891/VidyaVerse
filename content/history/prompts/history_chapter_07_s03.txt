@@ -1,0 +1,16 @@
+SCENE_ID: history_chapter_07_s03
+CHAPTER: 07 — Swaraj : First Conquest (printed pp. 25-26)
+SCENE_TITLE: The steep ridge of Torana
+PALETTE: Sahyadri slate basalt, misty ridge teal, dawn amber, warm saffron flag accents.
+
+STYLE:
+Original hand-painted 2D animated storybook illustration inspired by warm gouache and watercolor textures, natural human proportions, expressive respectful faces, detailed 17th-century Maharashtrian basalt forts and tiled-roof villages, soft painterly lighting. 16:9 widescreen, NO text/logos/watermarks/baked-in captions, lower-left third reserved as calm low-detail caption safe area.
+
+CHARACTER_REFERENCES:
+- (Environment / non-named group scene)
+
+VISUAL_PROMPT:
+Dramatic wide view of Fort Torana in the Kanad Valley showing its steep basalt cliffs and two natural fortified plateaus (machis) linked by a narrow rocky ridge path with deep valleys on either side; cool misty teal and ochre rock; calm lower-left slope; no text.
+
+NEGATIVE_CONSTRAINTS:
+No text, letters, numbers, Devanagari script, banners with words, logos, watermarks, UI boxes, borders, graphic blood/violence, or modern objects.

@@ -319,7 +319,7 @@ export interface Std4FacultyProgressRow {
   chapter_title: string;
   completion_pct: number;
   completion_status: "completed" | "quiz_ready" | "in_progress" | "not_started";
-  distinct_slides_viewed: number;
+  distinct_slides_viewed: number; scene_count:number;
   last_slide_number: number;
   active_seconds_per_slide: Record<string, number>;
   total_slide_seconds: number;

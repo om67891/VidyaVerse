@@ -1,0 +1,71 @@
+{
+  "scene_id": "history_chapter_03_s07",
+  "chapter_id": "history_chapter_03",
+  "order": 7,
+  "title": "Umabai and her sons",
+  "printed_pages": "10",
+  "evidence_ids": [
+    "EV_03_10"
+  ],
+  "objective_ids": [
+    "h03_o5",
+    "h03_o6",
+    "h03_o7"
+  ],
+  "character_ids": [
+    "umabai",
+    "vithoji_bhosale"
+  ],
+  "alt_text": "Warm family courtyard showing Umabai with young sons Shahaji and Sharifji and uncle Vithoji.",
+  "narration_en": "Maloji Raje's wife was Umabai, from the Nimbalkar house of Phaltan. They had two sons: Shahaji Raje and Sharifji Raje. Uncle Vithoji Raje helped guide and support the family with steady care.",
+  "narration_hi": "मालोजी राजे की पत्नी उमाबाई फलटण के निंबाळकर परिवार से थीं। उनके दो पुत्र थे—शहाजी राजे और शरीफ़जी राजे। चाचा विठोजी राजे ने परिवार का पूरा सहयोग और मार्गदर्शन किया।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_03_s07_b01",
+      "order": 1,
+      "text": "Maloji Raje's wife was Umabai, from the Nimbalkar house of Phaltan.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_03_s07_b02",
+      "order": 2,
+      "text": "They had two sons: Shahaji Raje and Sharifji Raje.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_03_s07_b03",
+      "order": 3,
+      "text": "Uncle Vithoji Raje helped guide and support the family with steady care.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 15,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_03_s07.en",
+      "duration_ms": 18315
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_03_s07.txt"
+}

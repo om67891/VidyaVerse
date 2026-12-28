@@ -1,0 +1,16 @@
+SCENE_ID: history_chapter_17_s03
+CHAPTER: 17 — Management of Forts and the Navy (printed pp. 65)
+SCENE_TITLE: Skilled builders of Swaraj
+PALETTE: Architectural blueprint slate, stone grey, coastal teal sea, teakwood brown, warm sunlit brass.
+
+STYLE:
+Original hand-painted 2D animated storybook illustration inspired by warm gouache and watercolor textures, natural human proportions, expressive respectful faces, detailed 17th-century Maharashtrian basalt forts and tiled-roof villages, soft painterly lighting. 16:9 widescreen, NO text/logos/watermarks/baked-in captions, lower-left third reserved as calm low-detail caption safe area.
+
+CHARACTER_REFERENCES:
+- (Environment / non-named group scene)
+
+VISUAL_PROMPT:
+Sunny historic construction terrace: master builders inspired by Hiroji Indulkar and Arjoji Yadav guiding masons fitting giant interlocking stone blocks along thick bastion walls overlooking blue sea and hills; teakwood cranes, warm sunlit stone; calm lower-left ground; no text.
+
+NEGATIVE_CONSTRAINTS:
+No text, letters, numbers, Devanagari script, banners with words, logos, watermarks, UI boxes, borders, graphic blood/violence, or modern objects.

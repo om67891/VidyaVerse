@@ -1,0 +1,749 @@
+{
+  "schema_version": "1.0",
+  "chapter_id": "history_chapter_04",
+  "number": 4,
+  "title": "Shivaji's Childhood",
+  "printed_pages": "12-16",
+  "physical_pages": "22-26",
+  "visual_palette": "Sunlit Shivneri, nurturing amber interiors, playful green courtyard.",
+  "editorial_focus": "Use 19 February 1630 as the textbook date; explain political backdrop simply.",
+  "objectives": [
+    {
+      "id": "h04_o1",
+      "label": "Birth date (19 February 1630)"
+    },
+    {
+      "id": "h04_o2",
+      "label": "Birthplace (Fort Shivneri near Junnar)"
+    },
+    {
+      "id": "h04_o3",
+      "label": "Parents (Jijabai and Shahaji Raje)"
+    },
+    {
+      "id": "h04_o4",
+      "label": "Why Shivneri was chosen"
+    },
+    {
+      "id": "h04_o5",
+      "label": "Jijabai's evening stories"
+    },
+    {
+      "id": "h04_o6",
+      "label": "Traditional childhood games"
+    },
+    {
+      "id": "h04_o7",
+      "label": "Growing up with Mavla friends"
+    },
+    {
+      "id": "h04_o8",
+      "label": "Shahaji's political duties and 1636 treaty"
+    },
+    {
+      "id": "h04_o9",
+      "label": "Move to Karnatak and Bangalore"
+    },
+    {
+      "id": "h04_o10",
+      "label": "Values learned in childhood"
+    }
+  ],
+  "scene_count": 10,
+  "quiz_count": 10,
+  "review_status": "needs_review",
+  "scenes": [
+    {
+      "scene_id": "history_chapter_04_s01",
+      "chapter_id": "history_chapter_04",
+      "order": 1,
+      "title": "The unsettled Deccan",
+      "printed_pages": "12",
+      "evidence_ids": [
+        "EV_04_12"
+      ],
+      "objective_ids": [
+        "h04_o4"
+      ],
+      "character_ids": [
+        "shahaji_raje",
+        "jijabai_young"
+      ],
+      "alt_text": "Shahaji Raje and Jijabai looking out toward steep distant hills during unsettled times.",
+      "narration_en": "These were very unsettled days across the Deccan as Mughal armies marched South. Shahaji Raje's town of Pune was badly damaged during the conflict. He worried most about finding a peaceful, safe home for Jijabai.",
+      "narration_hi": "वे दक्कन के बहुत अस्थिर दिन थे जब उत्तर से मुग़ल सेनाएँ दक्षिण की ओर आ रही थीं। संघर्ष में शहाजी राजे का पुणे नगर भी बुरी तरह क्षतिग्रस्त हुआ था। उन्हें सबसे बड़ी चिंता जिजाबाई के लिए एक सुरक्षित और शांत स्थान खोजने की थी।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_04_s01_b01",
+          "order": 1,
+          "text": "These were very unsettled days across the Deccan as Mughal armies marched South.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_04_s01_b02",
+          "order": 2,
+          "text": "Shahaji Raje's town of Pune was badly damaged during the conflict.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_04_s01_b03",
+          "order": 3,
+          "text": "He worried most about finding a peaceful, safe home for Jijabai.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 16,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_04_s01.en",
+          "duration_ms": 19251
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_04_s01.txt"
+    },
+    {
+      "scene_id": "history_chapter_04_s02",
+      "chapter_id": "history_chapter_04",
+      "order": 2,
+      "title": "Fort Shivneri",
+      "printed_pages": "12",
+      "evidence_ids": [
+        "EV_04_12"
+      ],
+      "objective_ids": [
+        "h04_o2",
+        "h04_o4"
+      ],
+      "character_ids": [],
+      "alt_text": "Fort Shivneri rising on steep basalt cliffs near Junnar with strong stone walls and arched gate.",
+      "narration_en": "Shahaji Raje chose Fort Shivneri near Junnar in Pune district. Shivneri stood on steep cliffs with strong walls and massive gates. A trusted relative named Vijayraj commanded the fort and welcomed Jijabai safely.",
+      "narration_hi": "शहाजी राजे ने पुणे ज़िले में जुन्नर के पास शिवनेरी किले को चुना। शिवनेरी ऊँची खड़ी चट्टानों, मज़बूत दीवारों और बड़े दरवाज़ों वाला सुरक्षित किला था। किले के प्रमुख उनके संबंधी विजयराज ने जिजाबाई को पूरी सुरक्षा दी।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_04_s02_b01",
+          "order": 1,
+          "text": "Shahaji Raje chose Fort Shivneri near Junnar in Pune district.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_04_s02_b02",
+          "order": 2,
+          "text": "Shivneri stood on steep cliffs with strong walls and massive gates.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_04_s02_b03",
+          "order": 3,
+          "text": "A trusted relative named Vijayraj commanded the fort and welcomed Jijabai safely.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 15,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_04_s02.en",
+          "duration_ms": 18877
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_04_s02.txt"
+    },
+    {
+      "scene_id": "history_chapter_04_s03",
+      "chapter_id": "history_chapter_04",
+      "order": 3,
+      "title": "Birth of Shivaji",
+      "printed_pages": "12-13",
+      "evidence_ids": [
+        "EV_04_12",
+        "EV_04_13"
+      ],
+      "objective_ids": [
+        "h04_o1",
+        "h04_o2"
+      ],
+      "character_ids": [
+        "jijabai_young",
+        "shivaji_infant"
+      ],
+      "alt_text": "Respectful amber-lit fort courtyard interior with Jijabai cradling infant Shivaji warmly.",
+      "narration_en": "On 19 February 1630, Phalgun Vadya Tritiya, Jijabai gave birth to a son at Fort Shivneri. Music and drums echoed joyfully across the fort's Nagar Khana. Twelve days later, the child was lovingly named Shivaji after the fort's goddess, Shivai.",
+      "narration_hi": "19 फ़रवरी 1630 (फाल्गुन वद्य तृतीया) को शिवनेरी किले पर जिजाबाई ने एक पुत्र को जन्म दिया। खुशी में किले के नगारखाने में शहनाई और नगाड़े गूँज उठे। बारहवें दिन शिवाई देवी के नाम पर बालक का नाम 'शिवाजी' रखा गया।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_04_s03_b01",
+          "order": 1,
+          "text": "On 19 February 1630, Phalgun Vadya Tritiya, Jijabai gave birth to a son at Fort Shivneri.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_04_s03_b02",
+          "order": 2,
+          "text": "Music and drums echoed joyfully across the fort's Nagar Khana.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_04_s03_b03",
+          "order": 3,
+          "text": "Twelve days later, the child was lovingly named Shivaji after the fort's goddess, Shivai.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 18,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_04_s03.en",
+          "duration_ms": 24065
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_04_s03.txt"
+    },
+    {
+      "scene_id": "history_chapter_04_s04",
+      "chapter_id": "history_chapter_04",
+      "order": 4,
+      "title": "Meet his parents",
+      "printed_pages": "13",
+      "evidence_ids": [
+        "EV_04_13"
+      ],
+      "objective_ids": [
+        "h04_o3"
+      ],
+      "character_ids": [
+        "jijabai_young",
+        "shahaji_raje",
+        "shivaji_child"
+      ],
+      "alt_text": "Warm family portrait of Jijabai, Shahaji Raje, and young Shivaji in a sunlit stone courtyard.",
+      "narration_en": "Shivaji's mother was Jijabai, whose strength and values guided him every day. His father was Shahaji Raje, a skilled leader and scholar. Even during troubled times, his parents never neglected his care or learning.",
+      "narration_hi": "शिवाजी की माता जिजाबाई थीं, जिनके संस्कार और साहस ने हर दिन उनका मार्गदर्शन किया। उनके पिता शहाजी राजे एक कुशल सेनानी और विद्वान थे। कठिन समय में भी माता-पिता ने उनकी शिक्षा और परवरिश में कोई कमी नहीं छोड़ी।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_04_s04_b01",
+          "order": 1,
+          "text": "Shivaji's mother was Jijabai, whose strength and values guided him every day.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_04_s04_b02",
+          "order": 2,
+          "text": "His father was Shahaji Raje, a skilled leader and scholar.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_04_s04_b03",
+          "order": 3,
+          "text": "Even during troubled times, his parents never neglected his care or learning.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 15,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_04_s04.en",
+          "duration_ms": 19638
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_04_s04.txt"
+    },
+    {
+      "scene_id": "history_chapter_04_s05",
+      "chapter_id": "history_chapter_04",
+      "order": 5,
+      "title": "Stories that shaped values",
+      "printed_pages": "13",
+      "evidence_ids": [
+        "EV_04_13"
+      ],
+      "objective_ids": [
+        "h04_o5",
+        "h04_o10"
+      ],
+      "character_ids": [
+        "jijabai_young",
+        "shivaji_child"
+      ],
+      "alt_text": "Jijabai beside glowing evening oil lamps telling inspiring stories to attentive young Shivaji.",
+      "narration_en": "Each evening, Jijabai lit the household lamps and called young Shivaji beside her. She told stories of Rama, Krishna, Bhim, and Abhimanyu, teaching courage and fairness. She also recited devotional songs of Sant Namdeo, Sant Dnyaneshwar, and Sant Eknath.",
+      "narration_hi": "हर शाम जिजाबाई दीये जलातीं और छोटे शिवाजी को अपने पास बिठातीं। वे उन्हें राम, कृष्ण, भीम और अभिमन्यु की साहस और न्याय भरी कथाएँ सुनाती थीं। वे संत नामदेव, ज्ञानेश्वर और एकनाथ के अभंग भी गाती थीं।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_04_s05_b01",
+          "order": 1,
+          "text": "Each evening, Jijabai lit the household lamps and called young Shivaji beside her.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_04_s05_b02",
+          "order": 2,
+          "text": "She told stories of Rama, Krishna, Bhim, and Abhimanyu, teaching courage and fairness.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_04_s05_b03",
+          "order": 3,
+          "text": "She also recited devotional songs of Sant Namdeo, Sant Dnyaneshwar, and Sant Eknath.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 18,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_04_s05.en",
+          "duration_ms": 25068
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_04_s05.txt"
+    },
+    {
+      "scene_id": "history_chapter_04_s06",
+      "chapter_id": "history_chapter_04",
+      "order": 6,
+      "title": "Growing up with friends",
+      "printed_pages": "13",
+      "evidence_ids": [
+        "EV_04_13"
+      ],
+      "objective_ids": [
+        "h04_o6",
+        "h04_o7"
+      ],
+      "character_ids": [
+        "shivaji_child"
+      ],
+      "alt_text": "Young Shivaji playing lively traditional outdoor games with Mavla children in a green courtyard.",
+      "narration_en": "Young Shivaji loved playing outdoor games with children of the Mavla families. They ran across hillsides, practised hide-and-seek, and played with balls and tops. These early friendships built deep trust that lasted throughout his life.",
+      "narration_hi": "छोटे शिवाजी मावळ क्षेत्र के बच्चों के साथ मैदान में खेलना बहुत पसंद करते थे। वे पहाड़ियों पर दौड़ते, आँख-मिचौली और गेंद-लट्टू जैसे पारंपरिक खेल खेलते थे। बचपन की यही दोस्ती जीवन भर गहरे विश्वास का आधार बनी।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_04_s06_b01",
+          "order": 1,
+          "text": "Young Shivaji loved playing outdoor games with children of the Mavla families.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_04_s06_b02",
+          "order": 2,
+          "text": "They ran across hillsides, practised hide-and-seek, and played with balls and tops.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_04_s06_b03",
+          "order": 3,
+          "text": "These early friendships built deep trust that lasted throughout his life.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 16,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_04_s06.en",
+          "duration_ms": 20395
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_04_s06.txt"
+    },
+    {
+      "scene_id": "history_chapter_04_s07",
+      "chapter_id": "history_chapter_04",
+      "order": 7,
+      "title": "Shahaji's responsibilities",
+      "printed_pages": "14",
+      "evidence_ids": [
+        "EV_04_14"
+      ],
+      "objective_ids": [
+        "h04_o8"
+      ],
+      "character_ids": [
+        "shahaji_raje"
+      ],
+      "alt_text": "Shahaji Raje listening carefully to officials in a stone courtyard.",
+      "narration_en": "Meanwhile, Shahaji Raje faced shifting alliances and court conspiracies in the Deccan. After unfair treatment at the Nizamshahi court, he moved between service with the Mughals and defending his lands. His duties often kept him away from Fort Shivneri.",
+      "narration_hi": "इसी दौरान शहाजी राजे को दक्कन के दरबारों में बदलती राजनीति और षड्यंत्रों का सामना करना पड़ा। निज़ामशाही दरबार के अन्याय के बाद उन्होंने कठिन राजनीतिक निर्णय लिए। अपने कर्तव्यों के कारण वे अक्सर शिवनेरी से दूर रहते थे।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_04_s07_b01",
+          "order": 1,
+          "text": "Meanwhile, Shahaji Raje faced shifting alliances and court conspiracies in the Deccan.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_04_s07_b02",
+          "order": 2,
+          "text": "After unfair treatment at the Nizamshahi court, he moved between service with the Mughals and defending his lands.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_04_s07_b03",
+          "order": 3,
+          "text": "His duties often kept him away from Fort Shivneri.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 18,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_04_s07.en",
+          "duration_ms": 22092
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_04_s07.txt"
+    },
+    {
+      "scene_id": "history_chapter_04_s08",
+      "chapter_id": "history_chapter_04",
+      "order": 8,
+      "title": "A changing Nizamshahi",
+      "printed_pages": "14-15",
+      "evidence_ids": [
+        "EV_04_14",
+        "EV_04_15"
+      ],
+      "objective_ids": [
+        "h04_o8"
+      ],
+      "character_ids": [
+        "shahaji_raje"
+      ],
+      "alt_text": "Stylized courtyard transition showing distant banners and shifting dusk sky symbolizing treaty peace in 1636.",
+      "narration_en": "In 1636, after fighting the joint forces of the Mughals and Adilshah, Shahaji signed a peace treaty. Although he could not build an independent kingdom then, his spirit inspired Maharashtra. He retained the jagir of Pune and Supe under Adilshah.",
+      "narration_hi": "1636 में मुग़लों और आदिलशाह की संयुक्त सेनाओं से संघर्ष के बाद शहाजी राजे को शांति संधि करनी पड़ी। उस समय वे स्वतंत्र राज्य नहीं बना पाए, लेकिन उनके साहस ने मराठी जनता में आत्मविश्वास जगाया। पुणे और सुपे की जागीर उन्हीं के पास रही।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_04_s08_b01",
+          "order": 1,
+          "text": "In 1636, after fighting the joint forces of the Mughals and Adilshah, Shahaji signed a peace treaty.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_04_s08_b02",
+          "order": 2,
+          "text": "Although he could not build an independent kingdom then, his spirit inspired Maharashtra.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_04_s08_b03",
+          "order": 3,
+          "text": "He retained the jagir of Pune and Supe under Adilshah.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 18,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_04_s08.en",
+          "duration_ms": 24468
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_04_s08.txt"
+    },
+    {
+      "scene_id": "history_chapter_04_s09",
+      "chapter_id": "history_chapter_04",
+      "order": 9,
+      "title": "Life in Karnatak",
+      "printed_pages": "15",
+      "evidence_ids": [
+        "EV_04_15"
+      ],
+      "objective_ids": [
+        "h04_o9"
+      ],
+      "character_ids": [
+        "jijabai_young",
+        "shivaji_child",
+        "shahaji_raje"
+      ],
+      "alt_text": "Family travelling toward green garden-city Bangalore in Karnatak with palm trees and sandstone pavilions.",
+      "narration_en": "Adilshah sent Shahaji Raje to oversee territories in Karnatak. Jijabai and young Shivaji joined him in Bangalore for several peaceful years. There, Shivaji's formal education truly began under skilled teachers.",
+      "narration_hi": "आदिलशाह ने शहाजी राजे को कर्नाटक क्षेत्र का कार्यभार सौंपा। जिजाबाई और छोटे शिवाजी भी उनके साथ बेंगलुरु जाकर कुछ शांत वर्ष बिताए। वहीं पर कुशल शिक्षकों के मार्गदर्शन में शिवाजी की औपचारिक शिक्षा शुरू हुई।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_04_s09_b01",
+          "order": 1,
+          "text": "Adilshah sent Shahaji Raje to oversee territories in Karnatak.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_04_s09_b02",
+          "order": 2,
+          "text": "Jijabai and young Shivaji joined him in Bangalore for several peaceful years.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_04_s09_b03",
+          "order": 3,
+          "text": "There, Shivaji's formal education truly began under skilled teachers.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 14,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_04_s09.en",
+          "duration_ms": 19028
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_04_s09.txt"
+    },
+    {
+      "scene_id": "history_chapter_04_s10",
+      "chapter_id": "history_chapter_04",
+      "order": 10,
+      "title": "Childhood lessons",
+      "printed_pages": "15-16",
+      "evidence_ids": [
+        "EV_04_15",
+        "EV_04_16"
+      ],
+      "objective_ids": [
+        "h04_o10"
+      ],
+      "character_ids": [
+        "shivaji_child"
+      ],
+      "alt_text": "Quiet courtyard veranda with childhood manuscripts, spinning top, clay lamp, and distant fort view.",
+      "narration_en": "Shivaji's early childhood combined safe shelter, loving stories, loyal friends, and resilience. He carried the warmth of Shivneri and the courage of his parents wherever he went. Next, let us see how Shivaji trained his mind and body for leadership.",
+      "narration_hi": "शिवाजी के बचपन में सुरक्षित आश्रय, प्रेरणादायक कहानियाँ, सच्चे दोस्त और अटूट साहस शामिल थे। शिवनेरी का स्नेह और माता-पिता के संस्कार हमेशा उनके साथ रहे। अगले पाठ में हम देखेंगे कि शिवाजी ने नेतृत्व के लिए शिक्षा और प्रशिक्षण कैसे प्राप्त किया।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_04_s10_b01",
+          "order": 1,
+          "text": "Shivaji's early childhood combined safe shelter, loving stories, loyal friends, and resilience.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_04_s10_b02",
+          "order": 2,
+          "text": "He carried the warmth of Shivneri and the courage of his parents wherever he went.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_04_s10_b03",
+          "order": 3,
+          "text": "Next, let us see how Shivaji trained his mind and body for leadership.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 18,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_04_s10.en",
+          "duration_ms": 22756
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_04_s10.txt"
+    }
+  ]
+}

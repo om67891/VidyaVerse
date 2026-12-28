@@ -1,0 +1,66 @@
+{
+  "scene_id": "history_chapter_13_s05",
+  "chapter_id": "history_chapter_13",
+  "order": 5,
+  "title": "Huge baskets of sweets",
+  "printed_pages": "51",
+  "evidence_ids": [
+    "EV_13_51"
+  ],
+  "objective_ids": [
+    "h13_o5"
+  ],
+  "character_ids": [],
+  "alt_text": "Carriers hauling large woven bamboo baskets filled with sweets out past tired watching guards at an Agra gate.",
+  "narration_en": "Shivaji pretended to suffer from severe stomach pain and called doctors to treat him. To pray for his quick recovery, he began sending huge bamboo baskets of sweets to holy men every day. At first guards searched every basket—until daily habit made them tired and careless.",
+  "narration_hi": "शिवाजी ने पेट दर्द की बीमारी का बहाना बनाया और चिकित्सकों को बुलाया। शीघ्र स्वस्थ होने की प्रार्थना के लिए वे प्रतिदिन साधुओं और मौलवियों को मिठाइयों के बड़े-बड़े पिटारे भेजने लगे। शुरू में पहरेदार हर पिटारे की जाँच करते, पर रोज़ के नियम से ऊबकर उन्होंने जाँच बंद कर दी।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_13_s05_b01",
+      "order": 1,
+      "text": "Shivaji pretended to suffer from severe stomach pain and called doctors to treat him.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_13_s05_b02",
+      "order": 2,
+      "text": "To pray for his quick recovery, he began sending huge bamboo baskets of sweets to holy men every day.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_13_s05_b03",
+      "order": 3,
+      "text": "At first guards searched every basket—until daily habit made them tired and careless.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 21,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_13_s05.en",
+      "duration_ms": 23639
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_13_s05.txt"
+}

@@ -1,0 +1,16 @@
+SCENE_ID: history_chapter_16_s06
+CHAPTER: 16 — Campaign in the South (printed pp. 61)
+SCENE_TITLE: Winning Fort Vellore
+PALETTE: Deccan terracotta, Golconda burgundy-gold, eastern coast turquoise, solemn evening slate.
+
+STYLE:
+Original hand-painted 2D animated storybook illustration inspired by warm gouache and watercolor textures, natural human proportions, expressive respectful faces, detailed 17th-century Maharashtrian basalt forts and tiled-roof villages, soft painterly lighting. 16:9 widescreen, NO text/logos/watermarks/baked-in captions, lower-left third reserved as calm low-detail caption safe area.
+
+CHARACTER_REFERENCES:
+- (Environment / non-named group scene)
+
+VISUAL_PROMPT:
+Bright southern afternoon view of a wide sturdy granite moat-fort inspired by Vellore standing beside gentle green hills under crisp blue sky; small watch positions high on opposite hillside; calm lower-left grass; no text.
+
+NEGATIVE_CONSTRAINTS:
+No text, letters, numbers, Devanagari script, banners with words, logos, watermarks, UI boxes, borders, graphic blood/violence, or modern objects.

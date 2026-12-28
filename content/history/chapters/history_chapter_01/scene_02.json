@@ -1,0 +1,77 @@
+{
+  "scene_id": "history_chapter_01_s02",
+  "chapter_id": "history_chapter_01",
+  "order": 2,
+  "title": "Government in medieval India",
+  "printed_pages": "1",
+  "evidence_ids": [
+    "EV_01_01"
+  ],
+  "objective_ids": [
+    "h01_o2",
+    "h01_o9"
+  ],
+  "character_ids": [],
+  "alt_text": "A dignified medieval Indian king seated under a sandstone courtyard canopy listening to village petitioners.",
+  "narration_en": "Shivaji Maharaj lived in the medieval period, when monarchy was common across India. In a monarchy, a king held power over the kingdom and its people. Many rulers chased comfort and power, while only a few cared deeply about subjects' welfare.",
+  "narration_hi": "शिवाजी महाराज मध्ययुगीन काल में हुए, जब पूरे भारत में राजशाही प्रचलित थी। राजशाही में राज्य और प्रजा की सत्ता राजा के हाथ में होती थी। कई राजा अपने सुख-विलास में व्यस्त रहते थे, जबकि कुछ ही राजा प्रजा के कल्याण की चिंता करते थे।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_01_s02_b01",
+      "order": 1,
+      "text": "Shivaji Maharaj lived in the medieval period, when monarchy was common across India.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_01_s02_b02",
+      "order": 2,
+      "text": "In a monarchy, a king held power over the kingdom and its people.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_01_s02_b03",
+      "order": 3,
+      "text": "Many rulers chased comfort and power, while only a few cared deeply about subjects' welfare.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 19,
+  "image": {
+    "status": "generated",
+    "url": "/lesson-assets/history/history_chapter_01/scene_02.webp",
+    "thumb_url": "/lesson-assets/history/history_chapter_01/thumbs/scene_02.webp",
+    "meta": {
+      "width": 1344,
+      "height": 756,
+      "aspect_ratio": 1.7778,
+      "bytes": 252136,
+      "sha256": "626cb8c741e3eace350d26cca0850a50342d36952e901b112e323471a2f1d3fa",
+      "thumb_width": 320,
+      "thumb_height": 180,
+      "thumb_bytes": 16536,
+      "raw_exists": true
+    }
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_01_s02.en",
+      "duration_ms": 21922
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_01_s02.txt"
+}

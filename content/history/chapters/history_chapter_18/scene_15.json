@@ -1,0 +1,69 @@
+{
+  "scene_id": "history_chapter_18_s15",
+  "chapter_id": "history_chapter_18",
+  "order": 15,
+  "title": "A lasting inspiration",
+  "printed_pages": "76, 78-80",
+  "evidence_ids": [
+    "EV_18_76",
+    "EV_18_78",
+    "EV_18_79",
+    "EV_18_80"
+  ],
+  "objective_ids": [
+    "h18_o11"
+  ],
+  "character_ids": [],
+  "alt_text": "Glowing heritage sunrise linking Sahyadri ridge forts, lush green forests, clean rivers, and peaceful villages.",
+  "narration_en": "Forts like Rajgad, Jinji in Tamil Nadu, and shrines like Pratapgad's Bhavanidevi stand in our textbook's heritage notes. The Royal Edict on forests, clean streets, water tanks, and equal respect still teach us today. Remember Chhatrapati Shivaji Maharaj—not only as a brave warrior, but as a caring builder of people's welfare!",
+  "narration_hi": "पाठ्यपुस्तक के अंत में आज्ञापत्र का पर्यावरण संदेश, तमिलनाडु का जिंजी किला और प्रतापगड की भवानीदेवी जैसी धरोहरें संकलित हैं। जंगल रक्षा, जल संचय, स्वच्छता और सभी धर्मों का सम्मान आज भी हमें रास्ता दिखाते हैं। छत्रपति शिवाजी महाराज को हम एक वीर योद्धा ही नहीं, बल्कि जनकल्याण के सच्चे निर्माता के रूप में याद रखते हैं!",
+  "captions": [
+    {
+      "beat_id": "history_chapter_18_s15_b01",
+      "order": 1,
+      "text": "Forts like Rajgad, Jinji in Tamil Nadu, and shrines like Pratapgad's Bhavanidevi stand in our textbook's heritage notes.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_18_s15_b02",
+      "order": 2,
+      "text": "The Royal Edict on forests, clean streets, water tanks, and equal respect still teach us today.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_18_s15_b03",
+      "order": 3,
+      "text": "Remember Chhatrapati Shivaji Maharaj—not only as a brave warrior, but as a caring builder of people's welfare!",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 23,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_18_s15.en",
+      "duration_ms": 30111
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_18_s15.txt"
+}

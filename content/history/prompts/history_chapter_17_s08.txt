@@ -1,0 +1,16 @@
+SCENE_ID: history_chapter_17_s08
+CHAPTER: 17 — Management of Forts and the Navy (printed pp. 68)
+SCENE_TITLE: Mighty sea forts
+PALETTE: Architectural blueprint slate, stone grey, coastal teal sea, teakwood brown, warm sunlit brass.
+
+STYLE:
+Original hand-painted 2D animated storybook illustration inspired by warm gouache and watercolor textures, natural human proportions, expressive respectful faces, detailed 17th-century Maharashtrian basalt forts and tiled-roof villages, soft painterly lighting. 16:9 widescreen, NO text/logos/watermarks/baked-in captions, lower-left third reserved as calm low-detail caption safe area.
+
+CHARACTER_REFERENCES:
+- (Environment / non-named group scene)
+
+VISUAL_PROMPT:
+Sweeping aerial coastal painting of massive zigzag stone sea fort Sindhudurg crowning rocky Kurte island near Malvan surrounded by rolling turquoise Arabian Sea waves and distant coconut shoreline; crisp sunny sky; calm lower-left water; no text.
+
+NEGATIVE_CONSTRAINTS:
+No text, letters, numbers, Devanagari script, banners with words, logos, watermarks, UI boxes, borders, graphic blood/violence, or modern objects.

@@ -1,0 +1,78 @@
+{
+  "scene_id": "history_chapter_01_s03",
+  "chapter_id": "history_chapter_01",
+  "order": 3,
+  "title": "Two kingdoms in the Deccan",
+  "printed_pages": "1",
+  "evidence_ids": [
+    "EV_01_01"
+  ],
+  "objective_ids": [
+    "h01_o3",
+    "h01_o4",
+    "h01_o6"
+  ],
+  "character_ids": [],
+  "alt_text": "Two separate medieval Deccan fort-cities across a rolling plateau valley, representing Ahmadnagar and Bijapur.",
+  "narration_en": "For about four hundred years before Shivaji Maharaj, Maharashtra was not free. Large parts were ruled by two rival kingdoms: the Nizamshah of Ahmadnagar and the Adilshah of Bijapur. Though they ruled separate territories, both Sultans often fought each other for power.",
+  "narration_hi": "शिवाजी महाराज से लगभग चार सौ साल पहले महाराष्ट्र स्वतंत्र नहीं था। इसका बड़ा हिस्सा दो प्रतिस्पर्धी राज्यों के अधीन था—अहमदनगर का निज़ामशाह और बीजापुर का आदिलशाह। दोनों अलग-अलग प्रदेशों पर शासन करते थे और सत्ता के लिए अक्सर आपस में लड़ते रहते थे।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_01_s03_b01",
+      "order": 1,
+      "text": "For about four hundred years before Shivaji Maharaj, Maharashtra was not free.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_01_s03_b02",
+      "order": 2,
+      "text": "Large parts were ruled by two rival kingdoms: the Nizamshah of Ahmadnagar and the Adilshah of Bijapur.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_01_s03_b03",
+      "order": 3,
+      "text": "Though they ruled separate territories, both Sultans often fought each other for power.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 19,
+  "image": {
+    "status": "generated",
+    "url": "/lesson-assets/history/history_chapter_01/scene_03.webp",
+    "thumb_url": "/lesson-assets/history/history_chapter_01/thumbs/scene_03.webp",
+    "meta": {
+      "width": 1344,
+      "height": 756,
+      "aspect_ratio": 1.7778,
+      "bytes": 201240,
+      "sha256": "eb9690fa0c84bc9f30f177153d02cc8157fa706f4a71fd36b7479b8c742899a9",
+      "thumb_width": 320,
+      "thumb_height": 180,
+      "thumb_bytes": 12478,
+      "raw_exists": true
+    }
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_01_s03.en",
+      "duration_ms": 24215
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_01_s03.txt"
+}

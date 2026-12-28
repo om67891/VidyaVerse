@@ -1,7 +1,22 @@
-# VidyaVerse · 18 December 2026
+# VidyaVerse local production
+Base 4th_standard_syllabus c8209e8. No commit or push. Original DB, .env, branches, stash and audit preserved. Scratch and SQLite backup in .vv-temp. Local data/production.db and data/std4_vectors.
+Done: migration 005, reader API, std4 services/catalogue, retrieval, orchestration, grading, frontend routes, shell, tutor, tests, artwork, narration and validation scripts. 108 indexed chapters, 18 draft lessons, 144 scenes with art and timed audio, 36 checks. Groq openai/gpt-oss-120b confirmed. Browser, build, validator and regression results in reports/PRODUCTION_READINESS.md.
+Running on 127.0.0.1 ports 3000 and 8000. Pending editorial, voice, rights, video, clean-machine and deployment review. Rotate disclosed credential. No approvals transferred from disposable tests.
 
-- Running on 127.0.0.1 ports 3000 and 8000 with data/vidyaverse.db. Groq openai/gpt-oss-120b live and ready at last check. Private root .env. No Git operations.
-- Completed LangGraph routing, local solvers and diagrams, History stages and restart recovery, quiz key privacy, revision, JSON import and versioned teacher edits, draft review and release. Cold proxy timeout fixed and retested in Chrome.
-- Changed backend config, main, routers and services, frontend config, pages, components and types, startup script, requirements, tests/test_phase1.py, README and notebook. File index and evidence in reports/SUBMISSION_FINAL.md.
-- Verified 34/34 full isolated tests, later targeted runs including 2/2 History restart checks, ESLint, production TypeScript and 16 routes. Use scripts/phase1_test.py for isolated tests. Chrome workflow used a disposable copy, final unsaved draft used the original database.
-- Remaining work includes passage and citation review, broader adaptive choices, multilingual local UI, complex geometry, board blueprints, accessibility and optional voice/OCR/video checks. Rotate the shared Groq key locally.
+## Part 1 — History Content, Audio, RAG & Adapter (2026-12-28)
+- Backups saved in `data/backups/part1_20261228/`. `data/production.db` (`19,767,296` B) preserved untouched; zero commits/pushes.
+- Canonical package built idempotently (`scripts/build_history_part1.py`): **18 chapters, 171 scenes, 171 EN + 171 Devanagari HI scripts, 180 textbook-grounded non-cloze MCQs (`A=43/B=40/C=44/D=53`), 36 character-bible entries, 171 archived prompts, dual-hash PDF ledger (`src_std4_history_chapter_01..18` = 243 unique chunks)**.
+- Audio: **171 / 171 `en-IN` WAV + measured beat timings** (`Microsoft Heera`, `67.0` min, `0` errors). HI audio: **0 / 171 `BLOCKED_NO_HINDI_VOICE`**.
+- Artwork: **6 / 171 native 16:9 (`1344×756`) Ch 01 complete** (`0` dup hashes); **165 / 171 `BLOCKED_CAPACITY`** (`gemini-nano-banana-3` HTTP 503).
+- YouTube: **18 / 18 `PENDING_TEACHER_SELECTION`** (`YOUTUBE_API_KEY` unset; `tracking_allowed=0`). Reviews: **0 / 18 approved** (human gate).
+- RAG & adapter: `hybrid_retriever.py` fixed (Devanagari map, stopword+std filter, `src_std4_` entity-fact check) → **44 / 44 probes PASS**. Additive `reader.py` + `routers/reader.py` → **20 / 20 smoke tests PASS**.
+- Curated live Groq (`openai/gpt-oss-120b`): **4 completed (`G01/G02/G03` cited, `G09` uncited) / 8 `QUOTA_EXHAUSTED`**.
+- Reports: `reports/HISTORY_PART1/{VERIFICATION.md,PART2_HANDOFF.md,asset_inventory.json,source_coverage.json,rag_probes.json,groq_checks.json,missing_assets.json}`.
+
+## Part 2 — Final Integration & Verification (2026-12-28)
+- **Visual & shell fixes:** Smooth 56% subject-aware sidebar fade (`production.css`), unclipped chapter headings (`h1Top=137.6px` vs `mastBottom=68px`, horizontal-only thumbnail scroll in `SlideDeckExperience.tsx`), crisp dark-theme `RichMarkdown` (`dark` prop, Global AI `rgb(243,236,217)` on `rgb(27,45,67)`), crisp `TestReview.tsx` light-on-dark typography + asset counts.
+- **Dynamic dashboard & routes:** Fixed hardcoded History hero via `POST /api/reader/visit` + `last_visit` in `/api/reader/catalog` across all 5 subjects (`40/23/14/13/18`, 108 chapters). Added `image_kind` (`new_native` / `legacy_draft` / `pending`).
+- **Movie-first player & tutor lock:** `auto=true` default, generation-token state machine, `timing_en.cues` sync with gap retention, `0.75x–1.5x` speed, seekbar, honest disabled `HI audio (pending)` + Devanagari script transcript, explicit 4-persona chooser in `Ask History` (zero default, disabled composer until picked, locked thread badge), neutral `Global AI`, 45s abort timeout & honest `QUOTA_EXHAUSTED` state.
+- **Verification:** `TSC_EXIT=0`, `LINT_EXIT=0`, Next.js build **PASS** (19/19 routes), `smoke_test_reader` **20/20 PASS**, `READER_V2_CHECKS` **PASS**, RAG v2 **41/44 PASS** (`8/8` negative/fixture/injection incl. N06/N08; 3 partial top-6 misses noted), Groq v2 audit rescored (raw Part 1 preserved: `4` completed / `3` cited / `1` uncited `G09` / `8` `BLOCKED_QUOTA`), real Chromium Playwright **`18/20`** (`0` console errors, `0` failed requests; 2 mismatches = durable resume proving persistence!), mobile `390x844` zero overflow.
+- **External blockers unchanged:** `Ch 2 s01` art probe still HTTP 503 (`165/171` missing); `171/171` HI audio `BLOCKED_NO_HINDI_VOICE`; `18/18` videos pending; `0/18` teacher approvals; rotate disclosed `.env` keys.
+- **Live servers:** `127.0.0.1:8000` (FastAPI) & `127.0.0.1:3000` (Next.js production build). Reports: `reports/HISTORY_PART2/{VERIFICATION.md,rag_probes_v2.json,groq_checks_v2.json,browser_results.json,screenshots/}`.

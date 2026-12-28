@@ -1,0 +1,68 @@
+{
+  "scene_id": "history_chapter_05_s02",
+  "chapter_id": "history_chapter_05",
+  "order": 2,
+  "title": "Books and languages",
+  "printed_pages": "17",
+  "evidence_ids": [
+    "EV_05_17"
+  ],
+  "objective_ids": [
+    "h05_o3"
+  ],
+  "character_ids": [
+    "shivaji_child"
+  ],
+  "alt_text": "Young Shivaji reading manuscripts and practising writing neatly in a warm sunlit room.",
+  "narration_en": "Shivaji quickly learned to read and write clearly. Soon he read the Ramayan, Mahabharat, and Bhagwat on his own. By age twelve, he had grown familiar with many languages, arts, and branches of learning.",
+  "narration_hi": "शिवाजी ने बहुत जल्दी पढ़ना और सुंदर लिखना सीख लिया। शीघ्र ही वे स्वयं रामायण, महाभारत और भागवत की कथाएँ पढ़ने लगे। बारह वर्ष की आयु तक उन्होंने कई भाषाओं, कलाओं और विषयों का ज्ञान प्राप्त कर लिया था।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_05_s02_b01",
+      "order": 1,
+      "text": "Shivaji quickly learned to read and write clearly.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_05_s02_b02",
+      "order": 2,
+      "text": "Soon he read the Ramayan, Mahabharat, and Bhagwat on his own.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_05_s02_b03",
+      "order": 3,
+      "text": "By age twelve, he had grown familiar with many languages, arts, and branches of learning.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 15,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_05_s02.en",
+      "duration_ms": 19697
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_05_s02.txt"
+}

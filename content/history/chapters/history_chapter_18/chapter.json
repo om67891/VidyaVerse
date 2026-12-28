@@ -1,0 +1,1075 @@
+{
+  "schema_version": "1.0",
+  "chapter_id": "history_chapter_18",
+  "number": 18,
+  "title": "Management of the Welfare State of Swaraj",
+  "printed_pages": "70-80",
+  "physical_pages": "80-90",
+  "visual_palette": "Lush ecological green, clear water blue, warm market saffron, golden heritage sunlight.",
+  "editorial_focus": "Show every pillar of Swaraj's welfare state clearly, accurately paraphrasing the p. 78 Adnya-patra environment edict (attributed to Ramchandrapant Amatya) and referencing supplemental pp. 79-80 honestly.",
+  "objectives": [
+    {
+      "id": "h18_o1",
+      "label": "Council of Eight Ministers (Ashtapradhan)"
+    },
+    {
+      "id": "h18_o2",
+      "label": "Basic necessities of a welfare state"
+    },
+    {
+      "id": "h18_o3",
+      "label": "Protection of environment and Adnya-patra (p. 78)"
+    },
+    {
+      "id": "h18_o4",
+      "label": "Water management on villages and forts"
+    },
+    {
+      "id": "h18_o5",
+      "label": "Drought relief and support for artisans"
+    },
+    {
+      "id": "h18_o6",
+      "label": "Sea trade, markets, Jijapur, and salt tax policy"
+    },
+    {
+      "id": "h18_o7",
+      "label": "High regard for women and Mallamma Desai"
+    },
+    {
+      "id": "h18_o8",
+      "label": "Cleanliness, hygiene, and waste ash manure"
+    },
+    {
+      "id": "h18_o9",
+      "label": "Hindavi Swaraj inclusive definition"
+    },
+    {
+      "id": "h18_o10",
+      "label": "Religious tolerance and Bajaji/Netoji"
+    },
+    {
+      "id": "h18_o11",
+      "label": "Supplemental heritage pages (Jinji & Pratapgad)"
+    }
+  ],
+  "scene_count": 15,
+  "quiz_count": 10,
+  "review_status": "needs_review",
+  "scenes": [
+    {
+      "scene_id": "history_chapter_18_s01",
+      "chapter_id": "history_chapter_18",
+      "order": 1,
+      "title": "What is a welfare state?",
+      "printed_pages": "70",
+      "evidence_ids": [
+        "EV_18_70"
+      ],
+      "objective_ids": [
+        "h18_o2"
+      ],
+      "character_ids": [
+        "shivaji_adult"
+      ],
+      "alt_text": "Happy thriving village community of farmers, artisans, women, and children living securely beneath green hills.",
+      "narration_en": "After long struggles, Hindavi Swaraj became a state built truly for its people's welfare. In a welfare state, basic needs like food, clothing, and shelter are cared for, and justice is quick. People felt confident, self-respecting, and proud of their homeland.",
+      "narration_hi": "लंबे संघर्ष के बाद बना हिंदवी स्वराज्य सचमुच प्रजा के कल्याण के लिए चलने वाला राज्य था। कल्याणकारी राज्य में अन्न, वस्त्र और आवास जैसी मूल आवश्यकताएँ पूरी होती हैं और सबको शीघ्र न्याय मिलता है। यहाँ की प्रजा आत्मविश्वास, स्वाभिमान और देशभक्ति से भरी थी।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_18_s01_b01",
+          "order": 1,
+          "text": "After long struggles, Hindavi Swaraj became a state built truly for its people's welfare.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_18_s01_b02",
+          "order": 2,
+          "text": "In a welfare state, basic needs like food, clothing, and shelter are cared for, and justice is quick.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_18_s01_b03",
+          "order": 3,
+          "text": "People felt confident, self-respecting, and proud of their homeland.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 19,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_18_s01.en",
+          "duration_ms": 24269
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_18_s01.txt"
+    },
+    {
+      "scene_id": "history_chapter_18_s02",
+      "chapter_id": "history_chapter_18",
+      "order": 2,
+      "title": "Council of eight ministers",
+      "printed_pages": "70",
+      "evidence_ids": [
+        "EV_18_70"
+      ],
+      "objective_ids": [
+        "h18_o1"
+      ],
+      "character_ids": [
+        "shivaji_adult"
+      ],
+      "alt_text": "Shivaji Maharaj presiding calmly over his organized council of eight ministers seated inside Raigad's council hall.",
+      "narration_en": "To govern smoothly, Shivaji divided administration into eight clear departments. Each department had an able minister appointed strictly by merit and supervised personally by Shivaji. This famous team was known as the Ashtapradhan—the Council of Eight Ministers.",
+      "narration_hi": "शासन को सुचारु रूप से चलाने के लिए शिवाजी ने प्रशासन को आठ विभागों में बाँटा। हर विभाग के लिए उन्होंने योग्यता के आधार पर एक मंत्री नियुक्त किया और स्वयं सबके काम पर ध्यान रखा। यही प्रसिद्ध 'अष्टप्रधान मंडल' कहलाया।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_18_s02_b01",
+          "order": 1,
+          "text": "To govern smoothly, Shivaji divided administration into eight clear departments.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_18_s02_b02",
+          "order": 2,
+          "text": "Each department had an able minister appointed strictly by merit and supervised personally by Shivaji.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_18_s02_b03",
+          "order": 3,
+          "text": "This famous team was known as the Ashtapradhan—the Council of Eight Ministers.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 17,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_18_s02.en",
+          "duration_ms": 22911
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_18_s02.txt"
+    },
+    {
+      "scene_id": "history_chapter_18_s03",
+      "chapter_id": "history_chapter_18",
+      "order": 3,
+      "title": "Ministers and their duties",
+      "printed_pages": "70",
+      "evidence_ids": [
+        "EV_18_70"
+      ],
+      "objective_ids": [
+        "h18_o1"
+      ],
+      "character_ids": [],
+      "alt_text": "Organized courtyard scenes showing justice, treasury ledgers, royal letters, and peaceful defense coordination.",
+      "narration_en": "Moro Trimbak Pingle (Pradhan) handled politics; Ramchandra Nilkanth Muzumdar (Amatya) managed accounts; Hambirrao Mohite (Senapati) led defense. Moreshwar Panditrao handled religious matters, while Niraji Rawaji (Nyayadhish) ensured fair justice. Annaji Datto (Sachiv) managed orders, Dattaji Waknis (Mantri) correspondence, and Ramchandra Dabir (Sumant) foreign affairs.",
+      "narration_hi": "मोरो त्र्यंबक पिंगळे (प्रधान) राजनीति, रामचंद्र नीलकंठ मुजुमदार (अमात्य) आय-व्यय और हंबीरराव मोहिते (सेनापति) रक्षा देखते थे। मोरेश्वर पंडितराव धार्मिक कार्य व निराजी रावजी (न्यायाधीश) न्याय सँभालते थे। अन्नाजी दत्तो (सचिव), दत्ताजी वाकनीस (मंत्री) और रामचंद्र डबीर (सुमंत) आदेश, पत्र-व्यवहार व विदेश संबंध सँभालते थे।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_18_s03_b01",
+          "order": 1,
+          "text": "Moro Trimbak Pingle (Pradhan) handled politics; Ramchandra Nilkanth Muzumdar (Amatya) managed accounts; Hambirrao Mohite (Senapati) led defense.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_18_s03_b02",
+          "order": 2,
+          "text": "Moreshwar Panditrao handled religious matters, while Niraji Rawaji (Nyayadhish) ensured fair justice.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_18_s03_b03",
+          "order": 3,
+          "text": "Annaji Datto (Sachiv) managed orders, Dattaji Waknis (Mantri) correspondence, and Ramchandra Dabir (Sumant) foreign affairs.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 20,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_18_s03.en",
+          "duration_ms": 39231
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_18_s03.txt"
+    },
+    {
+      "scene_id": "history_chapter_18_s04",
+      "chapter_id": "history_chapter_18",
+      "order": 4,
+      "title": "Protecting mango and jackfruit trees",
+      "printed_pages": "71, 78",
+      "evidence_ids": [
+        "EV_18_71",
+        "EV_18_78"
+      ],
+      "objective_ids": [
+        "h18_o3"
+      ],
+      "character_ids": [
+        "shivaji_adult"
+      ],
+      "alt_text": "Shivaji standing calmly beside a villager tending lush mango and jackfruit trees flourishing beside a sunny orchard.",
+      "narration_en": "In the Adnya-patra—written later by Ramchandrapant Amatya reflecting Shivaji's policies—nature protection stands tall. To build navy ships, only permitted teak wood could be cut; extra timber was bought from outside. Mango and jackfruit trees were strictly protected—families cared for them like their own children!",
+      "narration_hi": "रामचंद्रपंत अमात्य द्वारा लिखित 'आज्ञापत्र' में शिवाजी की पर्यावरण नीति स्पष्ट दिखाई देती है। नौसेना के जहाज़ बनाने के लिए केवल अनुमति से सागौन की लकड़ी काटी जाती थी या बाहर से खरीदी जाती थी। आम और कटहल के पेड़ बिल्कुल नहीं काटने दिए जाते थे, क्योंकि लोग उन्हें बच्चों की तरह पालते हैं।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_18_s04_b01",
+          "order": 1,
+          "text": "In the Adnya-patra—written later by Ramchandrapant Amatya reflecting Shivaji's policies—nature protection stands tall.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_18_s04_b02",
+          "order": 2,
+          "text": "To build navy ships, only permitted teak wood could be cut; extra timber was bought from outside.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_18_s04_b03",
+          "order": 3,
+          "text": "Mango and jackfruit trees were strictly protected—families cared for them like their own children!",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 20,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_18_s04.en",
+          "duration_ms": 27391
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_18_s04.txt"
+    },
+    {
+      "scene_id": "history_chapter_18_s05",
+      "chapter_id": "history_chapter_18",
+      "order": 5,
+      "title": "Water tanks on hill forts",
+      "printed_pages": "72",
+      "evidence_ids": [
+        "EV_18_72"
+      ],
+      "objective_ids": [
+        "h18_o4"
+      ],
+      "character_ids": [],
+      "alt_text": "Crystal-clear stone-lined rainwater reservoirs atop a green hill fort reflecting blue monsoon clouds.",
+      "narration_en": "Before building any fort, Shivaji checked whether enough fresh water was available nearby. If springs were scarce, stone tanks and reservoirs were built before monsoon rains arrived. Using stored rainwater carefully kept fort families safe even through dry summers.",
+      "narration_hi": "कोई भी किला बनाने से पहले शिवाजी वहाँ पर्याप्त पानी की उपलब्धता की जाँच करवाते थे। यदि प्राकृतिक जल स्रोत कम होते, तो बारिश आने से पहले ही पत्थरों के तालाब और टंकियाँ बनवाई जाती थीं। जमा किए गए वर्षा जल के किफायती उपयोग से गर्मियों में भी पानी की कमी नहीं होती थी।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_18_s05_b01",
+          "order": 1,
+          "text": "Before building any fort, Shivaji checked whether enough fresh water was available nearby.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_18_s05_b02",
+          "order": 2,
+          "text": "If springs were scarce, stone tanks and reservoirs were built before monsoon rains arrived.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_18_s05_b03",
+          "order": 3,
+          "text": "Using stored rainwater carefully kept fort families safe even through dry summers.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 18,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_18_s05.en",
+          "duration_ms": 22872
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_18_s05.txt"
+    },
+    {
+      "scene_id": "history_chapter_18_s06",
+      "chapter_id": "history_chapter_18",
+      "order": 6,
+      "title": "Bunds and canals for villages",
+      "printed_pages": "72-73",
+      "evidence_ids": [
+        "EV_18_72",
+        "EV_18_73"
+      ],
+      "objective_ids": [
+        "h18_o4"
+      ],
+      "character_ids": [],
+      "alt_text": "Village farmers happily irrigating lush green fields with clean water flowing from a sturdy stone bund and canal.",
+      "narration_en": "Near villages, Shivaji ordered sturdy bunds for drinking water and dug canals to irrigate farms. Steady water helped crops flourish and raised every farming family's earnings. Even today, Maharashtra draws inspiration from water-care efforts like these.",
+      "narration_hi": "गाँवों के पास पीने के पानी के लिए बाँध बनवाए गए और खेती के लिए नहरें खुदवाई गईं। पर्याप्त पानी मिलने से फसलें बढ़ीं और किसानों की आय में सुधार हुआ। जल संरक्षण की यह दूरदर्शी सोच आज भी हमें रास्ता दिखाती है।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_18_s06_b01",
+          "order": 1,
+          "text": "Near villages, Shivaji ordered sturdy bunds for drinking water and dug canals to irrigate farms.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_18_s06_b02",
+          "order": 2,
+          "text": "Steady water helped crops flourish and raised every farming family's earnings.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_18_s06_b03",
+          "order": 3,
+          "text": "Even today, Maharashtra draws inspiration from water-care efforts like these.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 16,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_18_s06.en",
+          "duration_ms": 22383
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_18_s06.txt"
+    },
+    {
+      "scene_id": "history_chapter_18_s07",
+      "chapter_id": "history_chapter_18",
+      "order": 7,
+      "title": "Kind help in drought years",
+      "printed_pages": "71, 73",
+      "evidence_ids": [
+        "EV_18_71",
+        "EV_18_73"
+      ],
+      "objective_ids": [
+        "h18_o5"
+      ],
+      "character_ids": [
+        "shivaji_adult"
+      ],
+      "alt_text": "Shivaji kindly distributing grain sacks and pairs of oxen to grateful drought-affected village farmers.",
+      "narration_en": "When rains failed, Shivaji waived taxes and distributed free grain from royal granaries. He even gifted oxen and tools, and started fort and canal repairs so everyone could earn a living. As farmers prospered, potters, weavers, masons, and carpenters thrived right alongside them.",
+      "narration_hi": "अकाल पड़ने पर शिवाजी किसानों का कर माफ कर देते और सरकारी गोदामों से मुफ़्त अनाज बँटवाते थे। ज़रूरतमंदों को बैल और काम के साधन भी दिए जाते तथा किले व नहर मरम्मत का कार्य शुरू कराकर रोज़गार दिया जाता था। किसान समृद्ध हुए तो कारीगर और बलुतेदार भी खुशहाल हुए।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_18_s07_b01",
+          "order": 1,
+          "text": "When rains failed, Shivaji waived taxes and distributed free grain from royal granaries.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_18_s07_b02",
+          "order": 2,
+          "text": "He even gifted oxen and tools, and started fort and canal repairs so everyone could earn a living.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_18_s07_b03",
+          "order": 3,
+          "text": "As farmers prospered, potters, weavers, masons, and carpenters thrived right alongside them.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 20,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_18_s07.en",
+          "duration_ms": 25951
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_18_s07.txt"
+    },
+    {
+      "scene_id": "history_chapter_18_s08",
+      "chapter_id": "history_chapter_18",
+      "order": 8,
+      "title": "Cargo ships and trade ports",
+      "printed_pages": "74",
+      "evidence_ids": [
+        "EV_18_74"
+      ],
+      "objective_ids": [
+        "h18_o6"
+      ],
+      "character_ids": [],
+      "alt_text": "Bustling coastal trade port of Rajapur with wooden cargo ships, spice sacks, and honest merchants weighing goods.",
+      "narration_en": "Besides warships, Shivaji built special cargo ships to encourage honest sea trade. Busy trade ports like Rajapur connected Swaraj's farmers and artisans to wider markets. Fair weights and watchful officers protected ordinary buyers from being cheated.",
+      "narration_hi": "युद्धपोतों के साथ-साथ शिवाजी ने व्यापार बढ़ाने के लिए विशेष मालवाहक जहाज़ भी बनवाए। राजापूर जैसे बंदरगाहों को विकसित कर उन्होंने किसानों और कारीगरों को बड़े बाज़ारों से जोड़ा। उन्होंने सख़्त निगरानी रखी ताकि कोई भी व्यापारी प्रजा के साथ ठगी न कर सके।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_18_s08_b01",
+          "order": 1,
+          "text": "Besides warships, Shivaji built special cargo ships to encourage honest sea trade.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_18_s08_b02",
+          "order": 2,
+          "text": "Busy trade ports like Rajapur connected Swaraj's farmers and artisans to wider markets.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_18_s08_b03",
+          "order": 3,
+          "text": "Fair weights and watchful officers protected ordinary buyers from being cheated.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 16,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_18_s08.en",
+          "duration_ms": 22222
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_18_s08.txt"
+    },
+    {
+      "scene_id": "history_chapter_18_s09",
+      "chapter_id": "history_chapter_18",
+      "order": 9,
+      "title": "Markets, Jijapur, and local salt",
+      "printed_pages": "74",
+      "evidence_ids": [
+        "EV_18_74"
+      ],
+      "objective_ids": [
+        "h18_o6"
+      ],
+      "character_ids": [],
+      "alt_text": "Clean cheerful village market street with white salt mounds, earthen pots, cloth stalls, and happy families.",
+      "narration_en": "Special markets opened on Raigad and at Khed Shivapur—and Jijabai founded the Jijapur peth at Pashan! Shivaji put higher taxes on foreign Portuguese salt and lower taxes on salt produced inside Swaraj. That smart rule made local goods affordable and boosted jobs across Maharashtra.",
+      "narration_hi": "रायगड और खेड शिवापूर में विशेष बाज़ार बनाए गए तथा माँसाहेब जिजाबाई के आदेश से पाषाण में 'जिजापूर' पेठ बसी। शिवाजी ने पुर्तगाली नमक पर अधिक कर और स्वराज्य के नमक पर कम कर लगाया। इससे स्थानीय नमक सस्ता हुआ और स्वराज्य के व्यापारियों व लोगों को लाभ मिला।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_18_s09_b01",
+          "order": 1,
+          "text": "Special markets opened on Raigad and at Khed Shivapur—and Jijabai founded the Jijapur peth at Pashan!",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_18_s09_b02",
+          "order": 2,
+          "text": "Shivaji put higher taxes on foreign Portuguese salt and lower taxes on salt produced inside Swaraj.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_18_s09_b03",
+          "order": 3,
+          "text": "That smart rule made local goods affordable and boosted jobs across Maharashtra.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 20,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_18_s09.en",
+          "duration_ms": 25491
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_18_s09.txt"
+    },
+    {
+      "scene_id": "history_chapter_18_s10",
+      "chapter_id": "history_chapter_18",
+      "order": 10,
+      "title": "Honor for Mallamma Desai",
+      "printed_pages": "74-75",
+      "evidence_ids": [
+        "EV_18_74",
+        "EV_18_75"
+      ],
+      "objective_ids": [
+        "h18_o7"
+      ],
+      "character_ids": [
+        "shivaji_adult"
+      ],
+      "alt_text": "Shivaji Maharaj honoring courageous Mallamma Desai respectfully inside a sunlit courtyard.",
+      "narration_en": "During war, Shivaji strictly ordered that women and children in enemy camps never be harmed. When brave Mallamma Desai fiercely defended her Belawadi fortress, Shivaji deeply admired her courage. He honored her as his younger sister, called her 'Savitri', and returned her fortress with full respect.",
+      "narration_hi": "युद्ध के समय भी शत्रु पक्ष की महिलाओं और बच्चों को कोई कष्ट न हो, इसका शिवाजी ने सख़्त आदेश दिया था। कर्नाटक के बेलवडी किले की रक्षा करते हुए वीरांगना मल्लम्मा देसाई ने अद्भुत साहस दिखाया। शिवाजी ने उन्हें छोटी बहन मानकर 'सावित्री' उपाधि दी और उनका किला सम्मानपूर्वक लौटा दिया।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_18_s10_b01",
+          "order": 1,
+          "text": "During war, Shivaji strictly ordered that women and children in enemy camps never be harmed.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_18_s10_b02",
+          "order": 2,
+          "text": "When brave Mallamma Desai fiercely defended her Belawadi fortress, Shivaji deeply admired her courage.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_18_s10_b03",
+          "order": 3,
+          "text": "He honored her as his younger sister, called her 'Savitri', and returned her fortress with full respect.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 21,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_18_s10.en",
+          "duration_ms": 26625
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_18_s10.txt"
+    },
+    {
+      "scene_id": "history_chapter_18_s11",
+      "chapter_id": "history_chapter_18",
+      "order": 11,
+      "title": "Cleanliness and smart care",
+      "printed_pages": "74",
+      "evidence_ids": [
+        "EV_18_74"
+      ],
+      "objective_ids": [
+        "h18_o8"
+      ],
+      "character_ids": [],
+      "alt_text": "Clean tidy stone village home framed by protective nirgudi bushes and thriving backyard vegetable beds.",
+      "narration_en": "Shivaji cared deeply about hygiene inside every home, market, and fort street. Families were advised to plant nirgudi-bush fences to keep pests away and sweep streets daily. Garbage was never tossed down fort cliffs—it was burned carefully and the ash nourished backyard vegetables!",
+      "narration_hi": "शिवाजी घरों, बाज़ारों और किले की सड़कों की सफ़ाई पर बहुत ध्यान देते थे। कीड़ों व चूहों से बचाव के लिए घर के चारों ओर निर्गुडी की बाड़ लगाने की सलाह दी जाती थी। कचरा किले से नीचे नहीं फेंका जाता था, बल्कि जलाकर उसकी राख का उपयोग घर की सब्ज़ियों के लिए खाद के रूप में होता था।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_18_s11_b01",
+          "order": 1,
+          "text": "Shivaji cared deeply about hygiene inside every home, market, and fort street.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_18_s11_b02",
+          "order": 2,
+          "text": "Families were advised to plant nirgudi-bush fences to keep pests away and sweep streets daily.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_18_s11_b03",
+          "order": 3,
+          "text": "Garbage was never tossed down fort cliffs—it was burned carefully and the ash nourished backyard vegetables!",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 20,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_18_s11.en",
+          "duration_ms": 25467
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_18_s11.txt"
+    },
+    {
+      "scene_id": "history_chapter_18_s12",
+      "chapter_id": "history_chapter_18",
+      "order": 12,
+      "title": "What Hindavi Swaraj means",
+      "printed_pages": "75",
+      "evidence_ids": [
+        "EV_18_75"
+      ],
+      "objective_ids": [
+        "h18_o9"
+      ],
+      "character_ids": [],
+      "alt_text": "Diverse happy communities of India standing warmly together beneath a wide sunrise arch overlooking Sahyadri hills.",
+      "narration_en": "Hindavi Swaraj was never meant for only one group or community. Anyone who lived in Hindustan—of any religion or background—was Hindavi. Swaraj belonged to everyone who cared for fairness, peace, and shared happiness.",
+      "narration_hi": "हिंदवी स्वराज्य किसी एक धर्म या वर्ग तक सीमित नहीं था। हिंदुस्तान में रहने वाला हर व्यक्ति, चाहे वह किसी भी धर्म या समुदाय का हो, 'हिंदवी' था। उन सभी का न्यायप्रिय और खुशहाल शासन ही असली 'हिंदवी स्वराज्य' था।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_18_s12_b01",
+          "order": 1,
+          "text": "Hindavi Swaraj was never meant for only one group or community.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_18_s12_b02",
+          "order": 2,
+          "text": "Anyone who lived in Hindustan—of any religion or background—was Hindavi.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_18_s12_b03",
+          "order": 3,
+          "text": "Swaraj belonged to everyone who cared for fairness, peace, and shared happiness.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 15,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_18_s12.en",
+          "duration_ms": 20108
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_18_s12.txt"
+    },
+    {
+      "scene_id": "history_chapter_18_s13",
+      "chapter_id": "history_chapter_18",
+      "order": 13,
+      "title": "Respect for every faith",
+      "printed_pages": "75-76",
+      "evidence_ids": [
+        "EV_18_75",
+        "EV_18_76"
+      ],
+      "objective_ids": [
+        "h18_o10"
+      ],
+      "character_ids": [
+        "shivaji_adult"
+      ],
+      "alt_text": "Harmonic sunlit horizon displaying a temple spire, a serene mosque dome, and a simple church steeple peacefully preserved.",
+      "narration_en": "Shivaji protected temples, mosques, and Christian churches alike during every campaign. He honored both the Bhagavad Geeta and the Quran Sharif, passing sacred books back respectfully. He also welcomed back Bajaji Naik Nimbalkar and Netoji Palkar kindly when they wished to return to their faith.",
+      "narration_hi": "शिवाजी ने अभियानों के दौरान मंदिरों, मस्जिदों और चर्चों—तीनों की समान रक्षा की। वे भगवद्गीता और क़ुरान शरीफ़ दोनों का आदर करते थे और धार्मिक पुस्तकें मिलने पर सम्मानपूर्वक लौटा देते थे। साथ ही बजाजी नाईक निंबाळकर और नेतोजी पालकर के अपनी मूल आस्था में लौटने की इच्छा का भी उन्होंने सम्मान किया।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_18_s13_b01",
+          "order": 1,
+          "text": "Shivaji protected temples, mosques, and Christian churches alike during every campaign.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_18_s13_b02",
+          "order": 2,
+          "text": "He honored both the Bhagavad Geeta and the Quran Sharif, passing sacred books back respectfully.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_18_s13_b03",
+          "order": 3,
+          "text": "He also welcomed back Bajaji Naik Nimbalkar and Netoji Palkar kindly when they wished to return to their faith.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 20,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_18_s13.en",
+          "duration_ms": 25738
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_18_s13.txt"
+    },
+    {
+      "scene_id": "history_chapter_18_s14",
+      "chapter_id": "history_chapter_18",
+      "order": 14,
+      "title": "Honoring scholars and saints",
+      "printed_pages": "76",
+      "evidence_ids": [
+        "EV_18_76"
+      ],
+      "objective_ids": [
+        "h18_o10"
+      ],
+      "character_ids": [
+        "shivaji_adult",
+        "sant_tukaram",
+        "samarth_ramdas"
+      ],
+      "alt_text": "Shivaji respectfully greeting wise poets, saints, and scholars gathered peacefully under a quiet courtyard tree.",
+      "narration_en": "Learning and kindness thrived together under Shivaji's patronage. He honored saints like Sant Tukaram, Samarth Ramdas, Baba Yakut, and Mauni Baba. Scholars and poets—including Paramanand, Gagabhatt, Dhundiraj, and Bhushan—received his warm respect.",
+      "narration_hi": "शिवाजी महाराज के राज्य में ज्ञान और भक्ति दोनों का समान आदर होता था। उन्होंने संत तुकाराम, समर्थ रामदास, बाबा याकूत और मौनी बाबा का बहुत सम्मान किया। परमानंद, गागाभट्ट, धुंडिराज और कवि भूषण जैसे विद्वानों को भी उनका स्नेह और आश्रय प्राप्त था।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_18_s14_b01",
+          "order": 1,
+          "text": "Learning and kindness thrived together under Shivaji's patronage.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_18_s14_b02",
+          "order": 2,
+          "text": "He honored saints like Sant Tukaram, Samarth Ramdas, Baba Yakut, and Mauni Baba.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_18_s14_b03",
+          "order": 3,
+          "text": "Scholars and poets—including Paramanand, Gagabhatt, Dhundiraj, and Bhushan—received his warm respect.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 15,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_18_s14.en",
+          "duration_ms": 24802
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_18_s14.txt"
+    },
+    {
+      "scene_id": "history_chapter_18_s15",
+      "chapter_id": "history_chapter_18",
+      "order": 15,
+      "title": "A lasting inspiration",
+      "printed_pages": "76, 78-80",
+      "evidence_ids": [
+        "EV_18_76",
+        "EV_18_78",
+        "EV_18_79",
+        "EV_18_80"
+      ],
+      "objective_ids": [
+        "h18_o11"
+      ],
+      "character_ids": [],
+      "alt_text": "Glowing heritage sunrise linking Sahyadri ridge forts, lush green forests, clean rivers, and peaceful villages.",
+      "narration_en": "Forts like Rajgad, Jinji in Tamil Nadu, and shrines like Pratapgad's Bhavanidevi stand in our textbook's heritage notes. The Royal Edict on forests, clean streets, water tanks, and equal respect still teach us today. Remember Chhatrapati Shivaji Maharaj—not only as a brave warrior, but as a caring builder of people's welfare!",
+      "narration_hi": "पाठ्यपुस्तक के अंत में आज्ञापत्र का पर्यावरण संदेश, तमिलनाडु का जिंजी किला और प्रतापगड की भवानीदेवी जैसी धरोहरें संकलित हैं। जंगल रक्षा, जल संचय, स्वच्छता और सभी धर्मों का सम्मान आज भी हमें रास्ता दिखाते हैं। छत्रपति शिवाजी महाराज को हम एक वीर योद्धा ही नहीं, बल्कि जनकल्याण के सच्चे निर्माता के रूप में याद रखते हैं!",
+      "captions": [
+        {
+          "beat_id": "history_chapter_18_s15_b01",
+          "order": 1,
+          "text": "Forts like Rajgad, Jinji in Tamil Nadu, and shrines like Pratapgad's Bhavanidevi stand in our textbook's heritage notes.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_18_s15_b02",
+          "order": 2,
+          "text": "The Royal Edict on forests, clean streets, water tanks, and equal respect still teach us today.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_18_s15_b03",
+          "order": 3,
+          "text": "Remember Chhatrapati Shivaji Maharaj—not only as a brave warrior, but as a caring builder of people's welfare!",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 23,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_18_s15.en",
+          "duration_ms": 30111
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_18_s15.txt"
+    }
+  ]
+}

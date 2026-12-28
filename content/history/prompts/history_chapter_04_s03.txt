@@ -1,0 +1,17 @@
+SCENE_ID: history_chapter_04_s03
+CHAPTER: 04 — Shivaji's Childhood (printed pp. 12-13)
+SCENE_TITLE: Birth of Shivaji
+PALETTE: Sunlit Shivneri, nurturing amber interiors, playful green courtyard.
+
+STYLE:
+Original hand-painted 2D animated storybook illustration inspired by warm gouache and watercolor textures, natural human proportions, expressive respectful faces, detailed 17th-century Maharashtrian basalt forts and tiled-roof villages, soft painterly lighting. 16:9 widescreen, NO text/logos/watermarks/baked-in captions, lower-left third reserved as calm low-detail caption safe area.
+
+CHARACTER_REFERENCES:
+- Jijabai (Young Mother): Dignified traditional nine-yard Maharashtrian cotton/silk saree in deep maroon/cream with modest gold border, bindi, calm warm expression.
+- Shivaji (Infant, 1630): Soft cream cotton swaddle, delicate tiny gold bangle, cradled safely in Jijabai's arms.
+
+VISUAL_PROMPT:
+Warm sunlit stone fort chamber interior; dignified Jijabai in maroon-and-gold nine-yard saree tenderly cradling infant Shivaji wrapped in cream cotton, brass lamps glowing softly; calm lower-left stone floor; no text.
+
+NEGATIVE_CONSTRAINTS:
+No text, letters, numbers, Devanagari script, banners with words, logos, watermarks, UI boxes, borders, graphic blood/violence, or modern objects.

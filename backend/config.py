@@ -22,7 +22,7 @@ class Settings(BaseSettings):
 
     # ── Paths ──────────────────────────────────────────────────────────────
     project_root: Path = PROJECT_ROOT
-    vectorstore_path: Path = PROJECT_ROOT / "vectorstore" / "class5_chatbot"
+    vectorstore_path: Path = PROJECT_ROOT / "data" / "std4_vectors"
     subjects_base_path: Path = PROJECT_ROOT
     upload_dir: Path = PROJECT_ROOT / "data" / "uploads"
 
@@ -38,7 +38,7 @@ class Settings(BaseSettings):
     faculty_collection_name: str = "faculty_uploads"
 
     # ── Database & Media ───────────────────────────────────────────────────
-    database_path: Path = PROJECT_ROOT / "data" / "vidyaverse.db"
+    database_path: Path = PROJECT_ROOT / "data" / "production.db"
     media_dir: Path = PROJECT_ROOT / "data" / "media"
     versioned_vectorstore_path: Path = PROJECT_ROOT / "vectorstore" / "v2_cosine"
     std4_textbooks_dir: Path = PROJECT_ROOT / "data" / "textbooks" / "standard-4"

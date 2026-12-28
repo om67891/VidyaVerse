@@ -1,0 +1,70 @@
+{
+  "scene_id": "history_chapter_03_s10",
+  "chapter_id": "history_chapter_03",
+  "order": 10,
+  "title": "Shahaji's changing times",
+  "printed_pages": "10-11",
+  "evidence_ids": [
+    "EV_03_10",
+    "EV_03_11"
+  ],
+  "objective_ids": [
+    "h03_o8",
+    "h03_o10"
+  ],
+  "character_ids": [
+    "shahaji_raje"
+  ],
+  "alt_text": "Evening vista linking distant Deccan courts with green Sahyadri hills where Shivaji's childhood story begins.",
+  "narration_en": "Politics in the Deccan kept shifting as the Mughals from the North clashed with Ahmadnagar and Bijapur. Shahaji Raje served through difficult changes while protecting his family's future. Next, we travel to Fort Shivneri to witness the birth and childhood of Shivaji.",
+  "narration_hi": "उत्तर से मुग़लों के आने और अहमदनगर व बीजापुर के संघर्ष से राजनीति बार-बार बदलती रही। शहाजी राजे ने कठिन परिस्थितियों में अपने परिवार के भविष्य की रक्षा की। अगले पाठ में हम शिवनेरी किले पर शिवाजी के जन्म और बचपन की कहानी जानेंगे।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_03_s10_b01",
+      "order": 1,
+      "text": "Politics in the Deccan kept shifting as the Mughals from the North clashed with Ahmadnagar and Bijapur.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_03_s10_b02",
+      "order": 2,
+      "text": "Shahaji Raje served through difficult changes while protecting his family's future.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_03_s10_b03",
+      "order": 3,
+      "text": "Next, we travel to Fort Shivneri to witness the birth and childhood of Shivaji.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 19,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_03_s10.en",
+      "duration_ms": 22315
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_03_s10.txt"
+}

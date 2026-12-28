@@ -1,0 +1,66 @@
+{
+  "scene_id": "history_chapter_17_s04",
+  "chapter_id": "history_chapter_17",
+  "order": 4,
+  "title": "Three officers on every fort",
+  "printed_pages": "66",
+  "evidence_ids": [
+    "EV_17_66"
+  ],
+  "objective_ids": [
+    "h17_o4"
+  ],
+  "character_ids": [],
+  "alt_text": "Three fort officers collaborating peacefully: Killedar inspecting walls, Sabnis checking accounts, Karkhanis storing grain.",
+  "narration_en": "Every fort had three clear officers so work stayed honest and balanced. The Killedar protected and led the fort; the Sabnis kept accounts, taxes, and letters. The Karkhanis supplied grain, ammunition, and kept every fort building maintained.",
+  "narration_hi": "हर किले पर संतुलित व्यवस्था के लिए तीन अधिकारी नियुक्त होते थे। किलेदार किले की सुरक्षा और शासन देखता था, जबकि सबनीस हिसाब-किताब, कर और पत्र-व्यवहार सँभालता था। कारखानीस अनाज, गोला-बारूद की आपूर्ति और भवनों की देखभाल करता था।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_17_s04_b01",
+      "order": 1,
+      "text": "Every fort had three clear officers so work stayed honest and balanced.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_17_s04_b02",
+      "order": 2,
+      "text": "The Killedar protected and led the fort; the Sabnis kept accounts, taxes, and letters.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_17_s04_b03",
+      "order": 3,
+      "text": "The Karkhanis supplied grain, ammunition, and kept every fort building maintained.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 17,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_17_s04.en",
+      "duration_ms": 22945
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_17_s04.txt"
+}

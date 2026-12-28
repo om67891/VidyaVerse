@@ -1,0 +1,66 @@
+{
+  "scene_id": "history_chapter_15_s07",
+  "chapter_id": "history_chapter_15",
+  "order": 7,
+  "title": "A new era in 1674",
+  "printed_pages": "59",
+  "evidence_ids": [
+    "EV_15_59"
+  ],
+  "objective_ids": [
+    "h15_o6"
+  ],
+  "character_ids": [],
+  "alt_text": "A warm artistic arrangement of commemorative gold coins, an open calendar scroll, and silk gifts beside Raigad ramparts.",
+  "narration_en": "The coronation took place in 1674—marking the birth of the Coronation Calendar (Rajyabhisheka Shaka). Shivaji struck his own royal coins so trade and governance carried Swaraj's proud mark. Envoys such as Oxinden of the English brought gifts, spreading news of Swaraj around the world.",
+  "narration_hi": "सन् 1674 में इस राज्याभिषेक से नया 'राज्याभिषेक शक' पंचांग प्रारंभ हुआ। शिवाजी ने अपने स्वतंत्र सिक्के भी ढाले। अंग्रेज़ दूत ऑक्सिंडेन सहित अनेक विदेशी प्रतिनिधि उपहार लेकर आए और स्वराज्य की कीर्ति दूर-दूर तक फैल गई।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_15_s07_b01",
+      "order": 1,
+      "text": "The coronation took place in 1674—marking the birth of the Coronation Calendar (Rajyabhisheka Shaka).",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_15_s07_b02",
+      "order": 2,
+      "text": "Shivaji struck his own royal coins so trade and governance carried Swaraj's proud mark.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_15_s07_b03",
+      "order": 3,
+      "text": "Envoys such as Oxinden of the English brought gifts, spreading news of Swaraj around the world.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 20,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_15_s07.en",
+      "duration_ms": 26281
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_15_s07.txt"
+}

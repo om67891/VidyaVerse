@@ -1,0 +1,68 @@
+{
+  "scene_id": "history_chapter_15_s03",
+  "chapter_id": "history_chapter_15",
+  "order": 3,
+  "title": "Scholars and golden throne",
+  "printed_pages": "57",
+  "evidence_ids": [
+    "EV_15_57"
+  ],
+  "objective_ids": [
+    "h15_o3"
+  ],
+  "character_ids": [
+    "gagabhatt"
+  ],
+  "alt_text": "Venerable scholar Gagabhatt arriving at Raigad courtyard beside an ornate gem-studded golden throne with a white canopy.",
+  "narration_en": "Renowned scholar Gagabhatt—originally from Paithan and living in Varanasi—arrived as chief priest. A magnificent golden throne studded with gems stood beneath a crisp white royal umbrella. Invitations went out to kings, learned scholars, ministers, Sardars, and even foreign envoys.",
+  "narration_hi": "मूलतः पैठण के और काशी में रहने वाले महान विद्वान गागाभट्ट मुख्य पुरोहित के रूप में रायगड आए। रत्नों से जड़ा भव्य स्वर्ण सिंहासन और श्वेत राजछत्र तैयार किया गया। देश भर के विद्वानों, सरदारों, प्रजाजनों और विदेशी दूतों को निमंत्रण भेजे गए।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_15_s03_b01",
+      "order": 1,
+      "text": "Renowned scholar Gagabhatt—originally from Paithan and living in Varanasi—arrived as chief priest.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_15_s03_b02",
+      "order": 2,
+      "text": "A magnificent golden throne studded with gems stood beneath a crisp white royal umbrella.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_15_s03_b03",
+      "order": 3,
+      "text": "Invitations went out to kings, learned scholars, ministers, Sardars, and even foreign envoys.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 18,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_15_s03.en",
+      "duration_ms": 25631
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_15_s03.txt"
+}

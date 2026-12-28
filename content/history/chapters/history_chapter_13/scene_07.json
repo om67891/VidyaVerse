@@ -1,0 +1,70 @@
+{
+  "scene_id": "history_chapter_13_s07",
+  "chapter_id": "history_chapter_13",
+  "order": 7,
+  "title": "Safe refuge at Mathura",
+  "printed_pages": "51-52",
+  "evidence_ids": [
+    "EV_13_51",
+    "EV_13_52"
+  ],
+  "objective_ids": [
+    "h13_o6"
+  ],
+  "character_ids": [
+    "shivaji_adult",
+    "sambhaji_child"
+  ],
+  "alt_text": "Disguised traveller Shivaji bidding a reassuring gentle farewell to young Sambhaji at a peaceful riverside house in Mathura.",
+  "narration_en": "Outside Agra, waiting horses carried father and son swiftly away from danger. To keep young Sambhaji safe during the frantic search, Shivaji left him with trusted friends in Mathura. In simple disguise, Shivaji journeyed steadily southward across rivers and hills.",
+  "narration_hi": "आगरा से बाहर तैयार घोड़ों पर सवार होकर पिता और पुत्र खतरे से दूर निकल गए। तेज़ तलाश से बचाने के लिए शिवाजी ने छोटे संभाजी राजे को मथुरा में एक सुरक्षित और विश्वस्त परिवार के पास छोड़ा। साधारण वेश में वे स्वयं दक्षिण की लंबी यात्रा पर चल पड़े।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_13_s07_b01",
+      "order": 1,
+      "text": "Outside Agra, waiting horses carried father and son swiftly away from danger.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_13_s07_b02",
+      "order": 2,
+      "text": "To keep young Sambhaji safe during the frantic search, Shivaji left him with trusted friends in Mathura.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_13_s07_b03",
+      "order": 3,
+      "text": "In simple disguise, Shivaji journeyed steadily southward across rivers and hills.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 18,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_13_s07.en",
+      "duration_ms": 23124
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_13_s07.txt"
+}

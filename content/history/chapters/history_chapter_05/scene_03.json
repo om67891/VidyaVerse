@@ -1,0 +1,68 @@
+{
+  "scene_id": "history_chapter_05_s03",
+  "chapter_id": "history_chapter_05",
+  "order": 3,
+  "title": "Practical skills",
+  "printed_pages": "17",
+  "evidence_ids": [
+    "EV_05_17"
+  ],
+  "objective_ids": [
+    "h05_o4"
+  ],
+  "character_ids": [
+    "shivaji_child"
+  ],
+  "alt_text": "Young Shivaji practising supervised horsemanship in an open sunny courtyard.",
+  "narration_en": "Good leadership needed strong health and practical skills, not books alone. Teachers trained Shivaji in horsemanship, wrestling, and physical endurance. Daily daylight practice taught balance, alertness, and self-control.",
+  "narration_hi": "अच्छे नेतृत्व के लिए केवल किताबें नहीं, बल्कि स्वस्थ शरीर और व्यावहारिक कौशल भी ज़रूरी थे। शिक्षकों ने शिवाजी को घुड़सवारी, कुश्ती और शारीरिक अभ्यास सिखाया। रोज़ के अभ्यास से उनमें संतुलन, सतर्कता और आत्मनियंत्रण आया।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_05_s03_b01",
+      "order": 1,
+      "text": "Good leadership needed strong health and practical skills, not books alone.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_05_s03_b02",
+      "order": 2,
+      "text": "Teachers trained Shivaji in horsemanship, wrestling, and physical endurance.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_05_s03_b03",
+      "order": 3,
+      "text": "Daily daylight practice taught balance, alertness, and self-control.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 13,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_05_s03.en",
+      "duration_ms": 20283
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_05_s03.txt"
+}

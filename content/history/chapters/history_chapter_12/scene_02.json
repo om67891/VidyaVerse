@@ -1,0 +1,68 @@
+{
+  "scene_id": "history_chapter_12_s02",
+  "chapter_id": "history_chapter_12",
+  "order": 2,
+  "title": "Two mighty generals arrive",
+  "printed_pages": "45",
+  "evidence_ids": [
+    "EV_12_45"
+  ],
+  "objective_ids": [
+    "h12_o2"
+  ],
+  "character_ids": [
+    "mirza_raja_jaising"
+  ],
+  "alt_text": "Elder Rajput-Mughal commander Mirza Raje Jaising consulting maps with Dilerkhan outside royal command tents.",
+  "narration_en": "Stung by Surat, Emperor Aurangzeb decided to crush Swaraj once and for all. He sent his ablest general, Mirza Raje Jaising, together with veteran Sardar Dilerkhan. They marched into the Deccan with a vast army and unlimited funds.",
+  "narration_hi": "सूरत अभियान से क्रोधित औरंगज़ेब ने स्वराज्य को समाप्त करने की ठान ली। उसने अपने अनुभवी सेनापति मिर्ज़ा राजे जयसिंह को सरदार दिलेरखान के साथ दक्षिण भेजा। उनके पास विशाल सेना और अपार धन-संपत्ति थी।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_12_s02_b01",
+      "order": 1,
+      "text": "Stung by Surat, Emperor Aurangzeb decided to crush Swaraj once and for all.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_12_s02_b02",
+      "order": 2,
+      "text": "He sent his ablest general, Mirza Raje Jaising, together with veteran Sardar Dilerkhan.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_12_s02_b03",
+      "order": 3,
+      "text": "They marched into the Deccan with a vast army and unlimited funds.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 17,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_12_s02.en",
+      "duration_ms": 21651
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_12_s02.txt"
+}

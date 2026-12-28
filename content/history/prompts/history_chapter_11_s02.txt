@@ -1,0 +1,16 @@
+SCENE_ID: history_chapter_11_s02
+CHAPTER: 11 — The Discomfiture of Shaistakhan (printed pp. 42)
+SCENE_TITLE: Swift riders on Bhimthadi ponies
+PALETTE: Deep midnight blue, glowing festival marigold lanterns, terracotta Lal Mahal walls, moonlight silver.
+
+STYLE:
+Original hand-painted 2D animated storybook illustration inspired by warm gouache and watercolor textures, natural human proportions, expressive respectful faces, detailed 17th-century Maharashtrian basalt forts and tiled-roof villages, soft painterly lighting. 16:9 widescreen, NO text/logos/watermarks/baked-in captions, lower-left third reserved as calm low-detail caption safe area.
+
+CHARACTER_REFERENCES:
+- (Environment / non-named group scene)
+
+VISUAL_PROMPT:
+Scenic dusk hill pass; nimble Maratha riders on compact sturdy Bhimthadi ponies moving quickly along winding ridge trails carrying simple rations; cool blue hills and warm horizon light; calm lower-left rocky slope; no text.
+
+NEGATIVE_CONSTRAINTS:
+No text, letters, numbers, Devanagari script, banners with words, logos, watermarks, UI boxes, borders, graphic blood/violence, or modern objects.

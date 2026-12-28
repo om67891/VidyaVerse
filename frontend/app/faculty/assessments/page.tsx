@@ -132,11 +132,8 @@ export default function FacultyAssessmentsPage() {
               <select value={qSub} onChange={(e) => {resetSelection();setQSub(e.target.value);setPickedQIds([]);setChapter("");setDraft(undefined);setQPrompt("")}} className="border border-slate-300 rounded-lg px-2 py-1.5 text-xs bg-white">
                 <option value="mathematics">Mathematics</option>
                 <option value="history">History</option>
-                <option value="evs">EVS</option>
-                <option value="geography">Geography</option>
-                <option value="science_1">Science 1</option>
-                <option value="science_2">Science 2</option>
-                <option value="hindi">Hindi</option>
+                <option value="evs1">EVS 1</option>
+                <option value="english">English</option>
                 <option value="marathi">Marathi</option>
               </select>
               <select value={qType} onChange={(e) => setQType(e.target.value)} className="border border-slate-300 rounded-lg px-2 py-1.5 text-xs bg-white">
@@ -197,7 +194,7 @@ export default function FacultyAssessmentsPage() {
                 const answer_key = qType === "mcq" ? { correct_index: qCorrectIdx } : qType === "numeric" ? { expected_value: Number(qNumVal || 0) } : {};
                 await api.request("/api/faculty/question-bank", {
                   method: "POST",
-                  body: JSON.stringify({ replaces:editing?.question_id, subject_id: qSub, standard: qSub==="history"?4:qSub==="evs"?5:10, chapter_id:chapter||null,difficulty,citation_chunk_id:draft?.citation.chunk_id??editing?.citation_chunk_id,rubric:editing?.rubric??{explanation:draft?.explanation}, question_type: qType, marks: qMarks, prompt_text: qPrompt, options, answer_key }),
+                  body: JSON.stringify({ replaces:editing?.question_id, subject_id: qSub, standard: 4, chapter_id:chapter||null,difficulty,citation_chunk_id:draft?.citation.chunk_id??editing?.citation_chunk_id,rubric:editing?.rubric??{explanation:draft?.explanation}, question_type: qType, marks: qMarks, prompt_text: qPrompt, options, answer_key }),
                 });
                 setPickedQIds(ids=>ids.filter(id=>id!==editing?.question_id));
                 setEditing(undefined);setPreview(rows=>rows.filter(r=>r.prompt_text!==qPrompt));
@@ -291,7 +288,7 @@ export default function FacultyAssessmentsPage() {
                     classroom_id: selectedCls,
                     title: assTitle,
                     kind: assKind,
-                    subject_id: qSub, standard: qSub==="history"?4:qSub==="evs"?5:10,
+                    subject_id: qSub, standard: 4,
                     chapter_id:chapter||null,
                     duration_minutes: assDuration,
                     question_ids: pickedQIds,

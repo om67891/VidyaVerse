@@ -1,0 +1,69 @@
+{
+  "scene_id": "history_chapter_08_s04",
+  "chapter_id": "history_chapter_08",
+  "order": 4,
+  "title": "A broken promise",
+  "printed_pages": "29-30",
+  "evidence_ids": [
+    "EV_08_29",
+    "EV_08_30"
+  ],
+  "objective_ids": [
+    "h08_o4"
+  ],
+  "character_ids": [
+    "shivaji_adult"
+  ],
+  "alt_text": "Messengers exchanging firm written notes between a Sahyadri fort hall and a forested valley estate.",
+  "narration_en": "After Daulatrao Morey died in 1645, Shivaji helped Yeshwantrao Morey become Chandrarao. Yeshwantrao had promised to support Swaraj, yet soon he broke his word and harassed nearby villages. Shivaji sent firm letters asking him to stop claiming kingship and stand by Swaraj, but Yeshwantrao answered rudely.",
+  "narration_hi": "सन् 1645 में दौलतराव मोरे की मृत्यु के बाद शिवाजी ने यशवंतराव को 'चंद्रराव' की गद्दी दिलाने में मदद की थी। यशवंतराव ने स्वराज्य की सहायता का वचन दिया, पर बाद में वादा तोड़कर गाँववालों को सताने लगा। शिवाजी ने सख़्त पत्र भेजकर उसे चेतावनी दी, पर उसने घमंड भरा उत्तर दिया।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_08_s04_b01",
+      "order": 1,
+      "text": "After Daulatrao Morey died in 1645, Shivaji helped Yeshwantrao Morey become Chandrarao.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_08_s04_b02",
+      "order": 2,
+      "text": "Yeshwantrao had promised to support Swaraj, yet soon he broke his word and harassed nearby villages.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_08_s04_b03",
+      "order": 3,
+      "text": "Shivaji sent firm letters asking him to stop claiming kingship and stand by Swaraj, but Yeshwantrao answered rudely.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 21,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_08_s04.en",
+      "duration_ms": 30033
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_08_s04.txt"
+}

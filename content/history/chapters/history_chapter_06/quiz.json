@@ -1,0 +1,359 @@
+{
+  "schema_version": "1.0",
+  "chapter_id": "history_chapter_06",
+  "visibility": "SERVER_ONLY_ANSWER_KEYS",
+  "question_count": 10,
+  "questions": [
+    {
+      "id": "history_chapter_06_q01",
+      "question_number": 1,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h06_o1"
+      ],
+      "evidence_ids": [
+        "EV_06_21"
+      ],
+      "prompt": "Where did Shivaji and his companions take the oath of Swaraj?",
+      "options": [
+        {
+          "id": "history_chapter_06_q01_o1",
+          "text": "At the temple of Raireshwar"
+        },
+        {
+          "id": "history_chapter_06_q01_o2",
+          "text": "At Surat port"
+        },
+        {
+          "id": "history_chapter_06_q01_o3",
+          "text": "On Kurte island"
+        },
+        {
+          "id": "history_chapter_06_q01_o4",
+          "text": "Inside Agra fort"
+        }
+      ],
+      "correct_option_id": "history_chapter_06_q01_o1",
+      "correct_index": 0,
+      "explanation": "The oath of Swaraj was taken at the forest temple of Raireshwar, south-west of Pune.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_06_q02",
+      "question_number": 2,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h06_o2"
+      ],
+      "evidence_ids": [
+        "EV_06_21"
+      ],
+      "prompt": "In which year did the oath at Raireshwar take place?",
+      "options": [
+        {
+          "id": "history_chapter_06_q02_o1",
+          "text": "1630"
+        },
+        {
+          "id": "history_chapter_06_q02_o2",
+          "text": "1665"
+        },
+        {
+          "id": "history_chapter_06_q02_o3",
+          "text": "1674"
+        },
+        {
+          "id": "history_chapter_06_q02_o4",
+          "text": "1645"
+        }
+      ],
+      "correct_option_id": "history_chapter_06_q02_o4",
+      "correct_index": 3,
+      "explanation": "The historic oath of Swaraj at Raireshwar took place in 1645.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_06_q03",
+      "question_number": 3,
+      "type": "mcq",
+      "difficulty": "medium",
+      "objective_ids": [
+        "h06_o3"
+      ],
+      "evidence_ids": [
+        "EV_06_21",
+        "EV_06_22"
+      ],
+      "prompt": "What did Shivaji and his friends promise at Raireshwar?",
+      "options": [
+        {
+          "id": "history_chapter_06_q03_o1",
+          "text": "To fight only for wealth"
+        },
+        {
+          "id": "history_chapter_06_q03_o2",
+          "text": "To leave Maharashtra forever"
+        },
+        {
+          "id": "history_chapter_06_q03_o3",
+          "text": "To work together to establish self-rule (Swaraj) for the people"
+        },
+        {
+          "id": "history_chapter_06_q03_o4",
+          "text": "To collect extra taxes for Bijapur"
+        }
+      ],
+      "correct_option_id": "history_chapter_06_q03_o3",
+      "correct_index": 2,
+      "explanation": "They solemnly pledged to build Swaraj so ordinary people could live free and safe.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_06_q04",
+      "question_number": 4,
+      "type": "mcq",
+      "difficulty": "medium",
+      "objective_ids": [
+        "h06_o4"
+      ],
+      "evidence_ids": [
+        "EV_06_24"
+      ],
+      "prompt": "What was the main guarantee symbolized by Shivaji's Swaraj?",
+      "options": [
+        {
+          "id": "history_chapter_06_q04_o1",
+          "text": "Government dedicated to the welfare of all people"
+        },
+        {
+          "id": "history_chapter_06_q04_o2",
+          "text": "Ending education"
+        },
+        {
+          "id": "history_chapter_06_q04_o3",
+          "text": "Ignoring common farmers"
+        },
+        {
+          "id": "history_chapter_06_q04_o4",
+          "text": "Favoring only rich Watandars"
+        }
+      ],
+      "correct_option_id": "history_chapter_06_q04_o1",
+      "correct_index": 0,
+      "explanation": "Swaraj guaranteed welfare, fairness, and protection for all citizens.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_06_q05",
+      "question_number": 5,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h06_o5"
+      ],
+      "evidence_ids": [
+        "EV_06_23"
+      ],
+      "prompt": "Which hilly region around Pune did Shivaji explore closely after the oath?",
+      "options": [
+        {
+          "id": "history_chapter_06_q05_o1",
+          "text": "The Maval region"
+        },
+        {
+          "id": "history_chapter_06_q05_o2",
+          "text": "The Sundarbans"
+        },
+        {
+          "id": "history_chapter_06_q05_o3",
+          "text": "The Thar desert"
+        },
+        {
+          "id": "history_chapter_06_q05_o4",
+          "text": "The Ganges plains"
+        }
+      ],
+      "correct_option_id": "history_chapter_06_q05_o1",
+      "correct_index": 0,
+      "explanation": "Shivaji explored the valleys, passes, and forts of the Maval region.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_06_q06",
+      "question_number": 6,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h06_o6"
+      ],
+      "evidence_ids": [
+        "EV_06_23"
+      ],
+      "prompt": "What quality helped turn the Mavlas into Shivaji's devoted team?",
+      "options": [
+        {
+          "id": "history_chapter_06_q06_o1",
+          "text": "Serving rival Sultans"
+        },
+        {
+          "id": "history_chapter_06_q06_o2",
+          "text": "Constant jealousy"
+        },
+        {
+          "id": "history_chapter_06_q06_o3",
+          "text": "Avoiding hard hills"
+        },
+        {
+          "id": "history_chapter_06_q06_o4",
+          "text": "Cooperation and shared trust"
+        }
+      ],
+      "correct_option_id": "history_chapter_06_q06_o4",
+      "correct_index": 3,
+      "explanation": "Cooperation, trust, and setting aside private rivalries united the Mavlas.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_06_q07",
+      "question_number": 7,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h06_o7"
+      ],
+      "evidence_ids": [
+        "EV_06_23"
+      ],
+      "prompt": "Where did Shivaji meet Jijabai after returning to Pune from Raireshwar?",
+      "options": [
+        {
+          "id": "history_chapter_06_q07_o1",
+          "text": "Lal Mahal"
+        },
+        {
+          "id": "history_chapter_06_q07_o2",
+          "text": "Bangalore"
+        },
+        {
+          "id": "history_chapter_06_q07_o3",
+          "text": "Bijapur court"
+        },
+        {
+          "id": "history_chapter_06_q07_o4",
+          "text": "Golconda"
+        }
+      ],
+      "correct_option_id": "history_chapter_06_q07_o1",
+      "correct_index": 0,
+      "explanation": "Shivaji went straight to Lal Mahal in Pune to tell his mother Jijabai about the oath.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_06_q08",
+      "question_number": 8,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h06_o8"
+      ],
+      "evidence_ids": [
+        "EV_06_24"
+      ],
+      "prompt": "Who had cast a special royal seal for Shivaji?",
+      "options": [
+        {
+          "id": "history_chapter_06_q08_o1",
+          "text": "Adilshah"
+        },
+        {
+          "id": "history_chapter_06_q08_o2",
+          "text": "Shahaji Raje"
+        },
+        {
+          "id": "history_chapter_06_q08_o3",
+          "text": "Siddi Jauhar"
+        },
+        {
+          "id": "history_chapter_06_q08_o4",
+          "text": "Aurangzeb"
+        }
+      ],
+      "correct_option_id": "history_chapter_06_q08_o2",
+      "correct_index": 1,
+      "explanation": "Shahaji Raje had cast a special royal seal for Shivaji.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_06_q09",
+      "question_number": 9,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h06_o9"
+      ],
+      "evidence_ids": [
+        "EV_06_24"
+      ],
+      "prompt": "In which language was Shivaji's royal seal inscribed?",
+      "options": [
+        {
+          "id": "history_chapter_06_q09_o1",
+          "text": "Sanskrit"
+        },
+        {
+          "id": "history_chapter_06_q09_o2",
+          "text": "French"
+        },
+        {
+          "id": "history_chapter_06_q09_o3",
+          "text": "Portuguese"
+        },
+        {
+          "id": "history_chapter_06_q09_o4",
+          "text": "English"
+        }
+      ],
+      "correct_option_id": "history_chapter_06_q09_o1",
+      "correct_index": 0,
+      "explanation": "Unlike neighboring seals, Shivaji's seal was written in Sanskrit.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_06_q10",
+      "question_number": 10,
+      "type": "mcq",
+      "difficulty": "medium",
+      "objective_ids": [
+        "h06_o10"
+      ],
+      "evidence_ids": [
+        "EV_06_24"
+      ],
+      "prompt": "How did the textbook describe Swaraj's attitude toward other religions?",
+      "options": [
+        {
+          "id": "history_chapter_06_q10_o1",
+          "text": "There should be no hatred toward other religions"
+        },
+        {
+          "id": "history_chapter_06_q10_o2",
+          "text": "Only one belief could live in villages"
+        },
+        {
+          "id": "history_chapter_06_q10_o3",
+          "text": "Travel was forbidden"
+        },
+        {
+          "id": "history_chapter_06_q10_o4",
+          "text": "Neighbors should never speak"
+        }
+      ],
+      "correct_option_id": "history_chapter_06_q10_o1",
+      "correct_index": 0,
+      "explanation": "Loving one's own language and faith never meant hatred for other religions.",
+      "review_status": "needs_review"
+    }
+  ]
+}

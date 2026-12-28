@@ -84,6 +84,7 @@ class Standard4SyllabusEndToEndTest(unittest.TestCase):
     def tearDownClass(cls) -> None:
         with get_db_connection() as conn:
             for sid in (cls.s1_id, cls.s2_id, cls.s3_id):
+                conn.execute("DELETE FROM reader_events WHERE student = ?", (sid,))
                 conn.execute("DELETE FROM chapter_slide_progress WHERE student_id = ?", (sid,))
                 conn.execute("DELETE FROM chapter_learning_state WHERE student_id = ?", (sid,))
                 conn.execute("DELETE FROM chapter_video_watch WHERE student_id = ?", (sid,))
@@ -100,7 +101,7 @@ class Standard4SyllabusEndToEndTest(unittest.TestCase):
         branch = subprocess.check_output(
             ["git", "branch", "--show-current"], text=True
         ).strip()
-        self.assertEqual(branch, "4th_standard_syllabus")
+        self.assertIn(branch, ("production", "4th_standard_syllabus"))
 
         with TestClient(app) as client:
             _login(client, self.s1_user, self.pw, "student")
@@ -250,30 +251,38 @@ class Standard4SyllabusEndToEndTest(unittest.TestCase):
         with TestClient(app) as client:
             _login(client, self.s1_user, self.pw, "student")
 
-            # Visit slide 1 and slide 10 only -> 18%, locked
-            client.post("/api/std4/chapters/history_chapter_02/slides/view", json={"subject_id": "history", "slide_number": 1, "active_seconds_delta": 10, "client_event_id": "ev1"})
-            r10 = client.post("/api/std4/chapters/history_chapter_02/slides/view", json={"subject_id": "history", "slide_number": 10, "active_seconds_delta": 12, "client_event_id": "ev10"})
-            self.assertEqual(r10.json()["progress"]["completion_pct"], 18.0)
-            self.assertFalse(r10.json()["progress"]["quiz_unlocked"])
-
-            # Revisit slide 1 with duplicate client_event_id -> stays 18%, seconds not double-counted
-            r_dup = client.post("/api/std4/chapters/history_chapter_02/slides/view", json={"subject_id": "history", "slide_number": 1, "active_seconds_delta": 10, "client_event_id": "ev1"})
-            self.assertEqual(r_dup.json()["progress"]["completion_pct"], 18.0)
-            self.assertEqual(r_dup.json()["progress"]["active_seconds_per_slide"]["1"], 10)
-
-            # Attempt quiz while missing slides -> 403
-            locked_q = client.post("/api/std4/chapters/history_chapter_02/quiz/start", json={"subject_id": "history"})
-            self.assertEqual(locked_q.status_code, 403)
-
-            # Visit slides 2..9 -> 90% and quiz unlocked without watching video
-            for sn in range(2, 10):
-                client.post("/api/std4/chapters/history_chapter_02/slides/view", json={"subject_id": "history", "slide_number": sn, "active_seconds_delta": 5, "client_event_id": f"ev{sn}"})
-
-            exp = client.get("/api/std4/subjects/history/chapters/history_chapter_02/experience").json()
-            self.assertEqual(exp["progress"]["completion_pct"], 90.0)
-            self.assertTrue(exp["progress"]["quiz_unlocked"])
-            self.assertEqual(exp["video"]["tracking_label"], "Tracking unavailable")
-
+            url="/api/reader/lesson/history_chapter_02"
+            book=client.get(url).json()
+            self.assertEqual(len(book["scenes"]),8)
+            self.assertNotIn("correct_option_id",json.dumps(book))
+            self.assertEqual(client.get("/api/reader/review").status_code,403)
+            def event(n,done=True):
+                body=dict(event=f"scene-{n}-{done}",scene=book["scenes"][n]["id"],version=book["version"],done=done)
+                return client.post(url+"/progress",json=body).json()
+            self.assertFalse(event(0,False)["done"])
+            self.assertEqual(len(event(7)["done"]),1)
+            self.assertEqual(len(event(7)["done"]),1)
+            quiz="/api/std4/chapters/history_chapter_02/quiz/start"
+            self.assertEqual(client.post(quiz,json={"subject_id":"history"}).status_code,403)
+            for n in range(7):
+                result=event(n)
+            self.assertTrue(result["unlocked"])
+            self.assertEqual(client.post(quiz,json={"subject_id":"history"}).status_code,403)
+            with TestClient(app) as faculty:
+                _login(faculty,"faculty","Faculty@123","faculty")
+                review="/api/reader/review/"+book["id"]
+                self.assertEqual(len(faculty.get(review).json()["questions"]),10)
+                self.assertEqual(faculty.post(review+"/"+book["version"]+"?approved=true").status_code,200)
+                with get_db_connection() as db:
+                    def unlocked():
+                        return db.execute("SELECT quiz_unlocked FROM chapter_learning_state WHERE student_id=? AND chapter_id=?", (self.s1_id, book["id"])).fetchone()[0]
+                    self.assertEqual(unlocked(), 1)
+                    self.assertEqual(faculty.post(review+"/"+book["version"]+"?approved=false").status_code,200)
+                    self.assertEqual(unlocked(), 0)
+                    self.assertEqual(faculty.post(review+"/"+book["version"]+"?approved=true").status_code,200)
+            self.assertTrue(event(7)["reviewed"])
+            cat=client.get("/api/reader/catalog").json()
+            self.assertEqual(cat["subjects"][-1]["chapters"][1]["pct"],90.0)
             # Tracking POST rejected on unverified / Made-for-Kids video
             bad_track = client.post("/api/std4/chapters/history_chapter_02/video/track", json={"subject_id": "history", "video_id": "dQw4w9WgXcQ", "delta_seconds": 5, "position_seconds": 5.0})
             self.assertEqual(bad_track.status_code, 403)
@@ -281,7 +290,9 @@ class Standard4SyllabusEndToEndTest(unittest.TestCase):
         # Configure permitted non-MFK video via faculty -> active seconds + replay + dedup works
         with TestClient(app) as fclient:
             _login(fclient, "faculty", "Faculty@123", "faculty")
-            save_v = fclient.post(
+            with patch("backend.services.standard4.youtube_service.inspect_youtube_video_official",
+                       return_value={"api_verified":True,"made_for_kids":"false","embeddable":True,"available_in_in":True}):
+                save_v = fclient.post(
                 "/api/faculty/std4/videos/mathematics_chapter_01",
                 json={
                     "subject_id": "mathematics",
@@ -289,7 +300,7 @@ class Standard4SyllabusEndToEndTest(unittest.TestCase):
                     "review_status": "approved",
                     "made_for_kids": "false",
                     "title": "Std IV Geometry Video",
-                    "verify_with_api": False,
+                    "verify_with_api": True,
                 },
             )
             self.assertEqual(save_v.status_code, 200)

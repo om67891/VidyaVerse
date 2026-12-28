@@ -1,0 +1,66 @@
+{
+  "scene_id": "history_chapter_02_s01",
+  "chapter_id": "history_chapter_02",
+  "order": 1,
+  "title": "A society in need of kindness",
+  "printed_pages": "3",
+  "evidence_ids": [
+    "EV_02_03"
+  ],
+  "objective_ids": [
+    "h02_o10"
+  ],
+  "character_ids": [],
+  "alt_text": "Villagers gathered peacefully under shade trees listening to a gentle teacher speaking of equality and compassion.",
+  "narration_en": "At a time of unrest, many people felt divided and discouraged. Saints from all walks of life travelled across Maharashtra teaching devotion, equality, and kindness. Their simple songs and good deeds gave ordinary families hope and courage.",
+  "narration_hi": "अशांति के उस समय में समाज बंटा हुआ और निराश महसूस करता था। विभिन्न वर्गों से आए संतों ने पूरे महाराष्ट्र में भक्ति, समानता और दया का संदेश फैलाया। उनके सरल गीतों और अच्छे कार्यों ने साधारण परिवारों को आशा और साहस दिया।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_02_s01_b01",
+      "order": 1,
+      "text": "At a time of unrest, many people felt divided and discouraged.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_02_s01_b02",
+      "order": 2,
+      "text": "Saints from all walks of life travelled across Maharashtra teaching devotion, equality, and kindness.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_02_s01_b03",
+      "order": 3,
+      "text": "Their simple songs and good deeds gave ordinary families hope and courage.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 17,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_02_s01.en",
+      "duration_ms": 21670
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_02_s01.txt"
+}

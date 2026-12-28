@@ -1,0 +1,67 @@
+{
+  "scene_id": "history_chapter_07_s03",
+  "chapter_id": "history_chapter_07",
+  "order": 3,
+  "title": "The steep ridge of Torana",
+  "printed_pages": "25-26",
+  "evidence_ids": [
+    "EV_07_25",
+    "EV_07_26"
+  ],
+  "objective_ids": [
+    "h07_o3"
+  ],
+  "character_ids": [],
+  "alt_text": "Fort Torana perched along steep rocky plateaus with a narrow guarded mountain spur called Zunjar Machi.",
+  "narration_en": "South-west of Pune in the Kanad Valley stood the famous fort of Torana, named after goddess Toranjai. Two natural fortified plateaus—Zunjar Machi and Budhla Machi—made it ideal for defense. Adilshah had neglected the fort, leaving few guards and little ammunition.",
+  "narration_hi": "पुणे के दक्षिण-पश्चिम में कानद घाटी में प्रसिद्ध तोरणा किला था, जिसका नाम देवी तोरणजाई से पड़ा। उसकी दो मजबूत माचियाँ—झुंझार माची और बुधला माची—रक्षा के लिए बहुत उपयोगी थीं। आदिलशाह ने इस किले की अनदेखी कर रखी थी, जिससे वहाँ सैनिक और गोला-बारूद बहुत कम थे।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_07_s03_b01",
+      "order": 1,
+      "text": "South-west of Pune in the Kanad Valley stood the famous fort of Torana, named after goddess Toranjai.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_07_s03_b02",
+      "order": 2,
+      "text": "Two natural fortified plateaus—Zunjar Machi and Budhla Machi—made it ideal for defense.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_07_s03_b03",
+      "order": 3,
+      "text": "Adilshah had neglected the fort, leaving few guards and little ammunition.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 18,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_07_s03.en",
+      "duration_ms": 23837
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_07_s03.txt"
+}

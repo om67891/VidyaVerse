@@ -1,0 +1,68 @@
+{
+  "scene_id": "history_chapter_05_s08",
+  "chapter_id": "history_chapter_05",
+  "order": 8,
+  "title": "Learning from advisers",
+  "printed_pages": "19",
+  "evidence_ids": [
+    "EV_05_19"
+  ],
+  "objective_ids": [
+    "h05_o9"
+  ],
+  "character_ids": [
+    "shivaji_adolescent"
+  ],
+  "alt_text": "Adolescent Shivaji listening attentively to a circle of experienced village officials and advisers.",
+  "narration_en": "Shahaji Raje sent trusted advisers and officials to help govern the Pune jagir. Young Shivaji watched closely and learned that good government is teamwork. Listening carefully to experienced minds helped him make wise choices.",
+  "narration_hi": "पुणे जागीर का कामकाज चलाने के लिए शहाजी राजे ने अनुभवी सलाहकार और अधिकारी भेजे। युवा शिवाजी ने उनसे सीखा कि अच्छा शासन टीमवर्क से चलता है। अनुभवी लोगों की बात सुनकर ही सही निर्णय लिए जा सकते हैं।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_05_s08_b01",
+      "order": 1,
+      "text": "Shahaji Raje sent trusted advisers and officials to help govern the Pune jagir.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_05_s08_b02",
+      "order": 2,
+      "text": "Young Shivaji watched closely and learned that good government is teamwork.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_05_s08_b03",
+      "order": 3,
+      "text": "Listening carefully to experienced minds helped him make wise choices.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 15,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_05_s08.en",
+      "duration_ms": 19464
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_05_s08.txt"
+}

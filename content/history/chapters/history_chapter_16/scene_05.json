@@ -1,0 +1,69 @@
+{
+  "scene_id": "history_chapter_16_s05",
+  "chapter_id": "history_chapter_16",
+  "order": 5,
+  "title": "Fort of Jinji on the east coast",
+  "printed_pages": "61, 79",
+  "evidence_ids": [
+    "EV_16_61",
+    "EV_18_79"
+  ],
+  "objective_ids": [
+    "h16_o4"
+  ],
+  "character_ids": [
+    "shivaji_adult"
+  ],
+  "alt_text": "Mighty hilltop fortifications and stone watchtowers of Fort Jinji rising above sunny green southern plains.",
+  "narration_en": "Reaching the eastern coast south of Chennai, Shivaji captured the mighty fort of Jinji. Big and strong as Raigad, Jinji gave Swaraj a powerful southern base. Drawing on Shahaji Raje's early training, Shivaji reinforced Jinji's walls—later protecting Rajaram Maharaj for seven years!",
+  "narration_hi": "चेन्नई के दक्षिण में पूर्वी तट पर पहुँचकर शिवाजी ने विशाल जिंजी किला जीत लिया। रायगड जितना ही मज़बूत जिंजी स्वराज्य का बड़ा दक्षिणी आधार बना। शहाजी राजे से मिली सीख का उपयोग कर शिवाजी ने इसकी दीवारें और मज़बूत करवाईं, जिसने बाद में राजाराम महाराज की सात साल रक्षा की।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_16_s05_b01",
+      "order": 1,
+      "text": "Reaching the eastern coast south of Chennai, Shivaji captured the mighty fort of Jinji.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_16_s05_b02",
+      "order": 2,
+      "text": "Big and strong as Raigad, Jinji gave Swaraj a powerful southern base.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_16_s05_b03",
+      "order": 3,
+      "text": "Drawing on Shahaji Raje's early training, Shivaji reinforced Jinji's walls—later protecting Rajaram Maharaj for seven years!",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 19,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_16_s05.en",
+      "duration_ms": 26358
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_16_s05.txt"
+}

@@ -1,0 +1,70 @@
+{
+  "scene_id": "history_chapter_14_s02",
+  "chapter_id": "history_chapter_14",
+  "order": 2,
+  "title": "Wedding preparations at Umrathe",
+  "printed_pages": "53-54",
+  "evidence_ids": [
+    "EV_14_53",
+    "EV_14_54"
+  ],
+  "objective_ids": [
+    "h14_o2",
+    "h14_o3"
+  ],
+  "character_ids": [
+    "tanaji_malusare"
+  ],
+  "alt_text": "Festive village courtyard in Umrathe decorated with mango leaves as proud father Tanaji prepares wedding invitations.",
+  "narration_en": "Tanaji Malusare, Shivaji's loyal friend from Umrathe near Mahad, was preparing for his son Raiba's wedding. With only four days left, he travelled with Shelarmama to invite Shivaji and Maasaheb personally. He carried joyful festival plans—yet his love for Swaraj burned even brighter.",
+  "narration_hi": "कोंकण के महाड के पास उमरठे गाँव के तानाजी मालुसरे अपने पुत्र रायबा के विवाह की तैयारी में व्यस्त थे। विवाह में केवल चार दिन बचे थे, तब वे शेलारमामा के साथ शिवाजी और माँसाहेब को निमंत्रण देने पहुँचे। उनके मन में उत्सव की खुशी भी थी और स्वराज्य के प्रति अपार निष्ठा भी।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_14_s02_b01",
+      "order": 1,
+      "text": "Tanaji Malusare, Shivaji's loyal friend from Umrathe near Mahad, was preparing for his son Raiba's wedding.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_14_s02_b02",
+      "order": 2,
+      "text": "With only four days left, he travelled with Shelarmama to invite Shivaji and Maasaheb personally.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_14_s02_b03",
+      "order": 3,
+      "text": "He carried joyful festival plans—yet his love for Swaraj burned even brighter.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 20,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_14_s02.en",
+      "duration_ms": 25408
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_14_s02.txt"
+}

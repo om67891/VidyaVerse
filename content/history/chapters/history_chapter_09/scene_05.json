@@ -1,0 +1,69 @@
+{
+  "scene_id": "history_chapter_09_s05",
+  "chapter_id": "history_chapter_09",
+  "order": 5,
+  "title": "A cautious reply",
+  "printed_pages": "33-34",
+  "evidence_ids": [
+    "EV_09_33",
+    "EV_09_34"
+  ],
+  "objective_ids": [
+    "h09_o5"
+  ],
+  "character_ids": [
+    "shivaji_adult"
+  ],
+  "alt_text": "Shivaji calmly dispatching a messenger from Pratapgad as a fresh hill path is prepared toward a white shamiana tent.",
+  "narration_en": "Shivaji saw through the smooth words, yet responded politely to invite the Khan up to Pratapgad's foothills. Flattered and overconfident, Afzalkhan agreed to meet at the fort's Machi. A neat road was cleared and a spacious shamiana tent was raised for the meeting.",
+  "narration_hi": "शिवाजी उसकी चिकनी-चुपड़ी बातों को समझ गए, लेकिन उन्होंने विनम्र उत्तर भेजकर खान को स्वयं प्रतापगड की तलहटी में आमंत्रित किया। अपनी ताकत के घमंड में अफ़ज़लखान मान गया और प्रतापगड की माची पर मिलने का स्थान तय हुआ। वहाँ तक रास्ता बनाया गया और एक बड़ा शामियाना लगाया गया।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_09_s05_b01",
+      "order": 1,
+      "text": "Shivaji saw through the smooth words, yet responded politely to invite the Khan up to Pratapgad's foothills.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_09_s05_b02",
+      "order": 2,
+      "text": "Flattered and overconfident, Afzalkhan agreed to meet at the fort's Machi.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_09_s05_b03",
+      "order": 3,
+      "text": "A neat road was cleared and a spacious shamiana tent was raised for the meeting.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 20,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_09_s05.en",
+      "duration_ms": 22310
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_09_s05.txt"
+}

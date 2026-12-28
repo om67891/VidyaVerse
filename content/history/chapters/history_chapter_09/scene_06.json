@@ -1,0 +1,68 @@
+{
+  "scene_id": "history_chapter_09_s06",
+  "chapter_id": "history_chapter_09",
+  "order": 6,
+  "title": "Every precaution taken",
+  "printed_pages": "34",
+  "evidence_ids": [
+    "EV_09_34"
+  ],
+  "objective_ids": [
+    "h09_o6"
+  ],
+  "character_ids": [
+    "shivaji_adult"
+  ],
+  "alt_text": "Shivaji briefing loyal Maratha commanders carefully inside Pratapgad before descending toward the meeting.",
+  "narration_en": "Shivaji left nothing to chance—he arranged hidden Maratha units all along the forest slopes. Under his flowing ceremonial kurta, he wore protective mail and took his quiet safety precautions. He told his Sardars calmly: keep Swaraj alive and follow Maasaheb's guidance whatever happens.",
+  "narration_hi": "शिवाजी ने कोई भी जोखिम बिना तैयारी के नहीं लिया और जंगल की ढलानों पर अपनी टुकड़ियाँ सावधानी से तैनात कर दीं। औपचारिक पोशाक के भीतर उन्होंने सुरक्षित कवच पहना और पूरी सतर्कता रखी। उन्होंने अपने सरदारों से शांत मन से कहा कि हर स्थिति में स्वराज्य और जनता की रक्षा जारी रहे।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_09_s06_b01",
+      "order": 1,
+      "text": "Shivaji left nothing to chance—he arranged hidden Maratha units all along the forest slopes.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_09_s06_b02",
+      "order": 2,
+      "text": "Under his flowing ceremonial kurta, he wore protective mail and took his quiet safety precautions.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_09_s06_b03",
+      "order": 3,
+      "text": "He told his Sardars calmly: keep Swaraj alive and follow Maasaheb's guidance whatever happens.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 20,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_09_s06.en",
+      "duration_ms": 25423
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_09_s06.txt"
+}

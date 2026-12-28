@@ -1,0 +1,16 @@
+SCENE_ID: history_chapter_17_s02
+CHAPTER: 17 — Management of Forts and the Navy (printed pp. 65)
+SCENE_TITLE: Three types of forts
+PALETTE: Architectural blueprint slate, stone grey, coastal teal sea, teakwood brown, warm sunlit brass.
+
+STYLE:
+Original hand-painted 2D animated storybook illustration inspired by warm gouache and watercolor textures, natural human proportions, expressive respectful faces, detailed 17th-century Maharashtrian basalt forts and tiled-roof villages, soft painterly lighting. 16:9 widescreen, NO text/logos/watermarks/baked-in captions, lower-left third reserved as calm low-detail caption safe area.
+
+CHARACTER_REFERENCES:
+- (Environment / non-named group scene)
+
+VISUAL_PROMPT:
+Clean storybook panoramic triptych across Maharashtra geography without text boxes: lush green forest fort on left, soaring basalt hill fort in center, and sturdy granite sea fort (Janjira) rising out of turquoise waves on right; calm lower-left foreground; no text.
+
+NEGATIVE_CONSTRAINTS:
+No text, letters, numbers, Devanagari script, banners with words, logos, watermarks, UI boxes, borders, graphic blood/violence, or modern objects.

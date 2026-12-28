@@ -1,0 +1,68 @@
+{
+  "scene_id": "history_chapter_09_s09",
+  "chapter_id": "history_chapter_09",
+  "order": 9,
+  "title": "Because of Jiva, Shiva was saved",
+  "printed_pages": "35",
+  "evidence_ids": [
+    "EV_09_35"
+  ],
+  "objective_ids": [
+    "h09_o8"
+  ],
+  "character_ids": [
+    "shivaji_adult"
+  ],
+  "alt_text": "Loyal bodyguard Jivaji Mahala standing protectively between Shivaji and incoming guards outside the tent.",
+  "narration_en": "In the sudden commotion, Afzalkhan's armed attendants rushed toward Shivaji. Loyal bodyguard Jivaji Mahala stepped straight between danger and his leader at the crucial second. That brave act inspired Maharashtra's timeless saying: 'Because of Jiva, Shiva was saved!'",
+  "narration_hi": "अचानक मची हलचल में खान के हथियारबंद साथी शिवाजी की ओर दौड़े। ठीक उसी निर्णायक पल में निष्ठावान अंगरक्षक जीवाजी महाला ने आगे बढ़कर शिवाजी की रक्षा की। इसी बलिदान भावना ने वह अमर कहावत दी—'होता जीवा म्हणून वाचला शिवा!'",
+  "captions": [
+    {
+      "beat_id": "history_chapter_09_s09_b01",
+      "order": 1,
+      "text": "In the sudden commotion, Afzalkhan's armed attendants rushed toward Shivaji.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_09_s09_b02",
+      "order": 2,
+      "text": "Loyal bodyguard Jivaji Mahala stepped straight between danger and his leader at the crucial second.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_09_s09_b03",
+      "order": 3,
+      "text": "That brave act inspired Maharashtra's timeless saying: 'Because of Jiva, Shiva was saved!'",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 17,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_09_s09.en",
+      "duration_ms": 23304
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_09_s09.txt"
+}

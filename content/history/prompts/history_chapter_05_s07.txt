@@ -1,0 +1,17 @@
+SCENE_ID: history_chapter_05_s07
+CHAPTER: 05 — Shivaji's Education (printed pp. 18-19)
+SCENE_TITLE: Jijabai's lessons
+PALETTE: Warm schoolroom tones, manuscript textures, green fields after rebuilding.
+
+STYLE:
+Original hand-painted 2D animated storybook illustration inspired by warm gouache and watercolor textures, natural human proportions, expressive respectful faces, detailed 17th-century Maharashtrian basalt forts and tiled-roof villages, soft painterly lighting. 16:9 widescreen, NO text/logos/watermarks/baked-in captions, lower-left third reserved as calm low-detail caption safe area.
+
+CHARACTER_REFERENCES:
+- Rajmata Jijabai (Mature Mentor): Traditional deep maroon and gold nine-yard saree, gentle grey streaks beginning in hair, serene wise posture.
+- Shivaji (Youth, age 15-17): Clean ivory and muted saffron angarkha, neatly folded Maratha pagadi, dignified earnest posture.
+
+VISUAL_PROMPT:
+Warm ochre Lal Mahal veranda overlooking green Maval hills; mature Jijabai in maroon saree speaking wisely with earnest adolescent Shivaji in ivory angarkha; calm lower-left paving; no text.
+
+NEGATIVE_CONSTRAINTS:
+No text, letters, numbers, Devanagari script, banners with words, logos, watermarks, UI boxes, borders, graphic blood/violence, or modern objects.

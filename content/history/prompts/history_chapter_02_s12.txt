@@ -1,0 +1,16 @@
+SCENE_ID: history_chapter_02_s12
+CHAPTER: 02 — Work of the Saints (printed pp. 6-7)
+SCENE_TITLE: What the saints gave Maharashtra
+PALETTE: Gentle pilgrimage palette: river blue, golden dawn, muted saffron and soft green.
+
+STYLE:
+Original hand-painted 2D animated storybook illustration inspired by warm gouache and watercolor textures, natural human proportions, expressive respectful faces, detailed 17th-century Maharashtrian basalt forts and tiled-roof villages, soft painterly lighting. 16:9 widescreen, NO text/logos/watermarks/baked-in captions, lower-left third reserved as calm low-detail caption safe area.
+
+CHARACTER_REFERENCES:
+- (Environment / non-named group scene)
+
+VISUAL_PROMPT:
+Uplifting sunrise panorama of diverse pilgrims and ordinary villagers walking harmoniously along a river road lined with green trees toward a distant temple spire; soft saffron and blue sky; calm lower-left grass; no text.
+
+NEGATIVE_CONSTRAINTS:
+No text, letters, numbers, Devanagari script, banners with words, logos, watermarks, UI boxes, borders, graphic blood/violence, or modern objects.

@@ -1,0 +1,70 @@
+{
+  "scene_id": "history_chapter_18_s14",
+  "chapter_id": "history_chapter_18",
+  "order": 14,
+  "title": "Honoring scholars and saints",
+  "printed_pages": "76",
+  "evidence_ids": [
+    "EV_18_76"
+  ],
+  "objective_ids": [
+    "h18_o10"
+  ],
+  "character_ids": [
+    "shivaji_adult",
+    "sant_tukaram",
+    "samarth_ramdas"
+  ],
+  "alt_text": "Shivaji respectfully greeting wise poets, saints, and scholars gathered peacefully under a quiet courtyard tree.",
+  "narration_en": "Learning and kindness thrived together under Shivaji's patronage. He honored saints like Sant Tukaram, Samarth Ramdas, Baba Yakut, and Mauni Baba. Scholars and poets—including Paramanand, Gagabhatt, Dhundiraj, and Bhushan—received his warm respect.",
+  "narration_hi": "शिवाजी महाराज के राज्य में ज्ञान और भक्ति दोनों का समान आदर होता था। उन्होंने संत तुकाराम, समर्थ रामदास, बाबा याकूत और मौनी बाबा का बहुत सम्मान किया। परमानंद, गागाभट्ट, धुंडिराज और कवि भूषण जैसे विद्वानों को भी उनका स्नेह और आश्रय प्राप्त था।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_18_s14_b01",
+      "order": 1,
+      "text": "Learning and kindness thrived together under Shivaji's patronage.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_18_s14_b02",
+      "order": 2,
+      "text": "He honored saints like Sant Tukaram, Samarth Ramdas, Baba Yakut, and Mauni Baba.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_18_s14_b03",
+      "order": 3,
+      "text": "Scholars and poets—including Paramanand, Gagabhatt, Dhundiraj, and Bhushan—received his warm respect.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 15,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_18_s14.en",
+      "duration_ms": 24802
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_18_s14.txt"
+}

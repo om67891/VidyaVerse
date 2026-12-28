@@ -1,0 +1,68 @@
+{
+  "scene_id": "history_chapter_17_s01",
+  "chapter_id": "history_chapter_17",
+  "order": 1,
+  "title": "What is management skill?",
+  "printed_pages": "65",
+  "evidence_ids": [
+    "EV_17_65"
+  ],
+  "objective_ids": [
+    "h17_o1"
+  ],
+  "character_ids": [
+    "shivaji_adult"
+  ],
+  "alt_text": "Shivaji reviewing fort plans patiently on a carved stone table beside skilled engineers.",
+  "narration_en": "Management skill means working in a disciplined way to reach a clear goal. In the book Aadnyaapatra, forts are called the very essence of the whole kingdom. From youth onward, Shivaji studied every hill, pass, and coastline to protect Swaraj wisely.",
+  "narration_hi": "व्यवस्थापन कौशल का अर्थ है किसी स्पष्ट लक्ष्य को पाने के लिए अनुशासित ढंग से योजना बनाकर कार्य करना। 'आज्ञापत्र' ग्रंथ में लिखा है कि किले ही संपूर्ण राज्य का सार हैं। शिवाजी ने अपने पूरे शासन में किलों, रक्षा और नौसेना का अद्भुत प्रबंधन किया।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_17_s01_b01",
+      "order": 1,
+      "text": "Management skill means working in a disciplined way to reach a clear goal.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_17_s01_b02",
+      "order": 2,
+      "text": "In the book Aadnyaapatra, forts are called the very essence of the whole kingdom.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_17_s01_b03",
+      "order": 3,
+      "text": "From youth onward, Shivaji studied every hill, pass, and coastline to protect Swaraj wisely.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 19,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_17_s01.en",
+      "duration_ms": 21980
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_17_s01.txt"
+}

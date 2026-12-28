@@ -1,0 +1,358 @@
+{
+  "schema_version": "1.0",
+  "chapter_id": "history_chapter_17",
+  "visibility": "SERVER_ONLY_ANSWER_KEYS",
+  "question_count": 10,
+  "questions": [
+    {
+      "id": "history_chapter_17_q01",
+      "question_number": 1,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h17_o1"
+      ],
+      "evidence_ids": [
+        "EV_17_65"
+      ],
+      "prompt": "Which book sums up the importance of forts as 'the essence of the whole kingdom'?",
+      "options": [
+        {
+          "id": "history_chapter_17_q01_o1",
+          "text": "Leelacharitra"
+        },
+        {
+          "id": "history_chapter_17_q01_o2",
+          "text": "Dasbodh"
+        },
+        {
+          "id": "history_chapter_17_q01_o3",
+          "text": "Dnyaneshwari"
+        },
+        {
+          "id": "history_chapter_17_q01_o4",
+          "text": "Aadnyaapatra (Royal Edict)"
+        }
+      ],
+      "correct_option_id": "history_chapter_17_q01_o4",
+      "correct_index": 3,
+      "explanation": "Printed p. 65 quotes Aadnyaapatra: 'The essence of the whole kingdom is forts'.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_17_q02",
+      "question_number": 2,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h17_o2"
+      ],
+      "evidence_ids": [
+        "EV_17_65"
+      ],
+      "prompt": "What is another name given in the textbook for a sea fort?",
+      "options": [
+        {
+          "id": "history_chapter_17_q02_o1",
+          "text": "Watan"
+        },
+        {
+          "id": "history_chapter_17_q02_o2",
+          "text": "Peth"
+        },
+        {
+          "id": "history_chapter_17_q02_o3",
+          "text": "Machi"
+        },
+        {
+          "id": "history_chapter_17_q02_o4",
+          "text": "Janjira"
+        }
+      ],
+      "correct_option_id": "history_chapter_17_q02_o4",
+      "correct_index": 3,
+      "explanation": "A sea fort is also known as 'Janjira'.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_17_q03",
+      "question_number": 3,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h17_o3"
+      ],
+      "evidence_ids": [
+        "EV_17_65"
+      ],
+      "prompt": "Roughly how many forts did Shivaji Maharaj have in Swaraj?",
+      "options": [
+        {
+          "id": "history_chapter_17_q03_o1",
+          "text": "About 20 forts"
+        },
+        {
+          "id": "history_chapter_17_q03_o2",
+          "text": "About 12 forts"
+        },
+        {
+          "id": "history_chapter_17_q03_o3",
+          "text": "About 1,500 forts"
+        },
+        {
+          "id": "history_chapter_17_q03_o4",
+          "text": "About 300 forts"
+        }
+      ],
+      "correct_option_id": "history_chapter_17_q03_o4",
+      "correct_index": 3,
+      "explanation": "Printed p. 65 notes Shivaji had about 300 forts.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_17_q04",
+      "question_number": 4,
+      "type": "mcq",
+      "difficulty": "medium",
+      "objective_ids": [
+        "h17_o4"
+      ],
+      "evidence_ids": [
+        "EV_17_66"
+      ],
+      "prompt": "Which fort officer kept accounts, collected revenue, and handled correspondence?",
+      "options": [
+        {
+          "id": "history_chapter_17_q04_o1",
+          "text": "Sabnis"
+        },
+        {
+          "id": "history_chapter_17_q04_o2",
+          "text": "Senapati"
+        },
+        {
+          "id": "history_chapter_17_q04_o3",
+          "text": "Karkhanis"
+        },
+        {
+          "id": "history_chapter_17_q04_o4",
+          "text": "Killedar"
+        }
+      ],
+      "correct_option_id": "history_chapter_17_q04_o1",
+      "correct_index": 0,
+      "explanation": "The Sabnis recorded income/expenses, collected tax, and handled letters under the Killedar.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_17_q05",
+      "question_number": 5,
+      "type": "mcq",
+      "difficulty": "medium",
+      "objective_ids": [
+        "h17_o4"
+      ],
+      "evidence_ids": [
+        "EV_17_66"
+      ],
+      "prompt": "Which fort officer supplied grains and ammunition and maintained fort buildings?",
+      "options": [
+        {
+          "id": "history_chapter_17_q05_o1",
+          "text": "Sumant"
+        },
+        {
+          "id": "history_chapter_17_q05_o2",
+          "text": "Karkhanis"
+        },
+        {
+          "id": "history_chapter_17_q05_o3",
+          "text": "Sabnis"
+        },
+        {
+          "id": "history_chapter_17_q05_o4",
+          "text": "Panditrao"
+        }
+      ],
+      "correct_option_id": "history_chapter_17_q05_o2",
+      "correct_index": 1,
+      "explanation": "The Karkhanis supplied grains, arranged ammunition, and maintained fort buildings.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_17_q06",
+      "question_number": 6,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h17_o5"
+      ],
+      "evidence_ids": [
+        "EV_17_67"
+      ],
+      "prompt": "Why were cannons on forts given a coating of wax in the rainy season?",
+      "options": [
+        {
+          "id": "history_chapter_17_q06_o1",
+          "text": "To make them look shiny"
+        },
+        {
+          "id": "history_chapter_17_q06_o2",
+          "text": "To stop birds sitting"
+        },
+        {
+          "id": "history_chapter_17_q06_o3",
+          "text": "To prevent rusting"
+        },
+        {
+          "id": "history_chapter_17_q06_o4",
+          "text": "To paint them yellow"
+        }
+      ],
+      "correct_option_id": "history_chapter_17_q06_o3",
+      "correct_index": 2,
+      "explanation": "A wax coating protected metal cannons from rusting during monsoon rains.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_17_q07",
+      "question_number": 7,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h17_o7"
+      ],
+      "evidence_ids": [
+        "EV_17_68"
+      ],
+      "prompt": "On which island near Malvan did Shivaji build the new sea fort Sindhudurg?",
+      "options": [
+        {
+          "id": "history_chapter_17_q07_o1",
+          "text": "Jinji hill"
+        },
+        {
+          "id": "history_chapter_17_q07_o2",
+          "text": "Khanderi island"
+        },
+        {
+          "id": "history_chapter_17_q07_o3",
+          "text": "Kurte island"
+        },
+        {
+          "id": "history_chapter_17_q07_o4",
+          "text": "Goa island"
+        }
+      ],
+      "correct_option_id": "history_chapter_17_q07_o3",
+      "correct_index": 2,
+      "explanation": "Sindhudurg was built on Kurte island near Malvan.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_17_q08",
+      "question_number": 8,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h17_o8"
+      ],
+      "evidence_ids": [
+        "EV_17_68"
+      ],
+      "prompt": "Which sea-faring communities were part of the Swaraj navy?",
+      "options": [
+        {
+          "id": "history_chapter_17_q08_o1",
+          "text": "Koli, Bhandari, and Agari"
+        },
+        {
+          "id": "history_chapter_17_q08_o2",
+          "text": "Only soldiers from Bijapur"
+        },
+        {
+          "id": "history_chapter_17_q08_o3",
+          "text": "Only farmers from Delhi"
+        },
+        {
+          "id": "history_chapter_17_q08_o4",
+          "text": "Only traders from Surat"
+        }
+      ],
+      "correct_option_id": "history_chapter_17_q08_o1",
+      "correct_index": 0,
+      "explanation": "Koli, Bhandari, and Agari communities formed skilled crews of Shivaji's navy.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_17_q09",
+      "question_number": 9,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h17_o9"
+      ],
+      "evidence_ids": [
+        "EV_17_68"
+      ],
+      "prompt": "Why is Shivaji Maharaj rightly called the 'Father of the Indian Navy'?",
+      "options": [
+        {
+          "id": "history_chapter_17_q09_o1",
+          "text": "He closed coastal trade"
+        },
+        {
+          "id": "history_chapter_17_q09_o2",
+          "text": "He bought ships from England"
+        },
+        {
+          "id": "history_chapter_17_q09_o3",
+          "text": "He sailed to America"
+        },
+        {
+          "id": "history_chapter_17_q09_o4",
+          "text": "He raised the first independent strong navy in medieval India to guard the coast"
+        }
+      ],
+      "correct_option_id": "history_chapter_17_q09_o4",
+      "correct_index": 3,
+      "explanation": "His independent navy was the first of its kind in medieval India, safeguarding territorial waters.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_17_q10",
+      "question_number": 10,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h17_o10"
+      ],
+      "evidence_ids": [
+        "EV_17_68"
+      ],
+      "prompt": "Who was the chief of Shivaji's intelligence department?",
+      "options": [
+        {
+          "id": "history_chapter_17_q10_o1",
+          "text": "Annaji Datto"
+        },
+        {
+          "id": "history_chapter_17_q10_o2",
+          "text": "Moro Trimbak Pingle"
+        },
+        {
+          "id": "history_chapter_17_q10_o3",
+          "text": "Bahirji Naik"
+        },
+        {
+          "id": "history_chapter_17_q10_o4",
+          "text": "Maynak Bhandari"
+        }
+      ],
+      "correct_option_id": "history_chapter_17_q10_o3",
+      "correct_index": 2,
+      "explanation": "Bahirji Naik was the chief of Shivaji's well-organized intelligence department.",
+      "review_status": "needs_review"
+    }
+  ]
+}

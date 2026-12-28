@@ -1,0 +1,70 @@
+{
+  "scene_id": "history_chapter_03_s08",
+  "chapter_id": "history_chapter_03",
+  "order": 8,
+  "title": "Shahaji Raje",
+  "printed_pages": "9-10",
+  "evidence_ids": [
+    "EV_03_09",
+    "EV_03_10"
+  ],
+  "objective_ids": [
+    "h03_o7",
+    "h03_o10"
+  ],
+  "character_ids": [
+    "shahaji_raje"
+  ],
+  "alt_text": "Dignified portrait of adult Shahaji Raje Bhonsale in muted indigo angarkha holding a scroll on a fort balcony.",
+  "narration_en": "Shahaji Raje grew into a brave leader and a learned scholar of Sanskrit. He served in important courts and earned respect across the Deccan. His vision and independence planted early seeds of self-confidence in Maharashtra.",
+  "narration_hi": "शहाजी राजे एक वीर सेनानी और संस्कृत के विद्वान बने। उन्होंने दक्षिण के प्रमुख दरबारों में अपनी योग्यता और साहस का परिचय दिया। उनके आत्मविश्वास ने महाराष्ट्र में आगे स्वराज्य की नींव रखने का साहस जगाया।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_03_s08_b01",
+      "order": 1,
+      "text": "Shahaji Raje grew into a brave leader and a learned scholar of Sanskrit.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_03_s08_b02",
+      "order": 2,
+      "text": "He served in important courts and earned respect across the Deccan.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_03_s08_b03",
+      "order": 3,
+      "text": "His vision and independence planted early seeds of self-confidence in Maharashtra.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 16,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_03_s08.en",
+      "duration_ms": 19067
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_03_s08.txt"
+}

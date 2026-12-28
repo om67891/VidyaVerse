@@ -1,0 +1,16 @@
+SCENE_ID: history_chapter_18_s10
+CHAPTER: 18 — Management of the Welfare State of Swaraj (printed pp. 74-75)
+SCENE_TITLE: Honor for Mallamma Desai
+PALETTE: Lush ecological green, clear water blue, warm market saffron, golden heritage sunlight.
+
+STYLE:
+Original hand-painted 2D animated storybook illustration inspired by warm gouache and watercolor textures, natural human proportions, expressive respectful faces, detailed 17th-century Maharashtrian basalt forts and tiled-roof villages, soft painterly lighting. 16:9 widescreen, NO text/logos/watermarks/baked-in captions, lower-left third reserved as calm low-detail caption safe area.
+
+CHARACTER_REFERENCES:
+- Chhatrapati Shivaji Maharaj (Adult): Trimmed dark beard, warm ivory/cream angarkha with subtle gold border, rich crimson-and-gold Maratha pagadi, pearl necklace (in Ch 15 coronation: royal maroon and gold ceremonial attire).
+
+VISUAL_PROMPT:
+Dignified respectful outdoor courtyard scene at Belawadi; adult Shivaji bowing politely as he returns a tied silk charter to courageous woman leader Mallamma Desai dressed in dignified traditional saree beside respectful attendants; warm sunlit heritage tones; calm lower-left stone; no text.
+
+NEGATIVE_CONSTRAINTS:
+No text, letters, numbers, Devanagari script, banners with words, logos, watermarks, UI boxes, borders, graphic blood/violence, or modern objects.

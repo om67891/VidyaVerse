@@ -1,0 +1,795 @@
+{
+  "schema_version": "1.0",
+  "chapter_id": "history_chapter_17",
+  "number": 17,
+  "title": "Management of Forts and the Navy",
+  "printed_pages": "65-69",
+  "physical_pages": "75-79",
+  "visual_palette": "Architectural blueprint slate, stone grey, coastal teal sea, teakwood brown, warm sunlit brass.",
+  "editorial_focus": "Teach disciplined management clearly: 3 fort types, Killedar/Sabnis/Karkhanis roles, wax-coated cannons, coastal ships & forts, naval commanders, Bahirji Naik's intelligence, guerrilla defense, and army ethics.",
+  "objectives": [
+    {
+      "id": "h17_o1",
+      "label": "Management skill and Aadnyaapatra quote on forts"
+    },
+    {
+      "id": "h17_o2",
+      "label": "Three types of forts (forest, hill, sea)"
+    },
+    {
+      "id": "h17_o3",
+      "label": "Fort builders and ~300 forts"
+    },
+    {
+      "id": "h17_o4",
+      "label": "Duties of Killedar, Sabnis, and Karkhanis"
+    },
+    {
+      "id": "h17_o5",
+      "label": "Cannons and monsoon wax coating"
+    },
+    {
+      "id": "h17_o6",
+      "label": "Reasons for building an independent navy"
+    },
+    {
+      "id": "h17_o7",
+      "label": "Maratha ship types and sea forts"
+    },
+    {
+      "id": "h17_o8",
+      "label": "Seafaring communities and naval leaders"
+    },
+    {
+      "id": "h17_o9",
+      "label": "Father of the Indian Navy"
+    },
+    {
+      "id": "h17_o10",
+      "label": "Intelligence department and disciplined army"
+    }
+  ],
+  "scene_count": 11,
+  "quiz_count": 10,
+  "review_status": "needs_review",
+  "scenes": [
+    {
+      "scene_id": "history_chapter_17_s01",
+      "chapter_id": "history_chapter_17",
+      "order": 1,
+      "title": "What is management skill?",
+      "printed_pages": "65",
+      "evidence_ids": [
+        "EV_17_65"
+      ],
+      "objective_ids": [
+        "h17_o1"
+      ],
+      "character_ids": [
+        "shivaji_adult"
+      ],
+      "alt_text": "Shivaji reviewing fort plans patiently on a carved stone table beside skilled engineers.",
+      "narration_en": "Management skill means working in a disciplined way to reach a clear goal. In the book Aadnyaapatra, forts are called the very essence of the whole kingdom. From youth onward, Shivaji studied every hill, pass, and coastline to protect Swaraj wisely.",
+      "narration_hi": "व्यवस्थापन कौशल का अर्थ है किसी स्पष्ट लक्ष्य को पाने के लिए अनुशासित ढंग से योजना बनाकर कार्य करना। 'आज्ञापत्र' ग्रंथ में लिखा है कि किले ही संपूर्ण राज्य का सार हैं। शिवाजी ने अपने पूरे शासन में किलों, रक्षा और नौसेना का अद्भुत प्रबंधन किया।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_17_s01_b01",
+          "order": 1,
+          "text": "Management skill means working in a disciplined way to reach a clear goal.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_17_s01_b02",
+          "order": 2,
+          "text": "In the book Aadnyaapatra, forts are called the very essence of the whole kingdom.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_17_s01_b03",
+          "order": 3,
+          "text": "From youth onward, Shivaji studied every hill, pass, and coastline to protect Swaraj wisely.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 19,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_17_s01.en",
+          "duration_ms": 21980
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_17_s01.txt"
+    },
+    {
+      "scene_id": "history_chapter_17_s02",
+      "chapter_id": "history_chapter_17",
+      "order": 2,
+      "title": "Three types of forts",
+      "printed_pages": "65",
+      "evidence_ids": [
+        "EV_17_65"
+      ],
+      "objective_ids": [
+        "h17_o2"
+      ],
+      "character_ids": [],
+      "alt_text": "Illustrated triptych landscape showing a forest fort, a steep hill fort, and a coastal island sea fort.",
+      "narration_en": "Shivaji cared for three kinds of forts: forest forts, hill forts, and sea forts. A sea fort built right in coastal waters was also called a Janjira. Together, about three hundred forts shielded Swaraj from mountains all the way to the sea.",
+      "narration_hi": "शिवाजी के पास तीन प्रकार के किले थे—वनदुर्ग (जंगल के किले), गिरिदुर्ग (पहाड़ी किले) और जलदुर्ग (समुद्री किले)। समुद्र में बने किले को 'जंजीरा' भी कहा जाता था। ऐसे लगभग 300 किलों ने पहाड़ों से लेकर समुद्र तट तक स्वराज्य की रक्षा की।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_17_s02_b01",
+          "order": 1,
+          "text": "Shivaji cared for three kinds of forts: forest forts, hill forts, and sea forts.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_17_s02_b02",
+          "order": 2,
+          "text": "A sea fort built right in coastal waters was also called a Janjira.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_17_s02_b03",
+          "order": 3,
+          "text": "Together, about three hundred forts shielded Swaraj from mountains all the way to the sea.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 19,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_17_s02.en",
+          "duration_ms": 22470
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_17_s02.txt"
+    },
+    {
+      "scene_id": "history_chapter_17_s03",
+      "chapter_id": "history_chapter_17",
+      "order": 3,
+      "title": "Skilled builders of Swaraj",
+      "printed_pages": "65",
+      "evidence_ids": [
+        "EV_17_65"
+      ],
+      "objective_ids": [
+        "h17_o3"
+      ],
+      "character_ids": [],
+      "alt_text": "Master architects and stone masons fitting strong basalt blocks along a rising coastal and hill fort wall.",
+      "narration_en": "Expert architects like Hiroji Indulkar and Arjoji Yadav helped build Shivaji's great forts. New forts such as Rajgad, Pratapgad, and Sindhudurg rose with strong, lasting stonework. Older forts like Torana, Vijaydurg, and Rangna were carefully repaired for future generations.",
+      "narration_hi": "हिरोजी इंदुलकर और अर्जोजी यादव जैसे कुशल विशेषज्ञों ने शिवाजी के लिए शानदार किले बनवाए। राजगड, प्रतापगड और सिंधुदुर्ग जैसे नए किले मज़बूत पत्थरों से तैयार किए गए। वहीं तोरणा, विजयदुर्ग और रांगणा जैसे पुराने किलों की मरम्मत भी करवाई गई।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_17_s03_b01",
+          "order": 1,
+          "text": "Expert architects like Hiroji Indulkar and Arjoji Yadav helped build Shivaji's great forts.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_17_s03_b02",
+          "order": 2,
+          "text": "New forts such as Rajgad, Pratapgad, and Sindhudurg rose with strong, lasting stonework.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_17_s03_b03",
+          "order": 3,
+          "text": "Older forts like Torana, Vijaydurg, and Rangna were carefully repaired for future generations.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 18,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_17_s03.en",
+          "duration_ms": 25524
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_17_s03.txt"
+    },
+    {
+      "scene_id": "history_chapter_17_s04",
+      "chapter_id": "history_chapter_17",
+      "order": 4,
+      "title": "Three officers on every fort",
+      "printed_pages": "66",
+      "evidence_ids": [
+        "EV_17_66"
+      ],
+      "objective_ids": [
+        "h17_o4"
+      ],
+      "character_ids": [],
+      "alt_text": "Three fort officers collaborating peacefully: Killedar inspecting walls, Sabnis checking accounts, Karkhanis storing grain.",
+      "narration_en": "Every fort had three clear officers so work stayed honest and balanced. The Killedar protected and led the fort; the Sabnis kept accounts, taxes, and letters. The Karkhanis supplied grain, ammunition, and kept every fort building maintained.",
+      "narration_hi": "हर किले पर संतुलित व्यवस्था के लिए तीन अधिकारी नियुक्त होते थे। किलेदार किले की सुरक्षा और शासन देखता था, जबकि सबनीस हिसाब-किताब, कर और पत्र-व्यवहार सँभालता था। कारखानीस अनाज, गोला-बारूद की आपूर्ति और भवनों की देखभाल करता था।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_17_s04_b01",
+          "order": 1,
+          "text": "Every fort had three clear officers so work stayed honest and balanced.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_17_s04_b02",
+          "order": 2,
+          "text": "The Killedar protected and led the fort; the Sabnis kept accounts, taxes, and letters.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_17_s04_b03",
+          "order": 3,
+          "text": "The Karkhanis supplied grain, ammunition, and kept every fort building maintained.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 17,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_17_s04.en",
+          "duration_ms": 22945
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_17_s04.txt"
+    },
+    {
+      "scene_id": "history_chapter_17_s05",
+      "chapter_id": "history_chapter_17",
+      "order": 5,
+      "title": "Protecting cannons from monsoon",
+      "printed_pages": "67",
+      "evidence_ids": [
+        "EV_17_67"
+      ],
+      "objective_ids": [
+        "h17_o5"
+      ],
+      "character_ids": [],
+      "alt_text": "Fort caretakers gently brushing protective wax onto a sturdy brass cannon before monsoon clouds arrive.",
+      "narration_en": "Heavy cannons cast from iron, brass, and copper guarded the high bastions of forts. Forts like Purandar and Bhimgad even had workshops to craft their own guns. Before heavy rains began, workers coated every cannon with wax to prevent rusting!",
+      "narration_hi": "किलों के बुर्जों पर लोहे, पीतल और ताँबे की बड़ी-बड़ी तोपें रखी जाती थीं। पुरंदर और भीमगड जैसे किलों पर तोपें बनाने की सुविधा भी थी। बारिश के मौसम में ज़ंग लगने से बचाने के लिए तोपों पर मोम की सुरक्षात्मक परत लगाई जाती थी।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_17_s05_b01",
+          "order": 1,
+          "text": "Heavy cannons cast from iron, brass, and copper guarded the high bastions of forts.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_17_s05_b02",
+          "order": 2,
+          "text": "Forts like Purandar and Bhimgad even had workshops to craft their own guns.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_17_s05_b03",
+          "order": 3,
+          "text": "Before heavy rains began, workers coated every cannon with wax to prevent rusting!",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 18,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_17_s05.en",
+          "duration_ms": 22028
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_17_s05.txt"
+    },
+    {
+      "scene_id": "history_chapter_17_s06",
+      "chapter_id": "history_chapter_17",
+      "order": 6,
+      "title": "Why Swaraj needed a navy",
+      "printed_pages": "67-68",
+      "evidence_ids": [
+        "EV_17_67",
+        "EV_17_68"
+      ],
+      "objective_ids": [
+        "h17_o6"
+      ],
+      "character_ids": [
+        "shivaji_adult"
+      ],
+      "alt_text": "Shivaji standing calmly on a sunny Konkan beach beside skilled shipwrights inspecting a wooden shipyard hull.",
+      "narration_en": "Foreign powers—the English, Portuguese, Siddis, and Dutch—controlled strong ships along the coast. When coastal villages suffered plunder from sea raiders, Shivaji acted with vision. He built dockyards along Konkan to create an independent Maratha navy of his own.",
+      "narration_hi": "अंग्रेज़, पुर्तगाली, सिद्दी और डच समुद्री शक्तियाँ तटीय गाँवों को परेशान करती थीं। समुद्र तट के गाँवों की सुरक्षा के लिए शिवाजी ने दूरदर्शिता दिखाते हुए कई जहाज़ निर्माण गोदी (डॉकयार्ड) बनवाए। इस तरह उन्होंने एक स्वतंत्र और मज़बूत मराठा नौसेना की स्थापना की।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_17_s06_b01",
+          "order": 1,
+          "text": "Foreign powers—the English, Portuguese, Siddis, and Dutch—controlled strong ships along the coast.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_17_s06_b02",
+          "order": 2,
+          "text": "When coastal villages suffered plunder from sea raiders, Shivaji acted with vision.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_17_s06_b03",
+          "order": 3,
+          "text": "He built dockyards along Konkan to create an independent Maratha navy of his own.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 17,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_17_s06.en",
+          "duration_ms": 24438
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_17_s06.txt"
+    },
+    {
+      "scene_id": "history_chapter_17_s07",
+      "chapter_id": "history_chapter_17",
+      "order": 7,
+      "title": "Ships of the Swaraj navy",
+      "printed_pages": "67",
+      "evidence_ids": [
+        "EV_17_67"
+      ],
+      "objective_ids": [
+        "h17_o7"
+      ],
+      "character_ids": [],
+      "alt_text": "Graceful fleet of historic wooden Maratha sailing vessels—gurabs, galbats, and machwas—gliding smoothly across blue coastal waters.",
+      "narration_en": "Shivaji's dockyards built vessels of many sizes for both defense and safe sea trade. Their fleet included strong gurabs, swift galbats, pals, machwas, navs, and smaller boats (hodis). Each ship worked together like a floating fort guarding Maharashtra's shoreline.",
+      "narration_hi": "शिवाजी की नौसेना में रक्षा और व्यापार दोनों के लिए अलग-अलग आकार के जहाज़ बनते थे। इनमें गुराब, गलबत, पाल, मचवा, नाव और होड़ी जैसी नावें शामिल थीं। ये सभी जहाज़ मिलकर महाराष्ट्र के समुद्री तट की रक्षा करते थे।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_17_s07_b01",
+          "order": 1,
+          "text": "Shivaji's dockyards built vessels of many sizes for both defense and safe sea trade.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_17_s07_b02",
+          "order": 2,
+          "text": "Their fleet included strong gurabs, swift galbats, pals, machwas, navs, and smaller boats (hodis).",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_17_s07_b03",
+          "order": 3,
+          "text": "Each ship worked together like a floating fort guarding Maharashtra's shoreline.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 18,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_17_s07.en",
+          "duration_ms": 25258
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_17_s07.txt"
+    },
+    {
+      "scene_id": "history_chapter_17_s08",
+      "chapter_id": "history_chapter_17",
+      "order": 8,
+      "title": "Mighty sea forts",
+      "printed_pages": "68",
+      "evidence_ids": [
+        "EV_17_68"
+      ],
+      "objective_ids": [
+        "h17_o7"
+      ],
+      "character_ids": [],
+      "alt_text": "Panoramic sunlit view of massive granite sea fort Sindhudurg built directly on rocky Kurte island surrounded by sea.",
+      "narration_en": "Shivaji repaired old coastal forts like Suvarnadurg and Vijaydurg along the Konkan shore. On rocky Kurte island near Malvan, he built the magnificent new sea fort of Sindhudurg. He also raised Fort Khanderi near Mumbai, standing guard straight out in the waves.",
+      "narration_hi": "शिवाजी ने सुवर्णदुर्ग और विजयदुर्ग जैसे पुराने समुद्री किलों की मरम्मत करवाई। मालवण के पास कुरटे द्वीप पर उन्होंने भव्य नया समुद्री किला 'सिंधुदुर्ग' बनवाया। साथ ही मुंबई के निकट खांदेरी किला बनाकर समुद्री सीमा को और सुरक्षित किया।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_17_s08_b01",
+          "order": 1,
+          "text": "Shivaji repaired old coastal forts like Suvarnadurg and Vijaydurg along the Konkan shore.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_17_s08_b02",
+          "order": 2,
+          "text": "On rocky Kurte island near Malvan, he built the magnificent new sea fort of Sindhudurg.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_17_s08_b03",
+          "order": 3,
+          "text": "He also raised Fort Khanderi near Mumbai, standing guard straight out in the waves.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 19,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_17_s08.en",
+          "duration_ms": 23318
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_17_s08.txt"
+    },
+    {
+      "scene_id": "history_chapter_17_s09",
+      "chapter_id": "history_chapter_17",
+      "order": 9,
+      "title": "Father of the Indian Navy",
+      "printed_pages": "68",
+      "evidence_ids": [
+        "EV_17_68"
+      ],
+      "objective_ids": [
+        "h17_o8",
+        "h17_o9"
+      ],
+      "character_ids": [
+        "shivaji_adult"
+      ],
+      "alt_text": "Skilled coastal Koli, Bhandari, and Agari sailors standing proudly beside Shivaji along a sun-drenched harbor quay.",
+      "narration_en": "Skilled sailors from coastal communities—Koli, Bhandari, and Agari—formed the heart of the navy. Able leaders like Daulatkhan, Maynak Bhandari, Lai Patil, Daryasarang, and Tukoji Angre led the seas. Because this navy was the first of its kind in medieval India, Shivaji is called the Father of the Indian Navy!",
+      "narration_hi": "कोळी, भंडारी और आगरी जैसे तटीय समुदायों के कुशल नाविक स्वराज्य नौसेना की असली ताकत थे। दौलतखान, मायनाक भंडारी, लाय पाटील, दर्यासारंग और तुकोजी आंग्रे जैसे वीर इसके प्रमुख नेतृत्वकर्ता रहे। मध्ययुगीन भारत में सबसे पहले स्वतंत्र नौसेना खड़ी करने के कारण शिवाजी को 'भारतीय नौसेना के जनक' कहा जाता है।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_17_s09_b01",
+          "order": 1,
+          "text": "Skilled sailors from coastal communities—Koli, Bhandari, and Agari—formed the heart of the navy.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_17_s09_b02",
+          "order": 2,
+          "text": "Able leaders like Daulatkhan, Maynak Bhandari, Lai Patil, Daryasarang, and Tukoji Angre led the seas.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_17_s09_b03",
+          "order": 3,
+          "text": "Because this navy was the first of its kind in medieval India, Shivaji is called the Father of the Indian Navy!",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 22,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_17_s09.en",
+          "duration_ms": 28608
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_17_s09.txt"
+    },
+    {
+      "scene_id": "history_chapter_17_s10",
+      "chapter_id": "history_chapter_17",
+      "order": 10,
+      "title": "Quiet eyes and swift tactics",
+      "printed_pages": "68",
+      "evidence_ids": [
+        "EV_17_68"
+      ],
+      "objective_ids": [
+        "h17_o10"
+      ],
+      "character_ids": [
+        "shivaji_adult"
+      ],
+      "alt_text": "Alert scout whispering accurate field news calmly to Shivaji beneath a quiet forest shade tree.",
+      "narration_en": "Shivaji never began a campaign without accurate facts from his intelligence chief, Bahirji Naik. Spies carefully mapped paths, camps, and dangers—making campaigns like Surat succeed. Using forests, hills, and people's trust, guerrilla tactics let smaller forces defend Swaraj smartly.",
+      "narration_hi": "शिवाजी बिना सटीक जानकारी पाए कभी कोई अभियान शुरू नहीं करते थे और बहिर्जी नाईक उनके गुप्तचर विभाग के प्रमुख थे। उनकी पक्की जानकारी ने सूरत जैसे अभियानों को सफल बनाया। घने जंगलों, पहाड़ी किलों और जनता के सहयोग से छापामार युद्धनीति स्वराज्य की बड़ी ढाल बनी।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_17_s10_b01",
+          "order": 1,
+          "text": "Shivaji never began a campaign without accurate facts from his intelligence chief, Bahirji Naik.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_17_s10_b02",
+          "order": 2,
+          "text": "Spies carefully mapped paths, camps, and dangers—making campaigns like Surat succeed.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_17_s10_b03",
+          "order": 3,
+          "text": "Using forests, hills, and people's trust, guerrilla tactics let smaller forces defend Swaraj smartly.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 18,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_17_s10.en",
+          "duration_ms": 28007
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_17_s10.txt"
+    },
+    {
+      "scene_id": "history_chapter_17_s11",
+      "chapter_id": "history_chapter_17",
+      "order": 11,
+      "title": "A disciplined, respectful army",
+      "printed_pages": "68",
+      "evidence_ids": [
+        "EV_17_68"
+      ],
+      "objective_ids": [
+        "h17_o10"
+      ],
+      "character_ids": [
+        "shivaji_adult"
+      ],
+      "alt_text": "Disciplined Maratha soldiers marching calmly past safe, smiling villagers and women carrying water pots.",
+      "narration_en": "Shivaji kept strict rules for his soldiers: never harm citizens, never extort money, and avoid alcohol. Women were always to be treated with deep honor and protection. Good character and discipline earned Shivaji lasting respect as the protector of all people.",
+      "narration_hi": "शिवाजी के सैनिकों के लिए कड़े नियम थे—प्रजा को कष्ट न देना, ज़बरन धन न लेना और नशे से दूर रहना। महिलाओं का सम्मान करना अनिवार्य था, इसलिए शिवाजी को 'महिलाओं के रक्षक' के रूप में भी जाना गया। अनुशासन और अच्छे चरित्र ने उन्हें जनता का सच्चा प्रिय नेता बनाया।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_17_s11_b01",
+          "order": 1,
+          "text": "Shivaji kept strict rules for his soldiers: never harm citizens, never extort money, and avoid alcohol.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_17_s11_b02",
+          "order": 2,
+          "text": "Women were always to be treated with deep honor and protection.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_17_s11_b03",
+          "order": 3,
+          "text": "Good character and discipline earned Shivaji lasting respect as the protector of all people.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 19,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_17_s11.en",
+          "duration_ms": 22969
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_17_s11.txt"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+SCENE_ID: history_chapter_15_s07
+CHAPTER: 15 — A Memorable Ceremony (printed pp. 59)
+SCENE_TITLE: A new era in 1674
+PALETTE: Ceremonial maroon, gleaming warm gold, ivory silk, marigold saffron, clear blue Raigad sky.
+
+STYLE:
+Original hand-painted 2D animated storybook illustration inspired by warm gouache and watercolor textures, natural human proportions, expressive respectful faces, detailed 17th-century Maharashtrian basalt forts and tiled-roof villages, soft painterly lighting. 16:9 widescreen, NO text/logos/watermarks/baked-in captions, lower-left third reserved as calm low-detail caption safe area.
+
+CHARACTER_REFERENCES:
+- (Environment / non-named group scene)
+
+VISUAL_PROMPT:
+Symbolic celebratory still-life on carved wooden rail overlooking sunlit Sahyadri forts: gleaming antique gold ceremonial coins (no fake words), rolled ivory parchment scroll with crimson ribbon, and small silk gift chest beside distant Raigad banner; golden blue daylight; calm lower-left wood shadow; no text.
+
+NEGATIVE_CONSTRAINTS:
+No text, letters, numbers, Devanagari script, banners with words, logos, watermarks, UI boxes, borders, graphic blood/violence, or modern objects.

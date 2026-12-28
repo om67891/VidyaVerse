@@ -1,0 +1,16 @@
+SCENE_ID: history_chapter_12_s04
+CHAPTER: 12 — The Siege of Purandar and the Treaty with the Moghul Emperor (printed pp. 46)
+SCENE_TITLE: Siege of strong Purandar
+PALETTE: Sandstone warm cream, siege dust ochre, cool slate fort walls, dignified twilight blue.
+
+STYLE:
+Original hand-painted 2D animated storybook illustration inspired by warm gouache and watercolor textures, natural human proportions, expressive respectful faces, detailed 17th-century Maharashtrian basalt forts and tiled-roof villages, soft painterly lighting. 16:9 widescreen, NO text/logos/watermarks/baked-in captions, lower-left third reserved as calm low-detail caption safe area.
+
+CHARACTER_REFERENCES:
+- Murarbaji Deshpande: Dignified Purandar commander in muted stone-grey and ochre tunic, steady proud posture.
+
+VISUAL_PROMPT:
+Wide heroic view of towering basalt Fort Purandar standing above hazy siege dust on the plains below; dignified commander Murarbaji Deshpande in slate-grey and ochre tunic standing steady along the upper stone rampart looking down calmly; calm lower-left stone; no text.
+
+NEGATIVE_CONSTRAINTS:
+No text, letters, numbers, Devanagari script, banners with words, logos, watermarks, UI boxes, borders, graphic blood/violence, or modern objects.

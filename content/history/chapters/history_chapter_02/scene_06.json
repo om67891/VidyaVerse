@@ -1,0 +1,70 @@
+{
+  "scene_id": "history_chapter_02_s06",
+  "chapter_id": "history_chapter_02",
+  "order": 6,
+  "title": "Learning through Marathi",
+  "printed_pages": "4-5",
+  "evidence_ids": [
+    "EV_02_04",
+    "EV_02_05"
+  ],
+  "objective_ids": [
+    "h02_o5",
+    "h02_o6"
+  ],
+  "character_ids": [
+    "sant_dnyaneshwar"
+  ],
+  "alt_text": "Sant Dnyaneshwar reading from a handwritten manuscript aloud to attentive village families beside a river.",
+  "narration_en": "In earlier times, sacred books were mostly written in Sanskrit, which few villagers could read. Sant Dnyaneshwar wrote the Dnyaneshwari in simple Marathi to open the doors of knowledge for everyone. At a young age, he took Samadhi at Alandi near Pune, where pilgrims still gather each year.",
+  "narration_hi": "उस समय धार्मिक ग्रंथ अधिकतर संस्कृत में लिखे होते थे, जिन्हें साधारण गाँववाले नहीं समझ पाते थे। संत ज्ञानेश्वर ने सरल मराठी में 'ज्ञानेश्वरी' लिखकर सभी के लिए ज्ञान के द्वार खोल दिए। कम आयु में उन्होंने पुणे के पास आलंदी में समाधि ली, जहाँ आज भी लाखों श्रद्धालु जाते हैं।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_02_s06_b01",
+      "order": 1,
+      "text": "In earlier times, sacred books were mostly written in Sanskrit, which few villagers could read.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_02_s06_b02",
+      "order": 2,
+      "text": "Sant Dnyaneshwar wrote the Dnyaneshwari in simple Marathi to open the doors of knowledge for everyone.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_02_s06_b03",
+      "order": 3,
+      "text": "At a young age, he took Samadhi at Alandi near Pune, where pilgrims still gather each year.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 22,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_02_s06.en",
+      "duration_ms": 24788
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_02_s06.txt"
+}

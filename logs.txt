@@ -239,3 +239,5 @@ CURRENT WORKSPACE ROOT: c:\Users\spyte\Desktop\ChatBot_POC
    - reports/CHAT_HISTORY_TEST_REPORT.md
    - Updated reports/NAVIGATION_TESTING_REPORT.md
 --------------------------------------------------------------------------------
+
+2026-12-27 | Local production pilot from c8209e8. Verified 108 chapter splits, 144 illustrated narrated scenes, Chrome student/faculty flows and 15 Groq turns. See reports/PRODUCTION_READINESS.md for regression results and pending reviews.

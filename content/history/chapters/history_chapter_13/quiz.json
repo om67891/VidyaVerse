@@ -1,0 +1,360 @@
+{
+  "schema_version": "1.0",
+  "chapter_id": "history_chapter_13",
+  "visibility": "SERVER_ONLY_ANSWER_KEYS",
+  "question_count": 10,
+  "questions": [
+    {
+      "id": "history_chapter_13_q01",
+      "question_number": 1,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h13_o1"
+      ],
+      "evidence_ids": [
+        "EV_13_50"
+      ],
+      "prompt": "To whom did Shivaji hand over Swaraj's administration before leaving for Agra?",
+      "options": [
+        {
+          "id": "history_chapter_13_q01_o1",
+          "text": "Kutubshah"
+        },
+        {
+          "id": "history_chapter_13_q01_o2",
+          "text": "Siddi Jauhar"
+        },
+        {
+          "id": "history_chapter_13_q01_o3",
+          "text": "His mother Jijabai"
+        },
+        {
+          "id": "history_chapter_13_q01_o4",
+          "text": "Mirza Raje Jaising"
+        }
+      ],
+      "correct_option_id": "history_chapter_13_q01_o3",
+      "correct_index": 2,
+      "explanation": "Shivaji entrusted Swaraj to his mother Jijabai before journeying to Agra.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_13_q02",
+      "question_number": 2,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h13_o2"
+      ],
+      "evidence_ids": [
+        "EV_13_50"
+      ],
+      "prompt": "Which special occasion was Aurangzeb celebrating when Shivaji attended court in Agra?",
+      "options": [
+        {
+          "id": "history_chapter_13_q02_o1",
+          "text": "Coronation at Raigad"
+        },
+        {
+          "id": "history_chapter_13_q02_o2",
+          "text": "Aurangzeb's fiftieth birthday"
+        },
+        {
+          "id": "history_chapter_13_q02_o3",
+          "text": "A monsoon festival"
+        },
+        {
+          "id": "history_chapter_13_q02_o4",
+          "text": "Treaty of Surat"
+        }
+      ],
+      "correct_option_id": "history_chapter_13_q02_o2",
+      "correct_index": 1,
+      "explanation": "Printed p. 50 states it was Emperor Aurangzeb's fiftieth birthday.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_13_q03",
+      "question_number": 3,
+      "type": "mcq",
+      "difficulty": "medium",
+      "objective_ids": [
+        "h13_o2"
+      ],
+      "evidence_ids": [
+        "EV_13_50",
+        "EV_13_51"
+      ],
+      "prompt": "Why did Shivaji leave Aurangzeb's Darbar in anger?",
+      "options": [
+        {
+          "id": "history_chapter_13_q03_o1",
+          "text": "His horse was stolen"
+        },
+        {
+          "id": "history_chapter_13_q03_o2",
+          "text": "He was placed in a back row behind Sardars he had defeated"
+        },
+        {
+          "id": "history_chapter_13_q03_o3",
+          "text": "He forgot the treaty scroll"
+        },
+        {
+          "id": "history_chapter_13_q03_o4",
+          "text": "Sambhaji fell asleep"
+        }
+      ],
+      "correct_option_id": "history_chapter_13_q03_o2",
+      "correct_index": 1,
+      "explanation": "Placing the sovereign ruler of Swaraj in a back row was a deliberate insult.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_13_q04",
+      "question_number": 4,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h13_o4"
+      ],
+      "evidence_ids": [
+        "EV_13_51"
+      ],
+      "prompt": "Which two faithful servants stayed with Shivaji and Sambhaji in Agra?",
+      "options": [
+        {
+          "id": "history_chapter_13_q04_o1",
+          "text": "Killedar and Sabnis"
+        },
+        {
+          "id": "history_chapter_13_q04_o2",
+          "text": "Baji Prabhu and Shiva Kashid"
+        },
+        {
+          "id": "history_chapter_13_q04_o3",
+          "text": "Hiroji Farjand and Madari Mehetar"
+        },
+        {
+          "id": "history_chapter_13_q04_o4",
+          "text": "Tanaji and Suryaji"
+        }
+      ],
+      "correct_option_id": "history_chapter_13_q04_o3",
+      "correct_index": 2,
+      "explanation": "Hiroji Farjand and Madari Mehetar remained loyally with Shivaji and young Sambhaji.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_13_q05",
+      "question_number": 5,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h13_o5"
+      ],
+      "evidence_ids": [
+        "EV_13_51"
+      ],
+      "prompt": "What did Shivaji send out daily in huge bamboo baskets to pray for recovery?",
+      "options": [
+        {
+          "id": "history_chapter_13_q05_o1",
+          "text": "Sweets for Sadhus and Maulavis"
+        },
+        {
+          "id": "history_chapter_13_q05_o2",
+          "text": "Iron cannons"
+        },
+        {
+          "id": "history_chapter_13_q05_o3",
+          "text": "Letters to Bijapur"
+        },
+        {
+          "id": "history_chapter_13_q05_o4",
+          "text": "Gold coins for ships"
+        }
+      ],
+      "correct_option_id": "history_chapter_13_q05_o1",
+      "correct_index": 0,
+      "explanation": "Shivaji sent out huge baskets of sweets to Sadhus and Maulavis for his quick recovery.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_13_q06",
+      "question_number": 6,
+      "type": "mcq",
+      "difficulty": "medium",
+      "objective_ids": [
+        "h13_o6"
+      ],
+      "evidence_ids": [
+        "EV_13_51"
+      ],
+      "prompt": "Who pretended to sleep in Shivaji's bed during the escape?",
+      "options": [
+        {
+          "id": "history_chapter_13_q06_o1",
+          "text": "Vyankoji Raje"
+        },
+        {
+          "id": "history_chapter_13_q06_o2",
+          "text": "Hiroji Farjand"
+        },
+        {
+          "id": "history_chapter_13_q06_o3",
+          "text": "Murarbaji"
+        },
+        {
+          "id": "history_chapter_13_q06_o4",
+          "text": "Bahirji Naik"
+        }
+      ],
+      "correct_option_id": "history_chapter_13_q06_o2",
+      "correct_index": 1,
+      "explanation": "Hiroji slept in Shivaji's bed while Madari pretended to massage his feet.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_13_q07",
+      "question_number": 7,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h13_o6"
+      ],
+      "evidence_ids": [
+        "EV_13_51"
+      ],
+      "prompt": "In which city did Shivaji leave young Sambhaji Raje safely during the return journey?",
+      "options": [
+        {
+          "id": "history_chapter_13_q07_o1",
+          "text": "Mathura"
+        },
+        {
+          "id": "history_chapter_13_q07_o2",
+          "text": "Delhi"
+        },
+        {
+          "id": "history_chapter_13_q07_o3",
+          "text": "Jhansi"
+        },
+        {
+          "id": "history_chapter_13_q07_o4",
+          "text": "Varanasi"
+        }
+      ],
+      "correct_option_id": "history_chapter_13_q07_o1",
+      "correct_index": 0,
+      "explanation": "Shivaji left young Sambhaji in a safe place at Mathura.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_13_q08",
+      "question_number": 8,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h13_o7"
+      ],
+      "evidence_ids": [
+        "EV_13_52"
+      ],
+      "prompt": "In which year did Shivaji return safely to Rajgad from Agra?",
+      "options": [
+        {
+          "id": "history_chapter_13_q08_o1",
+          "text": "1674"
+        },
+        {
+          "id": "history_chapter_13_q08_o2",
+          "text": "1670"
+        },
+        {
+          "id": "history_chapter_13_q08_o3",
+          "text": "1663"
+        },
+        {
+          "id": "history_chapter_13_q08_o4",
+          "text": "1666"
+        }
+      ],
+      "correct_option_id": "history_chapter_13_q08_o4",
+      "correct_index": 3,
+      "explanation": "Printed p. 52 states Shivaji returned safely to Rajgad in 1666.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_13_q09",
+      "question_number": 9,
+      "type": "mcq",
+      "difficulty": "medium",
+      "objective_ids": [
+        "h13_o7"
+      ],
+      "evidence_ids": [
+        "EV_13_51",
+        "EV_13_52"
+      ],
+      "prompt": "How long after Shivaji's arrival did young Sambhaji safely reach Rajgad?",
+      "options": [
+        {
+          "id": "history_chapter_13_q09_o1",
+          "text": "One week later"
+        },
+        {
+          "id": "history_chapter_13_q09_o2",
+          "text": "Two years later"
+        },
+        {
+          "id": "history_chapter_13_q09_o3",
+          "text": "Two months later"
+        },
+        {
+          "id": "history_chapter_13_q09_o4",
+          "text": "Ten days later"
+        }
+      ],
+      "correct_option_id": "history_chapter_13_q09_o3",
+      "correct_index": 2,
+      "explanation": "Two months later, young Sambhaji Raje also arrived safely at Rajgad.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_13_q10",
+      "question_number": 10,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h13_o3"
+      ],
+      "evidence_ids": [
+        "EV_13_51"
+      ],
+      "prompt": "How did Sambhaji Raje fit into the story of Chapter 13?",
+      "options": [
+        {
+          "id": "history_chapter_13_q10_o1",
+          "text": "He was Shivaji's elder uncle from Verul"
+        },
+        {
+          "id": "history_chapter_13_q10_o2",
+          "text": "He was the governor of Chakan"
+        },
+        {
+          "id": "history_chapter_13_q10_o3",
+          "text": "He was an Adilshahi general"
+        },
+        {
+          "id": "history_chapter_13_q10_o4",
+          "text": "He was Shivaji's young son who accompanied him to Agra"
+        }
+      ],
+      "correct_option_id": "history_chapter_13_q10_o4",
+      "correct_index": 3,
+      "explanation": "Young Sambhaji Raje accompanied his father Shivaji Maharaj to Agra and returned safely afterward.",
+      "review_status": "needs_review"
+    }
+  ]
+}

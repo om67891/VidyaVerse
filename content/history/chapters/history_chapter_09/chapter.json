@@ -1,0 +1,738 @@
+{
+  "schema_version": "1.0",
+  "chapter_id": "history_chapter_09",
+  "number": 9,
+  "title": "Pratapgad makes History",
+  "printed_pages": "32-36",
+  "physical_pages": "42-46",
+  "visual_palette": "Forest charcoal green, misty cobalt hills, warm ivory shamiana tent, alert golden rim-light.",
+  "editorial_focus": "Emphasize strategy, preparedness, calm caution, and respectful historical depiction without caricature or graphic violence.",
+  "objectives": [
+    {
+      "id": "h09_o1",
+      "label": "Bijapur court and Badi Saheba's question"
+    },
+    {
+      "id": "h09_o2",
+      "label": "Afzalkhan accepting the campaign"
+    },
+    {
+      "id": "h09_o3",
+      "label": "Moving headquarters to Pratapgad"
+    },
+    {
+      "id": "h09_o4",
+      "label": "Afzalkhan's pressure tactics and message"
+    },
+    {
+      "id": "h09_o5",
+      "label": "Diplomatic planning for the Machi meeting"
+    },
+    {
+      "id": "h09_o6",
+      "label": "Safety preparations and trust in advisers"
+    },
+    {
+      "id": "h09_o7",
+      "label": "Agreed terms at the shamiana"
+    },
+    {
+      "id": "h09_o8",
+      "label": "The meeting and Jivaji Mahala's loyalty"
+    },
+    {
+      "id": "h09_o9",
+      "label": "Outcome of the Pratapgad campaign"
+    }
+  ],
+  "scene_count": 10,
+  "quiz_count": 10,
+  "review_status": "needs_review",
+  "scenes": [
+    {
+      "scene_id": "history_chapter_09_s01",
+      "chapter_id": "history_chapter_09",
+      "order": 1,
+      "title": "Anxiety in Bijapur court",
+      "printed_pages": "32",
+      "evidence_ids": [
+        "EV_09_32"
+      ],
+      "objective_ids": [
+        "h09_o1"
+      ],
+      "character_ids": [],
+      "alt_text": "Quiet tense council inside the domed Adilshahi court hall in Bijapur as ministers hesitate in silence.",
+      "narration_en": "As Swaraj grew stronger, the court of Adilshah in Bijapur grew deeply anxious. Badi Saheba, who managed court affairs, asked who would dare march against Shivaji. A heavy silence fell across the entire hall—nobody wanted to step forward.",
+      "narration_hi": "स्वराज्य के बढ़ते विस्तार से बीजापुर के आदिलशाही दरबार में बड़ी चिंता फैल गई थी। दरबार का कामकाज देखने वाली बड़ी साहिबा ने पूछा कि शिवाजी को रोकने का बीड़ा कौन उठाएगा? पूरे दरबार में सन्नाटा छा गया और कोई सरदार आगे नहीं आया।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_09_s01_b01",
+          "order": 1,
+          "text": "As Swaraj grew stronger, the court of Adilshah in Bijapur grew deeply anxious.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_09_s01_b02",
+          "order": 2,
+          "text": "Badi Saheba, who managed court affairs, asked who would dare march against Shivaji.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_09_s01_b03",
+          "order": 3,
+          "text": "A heavy silence fell across the entire hall—nobody wanted to step forward.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 17,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_09_s01.en",
+          "duration_ms": 22150
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_09_s01.txt"
+    },
+    {
+      "scene_id": "history_chapter_09_s02",
+      "chapter_id": "history_chapter_09",
+      "order": 2,
+      "title": "Afzalkhan steps forward",
+      "printed_pages": "32",
+      "evidence_ids": [
+        "EV_09_32"
+      ],
+      "objective_ids": [
+        "h09_o2"
+      ],
+      "character_ids": [
+        "afzalkhan"
+      ],
+      "alt_text": "Respectful historical portrait of tall Adilshahi general Afzalkhan bowing confidently before the Bijapur throne.",
+      "narration_en": "At last, mighty general Afzalkhan stepped forward and accepted the ceremonial betel leaf. He was famed for great physical strength and had once governed Wai for twelve years. Confident of victory, he left Bijapur with a huge army.",
+      "narration_hi": "तभी शक्तिशाली सरदार अफ़ज़लखान आगे आए और दरबार की चुनौती स्वीकार करते हुए पान का बीड़ा उठाया। वे अपनी भारी ताकत के लिए प्रसिद्ध थे और पहले बारह साल वाई के सूबेदार रह चुके थे। जीत के पूरे विश्वास के साथ वे विशाल सेना लेकर बीजापुर से निकले।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_09_s02_b01",
+          "order": 1,
+          "text": "At last, mighty general Afzalkhan stepped forward and accepted the ceremonial betel leaf.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_09_s02_b02",
+          "order": 2,
+          "text": "He was famed for great physical strength and had once governed Wai for twelve years.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_09_s02_b03",
+          "order": 3,
+          "text": "Confident of victory, he left Bijapur with a huge army.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 17,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_09_s02.en",
+          "duration_ms": 20720
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_09_s02.txt"
+    },
+    {
+      "scene_id": "history_chapter_09_s03",
+      "chapter_id": "history_chapter_09",
+      "order": 3,
+      "title": "Moving to Pratapgad",
+      "printed_pages": "32-33",
+      "evidence_ids": [
+        "EV_09_32",
+        "EV_09_33"
+      ],
+      "objective_ids": [
+        "h09_o3"
+      ],
+      "character_ids": [
+        "shivaji_adult",
+        "jijabai_mature"
+      ],
+      "alt_text": "Shivaji seeking Jijabai's wise counsel at Rajgad before relocating his camp to forested Fort Pratapgad.",
+      "narration_en": "Hearing of Afzalkhan's vast army, Shivaji knew an open battle on the plains would be risky. He needed clever strategy that used the steep hills and dense forests of Sahyadri. After taking Jijabai's blessing, Shivaji shifted his headquarters from Rajgad to Pratapgad.",
+      "narration_hi": "अफ़ज़लखान की विशाल सेना की खबर पाकर शिवाजी समझ गए कि खुले मैदान में सीधा युद्ध कठिन होगा। उन्हें सह्याद्रि की पहाड़ियों और घने जंगलों का लाभ उठाने वाली समझदारी भरी रणनीति चाहिए थी। जिजाबाई का आशीर्वाद लेकर शिवाजी ने अपना मुख्यालय राजगड से प्रतापगड ले जाने का निर्णय लिया।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_09_s03_b01",
+          "order": 1,
+          "text": "Hearing of Afzalkhan's vast army, Shivaji knew an open battle on the plains would be risky.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_09_s03_b02",
+          "order": 2,
+          "text": "He needed clever strategy that used the steep hills and dense forests of Sahyadri.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_09_s03_b03",
+          "order": 3,
+          "text": "After taking Jijabai's blessing, Shivaji shifted his headquarters from Rajgad to Pratapgad.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 19,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_09_s03.en",
+          "duration_ms": 23076
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_09_s03.txt"
+    },
+    {
+      "scene_id": "history_chapter_09_s04",
+      "chapter_id": "history_chapter_09",
+      "order": 4,
+      "title": "Afzalkhan's tactics",
+      "printed_pages": "33",
+      "evidence_ids": [
+        "EV_09_33"
+      ],
+      "objective_ids": [
+        "h09_o4"
+      ],
+      "character_ids": [
+        "afzalkhan"
+      ],
+      "alt_text": "Afzalkhan looking frustrated from a distant plain camp toward steep forested Pratapgad cliffs.",
+      "narration_en": "Afzalkhan grew angry when Shivaji stayed firm on Pratapgad—moving heavy cannons up forested hills was impossible. He marched to harass towns like Pandharpur and Tuljapur to pull Shivaji down to the plains. When that failed, he sent a friendly-sounding letter calling Shivaji 'like a son' and inviting him to talk.",
+      "narration_hi": "शिवाजी के प्रतापगड पर डटे रहने से अफ़ज़लखान नाराज़ हो गया क्योंकि घने जंगलों में भारी तोपें ऊपर ले जाना कठिन था। शिवाजी को नीचे मैदान में बुलाने के लिए उसने पंढरपुर और तुलजापुर में जनता को परेशान किया। जब यह चाल नहीं चली, तो उसने मीठा पत्र भेजकर बातचीत का निमंत्रण दिया।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_09_s04_b01",
+          "order": 1,
+          "text": "Afzalkhan grew angry when Shivaji stayed firm on Pratapgad—moving heavy cannons up forested hills was impossible.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_09_s04_b02",
+          "order": 2,
+          "text": "He marched to harass towns like Pandharpur and Tuljapur to pull Shivaji down to the plains.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_09_s04_b03",
+          "order": 3,
+          "text": "When that failed, he sent a friendly-sounding letter calling Shivaji 'like a son' and inviting him to talk.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 23,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_09_s04.en",
+          "duration_ms": 27231
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_09_s04.txt"
+    },
+    {
+      "scene_id": "history_chapter_09_s05",
+      "chapter_id": "history_chapter_09",
+      "order": 5,
+      "title": "A cautious reply",
+      "printed_pages": "33-34",
+      "evidence_ids": [
+        "EV_09_33",
+        "EV_09_34"
+      ],
+      "objective_ids": [
+        "h09_o5"
+      ],
+      "character_ids": [
+        "shivaji_adult"
+      ],
+      "alt_text": "Shivaji calmly dispatching a messenger from Pratapgad as a fresh hill path is prepared toward a white shamiana tent.",
+      "narration_en": "Shivaji saw through the smooth words, yet responded politely to invite the Khan up to Pratapgad's foothills. Flattered and overconfident, Afzalkhan agreed to meet at the fort's Machi. A neat road was cleared and a spacious shamiana tent was raised for the meeting.",
+      "narration_hi": "शिवाजी उसकी चिकनी-चुपड़ी बातों को समझ गए, लेकिन उन्होंने विनम्र उत्तर भेजकर खान को स्वयं प्रतापगड की तलहटी में आमंत्रित किया। अपनी ताकत के घमंड में अफ़ज़लखान मान गया और प्रतापगड की माची पर मिलने का स्थान तय हुआ। वहाँ तक रास्ता बनाया गया और एक बड़ा शामियाना लगाया गया।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_09_s05_b01",
+          "order": 1,
+          "text": "Shivaji saw through the smooth words, yet responded politely to invite the Khan up to Pratapgad's foothills.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_09_s05_b02",
+          "order": 2,
+          "text": "Flattered and overconfident, Afzalkhan agreed to meet at the fort's Machi.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_09_s05_b03",
+          "order": 3,
+          "text": "A neat road was cleared and a spacious shamiana tent was raised for the meeting.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 20,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_09_s05.en",
+          "duration_ms": 22310
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_09_s05.txt"
+    },
+    {
+      "scene_id": "history_chapter_09_s06",
+      "chapter_id": "history_chapter_09",
+      "order": 6,
+      "title": "Every precaution taken",
+      "printed_pages": "34",
+      "evidence_ids": [
+        "EV_09_34"
+      ],
+      "objective_ids": [
+        "h09_o6"
+      ],
+      "character_ids": [
+        "shivaji_adult"
+      ],
+      "alt_text": "Shivaji briefing loyal Maratha commanders carefully inside Pratapgad before descending toward the meeting.",
+      "narration_en": "Shivaji left nothing to chance—he arranged hidden Maratha units all along the forest slopes. Under his flowing ceremonial kurta, he wore protective mail and took his quiet safety precautions. He told his Sardars calmly: keep Swaraj alive and follow Maasaheb's guidance whatever happens.",
+      "narration_hi": "शिवाजी ने कोई भी जोखिम बिना तैयारी के नहीं लिया और जंगल की ढलानों पर अपनी टुकड़ियाँ सावधानी से तैनात कर दीं। औपचारिक पोशाक के भीतर उन्होंने सुरक्षित कवच पहना और पूरी सतर्कता रखी। उन्होंने अपने सरदारों से शांत मन से कहा कि हर स्थिति में स्वराज्य और जनता की रक्षा जारी रहे।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_09_s06_b01",
+          "order": 1,
+          "text": "Shivaji left nothing to chance—he arranged hidden Maratha units all along the forest slopes.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_09_s06_b02",
+          "order": 2,
+          "text": "Under his flowing ceremonial kurta, he wore protective mail and took his quiet safety precautions.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_09_s06_b03",
+          "order": 3,
+          "text": "He told his Sardars calmly: keep Swaraj alive and follow Maasaheb's guidance whatever happens.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 20,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_09_s06.en",
+          "duration_ms": 25423
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_09_s06.txt"
+    },
+    {
+      "scene_id": "history_chapter_09_s07",
+      "chapter_id": "history_chapter_09",
+      "order": 7,
+      "title": "Rules of the shamiana",
+      "printed_pages": "34-35",
+      "evidence_ids": [
+        "EV_09_34",
+        "EV_09_35"
+      ],
+      "objective_ids": [
+        "h09_o7"
+      ],
+      "character_ids": [
+        "shivaji_adult",
+        "afzalkhan"
+      ],
+      "alt_text": "Two opposing camps adhering to meeting rules outside a dignified ivory shamiana pavilion below Pratapgad.",
+      "narration_en": "Both sides agreed each leader would enter with just one servant and leave ten bodyguards farther back. Pantaji Gopinath accompanied Shivaji alongside trusted guards including Jivaji Mahala and Yesaji Kank. When Shivaji spotted Afzalkhan's armed guard Bada Sayyad inside, his vakil asked him to step aside first.",
+      "narration_hi": "दोनों पक्षों में तय हुआ था कि प्रत्येक नेता केवल एक सेवक के साथ अंदर जाएगा और दस अंगरक्षक दूर रहेंगे। शिवाजी के साथ उनके वकील पंताजी गोपीनाथ तथा जीवाजी महाला, येसाजी कंक जैसे विश्वस्त साथी थे। शामियाने के अंदर बड़ा सैयद को देखकर शिवाजी के वकील ने उसे पहले बाहर हटने को कहा।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_09_s07_b01",
+          "order": 1,
+          "text": "Both sides agreed each leader would enter with just one servant and leave ten bodyguards farther back.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_09_s07_b02",
+          "order": 2,
+          "text": "Pantaji Gopinath accompanied Shivaji alongside trusted guards including Jivaji Mahala and Yesaji Kank.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_09_s07_b03",
+          "order": 3,
+          "text": "When Shivaji spotted Afzalkhan's armed guard Bada Sayyad inside, his vakil asked him to step aside first.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 21,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_09_s07.en",
+          "duration_ms": 27493
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_09_s07.txt"
+    },
+    {
+      "scene_id": "history_chapter_09_s08",
+      "chapter_id": "history_chapter_09",
+      "order": 8,
+      "title": "The fateful meeting",
+      "printed_pages": "35",
+      "evidence_ids": [
+        "EV_09_35"
+      ],
+      "objective_ids": [
+        "h09_o8"
+      ],
+      "character_ids": [
+        "shivaji_adult",
+        "afzalkhan"
+      ],
+      "alt_text": "Tense respectful standoff moment inside the sunlit shamiana pavilion before the struggle, kept non-graphic.",
+      "narration_en": "Afzalkhan smiled and offered a friendly embrace, hiding his plan to strike Shivaji. As the Khan gripped him and attacked, the hidden coat of mail saved Shivaji's life. Alert and prepared, Shivaji swiftly defended himself and ended the Khan's threat.",
+      "narration_hi": "अफ़ज़लखान ने मित्रता का दिखावा करते हुए गले मिलने का आमंत्रण दिया, लेकिन उसके मन में धोखा था। जैसे ही खान ने वार करने की कोशिश की, पोशाक के भीतर पहने कवच ने शिवाजी की जान बचा ली। पूरी तरह सतर्क शिवाजी ने तुरंत अपना बचाव किया और इस खतरे को समाप्त कर दिया।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_09_s08_b01",
+          "order": 1,
+          "text": "Afzalkhan smiled and offered a friendly embrace, hiding his plan to strike Shivaji.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_09_s08_b02",
+          "order": 2,
+          "text": "As the Khan gripped him and attacked, the hidden coat of mail saved Shivaji's life.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_09_s08_b03",
+          "order": 3,
+          "text": "Alert and prepared, Shivaji swiftly defended himself and ended the Khan's threat.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 18,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_09_s08.en",
+          "duration_ms": 22145
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_09_s08.txt"
+    },
+    {
+      "scene_id": "history_chapter_09_s09",
+      "chapter_id": "history_chapter_09",
+      "order": 9,
+      "title": "Because of Jiva, Shiva was saved",
+      "printed_pages": "35",
+      "evidence_ids": [
+        "EV_09_35"
+      ],
+      "objective_ids": [
+        "h09_o8"
+      ],
+      "character_ids": [
+        "shivaji_adult"
+      ],
+      "alt_text": "Loyal bodyguard Jivaji Mahala standing protectively between Shivaji and incoming guards outside the tent.",
+      "narration_en": "In the sudden commotion, Afzalkhan's armed attendants rushed toward Shivaji. Loyal bodyguard Jivaji Mahala stepped straight between danger and his leader at the crucial second. That brave act inspired Maharashtra's timeless saying: 'Because of Jiva, Shiva was saved!'",
+      "narration_hi": "अचानक मची हलचल में खान के हथियारबंद साथी शिवाजी की ओर दौड़े। ठीक उसी निर्णायक पल में निष्ठावान अंगरक्षक जीवाजी महाला ने आगे बढ़कर शिवाजी की रक्षा की। इसी बलिदान भावना ने वह अमर कहावत दी—'होता जीवा म्हणून वाचला शिवा!'",
+      "captions": [
+        {
+          "beat_id": "history_chapter_09_s09_b01",
+          "order": 1,
+          "text": "In the sudden commotion, Afzalkhan's armed attendants rushed toward Shivaji.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_09_s09_b02",
+          "order": 2,
+          "text": "Loyal bodyguard Jivaji Mahala stepped straight between danger and his leader at the crucial second.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_09_s09_b03",
+          "order": 3,
+          "text": "That brave act inspired Maharashtra's timeless saying: 'Because of Jiva, Shiva was saved!'",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 17,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_09_s09.en",
+          "duration_ms": 23304
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_09_s09.txt"
+    },
+    {
+      "scene_id": "history_chapter_09_s10",
+      "chapter_id": "history_chapter_09",
+      "order": 10,
+      "title": "Fame echoes through Sahyadri",
+      "printed_pages": "35-36",
+      "evidence_ids": [
+        "EV_09_35",
+        "EV_09_36"
+      ],
+      "objective_ids": [
+        "h09_o9"
+      ],
+      "character_ids": [
+        "shivaji_adult"
+      ],
+      "alt_text": "Signal smoke rising peacefully from Pratapgad bastions as golden evening sun illuminates the Sahyadri hills.",
+      "narration_en": "Shivaji returned safely up to Pratapgad, and a signal cannon echoed across the valley. Unprepared in the difficult forested terrain, Afzalkhan's vast army was quickly routed. Songs celebrating foresight, courage, and teamwork spread across the hills of Sahyadri.",
+      "narration_hi": "शिवाजी सुरक्षित प्रतापगड लौट गए और तोप की गूँज से संकेत मिलते ही छिपी हुई मराठा सेना सक्रिय हो गई। कठिन पहाड़ी इलाके में बेखबर खड़ी अफ़ज़लखान की विशाल सेना की पूरी तरह हार हुई। दूरदर्शिता, साहस और एकजुटता के गीत पूरे सह्याद्रि में गूँजने लगे।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_09_s10_b01",
+          "order": 1,
+          "text": "Shivaji returned safely up to Pratapgad, and a signal cannon echoed across the valley.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_09_s10_b02",
+          "order": 2,
+          "text": "Unprepared in the difficult forested terrain, Afzalkhan's vast army was quickly routed.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_09_s10_b03",
+          "order": 3,
+          "text": "Songs celebrating foresight, courage, and teamwork spread across the hills of Sahyadri.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 17,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_09_s10.en",
+          "duration_ms": 23100
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_09_s10.txt"
+    }
+  ]
+}

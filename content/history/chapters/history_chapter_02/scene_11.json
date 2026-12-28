@@ -1,0 +1,68 @@
+{
+  "scene_id": "history_chapter_02_s11",
+  "chapter_id": "history_chapter_02",
+  "order": 11,
+  "title": "Samarth Ramdas",
+  "printed_pages": "6",
+  "evidence_ids": [
+    "EV_02_06"
+  ],
+  "objective_ids": [
+    "h02_o9"
+  ],
+  "character_ids": [
+    "samarth_ramdas"
+  ],
+  "alt_text": "Samarth Ramdas teaching attentive students outside a quiet hillside hermitage in golden sunlight.",
+  "narration_en": "Samarth Ramdas encouraged strength, discipline, and dedicated service to society. He shared practical wisdom through his famous book Dasbodh and inspired active effort. To spread confidence and vitality, he encouraged the building of Hanuman temples across Maharashtra.",
+  "narration_hi": "समर्थ रामदास ने शक्ति, अनुशासन और समाज सेवा का संदेश दिया। उन्होंने अपने प्रसिद्ध ग्रंथ 'दासबोध' के माध्यम से व्यावहारिक ज्ञान और परिश्रम की प्रेरणा दी। लोगों में आत्मबल जगाने के लिए उन्होंने जगह-जगह हनुमान मंदिरों की स्थापना को प्रोत्साहित किया।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_02_s11_b01",
+      "order": 1,
+      "text": "Samarth Ramdas encouraged strength, discipline, and dedicated service to society.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_02_s11_b02",
+      "order": 2,
+      "text": "He shared practical wisdom through his famous book Dasbodh and inspired active effort.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_02_s11_b03",
+      "order": 3,
+      "text": "To spread confidence and vitality, he encouraged the building of Hanuman temples across Maharashtra.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 17,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_02_s11.en",
+      "duration_ms": 24055
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_02_s11.txt"
+}

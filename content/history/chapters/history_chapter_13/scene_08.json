@@ -1,0 +1,71 @@
+{
+  "scene_id": "history_chapter_13_s08",
+  "chapter_id": "history_chapter_13",
+  "order": 8,
+  "title": "Home again at Rajgad, 1666",
+  "printed_pages": "51-52",
+  "evidence_ids": [
+    "EV_13_51",
+    "EV_13_52"
+  ],
+  "objective_ids": [
+    "h13_o7"
+  ],
+  "character_ids": [
+    "shivaji_adult",
+    "jijabai_mature",
+    "sambhaji_child"
+  ],
+  "alt_text": "Overjoyed Jijabai welcoming Shivaji safely home at sunlit Fort Rajgad before Sambhaji rejoins them.",
+  "narration_en": "When Shivaji reached Rajgad safely in 1666, Jijamata's heart overflowed with relief and joy. Two months later, young Sambhaji Raje also arrived safely home in Maharashtra. Courage, patience, and clever planning had outwitted the mighty Emperor without shedding blood.",
+  "narration_hi": "सन् 1666 में जब शिवाजी सुरक्षित राजगड पहुँचे, तो माता जिजाबाई की खुशी का कोई ठिकाना नहीं रहा। दो महीने बाद बालक संभाजी राजे भी सकुशल राजगड लौट आए। साहस, धैर्य और सूझबूझ से शिवाजी ने बिना रक्तपात के सम्राट को चकमा दे दिया।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_13_s08_b01",
+      "order": 1,
+      "text": "When Shivaji reached Rajgad safely in 1666, Jijamata's heart overflowed with relief and joy.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_13_s08_b02",
+      "order": 2,
+      "text": "Two months later, young Sambhaji Raje also arrived safely home in Maharashtra.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_13_s08_b03",
+      "order": 3,
+      "text": "Courage, patience, and clever planning had outwitted the mighty Emperor without shedding blood.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 18,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_13_s08.en",
+      "duration_ms": 26877
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_13_s08.txt"
+}

@@ -1,0 +1,16 @@
+SCENE_ID: history_chapter_04_s06
+CHAPTER: 04 — Shivaji's Childhood (printed pp. 13)
+SCENE_TITLE: Growing up with friends
+PALETTE: Sunlit Shivneri, nurturing amber interiors, playful green courtyard.
+
+STYLE:
+Original hand-painted 2D animated storybook illustration inspired by warm gouache and watercolor textures, natural human proportions, expressive respectful faces, detailed 17th-century Maharashtrian basalt forts and tiled-roof villages, soft painterly lighting. 16:9 widescreen, NO text/logos/watermarks/baked-in captions, lower-left third reserved as calm low-detail caption safe area.
+
+CHARACTER_REFERENCES:
+- Shivaji (Boy, age 7-12): Warm ivory cotton angarkha, small saffron-gold turban/pagadi, dhoti, bright curious eyes.
+
+VISUAL_PROMPT:
+Bright green Sahyadri hill courtyard; young Shivaji and cheerful Mavla boys playing traditional outdoor games like hide-and-seek and running in daylight; natural trees and stone wall; calm lower-left grass; no text.
+
+NEGATIVE_CONSTRAINTS:
+No text, letters, numbers, Devanagari script, banners with words, logos, watermarks, UI boxes, borders, graphic blood/violence, or modern objects.

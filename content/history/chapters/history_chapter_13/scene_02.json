@@ -1,0 +1,71 @@
+{
+  "scene_id": "history_chapter_13_s02",
+  "chapter_id": "history_chapter_13",
+  "order": 2,
+  "title": "The Emperor's grand Darbar",
+  "printed_pages": "50-51",
+  "evidence_ids": [
+    "EV_13_50",
+    "EV_13_51"
+  ],
+  "objective_ids": [
+    "h13_o2"
+  ],
+  "character_ids": [
+    "shivaji_adult",
+    "sambhaji_child",
+    "aurangzeb"
+  ],
+  "alt_text": "Formal Agra marble Darbar hall where Shivaji stands dignified and firm among rows of court Sardars.",
+  "narration_en": "At Agra, Shivaji and young Sambhaji attended Aurangzeb's fiftieth birthday court. The Emperor deliberately placed Shivaji behind officers whom Maratha troops had defeated before. As a sovereign ruler, Shivaji refused that insult, turned calmly away, and walked back to his residence.",
+  "narration_hi": "आगरा पहुँचकर शिवाजी और बालक संभाजी औरंगज़ेब के पचासवें जन्मदिन के दरबार में उपस्थित हुए। सम्राट ने जानबूझकर शिवाजी को ऐसे सरदारों के पीछे खड़ा किया जिन्हें मराठा पहले हरा चुके थे। स्वतंत्र राजा के रूप में शिवाजी ने इस अपमान को अस्वीकार किया और स्वाभिमान से दरबार से लौट आए।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_13_s02_b01",
+      "order": 1,
+      "text": "At Agra, Shivaji and young Sambhaji attended Aurangzeb's fiftieth birthday court.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_13_s02_b02",
+      "order": 2,
+      "text": "The Emperor deliberately placed Shivaji behind officers whom Maratha troops had defeated before.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_13_s02_b03",
+      "order": 3,
+      "text": "As a sovereign ruler, Shivaji refused that insult, turned calmly away, and walked back to his residence.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 19,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_13_s02.en",
+      "duration_ms": 25544
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_13_s02.txt"
+}

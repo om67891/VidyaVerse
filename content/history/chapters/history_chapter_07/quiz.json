@@ -1,0 +1,359 @@
+{
+  "schema_version": "1.0",
+  "chapter_id": "history_chapter_07",
+  "visibility": "SERVER_ONLY_ANSWER_KEYS",
+  "question_count": 10,
+  "questions": [
+    {
+      "id": "history_chapter_07_q01",
+      "question_number": 1,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h07_o1"
+      ],
+      "evidence_ids": [
+        "EV_07_25"
+      ],
+      "prompt": "Which four powers ruled parts of Maharashtra when Shivaji began building Swaraj?",
+      "options": [
+        {
+          "id": "history_chapter_07_q01_o1",
+          "text": "Rajputs, Sikhs, Marathas, and English"
+        },
+        {
+          "id": "history_chapter_07_q01_o2",
+          "text": "Mauryas, Guptas, French, and Danes"
+        },
+        {
+          "id": "history_chapter_07_q01_o3",
+          "text": "Moghuls, Adilshah, Portuguese, and Siddi of Janjira"
+        },
+        {
+          "id": "history_chapter_07_q01_o4",
+          "text": "Cholas, Pandyas, Dutch, and British"
+        }
+      ],
+      "correct_option_id": "history_chapter_07_q01_o3",
+      "correct_index": 2,
+      "explanation": "Printed p. 25 names the Moghul Emperor of Delhi, Sultan Adilshah of Bijapur, the Portuguese of Goa, and the Siddi of Janjira.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_07_q02",
+      "question_number": 2,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h07_o2"
+      ],
+      "evidence_ids": [
+        "EV_07_25"
+      ],
+      "prompt": "Why did Shivaji consider hill forts essential for Swaraj?",
+      "options": [
+        {
+          "id": "history_chapter_07_q02_o1",
+          "text": "Controlling a fort meant controlling and protecting the surrounding valley"
+        },
+        {
+          "id": "history_chapter_07_q02_o2",
+          "text": "Sultans prohibited building houses"
+        },
+        {
+          "id": "history_chapter_07_q02_o3",
+          "text": "Villages had no water or soil"
+        },
+        {
+          "id": "history_chapter_07_q02_o4",
+          "text": "Forts were used only for summer picnics"
+        }
+      ],
+      "correct_option_id": "history_chapter_07_q02_o1",
+      "correct_index": 0,
+      "explanation": "A hill fort gave strategic support; whoever held the forts controlled the surrounding territory.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_07_q03",
+      "question_number": 3,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h07_o3"
+      ],
+      "evidence_ids": [
+        "EV_07_25",
+        "EV_07_26"
+      ],
+      "prompt": "What were the two strong Machis on the way to Fort Torana?",
+      "options": [
+        {
+          "id": "history_chapter_07_q03_o1",
+          "text": "Raigad and Vijaydurg"
+        },
+        {
+          "id": "history_chapter_07_q03_o2",
+          "text": "Zunjar Machi and Budhla Machi"
+        },
+        {
+          "id": "history_chapter_07_q03_o3",
+          "text": "Pali Machi and Kalyan Machi"
+        },
+        {
+          "id": "history_chapter_07_q03_o4",
+          "text": "Raj-dindi and Maha Darwaja"
+        }
+      ],
+      "correct_option_id": "history_chapter_07_q03_o2",
+      "correct_index": 1,
+      "explanation": "Torana had two fortified natural plateaus: Zunjar Machi and Budhla Machi.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_07_q04",
+      "question_number": 4,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h07_o4"
+      ],
+      "evidence_ids": [
+        "EV_07_26"
+      ],
+      "prompt": "What new name did Shivaji give to Fort Torana after capturing it?",
+      "options": [
+        {
+          "id": "history_chapter_07_q04_o1",
+          "text": "Vishalgad"
+        },
+        {
+          "id": "history_chapter_07_q04_o2",
+          "text": "Sinhagad"
+        },
+        {
+          "id": "history_chapter_07_q04_o3",
+          "text": "Sindhudurg"
+        },
+        {
+          "id": "history_chapter_07_q04_o4",
+          "text": "Prachandgad"
+        }
+      ],
+      "correct_option_id": "history_chapter_07_q04_o4",
+      "correct_index": 3,
+      "explanation": "Shivaji renamed Fort Torana as 'Prachandgad' after winning it.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_07_q05",
+      "question_number": 5,
+      "type": "mcq",
+      "difficulty": "medium",
+      "objective_ids": [
+        "h07_o4"
+      ],
+      "evidence_ids": [
+        "EV_07_26"
+      ],
+      "prompt": "Which three main officers did Shivaji appoint to administer Fort Torana?",
+      "options": [
+        {
+          "id": "history_chapter_07_q05_o1",
+          "text": "Killedar, Sabnis, and Karkhanis"
+        },
+        {
+          "id": "history_chapter_07_q05_o2",
+          "text": "Nyayadhish, Sumant, and Vakil"
+        },
+        {
+          "id": "history_chapter_07_q05_o3",
+          "text": "Subhedar, Vazir, and Sultan"
+        },
+        {
+          "id": "history_chapter_07_q05_o4",
+          "text": "Patil, Kulkarni, and Collector"
+        }
+      ],
+      "correct_option_id": "history_chapter_07_q05_o1",
+      "correct_index": 0,
+      "explanation": "He appointed a Maratha Killedar, a Brahmin Sabnis, and a Prabhu Karkhanis.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_07_q06",
+      "question_number": 6,
+      "type": "mcq",
+      "difficulty": "medium",
+      "objective_ids": [
+        "h07_o5"
+      ],
+      "evidence_ids": [
+        "EV_07_26"
+      ],
+      "prompt": "Why did the workers bring the four pots of gold mohurs found on Torana straight to Shivaji?",
+      "options": [
+        {
+          "id": "history_chapter_07_q06_o1",
+          "text": "Adilshah ordered them to return it"
+        },
+        {
+          "id": "history_chapter_07_q06_o2",
+          "text": "The coins were fake iron pieces"
+        },
+        {
+          "id": "history_chapter_07_q06_o3",
+          "text": "They saw it as the wealth of Swaraj rather than private treasure"
+        },
+        {
+          "id": "history_chapter_07_q06_o4",
+          "text": "They could not carry the pots home"
+        }
+      ],
+      "correct_option_id": "history_chapter_07_q06_o3",
+      "correct_index": 2,
+      "explanation": "No one kept anything for himself because they considered it the wealth of Swaraj.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_07_q07",
+      "question_number": 7,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h07_o6"
+      ],
+      "evidence_ids": [
+        "EV_07_27"
+      ],
+      "prompt": "Which unfinished hill fort about 15 km east of Torana became Swaraj's first capital?",
+      "options": [
+        {
+          "id": "history_chapter_07_q07_o1",
+          "text": "Rairi, renamed Raigad"
+        },
+        {
+          "id": "history_chapter_07_q07_o2",
+          "text": "Panhala, renamed Vishalgad"
+        },
+        {
+          "id": "history_chapter_07_q07_o3",
+          "text": "Kondana, renamed Sinhagad"
+        },
+        {
+          "id": "history_chapter_07_q07_o4",
+          "text": "Murumbdeo, renamed Rajgad"
+        }
+      ],
+      "correct_option_id": "history_chapter_07_q07_o4",
+      "correct_index": 3,
+      "explanation": "Shivaji completed the fort on Murumbdeo hill, named it Rajgad, and made it his first capital.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_07_q08",
+      "question_number": 8,
+      "type": "mcq",
+      "difficulty": "medium",
+      "objective_ids": [
+        "h07_o7"
+      ],
+      "evidence_ids": [
+        "EV_07_27"
+      ],
+      "prompt": "What explanation did Shivaji send to Adilshah after taking Torana?",
+      "options": [
+        {
+          "id": "history_chapter_07_q08_o1",
+          "text": "He declared immediate war on Bijapur"
+        },
+        {
+          "id": "history_chapter_07_q08_o2",
+          "text": "He took it for better administration of the countryside in the Sultan's interest"
+        },
+        {
+          "id": "history_chapter_07_q08_o3",
+          "text": "He blamed the Portuguese of Goa"
+        },
+        {
+          "id": "history_chapter_07_q08_o4",
+          "text": "He refused to communicate with Bijapur"
+        }
+      ],
+      "correct_option_id": "history_chapter_07_q08_o2",
+      "correct_index": 1,
+      "explanation": "Shivaji sent a diplomatic reply stating he took control for better administration without evil design.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_07_q09",
+      "question_number": 9,
+      "type": "mcq",
+      "difficulty": "easy",
+      "objective_ids": [
+        "h07_o8"
+      ],
+      "evidence_ids": [
+        "EV_07_27"
+      ],
+      "prompt": "Which two major forts did Shivaji secure through political skill soon after Rajgad?",
+      "options": [
+        {
+          "id": "history_chapter_07_q09_o1",
+          "text": "Kondana and Purandar"
+        },
+        {
+          "id": "history_chapter_07_q09_o2",
+          "text": "Jinji and Vellore"
+        },
+        {
+          "id": "history_chapter_07_q09_o3",
+          "text": "Sindhudurg and Khanderi"
+        },
+        {
+          "id": "history_chapter_07_q09_o4",
+          "text": "Agra and Surat"
+        }
+      ],
+      "correct_option_id": "history_chapter_07_q09_o1",
+      "correct_index": 0,
+      "explanation": "Printed p. 27 explains Shivaji used political skill to gain Kondana and Purandar, followed by Rohida.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "history_chapter_07_q10",
+      "question_number": 10,
+      "type": "mcq",
+      "difficulty": "medium",
+      "objective_ids": [
+        "h07_o4"
+      ],
+      "evidence_ids": [
+        "EV_07_26"
+      ],
+      "prompt": "How did Shivaji treat different castes and communities inside Torana's garrison?",
+      "options": [
+        {
+          "id": "history_chapter_07_q10_o1",
+          "text": "Artisans were barred from entering the fort"
+        },
+        {
+          "id": "history_chapter_07_q10_o2",
+          "text": "All castes and communities were treated alike with no discrimination"
+        },
+        {
+          "id": "history_chapter_07_q10_o3",
+          "text": "Only royal relatives could serve"
+        },
+        {
+          "id": "history_chapter_07_q10_o4",
+          "text": "Only people from Bijapur could guard the gate"
+        }
+      ],
+      "correct_option_id": "history_chapter_07_q10_o2",
+      "correct_index": 1,
+      "explanation": "The garrison included Mavlas, Kolis, Ramoshis, Mahars, and others—all treated alike in Swaraj.",
+      "review_status": "needs_review"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "scene_id": "history_chapter_02_s12",
+  "chapter_id": "history_chapter_02",
+  "order": 12,
+  "title": "What the saints gave Maharashtra",
+  "printed_pages": "6-7",
+  "evidence_ids": [
+    "EV_02_06",
+    "EV_02_07"
+  ],
+  "objective_ids": [
+    "h02_o10"
+  ],
+  "character_ids": [],
+  "alt_text": "Pilgrims and village families walking together peacefully along a river road at sunrise.",
+  "narration_en": "Saints from many backgrounds—including Goroba, Sawata, Narhari, Chokhamela, and Shaikh Mahammed—joined this tradition. They brought knowledge, equality, and self-respect into everyday Marathi life. This spirit of unity prepared the people of Maharashtra to welcome Swaraj.",
+  "narration_hi": "गोरोबा, सावता, नरहरि, चोखामेला और शेख महम्मद जैसे अनेक संतों ने इस परंपरा को समृद्ध किया। उन्होंने सरल भाषा में ज्ञान, समानता और आत्मसम्मान का संदेश जन-जन तक पहुँचाया। एकता की इसी भावना ने महाराष्ट्र की जनता को स्वराज्य के लिए तैयार किया।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_02_s12_b01",
+      "order": 1,
+      "text": "Saints from many backgrounds—including Goroba, Sawata, Narhari, Chokhamela, and Shaikh Mahammed—joined this tradition.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_02_s12_b02",
+      "order": 2,
+      "text": "They brought knowledge, equality, and self-respect into everyday Marathi life.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_02_s12_b03",
+      "order": 3,
+      "text": "This spirit of unity prepared the people of Maharashtra to welcome Swaraj.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 16,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_02_s12.en",
+      "duration_ms": 25636
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_02_s12.txt"
+}

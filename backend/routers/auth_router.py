@@ -7,12 +7,11 @@ from pydantic import BaseModel, Field
 from backend.config import settings
 from backend.core.security import hash_password, record_audit_log, verify_password
 from backend.database.connection import get_db_connection
-from backend.schemas_v2 import AuthSessionResponse, GenderCode, LoginRequest, RegisterRequest, UserProfile
+from backend.schemas_v2 import AuthSessionResponse, GenderCode, LoginRequest, UserProfile
 from backend.services.auth_service import (
     authenticate_user,
     get_optional_auth,
     provision_user,
-    register_student,
     require_admin,
     require_user,
     revoke_session_by_token,
@@ -86,28 +85,6 @@ def login(payload: LoginRequest, request: Request, response: Response) -> AuthSe
         expires_at=expires_at,
     )
 
-
-@router.post("/register", response_model=AuthSessionResponse)
-def register(payload: RegisterRequest, request: Request, response: Response) -> AuthSessionResponse:
-    client_ip = request.client.host if request.client else "local"
-    ua = request.headers.get("User-Agent", "")
-    user, raw_tok, csrf_tok, expires_at = register_student(
-        username=payload.username,
-        display_name=payload.display_name,
-        password=payload.password,
-        gender=payload.gender,
-        standard=payload.standard,
-        preferred_language=payload.preferred_language,
-        client_ip=client_ip,
-        user_agent=ua,
-    )
-    _set_auth_cookies(response, raw_tok, csrf_tok)
-    return AuthSessionResponse(
-        authenticated=True,
-        user=user,
-        csrf_token=csrf_tok,
-        expires_at=expires_at,
-    )
 
 
 @router.post("/logout")

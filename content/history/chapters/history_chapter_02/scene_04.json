@@ -1,0 +1,68 @@
+{
+  "scene_id": "history_chapter_02_s04",
+  "chapter_id": "history_chapter_02",
+  "order": 4,
+  "title": "Namdeo beyond Maharashtra",
+  "printed_pages": "4",
+  "evidence_ids": [
+    "EV_02_04"
+  ],
+  "objective_ids": [
+    "h02_o4"
+  ],
+  "character_ids": [
+    "sant_namdeo"
+  ],
+  "alt_text": "Sant Namdeo sharing devotional songs respectfully with elders in a peaceful Punjab courtyard surrounded by mustard fields.",
+  "narration_en": "Sant Namdeo travelled far beyond Maharashtra, reaching Punjab in northern India. He composed devotional songs in Hindi so more communities could share his message of equality. Even today, several of his verses are honoured in the Guru Granth Sahib.",
+  "narration_hi": "संत नामदेव महाराष्ट्र से बाहर निकलकर उत्तर भारत के पंजाब तक पहुँचे। उन्होंने हिंदी में भी भक्ति पद रचे ताकि अधिक लोग समानता का संदेश सुन सकें। आज भी उनके कुछ पद सिखों के पवित्र ग्रंथ 'गुरु ग्रंथ साहिब' में सम्मान के साथ संकलित हैं।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_02_s04_b01",
+      "order": 1,
+      "text": "Sant Namdeo travelled far beyond Maharashtra, reaching Punjab in northern India.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_02_s04_b02",
+      "order": 2,
+      "text": "He composed devotional songs in Hindi so more communities could share his message of equality.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_02_s04_b03",
+      "order": 3,
+      "text": "Even today, several of his verses are honoured in the Guru Granth Sahib.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 18,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_02_s04.en",
+      "duration_ms": 21728
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_02_s04.txt"
+}

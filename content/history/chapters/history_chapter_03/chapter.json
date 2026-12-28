@@ -1,0 +1,748 @@
+{
+  "schema_version": "1.0",
+  "chapter_id": "history_chapter_03",
+  "number": 3,
+  "title": "Maratha Sardars - The Famous House of the Bhonsales",
+  "printed_pages": "8-11",
+  "physical_pages": "18-21",
+  "visual_palette": "Deccan countryside, ochre stone, muted indigo textile accents.",
+  "editorial_focus": "Show family relationships accurately without invented lineage; review textbook spelling 'Bhonsales'.",
+  "objectives": [
+    {
+      "id": "h03_o1",
+      "label": "Meaning of Sardar"
+    },
+    {
+      "id": "h03_o2",
+      "label": "Verul village"
+    },
+    {
+      "id": "h03_o3",
+      "label": "Ghrushneshwar temple restoration"
+    },
+    {
+      "id": "h03_o4",
+      "label": "Maloji Raje Bhonsale"
+    },
+    {
+      "id": "h03_o5",
+      "label": "Vithoji Raje Bhonsale"
+    },
+    {
+      "id": "h03_o6",
+      "label": "Umabai of Phaltan"
+    },
+    {
+      "id": "h03_o7",
+      "label": "Shahaji and Sharifji"
+    },
+    {
+      "id": "h03_o8",
+      "label": "Meaning of jagir (Pune and Supe)"
+    },
+    {
+      "id": "h03_o9",
+      "label": "Jijabai and Lakhujirao Jadhav"
+    },
+    {
+      "id": "h03_o10",
+      "label": "Shivaji's grandparents and parents"
+    }
+  ],
+  "scene_count": 10,
+  "quiz_count": 10,
+  "review_status": "needs_review",
+  "scenes": [
+    {
+      "scene_id": "history_chapter_03_s01",
+      "chapter_id": "history_chapter_03",
+      "order": 1,
+      "title": "A period of unrest",
+      "printed_pages": "8",
+      "evidence_ids": [
+        "EV_03_08"
+      ],
+      "objective_ids": [
+        "h03_o1"
+      ],
+      "character_ids": [],
+      "alt_text": "Busy Deccan village surrounded by distant hills and faraway fort courts.",
+      "narration_en": "While saints taught devotion, brave Maratha families built a tradition of courage and service. The Adilshah of Bijapur and Nizamshah of Ahmadnagar fought constantly for control. Local leaders played an important role between distant royal courts and village life.",
+      "narration_hi": "जब संत भक्ति का मार्ग दिखा रहे थे, तभी बहादुर मराठा परिवारों ने साहस और सेवा की परंपरा शुरू की। बीजापुर के आदिलशाह और अहमदनगर के निज़ामशाह के बीच लगातार युद्ध होते थे। दूर के दरबारों और गाँवों के बीच स्थानीय नेताओं की बड़ी भूमिका थी।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_03_s01_b01",
+          "order": 1,
+          "text": "While saints taught devotion, brave Maratha families built a tradition of courage and service.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_03_s01_b02",
+          "order": 2,
+          "text": "The Adilshah of Bijapur and Nizamshah of Ahmadnagar fought constantly for control.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_03_s01_b03",
+          "order": 3,
+          "text": "Local leaders played an important role between distant royal courts and village life.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 18,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_03_s01.en",
+          "duration_ms": 22814
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_03_s01.txt"
+    },
+    {
+      "scene_id": "history_chapter_03_s02",
+      "chapter_id": "history_chapter_03",
+      "order": 2,
+      "title": "The Maratha Sardars",
+      "printed_pages": "8",
+      "evidence_ids": [
+        "EV_03_08"
+      ],
+      "objective_ids": [
+        "h03_o1"
+      ],
+      "character_ids": [],
+      "alt_text": "Dignified Maratha sardars on horseback visiting a village settlement respectfully.",
+      "narration_en": "A Sardar was a noble military leader who served a Sultan with his own loyal troops. In return, the Sultan gave him employment and sometimes granted a jagir. A jagir was a land grant whose revenue supported the Sardar and his administration.",
+      "narration_hi": "सरदार वह प्रमुख नेता होता था जो अपनी निष्ठावान सेना के साथ सुल्तान की सेवा करता था। बदले में सुल्तान उसे पद और कभी-कभी जागीर देते थे। जागीर वह भूमि क्षेत्र था जिसकी आय से सरदार और उसका प्रशासन चलता था।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_03_s02_b01",
+          "order": 1,
+          "text": "A Sardar was a noble military leader who served a Sultan with his own loyal troops.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_03_s02_b02",
+          "order": 2,
+          "text": "In return, the Sultan gave him employment and sometimes granted a jagir.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_03_s02_b03",
+          "order": 3,
+          "text": "A jagir was a land grant whose revenue supported the Sardar and his administration.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 19,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_03_s02.en",
+          "duration_ms": 21413
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_03_s02.txt"
+    },
+    {
+      "scene_id": "history_chapter_03_s03",
+      "chapter_id": "history_chapter_03",
+      "order": 3,
+      "title": "The tradition of bravery",
+      "printed_pages": "8",
+      "evidence_ids": [
+        "EV_03_08"
+      ],
+      "objective_ids": [
+        "h03_o1"
+      ],
+      "character_ids": [],
+      "alt_text": "Warm Deccan family courtyard showing elders sharing stories of duty and courage with young family members.",
+      "narration_en": "Famous Maratha houses included the Bhonsales, Jadhavs, Nimbalkars, Moreys, and Ghorpades. These households valued loyalty, endurance, and pride in service. Among them, the Bhonsales of Verul would shape Maharashtra's future.",
+      "narration_hi": "प्रसिद्ध मराठा परिवारों में भोसले, जाधव, निंबाळकर, मोरे और घोरपडे शामिल थे। ये परिवार निष्ठा, परिश्रम और सेवा को बड़ा सम्मान देते थे। इनमें वेरूळ के भोसले परिवार ने महाराष्ट्र का भविष्य बदल दिया।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_03_s03_b01",
+          "order": 1,
+          "text": "Famous Maratha houses included the Bhonsales, Jadhavs, Nimbalkars, Moreys, and Ghorpades.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_03_s03_b02",
+          "order": 2,
+          "text": "These households valued loyalty, endurance, and pride in service.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_03_s03_b03",
+          "order": 3,
+          "text": "Among them, the Bhonsales of Verul would shape Maharashtra's future.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 14,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_03_s03.en",
+          "duration_ms": 22669
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_03_s03.txt"
+    },
+    {
+      "scene_id": "history_chapter_03_s04",
+      "chapter_id": "history_chapter_03",
+      "order": 4,
+      "title": "Ghrushneshwar at Verul",
+      "printed_pages": "8, 10",
+      "evidence_ids": [
+        "EV_03_08",
+        "EV_03_10"
+      ],
+      "objective_ids": [
+        "h03_o2",
+        "h03_o3",
+        "h03_o4"
+      ],
+      "character_ids": [
+        "maloji_bhosale"
+      ],
+      "alt_text": "Restored stone temple of Ghrushneshwar at Verul with Maloji Raje Bhonsale and village artisans.",
+      "narration_en": "The Bhonsales held the village headman rights, called Patil, in Verul. Maloji Raje Bhonsale was a devoted follower of Lord Shiva. When the temple of Ghrushneshwar at Verul fell into ruin, Maloji restored it carefully.",
+      "narration_hi": "भोसले परिवार के पास वेरूळ गाँव की पाटिलकी के अधिकार थे। मालोजी राजे भोसले भगवान शिव के अनन्य भक्त थे। जब वेरूळ का घृष्णेश्वर मंदिर जर्जर हो गया था, तब मालोजी राजे ने उसका जीर्णोद्धार करवाया।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_03_s04_b01",
+          "order": 1,
+          "text": "The Bhonsales held the village headman rights, called Patil, in Verul.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_03_s04_b02",
+          "order": 2,
+          "text": "Maloji Raje Bhonsale was a devoted follower of Lord Shiva.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_03_s04_b03",
+          "order": 3,
+          "text": "When the temple of Ghrushneshwar at Verul fell into ruin, Maloji restored it carefully.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 16,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_03_s04.en",
+          "duration_ms": 19837
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_03_s04.txt"
+    },
+    {
+      "scene_id": "history_chapter_03_s05",
+      "chapter_id": "history_chapter_03",
+      "order": 5,
+      "title": "The Bhonsale family roots",
+      "printed_pages": "10",
+      "evidence_ids": [
+        "EV_03_10"
+      ],
+      "objective_ids": [
+        "h03_o4",
+        "h03_o5",
+        "h03_o10"
+      ],
+      "character_ids": [
+        "maloji_bhosale",
+        "vithoji_bhosale"
+      ],
+      "alt_text": "Dignified family courtyard portrait vignette showing elder Babaji with sons Maloji and Vithoji.",
+      "narration_en": "Babaji Raje Bhonsale was the Patil of Verul and had two capable sons. The elder son was Maloji Raje, and the younger son was Vithoji Raje. Together, the two brothers built a strong reputation for courage and fairness.",
+      "narration_hi": "बाबाजी राजे भोसले वेरूळ के पाटिल थे और उनके दो योग्य पुत्र थे। बड़े पुत्र मालोजी राजे और छोटे पुत्र विठोजी राजे थे। दोनों भाइयों ने मिलकर साहस और ईमानदारी की बड़ी प्रतिष्ठा कमाई।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_03_s05_b01",
+          "order": 1,
+          "text": "Babaji Raje Bhonsale was the Patil of Verul and had two capable sons.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_03_s05_b02",
+          "order": 2,
+          "text": "The elder son was Maloji Raje, and the younger son was Vithoji Raje.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_03_s05_b03",
+          "order": 3,
+          "text": "Together, the two brothers built a strong reputation for courage and fairness.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 17,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_03_s05.en",
+          "duration_ms": 20002
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_03_s05.txt"
+    },
+    {
+      "scene_id": "history_chapter_03_s06",
+      "chapter_id": "history_chapter_03",
+      "order": 6,
+      "title": "Maloji and his responsibilities",
+      "printed_pages": "10",
+      "evidence_ids": [
+        "EV_03_10"
+      ],
+      "objective_ids": [
+        "h03_o4",
+        "h03_o8"
+      ],
+      "character_ids": [
+        "maloji_bhosale"
+      ],
+      "alt_text": "Maloji Raje meeting village farmers and scribes inside a sunlit administrative courtyard.",
+      "narration_en": "Malik Amber, the wise Chief Minister of Nizamshah, admired the bravery of Maloji and Vithoji. On his advice, Nizamshah granted Maloji the jagir of Pune and Supe Parganas. This made the Bhonsale family influential and gave them wider responsibilities.",
+      "narration_hi": "निज़ामशाह के योग्य वज़ीर मलिक अंबर मालोजी और विठोजी के पराक्रम से प्रभावित हुए। उनकी सिफ़ारिश पर निज़ामशाह ने मालोजी राजे को पुणे और सुपे परगनों की जागीर दी। इससे भोसले परिवार समृद्ध और जिम्मेदार बना।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_03_s06_b01",
+          "order": 1,
+          "text": "Malik Amber, the wise Chief Minister of Nizamshah, admired the bravery of Maloji and Vithoji.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_03_s06_b02",
+          "order": 2,
+          "text": "On his advice, Nizamshah granted Maloji the jagir of Pune and Supe Parganas.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_03_s06_b03",
+          "order": 3,
+          "text": "This made the Bhonsale family influential and gave them wider responsibilities.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 18,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_03_s06.en",
+          "duration_ms": 23750
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_03_s06.txt"
+    },
+    {
+      "scene_id": "history_chapter_03_s07",
+      "chapter_id": "history_chapter_03",
+      "order": 7,
+      "title": "Umabai and her sons",
+      "printed_pages": "10",
+      "evidence_ids": [
+        "EV_03_10"
+      ],
+      "objective_ids": [
+        "h03_o5",
+        "h03_o6",
+        "h03_o7"
+      ],
+      "character_ids": [
+        "umabai",
+        "vithoji_bhosale"
+      ],
+      "alt_text": "Warm family courtyard showing Umabai with young sons Shahaji and Sharifji and uncle Vithoji.",
+      "narration_en": "Maloji Raje's wife was Umabai, from the Nimbalkar house of Phaltan. They had two sons: Shahaji Raje and Sharifji Raje. Uncle Vithoji Raje helped guide and support the family with steady care.",
+      "narration_hi": "मालोजी राजे की पत्नी उमाबाई फलटण के निंबाळकर परिवार से थीं। उनके दो पुत्र थे—शहाजी राजे और शरीफ़जी राजे। चाचा विठोजी राजे ने परिवार का पूरा सहयोग और मार्गदर्शन किया।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_03_s07_b01",
+          "order": 1,
+          "text": "Maloji Raje's wife was Umabai, from the Nimbalkar house of Phaltan.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_03_s07_b02",
+          "order": 2,
+          "text": "They had two sons: Shahaji Raje and Sharifji Raje.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_03_s07_b03",
+          "order": 3,
+          "text": "Uncle Vithoji Raje helped guide and support the family with steady care.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 15,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_03_s07.en",
+          "duration_ms": 18315
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_03_s07.txt"
+    },
+    {
+      "scene_id": "history_chapter_03_s08",
+      "chapter_id": "history_chapter_03",
+      "order": 8,
+      "title": "Shahaji Raje",
+      "printed_pages": "9-10",
+      "evidence_ids": [
+        "EV_03_09",
+        "EV_03_10"
+      ],
+      "objective_ids": [
+        "h03_o7",
+        "h03_o10"
+      ],
+      "character_ids": [
+        "shahaji_raje"
+      ],
+      "alt_text": "Dignified portrait of adult Shahaji Raje Bhonsale in muted indigo angarkha holding a scroll on a fort balcony.",
+      "narration_en": "Shahaji Raje grew into a brave leader and a learned scholar of Sanskrit. He served in important courts and earned respect across the Deccan. His vision and independence planted early seeds of self-confidence in Maharashtra.",
+      "narration_hi": "शहाजी राजे एक वीर सेनानी और संस्कृत के विद्वान बने। उन्होंने दक्षिण के प्रमुख दरबारों में अपनी योग्यता और साहस का परिचय दिया। उनके आत्मविश्वास ने महाराष्ट्र में आगे स्वराज्य की नींव रखने का साहस जगाया।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_03_s08_b01",
+          "order": 1,
+          "text": "Shahaji Raje grew into a brave leader and a learned scholar of Sanskrit.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_03_s08_b02",
+          "order": 2,
+          "text": "He served in important courts and earned respect across the Deccan.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_03_s08_b03",
+          "order": 3,
+          "text": "His vision and independence planted early seeds of self-confidence in Maharashtra.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 16,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_03_s08.en",
+          "duration_ms": 19067
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_03_s08.txt"
+    },
+    {
+      "scene_id": "history_chapter_03_s09",
+      "chapter_id": "history_chapter_03",
+      "order": 9,
+      "title": "Jijabai and the Jadhav family",
+      "printed_pages": "10",
+      "evidence_ids": [
+        "EV_03_10"
+      ],
+      "objective_ids": [
+        "h03_o9",
+        "h03_o10"
+      ],
+      "character_ids": [
+        "jijabai_young",
+        "shahaji_raje",
+        "lakhujirao_jadhav"
+      ],
+      "alt_text": "Respectful two-household portrait of Shahaji Raje and Jijabai with her father Lakhujirao Jadhav.",
+      "narration_en": "Jijabai was the daughter of Lakhujirao Jadhav of Sindkhed. She married Shahaji Raje, uniting two respected Maratha families. Together, Shahaji and Jijabai became the parents of Shivaji Maharaj.",
+      "narration_hi": "जिजाबाई सिंदखेड के प्रसिद्ध सरदार लखुजीराव जाधव की पुत्री थीं। उनका विवाह शहाजी राजे से हुआ, जिससे दो प्रतिष्ठित मराठा परिवार एक हुए। यही शहाजी राजे और जिजाबाई आगे शिवाजी महाराज के माता-पिता बने।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_03_s09_b01",
+          "order": 1,
+          "text": "Jijabai was the daughter of Lakhujirao Jadhav of Sindkhed.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_03_s09_b02",
+          "order": 2,
+          "text": "She married Shahaji Raje, uniting two respected Maratha families.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_03_s09_b03",
+          "order": 3,
+          "text": "Together, Shahaji and Jijabai became the parents of Shivaji Maharaj.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 13,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_03_s09.en",
+          "duration_ms": 19037
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_03_s09.txt"
+    },
+    {
+      "scene_id": "history_chapter_03_s10",
+      "chapter_id": "history_chapter_03",
+      "order": 10,
+      "title": "Shahaji's changing times",
+      "printed_pages": "10-11",
+      "evidence_ids": [
+        "EV_03_10",
+        "EV_03_11"
+      ],
+      "objective_ids": [
+        "h03_o8",
+        "h03_o10"
+      ],
+      "character_ids": [
+        "shahaji_raje"
+      ],
+      "alt_text": "Evening vista linking distant Deccan courts with green Sahyadri hills where Shivaji's childhood story begins.",
+      "narration_en": "Politics in the Deccan kept shifting as the Mughals from the North clashed with Ahmadnagar and Bijapur. Shahaji Raje served through difficult changes while protecting his family's future. Next, we travel to Fort Shivneri to witness the birth and childhood of Shivaji.",
+      "narration_hi": "उत्तर से मुग़लों के आने और अहमदनगर व बीजापुर के संघर्ष से राजनीति बार-बार बदलती रही। शहाजी राजे ने कठिन परिस्थितियों में अपने परिवार के भविष्य की रक्षा की। अगले पाठ में हम शिवनेरी किले पर शिवाजी के जन्म और बचपन की कहानी जानेंगे।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_03_s10_b01",
+          "order": 1,
+          "text": "Politics in the Deccan kept shifting as the Mughals from the North clashed with Ahmadnagar and Bijapur.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_03_s10_b02",
+          "order": 2,
+          "text": "Shahaji Raje served through difficult changes while protecting his family's future.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_03_s10_b03",
+          "order": 3,
+          "text": "Next, we travel to Fort Shivneri to witness the birth and childhood of Shivaji.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 19,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_03_s10.en",
+          "duration_ms": 22315
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_03_s10.txt"
+    }
+  ]
+}

@@ -221,6 +221,8 @@ def track_slide_view(
     payload: SlideViewRequest,
     user: UserProfile = Depends(require_student),
 ) -> dict[str, Any]:
+    if payload.subject_id=="history":
+        raise HTTPException(409,"Use the current reader to mark scenes understood.")
     try:
         prog = record_slide_view(
             student_id=user.user_id,

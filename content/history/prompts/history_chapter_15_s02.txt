@@ -1,0 +1,16 @@
+SCENE_ID: history_chapter_15_s02
+CHAPTER: 15 — A Memorable Ceremony (printed pp. 57)
+SCENE_TITLE: Raigad dressed in joy
+PALETTE: Ceremonial maroon, gleaming warm gold, ivory silk, marigold saffron, clear blue Raigad sky.
+
+STYLE:
+Original hand-painted 2D animated storybook illustration inspired by warm gouache and watercolor textures, natural human proportions, expressive respectful faces, detailed 17th-century Maharashtrian basalt forts and tiled-roof villages, soft painterly lighting. 16:9 widescreen, NO text/logos/watermarks/baked-in captions, lower-left third reserved as calm low-detail caption safe area.
+
+CHARACTER_REFERENCES:
+- (Environment / non-named group scene)
+
+VISUAL_PROMPT:
+Wide joyous panorama of majestic Fort Raigad decorated with festive marigold garlands, fluttering saffron banners, spacious cream shamiana tents, and welcoming pathways filled with tiny colorful crowds under clear morning blue sky; calm lower-left grassy stone; no text.
+
+NEGATIVE_CONSTRAINTS:
+No text, letters, numbers, Devanagari script, banners with words, logos, watermarks, UI boxes, borders, graphic blood/violence, or modern objects.

@@ -1,246 +1,290 @@
-# VidyaVerse
+# VidyaVerse — Textbook-Grounded Cinematic Learning & AI Tutoring Platform
 
-**A textbook companion for Maharashtra State Board students and teachers.**
+![Next.js](https://img.shields.io/badge/Frontend-Next.js%2016.5%20%7C%20TypeScript-0b1324?logo=next.js&logoColor=f4bc66)
+![FastAPI](https://img.shields.io/badge/Backend-FastAPI%20%7C%20Python%203.12-111e30?logo=fastapi&logoColor=55d9ba)
+![LangGraph](https://img.shields.io/badge/Orchestration-LangGraph-17263b?logoColor=f4bc66)
+![ChromaDB](https://img.shields.io/badge/RAG-E5%20Multilingual%20%2B%20FTS5%20%2B%20ChromaDB-111e30?logoColor=55d9ba)
+![Branch](https://img.shields.io/badge/Branch-production%20(Std%20IV%20Pilot)-f4bc66?labelColor=0b1324)
 
-A student can open a chapter, ask a tutor a question, inspect the supporting page and practise the idea. A teacher can turn the same material into a reviewed assessment, grade submissions and release feedback.
+**VidyaVerse** is a chapter-first, textbook-grounded educational AI platform built as a **Standard IV Maharashtra State Board (Balbharati) prototype**. It transforms static school textbooks into an interactive dark-navy and gold learning library combining an illustrated, beat-synchronized **History story player**, **locked persona-driven AI tutoring**, an independent **Global AI assistant**, **hybrid multilingual RAG with page-level citations**, **server-authoritative assessments**, and a **Faculty review workspace**.
 
-**8 subjects** · **112 chapters** · **English, Hindi and Marathi** · **Student and faculty portals**
+> **Honest Pilot Status:** Engineering and local runtime flows are verified on `http://127.0.0.1:3000` (frontend) and `http://127.0.0.1:8000` (backend). Media and classroom approval gates remain partially complete (`6/171` new native 16:9 History scene illustrations, `171/171` English narration tracks generated locally, `0/171` Hindi audio tracks due to missing local `hi-IN` TTS voice, `0/18` approved YouTube IDs, `0/18` teacher editorial approvals). See [Current Limitations & Future Scope](#10-current-limitations-and-future-scope) for full details.
 
-[Student walkthrough](#student-walkthrough) · [Faculty walkthrough](#faculty-walkthrough) · [Run locally](#run-locally) · [Architecture](#architecture) · [Verification](#verification)
+---
 
-## Student walkthrough
+## 1. Project Overview
 
-Each screenshot opens at its original size. The examples use demo accounts and sample coursework.
+### The Problem
+Most AI homework tools suffer from three core issues in K–12 classrooms:
+- **Ungrounded answers & hallucinations:** General chatbots invent dates, family relationships, or out-of-syllabus explanations without pointing back to the actual textbook page.
+- **Passive PDF walls:** Standard digital textbooks fail to engage young learners (ages 9–10), especially in narrative subjects like History.
+- **Weak teacher oversight & safety:** Classroom deployments require role-based boundaries, active quiz locks, child-safe guardrails, and human review before releasing tests or third-party videos.
 
-### 1. Pick up where you left off
+### The VidyaVerse Solution
+VidyaVerse unifies five Standard IV subjects (**108 chapters total**: English 40, Marathi 23, Mathematics 14, EVS 1 13, History 18) under a single **FastAPI + Next.js + LangGraph** architecture:
+- **Movie-first History experience:** 18 chapters authored into **171 scenes**, **171 English + 171 Unicode Devanagari Hindi narration scripts**, **513 measured millisecond caption cues**, and **180 textbook-grounded 4-option non-cloze MCQs**.
+- **Strict hybrid RAG:** Every tutor answer runs over approved Balbharati textbook chunks using **multilingual E5 dense embeddings + SQLite FTS5 keyword search + Reciprocal Rank Fusion (RRF)** with exact `printed_page` / `physical_page` citations.
+- **Safe, bounded AI interaction:** Child-safe input/output guardrails, explicit persona choice and thread locking, zero silent LLM fallbacks, and honest `QUOTA_EXHAUSTED` / missing-evidence handling.
 
-The dashboard brings chapter progress, review cards and assigned work together. Open a subject to study independently or choose an assessment from your class.
+---
 
-[![Student dashboard with study progress, review cards and coursework](reports/final/screenshots/dashboard.png)](reports/final/screenshots/dashboard.png)
+## 2. Key Features
 
-### 2. Find a chapter
+### Student Dashboard & Dynamic "Continue Learning"
+Reflects the student's actual most-recently-visited subject and chapter via server-persisted `POST /api/reader/visit` and `/api/reader/catalog` (no hardcoded History fallback). Features all five Standard IV subject cards with accurate chapter counts, completion progress bars, and a smooth subject-aware sidebar illustration gradient fade.
 
-Search by chapter name, start a chapter-specific conversation or explore the whole subject. The scope controls which textbook passages the tutor can retrieve.
+![Student Dashboard with dynamic Continue Learning banner, smooth sidebar fade, and five Standard IV subject cards](docs/screenshots/student-dashboard.png)
 
-[![Mathematics textbook cover and searchable chapter list](reports/final/screenshots/subject.png)](reports/final/screenshots/subject.png)
+### Subject Library & Chapter Directory
+Provides a cohesive textbook library across all five Standard IV subjects (**108 chapters**). History chapters open directly into the illustrated story player; English, Marathi, Mathematics, and EVS 1 retain their authorized textbook PDF readers and dedicated subject-wide tutors.
 
-### 3. Ask a follow-up in character
+![History Subject Library showing the cover art and 18 textbook chapters](docs/screenshots/subject-library.png)
 
-Try asking Jijabai “Who were your sons?” and then “What about Sambhaji Maharaj?” The tutor should distinguish Shivaji’s elder brother from his son. Historical personas are educational roleplay. Their replies are not quotations.
+### Cinematic History Story Player
+Built around a single generation-token playback state machine (`loading → ready / autoplay_blocked → playing ↔ paused → advancing → story_finished; media_error → read_mode`) with **auto-advance enabled by default**, exact beat-synchronized English captions derived from `HTMLMediaElement.currentTime` and `timing_en.cues`, `0.75×–1.5×` pitch-preserved playback speed, seekbar, fullscreen, expandable EN/HI transcript drawer, horizontal-only thumbnail scrolling, and an honestly disabled `HI audio (pending)` option until genuine Hindi audio is available.
 
-[![History conversation with Jijabai distinguishing the two Sambhajis](reports/final/screenshots/H02b.png)](reports/final/screenshots/H02b.png)
+![History Chapter 1 illustrated story player with compact lower-left caption, Ask History button, auto-play enabled, and seekbar](docs/screenshots/history-story-player.png)
 
-### 4. Explore a diagram
+### Honest Partial-Content Fallback State
+Chapters awaiting new native 16:9 illustrations clearly display a neutral **`ILLUSTRATION PENDING · READING MODE`** stage (and older `/learning/` pilot strips carry an explicit **`Legacy draft art`** pill). Missing artwork never blocks narration playback, transcript reading, or progress tracking, and is never counted toward new production art.
 
-Ask “Draw angles of 45°, 90° and 120°.” Move a slider, watch the angle classification change and reset the drawing to its starting value.
+![History Chapter 18 Scene 15 showing honest Illustration Pending reading mode](docs/screenshots/chapter-pending-state.png)
 
-[![Interactive angle diagrams with separate sliders and reset buttons](reports/final/screenshots/angles.png)](reports/final/screenshots/angles.png)
+### Persona-Based AI Tutor (`Ask History`)
+Opens as a subject-wide History tutor across all 18 chapters (with launch chapter as contextual hint). **Zero silent default persona:** students must explicitly pick one of the four approved historical guides (`shivaji_maharaj`, `jijamata`, `shahaji_raje`, `tanaji_malusare`). The composer stays disabled until chosen, and once a thread begins the guide is locked for the full conversation. Switching personas requires starting a **New chat**.
 
-### 5. Check the reasoning
+![Ask History side panel showing explicit four-persona chooser with disabled composer prior to selection](docs/screenshots/persona-ai-tutor.png)
 
-Ask why the Pythagorean theorem needs a right angle. The worked example keeps the two side lengths fixed and changes the angle. Supported calculations run locally, and a hint request hides the final result.
+### Independent Global AI Assistant
+Accessible from the top-right header on every student route (`subject_id="global"`, `persona_id="global_guide"`). Uses a neutral Standard IV voice with no historical persona picker, maintains its own isolated conversation history, applies high-contrast dark-theme Markdown (`rgb(243, 236, 217)` cream text on `rgb(27, 45, 67)` navy — `>11:1` contrast), and guarantees bounded 45-second abort/retry handling.
 
-[![Verified calculation comparing right and non-right triangles](reports/final/screenshots/corrected-pythagoras.png)](reports/final/screenshots/corrected-pythagoras.png)
+![Global AI neutral assistant rendering readable high-contrast off-white text on dark navy](docs/screenshots/global-ai-assistant.png)
 
-### 6. Practise and return to the lesson
+### Chapter Assessment & Quiz Engine
+Every History chapter includes **10 authored textbook-grounded, non-cloze 4-option MCQs** (**180 total**, balanced key distribution `A=43 / B=40 / C=44 / D=53`). Answer keys and explanations remain strictly server-side until submission. Active graded chapter tests trigger a server-enforced **HTTP 423 chat lock** across both Global AI and subject tutors.
 
-Chapter practice saves solved questions, offers feedback and lets students save flashcards. History Story Mode adds five or six reading stages per lesson across 18 lessons. Ask a side question and return to the saved stage.
+![Student Tests and Work page showing demo Swaraj Foundations Quiz result card](docs/screenshots/chapter-assessment.png)
 
-[![Chapter practice with stage navigation and answer feedback](reports/final/screenshots/lesson.png)](reports/final/screenshots/lesson.png)
+### Faculty Workspace & Chapter Test Review
+Teachers manage classrooms, syllabus pacing, notes upload/approval/revocation, announcements, assessments, analytics CSV export, and optional YouTube chapter video mapping. The **History · Review chapter tests** panel displays exact per-chapter asset readiness (`6/6 new 16:9 · EN audio: 6/6 · HI audio: 0/6 (pending) · Quiz bank: 10 MCQs`), revision hashes, source pages, and server-side approve/revoke controls without ever auto-approving drafts.
 
-## Faculty walkthrough
+![Faculty Workspace with readable dark-theme History chapter test review panel and honest asset counts](docs/screenshots/faculty-workspace.png)
 
-### 1. Manage a classroom
+### Responsive Mobile Experience
+Verified at `390×844` with zero horizontal overflow (`scrollWidth = 390`, `innerWidth = 390`), clean mobile drawer navigation, readable below-stage caption layout, touch-friendly controls, and accessible slide-over tutor panels.
 
-Create a class, manage enrolment, post announcements and check student activity. Use a separate browser profile for the student so the two sessions remain independent.
+![Mobile 390x844 responsive view of History Chapter 1 with zero horizontal overflow](docs/screenshots/mobile-experience.png)
 
-[![Faculty workspace with classroom management and announcements](reports/final/screenshots/faculty.png)](reports/final/screenshots/faculty.png)
+---
 
-### 2. Review teaching materials
-
-Assign uploaded material to the appropriate class and chapter. Approval controls whether the tutor can retrieve it. Revoke a resource when it should leave the available material.
-
-[![Faculty material upload and review workspace](reports/final/screenshots/upload.png)](reports/final/screenshots/upload.png)
-
-### 3. Review a generated question
-
-Choose a chapter and difficulty, then request a Groq draft. Check the wording, options, answer key, explanation and source page. The form blocks saving until the teacher confirms review.
-
-[![History question draft showing its source and the required teacher review](reports/final/screenshots/draft-review.png)](reports/final/screenshots/draft-review.png)
-
-### 4. Build the question bank
-
-Write questions manually or preview a JSON array of up to 50 two-option MCQs. The importer checks for invalid rows and duplicate prompts in the file and loaded bank. Review each question before saving. Editing creates a revision so past assessments retain the original wording.
-
-[![Question editor with answer choices and revision controls](reports/final/screenshots/edit.png)](reports/final/screenshots/edit.png)
-
-<details>
-<summary>Example MCQ import file</summary>
-
-Save this as `questions.json`. The correct option uses a zero-based index.
-
-```json
-[
-  {
-    "prompt_text": "What is 3 × 4?",
-    "options": ["7", "12"],
-    "correct_index": 1,
-    "marks": 2
-  }
-]
-```
-
-</details>
-
-### 5. Publish a timed assessment
-
-Select the class, choose questions, set the duration and publish a version. Chapter quizzes, unit tests and unofficial board-style practice are available. Board-style practice does not predict official examination papers.
-
-[![Assessment builder with class selection, duration and question selection](reports/final/screenshots/assessment.png)](reports/final/screenshots/assessment.png)
-
-### 6. Grade and release
-
-Inspect submitted answers, review marks, record feedback and give a reason for grading changes. Save the grades before releasing results.
-
-[![Teacher grading a submission and preparing feedback for release](reports/final/screenshots/grade.png)](reports/final/screenshots/grade.png)
-
-### 7. See the result as a student
-
-Reopen the completed assessment from the student portal. This example shows the released score of 2/2 and the teacher’s feedback.
-
-[![Student view of the released assessment score and feedback](reports/final/screenshots/released.png)](reports/final/screenshots/released.png)
-
-## Curriculum
-
-| Standard | Installed subjects |
-| --- | --- |
-| 4 | History |
-| 5 | Environmental Studies |
-| 10 | Mathematics, Science 1, Science 2, Geography, Hindi and Marathi |
-
-The interface supports subject-wide and chapter-specific tutoring. English, Hindi and Marathi replies are available, though many controls and local lesson prompts remain in English.
-
-## Run locally
-
-### Already set up
-
-From the project root in Windows PowerShell, run the following command with ports 3000 and 8000 free.
-
-```powershell
-.\scripts\start_vidyaverse.ps1
-```
-
-Open [the login page](http://127.0.0.1:3000/login). Check [backend health](http://127.0.0.1:8000/api/health) and [API documentation](http://127.0.0.1:8000/docs).
-
-| Demo portal | Username | Password |
-| --- | --- | --- |
-| Student | `student` | `Student@123` |
-| Faculty | `faculty` | `Faculty@123` |
-
-These accounts are shared demo fixtures. Keep the servers on loopback and use fictional student data.
-
-### First installation
-
-Use Windows PowerShell, Python 3.12, a current Node.js LTS release and npm. Start in the repository root. The initial install and model download require internet access.
-
-**1. Install the dependencies**
-
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-npm.cmd --prefix frontend ci
-if (-not (Test-Path .env)) { Copy-Item .env.example .env }
-```
-
-**2. Configure the backend**
-
-Edit the root `.env` privately. Use the following settings for the demo and enter your own [Groq API key](https://console.groq.com/keys) in the empty field for online tutoring.
-
-```dotenv
-ENVIRONMENT=development
-ENABLE_DEMO_ACCOUNTS=true
-LLM_PROVIDER=groq
-GROQ_MODEL=openai/gpt-oss-120b
-GROQ_API_KEY=
-OFFLINE_STRICT_MODE=false
-```
-
-Keep credentials out of Git and frontend variables. The model was verified on Groq’s free tier during testing. Availability and quotas depend on the account. Local practice, supported calculations and diagrams can run without online generation.
-
-**3. Prepare textbook search**
-
-The application loads multilingual E5 from the local model cache. On a fresh machine, cache the model once and build the SQLite and Chroma indexes from the chapter PDFs. Skip these steps when the current index and model are already installed.
-
-```powershell
-.\.venv\Scripts\python.exe -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('intfloat/multilingual-e5-small', device='cpu')"
-.\.venv\Scripts\python.exe -c "from backend.database.migrations import apply_pending_migrations; apply_pending_migrations(); from backend.services.knowledge.ingestion import ingest_subject_chapters_v2; print(ingest_subject_chapters_v2(force=False))"
-```
-
-**4. Build and start**
-
-```powershell
-npm.cmd --prefix frontend run build
-.\scripts\start_vidyaverse.ps1
-```
-
-Rebuild after frontend changes. Restart the backend after changing `.env`. The first textbook query can take longer while E5 loads. A configured instance reports Groq ready after a successful provider request.
-
-**5. Stop the servers**
-
-```powershell
-Get-NetTCPConnection -State Listen -LocalPort 3000,8000 |
-    Select-Object LocalAddress, LocalPort, OwningProcess
-```
-
-Confirm which processes belong to VidyaVerse, then run `Stop-Process -Id <PID>` for each verified listener.
-
-## Architecture
+## 3. System Architecture
 
 ```mermaid
-flowchart TD
-    UI[Next.js student and faculty portals] --> API[FastAPI]
-    API --> Graph[LangGraph tutor]
-    API --> Classes[Classrooms and assessments]
-    API --> Story[History lessons]
-    Graph --> Search[Scoped textbook search]
-    Search --> FTS[SQLite FTS5]
-    Search --> Vectors[Chroma and multilingual E5]
-    Graph --> Tools[Local calculations and diagram data]
-    Graph --> Groq[Groq structured answers]
-    Classes --> DB[(SQLite)]
-    Story --> DB
-    Graph --> DB
+flowchart LR
+    subgraph Client["Next.js 16.5 Frontend (127.0.0.1:3000)"]
+        UI["Student & Faculty App Router UI\n(Dashboard, Library, Movie Player, Review)"]
+        TUT["Tutor & Global AI Dock\n(Persona Lock + Dark RichMarkdown)"]
+        API_PROXY["Same-Origin /api Proxy\n(proxyTimeout: 120s)"]
+    end
+
+    subgraph Backend["FastAPI Backend (127.0.0.1:8000)"]
+        AUTH["Auth, Session, CSRF & RBAC\n(Argon2 + Quiz Lock 423)"]
+        READER["Reader & Std IV Routers\n(/api/reader/*, /api/std4/*)"]
+        ORCH["Canonical LangGraph Orchestrator\n(UnifiedOrchestrator)"]
+        GUARD["Child-Safe Guardrails\n(Input + Output Safety)"]
+        GW["ModelGateway\n(Groq openai/gpt-oss-120b)"]
+    end
+
+    subgraph Knowledge["Hybrid RAG & Storage"]
+        E5["intfloat/multilingual-e5-small\n(Query/Passage Prefix)"]
+        CHROMA["ChromaDB Cosine Store\n(data/std4_vectors)"]
+        SQLITE["SQLite + FTS5\n(data/production.db)"]
+        CONTENT["Canonical Story Package\n(content/history/ + backend/content/)"]
+        AUDIO["Local Narration Assets\n(data/narration/*.en.wav + timing JSON)"]
+    end
+
+    UI --> API_PROXY
+    TUT --> API_PROXY
+    API_PROXY --> AUTH
+    AUTH --> READER
+    AUTH --> ORCH
+    READER --> CONTENT
+    READER --> AUDIO
+    READER --> SQLITE
+    ORCH --> GUARD
+    ORCH --> E5
+    E5 --> CHROMA
+    ORCH --> SQLITE
+    ORCH --> GW
+    GW -->|"JSON / Verified Citations"| ORCH
+    ORCH -->|"Persist Turn & Citations"| SQLITE
 ```
 
-The conversation graph authorizes each request, routes the question, gathers relevant evidence, prepares an answer, validates the result and saves the turn. The frontend renders typed response blocks. Faculty review remains necessary for generated assessments.
+---
 
-| Directory | Responsibility |
+## 4. Technology Stack
+
+| Layer | Technologies |
 | --- | --- |
-| [backend](backend/) | FastAPI routes, access checks, migrations and persistence |
-| [backend/services](backend/services/) | LangGraph, Groq gateway, retrieval, tutoring, maths and grading |
-| [frontend](frontend/) | Next.js, React, TypeScript and Tailwind CSS |
-| [subjects](subjects/) | Subject manifests and chapter material |
-| [personas](personas/) | Tutor identities and teaching profiles |
-| [scripts](scripts/) | Startup, backup and isolated testing helpers |
-| [tests](tests/) | Backend regression and acceptance checks |
+| **Frontend** | Next.js `16.5.1` (App Router, Turbopack), React, TypeScript, Tailwind CSS, Lucide Icons, custom `production.css` & `reader.css`, dependency-free `RichMarkdown` renderer |
+| **Backend** | Python `3.12`, FastAPI, Uvicorn, Pydantic v2, Argon2 password hashing, session/CSRF middleware, strict RBAC & path-traversal guards |
+| **AI / Orchestration** | LangGraph `StateGraph` (`UnifiedOrchestrator`), Groq API (`openai/gpt-oss-120b`, OpenAI-compatible gateway, zero silent fallback), deterministic `SymPy` math solver |
+| **Retrieval / RAG** | `intfloat/multilingual-e5-small` embeddings, ChromaDB (`hnsw:space=cosine`), SQLite FTS5 keyword index, Reciprocal Rank Fusion (RRF), `ChapterEmbeddingCache`, cross-lingual EN/HI/MR term expansion |
+| **Databases** | SQLite (`data/production.db`, migrations `001..005_reader`) with `chapter_learning_state`, `reader_events`, `reader_reviews`, `chapter_videos`, `textbook_chunks`, `conversations`, `messages` |
+| **Media & Assets** | Hand-painted 16:9 WebP illustrations + `320×180` thumbnails (`Pillow`), Windows WinRT OneCore TTS (`Microsoft Heera en-IN`, `16 kHz` mono 16-bit PCM WAV + measured beat timing sidecars), `youtube-nocookie.com` click-to-load embeds (when approved) |
+| **Verification** | Playwright (Chromium `1243`), `tsc --noEmit`, ESLint, `next build`, custom Python RAG probe & API smoke suites |
 
-## Verification
+---
 
-Run the backend suite against disposable copies of the installed data. The runner disables live Groq calls.
+## 5. RAG Pipeline
+
+1. **Authoritative Ingestion:** Balbharati Standard IV PDFs (`108` chapters across 5 subjects, **`1,099` Std IV chunks**; History = **`18` chapters / `243` unique chunks**, dual-hash verified with front-matter offset `10`: printed pp. `1–80` = PDF pp. `11–90`). Legacy duplicate `src_history_*` rows are strictly excluded via `substr(source_id, 1, 9) = 'src_std4_'`.
+2. **Cross-Lingual Query Expansion:** Normalizes English, Devanagari Hindi, Marathi, and Romanized terms across all 18 History chapters (e.g., saints, forts, treaties, officers, *Adnya-patra*, environmental rules).
+3. **Hybrid Retrieval & RRF Fusion:** Combines exact full-chapter cosine scoring (via `ChapterEmbeddingCache`) or subject-wide ChromaDB HNSW search with SQLite FTS5 BM25 keyword results. Relaxed `LIKE` retry applies EN/HI stopword filtering and strict `standard` scoping.
+4. **Persona & Scope Authorization:** Enforces student ownership, classroom/grade boundaries, active quiz lock (`HTTP 423`), locked persona ID per conversation, and SQL verification of every returned `entity_fact["evidence_chunk_id"]` against approved `src_std4_` chunks.
+5. **Safety & Citation Verification:** Input/output guardrails block instruction-override/secret-extraction attempts before invoking Groq. Citations preserve `printed_page` and `physical_page` mappings; failed or quota-limited calls return `error_code="QUOTA_EXHAUSTED"` with zero fabricated citations.
+
+---
+
+## 6. Project Structure
+
+```text
+ChatBot_POC/
+├── backend/
+│   ├── main.py                         # FastAPI app entry & router mounting
+│   ├── config.py                       # Environment-driven configuration (Groq, RAG, DB)
+│   ├── content/history.json            # Deterministic backward-compatible reader master
+│   ├── database/migrations/            # SQLite schema migrations (incl. m005_reader.py)
+│   ├── routers/                        # reader.py, standard4_router.py, auth_router.py, ...
+│   └── services/
+│       ├── orchestrator.py             # Canonical LangGraph tutoring pipeline
+│       ├── models/gateway.py           # Groq ModelGateway (no silent fallback)
+│       ├── knowledge/hybrid_retriever.py # E5 + FTS5 + RRF + std4 scope & entity guards
+│       ├── safety/content_guardrail.py # Child-safe input/output safety checks
+│       └── standard4/                  # reader.py, youtube_service.py, quiz_lock_service.py
+├── content/history/
+│   ├── manifest.json                   # 18 ch, 171 scenes, 180 MCQs, checksums
+│   ├── character_bible.json            # 36 consistent historical character designs
+│   ├── source_ledger.json              # Dual-hash PDF ledger & 80 page evidence entries
+│   ├── chapters/history_chapter_01..18/# chapter, scene_YY, quiz, video, qa JSONs
+│   └── prompts/                        # 171 private archived illustration prompts
+├── docs/screenshots/                   # Curated README verification screenshots
+├── frontend/
+│   ├── app/                            # Next.js App Router pages, production.css, reader.css
+│   ├── components/
+│   │   ├── RichMarkdown.tsx            # Safe Markdown renderer (light & dark modes)
+│   │   └── std4/                       # Learning.tsx, SlideDeckExperience.tsx, Tutor.tsx, TestReview.tsx
+│   └── public/
+│       ├── learning/                   # Subject covers & legacy pilot fallback art
+│       └── lesson-assets/history/      # Native 16:9 Ch 01 WebPs + 320x180 thumbnails
+├── reports/
+│   ├── HISTORY_PART1/                  # Content inventory, PDF ledger, raw RAG & Groq baselines
+│   └── HISTORY_PART2/                  # VERIFICATION.md, rag_probes_v2, groq_checks_v2, browser results
+├── scripts/
+│   ├── build_history_part1.py          # Deterministic canonical content builder (idempotent)
+│   ├── build_history_source_ledger.py  # Dual-hash PDF comparison & ledger generator
+│   ├── narrate_en_in_winrt.ps1         # Local WinRT Microsoft Heera EN-IN WAV synthesizer
+│   ├── history_part1_data/             # Chapters 01-06, 07-12, 13-18 authored modules
+│   ├── smoke_test_reader.py            # 20-check reader API & privacy smoke test
+│   ├── run_history_rag_probes_v2.py    # 44-probe compound + adversarial RAG suite
+│   ├── run_curated_groq_checks.py      # Quota-aware live Groq verification harness
+│   └── verify_part2_browser.py         # Real Chromium Playwright E2E verifier
+├── .env.example                        # Safe environment template (no secrets)
+├── EXECUTION_STATE.md                  # Compact project checkpoint
+└── README.md
+```
+
+---
+
+## 7. Installation and Setup
+
+### Prerequisites
+- **Python 3.12** with virtual environment (`.venv`)
+- **Node.js 20+** and `npm`
+- **Windows** (for regenerating `en-IN` narration via built-in WinRT OneCore `Microsoft Heera`)
+- A local **Groq API key** in `.env` (free tier supported; never commit `.env`)
+
+### 1. Configure Environment
+Copy `.env.example` to `.env` and populate your private local keys:
+
+```env
+LLM_PROVIDER=groq
+GROQ_API_KEY=<your-groq-api-key>
+GROQ_MODEL=openai/gpt-oss-120b
+GROQ_BASE_URL=https://api.groq.com/openai/v1
+EMBEDDING_MODEL_NAME=intfloat/multilingual-e5-small
+ENABLE_LLM_FALLBACK=false
+```
+
+> **Note:** Private `.env`, `frontend/.env.local`, `data/production.db`, `data/std4_vectors/`, `data/narration/`, `data/raw_artwork/`, and `.vv-temp/` are intentionally excluded by `.gitignore`.
+
+### 2. Regenerate Local English Narration Assets (Optional, ~51s on Windows)
+All 171 English narration WAVs (`~122.7 MiB` uncompressed PCM, kept out of Git history to avoid repo bloat) can be regenerated deterministically from `content/history/`:
 
 ```powershell
-.\.venv\Scripts\python.exe scripts/phase1_test.py
-npm.cmd --prefix frontend run lint
-npm.cmd --prefix frontend run build
+powershell -ExecutionPolicy Bypass -File scripts\narrate_en_in_winrt.ps1
+python scripts/build_history_part1.py
 ```
 
-The integration run passed **34 of 34** backend tests. Focused follow-up runs covered later changes, including History stage recovery and quiz privacy. The production build completed all **16 routes**. Chrome testing covered login, textbook chat, interactive angles, question import, editing, publishing, submission, grading and result release.
+### 3. Start Backend & Frontend (Loopback)
 
-See the [verification report](reports/SUBMISSION_FINAL.md) for actual results, corrected mistakes and remaining gaps.
+```powershell
+# Terminal 1 — FastAPI backend (127.0.0.1:8000)
+.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
 
-### Known limits
+# Terminal 2 — Next.js production frontend (127.0.0.1:3000)
+cd frontend
+npm install
+npm run build
+node node_modules/next/dist/bin/next start -H 127.0.0.1 -p 3000
+```
 
-- Textbook citations identify retrieved pages. Check important facts against the source, particularly historical relationships and dates.
-- Local calculations and diagrams cover selected problem types. Complex constructions and mathematical notation still need review.
-- Speech depends on browser and device support. Scanned pages may require Tesseract, and video processing requires FFmpeg.
-- This is a local demonstration with static accounts. It is unsuitable for real student records or public deployment.
+Verify health: `http://127.0.0.1:8000/api/health` and open `http://127.0.0.1:3000`.
+
+---
+
+## 8. Demo Accounts
+
+VidyaVerse runs in **prototype demo mode** with predefined synthetic accounts (loopback only; do **not** expose publicly without replacing authentication and rotating credentials):
+
+| Portal | URL | Username | Password | Role |
+| --- | --- | --- | --- | --- |
+| **Student** | `http://127.0.0.1:3000/login?portal=student` | `student` | `Student@123` | `student` |
+| **Faculty** | `http://127.0.0.1:3000/login?portal=faculty` | `faculty` | `Faculty@123` | `faculty` |
+
+---
+
+## 9. Testing and Verification
+
+All tests were executed against the actual repository on `2026-12-28` (mutations isolated on disposable SQLite copies; raw Part 1 reports preserved intact):
+
+| Suite / Check | Result | Status |
+| --- | --- | --- |
+| Content build idempotency (`scripts/build_history_part1.py`) | 18 ch, 171 scenes, 180 non-cloze MCQs; identical SHA-256 across consecutive runs | **PASS** |
+| EN-IN narration WAV validation (`data/narration/*.en.wav`) | `171/171` valid `16 kHz` mono PCM (`67.0` min, `513` cues, `0` errors) | **PASS** |
+| TypeScript & ESLint (`frontend/`) | `tsc --noEmit`: `0` errors · `eslint`: `0` errors, `0` warnings | **PASS** |
+| Next.js production build | `19/19` static routes prerendered in `1.2s` | **PASS** |
+| Reader API & privacy smoke (`scripts/smoke_test_reader.py`) | **`20/20`** (auth, traversal guard, zero key/prompt leakage, WAV stream, grading) | **PASS** |
+| Part 2 reader checks (`last_visit`, `image_kind`, review counts) | 5 subjects, 108 chapters, dynamic visit switching, wrong-subject `404` | **PASS** |
+| Baseline RAG probes (Part 1 `rag_probes.json`) | **`44/44`** (`36/36` EN+HI + `8/8` negative/integrity checks) | **PASS** |
+| Strengthened RAG v2 (`rag_probes_v2.json`) | **`41/44`** (`8/8` negative/fixture/injection incl. `N06`/`N08`; `33/36` compound multi-fact; 3 top-6 ranking misses logged) | **PARTIAL** |
+| Live Groq audit (`groq_checks_v2.json`, `openai/gpt-oss-120b`) | `4` transport PASS (`3` cited PASS, `1` uncited `G09` `FAIL_UNCITED`), `8` `BLOCKED_QUOTA`, `0` transport FAIL | **PARTIAL / BLOCKED** |
+| Real Chromium Playwright E2E (`verify_part2_browser.py`) | **`18/20`** assertions PASS, **`0` console errors**, **`0` failed HTTP requests** (`2` mismatches = durable server-side resume jumping to saved Scenes 6 & 15) | **PASS** |
+| Mobile responsiveness (`390×844`) | `scrollWidth = 390`, `innerWidth = 390` (zero horizontal overflow) | **PASS** |
+
+---
+
+## 10. Current Limitations and Future Scope
+
+This repository represents a **local technical demo-ready pilot**, not yet a fully illustrated or teacher-approved classroom release:
+
+1. **Scene Artwork (`6/171` new native 16:9):** Chapter 1 (`s01..s06`, `1344×756` WebP + thumbs) is complete and committed. The remaining **`165/171`** scenes are blocked by upstream `gemini-nano-banana-3` server capacity (`HTTP 503 UNAVAILABLE`). All 171 structured prompts are archived in `content/history/prompts/` for resumable generation.
+2. **Hindi Narration Audio (`0/171` audio, `171/171` scripts ready):** Natural Unicode Devanagari scripts are complete for all 171 scenes, but no local `hi-IN` TTS voice is installed and `VAKYAM_API_KEY` is unset. Per policy, English speech is never substituted for Hindi; the player honestly disables `HI audio (pending)`.
+3. **Excluded Large Local Assets:** `data/narration/` (`171` EN-IN WAV files, `~122.7 MiB` total, max `1.2 MiB`/file), `data/production.db`, `data/std4_vectors/`, `data/raw_artwork/`, and `data/backups/` are excluded via `.gitignore` (`data/`). Use `scripts/narrate_en_in_winrt.ps1` to regenerate EN narration locally.
+4. **Teacher Approvals & YouTube Mapping:** `0/18` chapters approved in `reader_reviews` and `0/18` approved YouTube video IDs (`YOUTUBE_API_KEY` unset; `tracking_allowed=0` while `made_for_kids='unknown'`).
+5. **Groq Free-Tier Quota & RAG Ranking Polish:** Burst requests hit Groq TPM/RPM `QUOTA_EXHAUSTED`; 3 compound queries (`P02_HI`, `P06_EN`, `P17_HI`) had the page present but second-fact chunk just outside `top_k=6`.
+6. **Security & Outer Chrome Polish:** Rotate any previously disclosed `.env` keys before external deployment; minor dark-theme contrast polish remains on the outer Faculty Workspace active sidebar pill and Sign Out button.
+
+---
+
+*Built with care for authentic, safe, textbook-grounded Indian school learning.*

@@ -1,0 +1,16 @@
+SCENE_ID: history_chapter_17_s07
+CHAPTER: 17 — Management of Forts and the Navy (printed pp. 67)
+SCENE_TITLE: Ships of the Swaraj navy
+PALETTE: Architectural blueprint slate, stone grey, coastal teal sea, teakwood brown, warm sunlit brass.
+
+STYLE:
+Original hand-painted 2D animated storybook illustration inspired by warm gouache and watercolor textures, natural human proportions, expressive respectful faces, detailed 17th-century Maharashtrian basalt forts and tiled-roof villages, soft painterly lighting. 16:9 widescreen, NO text/logos/watermarks/baked-in captions, lower-left third reserved as calm low-detail caption safe area.
+
+CHARACTER_REFERENCES:
+- (Environment / non-named group scene)
+
+VISUAL_PROMPT:
+Bright maritime painting of a disciplined fleet of historic wooden lateen-sailed Indian warships inspired by gurab, galbat, pal, machwa, and small coastal boats gliding harmoniously over sparkling turquoise Arabian Sea waves; calm lower-left open sea; no text.
+
+NEGATIVE_CONSTRAINTS:
+No text, letters, numbers, Devanagari script, banners with words, logos, watermarks, UI boxes, borders, graphic blood/violence, or modern objects.

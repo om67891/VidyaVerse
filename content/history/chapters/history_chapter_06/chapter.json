@@ -1,0 +1,673 @@
+{
+  "schema_version": "1.0",
+  "chapter_id": "history_chapter_06",
+  "number": 6,
+  "title": "The Oath of Swaraj",
+  "printed_pages": "21-24",
+  "physical_pages": "31-34",
+  "visual_palette": "Mountain greens, temple stone, sunrise warmth and measured solemnity.",
+  "editorial_focus": "Explain the meaning and values of Swaraj—not only a ceremony; avoid fabricated engraved words.",
+  "objectives": [
+    {
+      "id": "h06_o1",
+      "label": "Raireshwar temple location"
+    },
+    {
+      "id": "h06_o2",
+      "label": "Year 1645"
+    },
+    {
+      "id": "h06_o3",
+      "label": "Meaning of the oath"
+    },
+    {
+      "id": "h06_o4",
+      "label": "Idea of Swaraj"
+    },
+    {
+      "id": "h06_o5",
+      "label": "Maval region"
+    },
+    {
+      "id": "h06_o6",
+      "label": "Loyal Mavla companions"
+    },
+    {
+      "id": "h06_o7",
+      "label": "Jijabai's encouragement at Lal Mahal"
+    },
+    {
+      "id": "h06_o8",
+      "label": "The royal seal cast by Shahaji"
+    },
+    {
+      "id": "h06_o9",
+      "label": "Language of the seal (Sanskrit)"
+    },
+    {
+      "id": "h06_o10",
+      "label": "Tolerance and responsibility"
+    }
+  ],
+  "scene_count": 9,
+  "quiz_count": 10,
+  "review_status": "needs_review",
+  "scenes": [
+    {
+      "scene_id": "history_chapter_06_s01",
+      "chapter_id": "history_chapter_06",
+      "order": 1,
+      "title": "Raireshwar landscape",
+      "printed_pages": "21",
+      "evidence_ids": [
+        "EV_06_21"
+      ],
+      "objective_ids": [
+        "h06_o1"
+      ],
+      "character_ids": [],
+      "alt_text": "Quiet stone temple of Raireshwar tucked amid misty green Sahyadri hills at dawn.",
+      "narration_en": "To the south-west of Pune stands the quiet green hillside of Raireshwar. Hidden among thick forest trees is a modest, peaceful temple of Lord Shiva. In 1645, this quiet spot witnessed a turning point in Maharashtra's history.",
+      "narration_hi": "पुणे के दक्षिण-पश्चिम में रायरेश्वर की शांत और हरी-भरी पहाड़ी है। घने जंगलों के बीच भगवान शिव का एक सुंदर छोटा मंदिर स्थित है। सन् 1645 में इसी शांत स्थान पर महाराष्ट्र के इतिहास का एक महान क्षण घटा।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_06_s01_b01",
+          "order": 1,
+          "text": "To the south-west of Pune stands the quiet green hillside of Raireshwar.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_06_s01_b02",
+          "order": 2,
+          "text": "Hidden among thick forest trees is a modest, peaceful temple of Lord Shiva.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_06_s01_b03",
+          "order": 3,
+          "text": "In 1645, this quiet spot witnessed a turning point in Maharashtra's history.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 17,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_06_s01.en",
+          "duration_ms": 22373
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_06_s01.txt"
+    },
+    {
+      "scene_id": "history_chapter_06_s02",
+      "chapter_id": "history_chapter_06",
+      "order": 2,
+      "title": "A conversation about people's lives",
+      "printed_pages": "21",
+      "evidence_ids": [
+        "EV_06_21"
+      ],
+      "objective_ids": [
+        "h06_o3",
+        "h06_o6"
+      ],
+      "character_ids": [
+        "shivaji_adolescent"
+      ],
+      "alt_text": "Young Shivaji speaking earnestly with thoughtful Mavla companions near the stone temple.",
+      "narration_en": "Young Shivaji gathered a few trusted Mavla companions inside the forest clearing. He asked why hardworking people should always live as servants of distant Sultans. His friends listened carefully as he shared his dream of freedom and justice.",
+      "narration_hi": "युवा शिवाजी अपने कुछ विश्वस्त मावळा मित्रों के साथ वहाँ एकत्र हुए। उन्होंने पूछा कि क्या मेहनती लोगों को हमेशा दूर के सुल्तानों के अधीन रहना चाहिए? उनकी बातों को सुनकर मित्रों के मन में आज़ादी और न्याय की भावना जाग उठी।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_06_s02_b01",
+          "order": 1,
+          "text": "Young Shivaji gathered a few trusted Mavla companions inside the forest clearing.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_06_s02_b02",
+          "order": 2,
+          "text": "He asked why hardworking people should always live as servants of distant Sultans.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_06_s02_b03",
+          "order": 3,
+          "text": "His friends listened carefully as he shared his dream of freedom and justice.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 17,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_06_s02.en",
+          "duration_ms": 20497
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_06_s02.txt"
+    },
+    {
+      "scene_id": "history_chapter_06_s03",
+      "chapter_id": "history_chapter_06",
+      "order": 3,
+      "title": "The oath in 1645",
+      "printed_pages": "21-22",
+      "evidence_ids": [
+        "EV_06_21",
+        "EV_06_22"
+      ],
+      "objective_ids": [
+        "h06_o2",
+        "h06_o3"
+      ],
+      "character_ids": [
+        "shivaji_adolescent"
+      ],
+      "alt_text": "Solemn respectful gathering of young Shivaji and Mavla companions taking the oath of Swaraj inside Raireshwar temple.",
+      "narration_en": "In 1645, Shivaji and his companions took a solemn oath at Raireshwar. They promised to devote themselves to establishing Swaraj for the people. It was a promise of courage, responsibility, and lifelong loyalty.",
+      "narration_hi": "सन् 1645 में शिवाजी और उनके साथियों ने रायरेश्वर में एक पवित्र शपथ ली। उन्होंने जनता के कल्याण के लिए स्वराज्य की स्थापना हेतु अपना जीवन समर्पित करने का वचन दिया। यह साहस, जिम्मेदारी और निष्ठा का संकल्प था।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_06_s03_b01",
+          "order": 1,
+          "text": "In 1645, Shivaji and his companions took a solemn oath at Raireshwar.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_06_s03_b02",
+          "order": 2,
+          "text": "They promised to devote themselves to establishing Swaraj for the people.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_06_s03_b03",
+          "order": 3,
+          "text": "It was a promise of courage, responsibility, and lifelong loyalty.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 15,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_06_s03.en",
+          "duration_ms": 21859
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_06_s03.txt"
+    },
+    {
+      "scene_id": "history_chapter_06_s04",
+      "chapter_id": "history_chapter_06",
+      "order": 4,
+      "title": "What Swaraj means",
+      "printed_pages": "21-22",
+      "evidence_ids": [
+        "EV_06_21",
+        "EV_06_22"
+      ],
+      "objective_ids": [
+        "h06_o4",
+        "h06_o10"
+      ],
+      "character_ids": [],
+      "alt_text": "Symbolic village scene with open doors, welcoming neighbors, thriving farms, and peace.",
+      "narration_en": "Swaraj was never meant to glorify one ruler alone. It meant self-rule where families lived safely, worked with dignity, and received justice. Respect for all religions and communities stood at the heart of that promise.",
+      "narration_hi": "स्वराज्य का उद्देश्य केवल किसी एक राजा का गौरव बढ़ाना नहीं था। इसका अर्थ था अपना ऐसा शासन जहाँ हर परिवार सुरक्षित रहे, सम्मान से काम करे और न्याय पाए। सभी धर्मों और समुदायों का सम्मान इस संकल्प का मूल आधार था।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_06_s04_b01",
+          "order": 1,
+          "text": "Swaraj was never meant to glorify one ruler alone.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_06_s04_b02",
+          "order": 2,
+          "text": "It meant self-rule where families lived safely, worked with dignity, and received justice.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_06_s04_b03",
+          "order": 3,
+          "text": "Respect for all religions and communities stood at the heart of that promise.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 16,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_06_s04.en",
+          "duration_ms": 19488
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_06_s04.txt"
+    },
+    {
+      "scene_id": "history_chapter_06_s05",
+      "chapter_id": "history_chapter_06",
+      "order": 5,
+      "title": "Jijabai's encouragement",
+      "printed_pages": "23",
+      "evidence_ids": [
+        "EV_06_23"
+      ],
+      "objective_ids": [
+        "h06_o7"
+      ],
+      "character_ids": [
+        "jijabai_mature",
+        "shivaji_adolescent"
+      ],
+      "alt_text": "Shivaji sharing news of the Raireshwar oath warmly with Jijabai at Lal Mahal in Pune.",
+      "narration_en": "Returning to Pune, Shivaji went straight to Lal Mahal to tell his mother about the oath. Jijabai felt deep joy knowing her son shared the dream she had cherished for years. Her blessing gave him strength for the long journey ahead.",
+      "narration_hi": "पुणे लौटकर शिवाजी सीधे लाल महल गए और माता जिजाबाई को रायरेश्वर की शपथ के बारे में बताया। जिजाबाई को अपार प्रसन्नता हुई कि उनका पुत्र वही स्वप्न साकार करने जा रहा है जिसे उन्होंने वर्षों से सँजोया था। उनके आशीर्वाद से शिवाजी का हौसला और बढ़ा।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_06_s05_b01",
+          "order": 1,
+          "text": "Returning to Pune, Shivaji went straight to Lal Mahal to tell his mother about the oath.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_06_s05_b02",
+          "order": 2,
+          "text": "Jijabai felt deep joy knowing her son shared the dream she had cherished for years.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_06_s05_b03",
+          "order": 3,
+          "text": "Her blessing gave him strength for the long journey ahead.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 19,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_06_s05.en",
+          "duration_ms": 19391
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_06_s05.txt"
+    },
+    {
+      "scene_id": "history_chapter_06_s06",
+      "chapter_id": "history_chapter_06",
+      "order": 6,
+      "title": "The Maval region",
+      "printed_pages": "23",
+      "evidence_ids": [
+        "EV_06_23"
+      ],
+      "objective_ids": [
+        "h06_o5"
+      ],
+      "character_ids": [
+        "shivaji_adolescent"
+      ],
+      "alt_text": "Scenic view of Maval hills, valleys, and villages with young companions observing paths.",
+      "narration_en": "The valleys around Pune formed the Maval region, rich with hills, passes, and forts. Shivaji explored its hidden trails, valleys, and ridges closely with his friends. Knowing the land helped him understand both its beauty and its communities.",
+      "narration_hi": "पुणे के आसपास की पहाड़ी घाटियाँ मावळ क्षेत्र कहलाती थीं, जो किलों और रास्तों से भरपूर थीं। शिवाजी ने अपने साथियों के साथ इन घाटियों, पगडंडियों और पहाड़ियों का गहरा अध्ययन किया। इससे उन्हें इस भूमि और यहाँ के लोगों की गहरी समझ मिली।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_06_s06_b01",
+          "order": 1,
+          "text": "The valleys around Pune formed the Maval region, rich with hills, passes, and forts.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_06_s06_b02",
+          "order": 2,
+          "text": "Shivaji explored its hidden trails, valleys, and ridges closely with his friends.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_06_s06_b03",
+          "order": 3,
+          "text": "Knowing the land helped him understand both its beauty and its communities.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 17,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_06_s06.en",
+          "duration_ms": 22024
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_06_s06.txt"
+    },
+    {
+      "scene_id": "history_chapter_06_s07",
+      "chapter_id": "history_chapter_06",
+      "order": 7,
+      "title": "Friends and cooperation",
+      "printed_pages": "23",
+      "evidence_ids": [
+        "EV_06_23"
+      ],
+      "objective_ids": [
+        "h06_o6"
+      ],
+      "character_ids": [
+        "shivaji_adolescent"
+      ],
+      "alt_text": "Small group of young Mavla companions talking and planning together with shared determination.",
+      "narration_en": "Mavla companions admired Shivaji's honesty and courage. Instead of fighting over private family rivalries, they learned to cooperate for a shared goal. Trust and teamwork became Swaraj's greatest early strength.",
+      "narration_hi": "मावळा साथी शिवाजी की ईमानदारी और साहस का बहुत सम्मान करते थे। आपसी झगड़ों को भुलाकर उन्होंने एक साझा लक्ष्य के लिए मिलकर काम करना सीखा। विश्वास और एकता स्वराज्य की सबसे बड़ी ताकत बन गए।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_06_s07_b01",
+          "order": 1,
+          "text": "Mavla companions admired Shivaji's honesty and courage.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_06_s07_b02",
+          "order": 2,
+          "text": "Instead of fighting over private family rivalries, they learned to cooperate for a shared goal.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_06_s07_b03",
+          "order": 3,
+          "text": "Trust and teamwork became Swaraj's greatest early strength.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 14,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_06_s07.en",
+          "duration_ms": 19105
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_06_s07.txt"
+    },
+    {
+      "scene_id": "history_chapter_06_s08",
+      "chapter_id": "history_chapter_06",
+      "order": 8,
+      "title": "The royal seal",
+      "printed_pages": "23-24",
+      "evidence_ids": [
+        "EV_06_23",
+        "EV_06_24"
+      ],
+      "objective_ids": [
+        "h06_o8",
+        "h06_o9",
+        "h06_o10"
+      ],
+      "character_ids": [],
+      "alt_text": "An ornate brass royal seal resting beside a rolled parchment manuscript on a wooden desk.",
+      "narration_en": "Shahaji Raje had cast a special royal seal—the Rajmudra—for Shivaji. Its inscription was written in Sanskrit, unlike the court seals of neighboring Sultans. The seal symbolized that Swaraj existed for the welfare of all people, without hatred toward any faith.",
+      "narration_hi": "शहाजी राजे ने शिवाजी के लिए एक विशेष राजमुद्रा तैयार करवाई थी। अन्य दरबारों की मुद्राओं के विपरीत यह राजमुद्रा संस्कृत भाषा में थी। यह इस बात का प्रतीक थी कि स्वराज्य बिना किसी भेदभाव के समस्त जनता के कल्याण के लिए है।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_06_s08_b01",
+          "order": 1,
+          "text": "Shahaji Raje had cast a special royal seal—the Rajmudra—for Shivaji.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_06_s08_b02",
+          "order": 2,
+          "text": "Its inscription was written in Sanskrit, unlike the court seals of neighboring Sultans.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_06_s08_b03",
+          "order": 3,
+          "text": "The seal symbolized that Swaraj existed for the welfare of all people, without hatred toward any faith.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 18,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_06_s08.en",
+          "duration_ms": 24089
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_06_s08.txt"
+    },
+    {
+      "scene_id": "history_chapter_06_s09",
+      "chapter_id": "history_chapter_06",
+      "order": 9,
+      "title": "From promise to action",
+      "printed_pages": "24",
+      "evidence_ids": [
+        "EV_06_24"
+      ],
+      "objective_ids": [
+        "h06_o3",
+        "h06_o4"
+      ],
+      "character_ids": [
+        "shivaji_adolescent"
+      ],
+      "alt_text": "Young Shivaji and companions looking out at distant mountain forts at glowing sunrise.",
+      "narration_en": "A promise only matters when followed by steady, responsible action. With Jijabai's blessing, loyal friends, and a clear ideal, Shivaji surveyed the nearby forts. Next, we witness Swaraj's very first fort stepping into history: Torana.",
+      "narration_hi": "किसी भी संकल्प का असली महत्व उसे कर्म में बदलने से होता है। जिजाबाई के आशीर्वाद, सच्चे साथियों और स्पष्ट उद्देश्य के साथ शिवाजी ने किलों का सर्वेक्षण किया। अगले पाठ में हम स्वराज्य के पहले किले तोरणा की विजय की कहानी सुनेंगे।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_06_s09_b01",
+          "order": 1,
+          "text": "A promise only matters when followed by steady, responsible action.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_06_s09_b02",
+          "order": 2,
+          "text": "With Jijabai's blessing, loyal friends, and a clear ideal, Shivaji surveyed the nearby forts.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_06_s09_b03",
+          "order": 3,
+          "text": "Next, we witness Swaraj's very first fort stepping into history: Torana.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 16,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_06_s09.en",
+          "duration_ms": 22998
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_06_s09.txt"
+    }
+  ]
+}

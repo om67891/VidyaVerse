@@ -86,7 +86,7 @@ class PackageAGateTest(unittest.TestCase):
         # CSRF enforced on cookie POST
         no_csrf = s1_client.post(
             "/api/conversations",
-            json={"subject_id": "mathematics", "chat_scope": "subject", "persona_id": "pythagoras"},
+            json={"subject_id": "mathematics", "chat_scope": "subject", "persona_id": "maths_guide"},
         )
         self.assertEqual(no_csrf.status_code, 403)
 
@@ -105,7 +105,7 @@ class PackageAGateTest(unittest.TestCase):
         # Student1 creates subject & chapter conversations
         c_sub = s1_client.post(
             "/api/conversations",
-            json={"subject_id": "mathematics", "chat_scope": "subject", "persona_id": "pythagoras", "title": "Gate Test Subject"},
+            json={"subject_id": "mathematics", "chat_scope": "subject", "persona_id": "maths_guide", "title": "Gate Test Subject"},
             headers={"X-CSRF-Token": s1_csrf},
         )
         self.assertEqual(c_sub.status_code, 200)
@@ -120,7 +120,7 @@ class PackageAGateTest(unittest.TestCase):
                 "subject_id": "mathematics",
                 "chat_scope": "chapter",
                 "chapter_id": "mathematics_chapter_02",
-                "persona_id": "pythagoras",
+                "persona_id": "maths_guide",
                 "title": "Gate Test Chapter",
             },
             headers={"X-CSRF-Token": s1_csrf},

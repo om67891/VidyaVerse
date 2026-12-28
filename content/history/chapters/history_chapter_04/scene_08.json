@@ -1,0 +1,69 @@
+{
+  "scene_id": "history_chapter_04_s08",
+  "chapter_id": "history_chapter_04",
+  "order": 8,
+  "title": "A changing Nizamshahi",
+  "printed_pages": "14-15",
+  "evidence_ids": [
+    "EV_04_14",
+    "EV_04_15"
+  ],
+  "objective_ids": [
+    "h04_o8"
+  ],
+  "character_ids": [
+    "shahaji_raje"
+  ],
+  "alt_text": "Stylized courtyard transition showing distant banners and shifting dusk sky symbolizing treaty peace in 1636.",
+  "narration_en": "In 1636, after fighting the joint forces of the Mughals and Adilshah, Shahaji signed a peace treaty. Although he could not build an independent kingdom then, his spirit inspired Maharashtra. He retained the jagir of Pune and Supe under Adilshah.",
+  "narration_hi": "1636 में मुग़लों और आदिलशाह की संयुक्त सेनाओं से संघर्ष के बाद शहाजी राजे को शांति संधि करनी पड़ी। उस समय वे स्वतंत्र राज्य नहीं बना पाए, लेकिन उनके साहस ने मराठी जनता में आत्मविश्वास जगाया। पुणे और सुपे की जागीर उन्हीं के पास रही।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_04_s08_b01",
+      "order": 1,
+      "text": "In 1636, after fighting the joint forces of the Mughals and Adilshah, Shahaji signed a peace treaty.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_04_s08_b02",
+      "order": 2,
+      "text": "Although he could not build an independent kingdom then, his spirit inspired Maharashtra.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_04_s08_b03",
+      "order": 3,
+      "text": "He retained the jagir of Pune and Supe under Adilshah.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 18,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_04_s08.en",
+      "duration_ms": 24468
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_04_s08.txt"
+}

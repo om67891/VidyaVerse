@@ -1,0 +1,66 @@
+{
+  "scene_id": "history_chapter_15_s02",
+  "chapter_id": "history_chapter_15",
+  "order": 2,
+  "title": "Raigad dressed in joy",
+  "printed_pages": "57",
+  "evidence_ids": [
+    "EV_15_57"
+  ],
+  "objective_ids": [
+    "h15_o2"
+  ],
+  "character_ids": [],
+  "alt_text": "Festive Fort Raigad plateau bustling with welcoming white pavilions, marigold garlands, and joyful guests.",
+  "narration_en": "Shivaji selected mighty Fort Raigad as the capital—strong, central, and easy to govern from. Before the ceremony, he visited Pratapgad and presented a golden canopy to goddess Bhavani's temple. Nearly fifty thousand guests arrived at Raigad, filling colorful tents and shamianas across the hill.",
+  "narration_hi": "शिवाजी ने मज़बूत और सुरक्षित रायगड किले को अपनी राजधानी चुना। समारोह से पहले उन्होंने प्रतापगड जाकर देवी भवानी को सोने का छत्र अर्पित किया। लगभग पचास हज़ार लोग रायगड पहुँचे और पहाड़ी पर दूर-दूर तक तंबू व शामियाने सजे दिखाई दिए।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_15_s02_b01",
+      "order": 1,
+      "text": "Shivaji selected mighty Fort Raigad as the capital—strong, central, and easy to govern from.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_15_s02_b02",
+      "order": 2,
+      "text": "Before the ceremony, he visited Pratapgad and presented a golden canopy to goddess Bhavani's temple.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_15_s02_b03",
+      "order": 3,
+      "text": "Nearly fifty thousand guests arrived at Raigad, filling colorful tents and shamianas across the hill.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 20,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_15_s02.en",
+      "duration_ms": 27289
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_15_s02.txt"
+}

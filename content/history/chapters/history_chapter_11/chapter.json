@@ -1,0 +1,590 @@
+{
+  "schema_version": "1.0",
+  "chapter_id": "history_chapter_11",
+  "number": 11,
+  "title": "The Discomfiture of Shaistakhan",
+  "printed_pages": "42-44",
+  "physical_pages": "52-54",
+  "visual_palette": "Deep midnight blue, glowing festival marigold lanterns, terracotta Lal Mahal walls, moonlight silver.",
+  "editorial_focus": "Show agility, knowledge of home ground, Firangoji Narsala's loyalty, and the 1663 Lal Mahal night raid non-graphically.",
+  "objectives": [
+    {
+      "id": "h11_o1",
+      "label": "Peace with Adilshah and northern Moghul threat"
+    },
+    {
+      "id": "h11_o2",
+      "label": "Shaistakhan's huge army and swift Maratha tactics"
+    },
+    {
+      "id": "h11_o3",
+      "label": "Firangoji Narsala's defense of Chakan"
+    },
+    {
+      "id": "h11_o4",
+      "label": "Shaistakhan staying in Lal Mahal"
+    },
+    {
+      "id": "h11_o5",
+      "label": "Night plan of 5 April 1663"
+    },
+    {
+      "id": "h11_o6",
+      "label": "Shaistakhan losing three fingers and fleeing"
+    },
+    {
+      "id": "h11_o7",
+      "label": "Transfer to Bengal"
+    }
+  ],
+  "scene_count": 8,
+  "quiz_count": 10,
+  "review_status": "needs_review",
+  "scenes": [
+    {
+      "scene_id": "history_chapter_11_s01",
+      "chapter_id": "history_chapter_11",
+      "order": 1,
+      "title": "A huge army marches south",
+      "printed_pages": "42",
+      "evidence_ids": [
+        "EV_11_42"
+      ],
+      "objective_ids": [
+        "h11_o1",
+        "h11_o2"
+      ],
+      "character_ids": [
+        "shaistakhan"
+      ],
+      "alt_text": "Shaistakhan's vast Moghul camp and elephants advancing slowly along plains toward distant Maharashtra hills.",
+      "narration_en": "After Bijapur finally recognized Shivaji's independent kingdom, peace returned briefly to the south. But Moghul raids from the north kept harming Maharashtra, so Shivaji struck back into Aurangzeb's territory. Angered, Emperor Aurangzeb sent his uncle Shaistakhan with 75,000 soldiers to capture Pune.",
+      "narration_hi": "बीजापुर द्वारा स्वराज्य को मान्यता देने के बाद दक्षिण में थोड़ी शांति हुई, पर उत्तर से मुगल हमले जारी रहे। जवाब में शिवाजी ने मुगल क्षेत्र पर धावा बोला, जिससे क्रोधित औरंगज़ेब ने अपने मामा शाहिस्ताखान को 75,000 की विशाल सेना के साथ पुणे भेजा।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_11_s01_b01",
+          "order": 1,
+          "text": "After Bijapur finally recognized Shivaji's independent kingdom, peace returned briefly to the south.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_11_s01_b02",
+          "order": 2,
+          "text": "But Moghul raids from the north kept harming Maharashtra, so Shivaji struck back into Aurangzeb's territory.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_11_s01_b03",
+          "order": 3,
+          "text": "Angered, Emperor Aurangzeb sent his uncle Shaistakhan with 75,000 soldiers to capture Pune.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 19,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_11_s01.en",
+          "duration_ms": 27134
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_11_s01.txt"
+    },
+    {
+      "scene_id": "history_chapter_11_s02",
+      "chapter_id": "history_chapter_11",
+      "order": 2,
+      "title": "Swift riders on Bhimthadi ponies",
+      "printed_pages": "42",
+      "evidence_ids": [
+        "EV_11_42"
+      ],
+      "objective_ids": [
+        "h11_o2"
+      ],
+      "character_ids": [],
+      "alt_text": "Light agile Maratha horsemen riding swift small hill ponies swiftly across mountain passes at dusk.",
+      "narration_en": "Shaistakhan captured Shirval, Shivapur, and Saswad and surrounded Fort Purandar. Unlike the heavy Moghul camp, Maratha troops travelled light on swift Bhimthadi ponies. Tired of constant surprise raids in mountain passes, Shaistakhan gave up the siege of Purandar.",
+      "narration_hi": "शाहिस्ताखान ने शिरवल, शिवापूर और सासवड जीतकर पुरंदर किले को घेर लिया। लेकिन मराठा सैनिक भारी सामान के बिना तेज़ भीमथडी टट्टुओं पर बिजली की तरह घूमते थे। उनकी लगातार छापामार कार्रवाई से तंग आकर शाहिस्ताखान को पुरंदर का घेरा हटाना पड़ा।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_11_s02_b01",
+          "order": 1,
+          "text": "Shaistakhan captured Shirval, Shivapur, and Saswad and surrounded Fort Purandar.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_11_s02_b02",
+          "order": 2,
+          "text": "Unlike the heavy Moghul camp, Maratha troops travelled light on swift Bhimthadi ponies.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_11_s02_b03",
+          "order": 3,
+          "text": "Tired of constant surprise raids in mountain passes, Shaistakhan gave up the siege of Purandar.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 17,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_11_s02.en",
+          "duration_ms": 23988
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_11_s02.txt"
+    },
+    {
+      "scene_id": "history_chapter_11_s03",
+      "chapter_id": "history_chapter_11",
+      "order": 3,
+      "title": "Steadfast Firangoji Narsala",
+      "printed_pages": "42",
+      "evidence_ids": [
+        "EV_11_42"
+      ],
+      "objective_ids": [
+        "h11_o3"
+      ],
+      "character_ids": [
+        "firangoji_narsala"
+      ],
+      "alt_text": "Steadfast elder fort commander Firangoji Narsala standing calmly atop the battered stone walls of Chakan.",
+      "narration_en": "Next, Shaistakhan marched onto Fort Chakan, guarded by brave elder Firangoji Narsala. For two full months, Firangoji defended the fort skillfully against overwhelming cannons. Impressed, Shaistakhan offered him a post under Aurangzeb—but loyal Firangoji politely refused.",
+      "narration_hi": "आगे बढ़ते हुए शाहिस्ताखान ने चाकण किले पर हमला किया, जिसकी रक्षा बहादुर फिरंगोजी नरसाळा कर रहे थे। दो महीने तक उन्होंने बड़ी कुशलता से किला बचाया। उनकी वीरता से प्रभावित होकर शाहिस्ताखान ने उन्हें मुगल सेवा का प्रस्ताव दिया, जिसे निष्ठावान फिरंगोजी ने साफ ठुकरा दिया।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_11_s03_b01",
+          "order": 1,
+          "text": "Next, Shaistakhan marched onto Fort Chakan, guarded by brave elder Firangoji Narsala.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_11_s03_b02",
+          "order": 2,
+          "text": "For two full months, Firangoji defended the fort skillfully against overwhelming cannons.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_11_s03_b03",
+          "order": 3,
+          "text": "Impressed, Shaistakhan offered him a post under Aurangzeb—but loyal Firangoji politely refused.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 16,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_11_s03.en",
+          "duration_ms": 25476
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_11_s03.txt"
+    },
+    {
+      "scene_id": "history_chapter_11_s04",
+      "chapter_id": "history_chapter_11",
+      "order": 4,
+      "title": "Camped inside Lal Mahal",
+      "printed_pages": "42",
+      "evidence_ids": [
+        "EV_11_42"
+      ],
+      "objective_ids": [
+        "h11_o4"
+      ],
+      "character_ids": [
+        "shaistakhan"
+      ],
+      "alt_text": "Terracotta courtyard of Lal Mahal in Pune surrounded tightly by glowing campfires of thousands of Moghul troops.",
+      "narration_en": "Reaching Pune, Shaistakhan settled right inside Lal Mahal—Shivaji's own childhood home. One year passed, then another, as his soldiers raided farms and harmed nearby villages. Because 75,000 troops camped outside, entering Pune felt almost impossible.",
+      "narration_hi": "पुणे पहुँचकर शाहिस्ताखान ने शिवाजी के अपने निवास लाल महल को ही अपना डेरा बना लिया। एक साल बीता, फिर दूसरा—उसके सैनिक आसपास के गाँवों और फसलों को नुकसान पहुँचाते रहे। बाहर 75,000 सैनिकों का कड़ा पहरा था, जिससे शहर में घुसना असंभव लगता था।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_11_s04_b01",
+          "order": 1,
+          "text": "Reaching Pune, Shaistakhan settled right inside Lal Mahal—Shivaji's own childhood home.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_11_s04_b02",
+          "order": 2,
+          "text": "One year passed, then another, as his soldiers raided farms and harmed nearby villages.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_11_s04_b03",
+          "order": 3,
+          "text": "Because 75,000 troops camped outside, entering Pune felt almost impossible.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 16,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_11_s04.en",
+          "duration_ms": 24870
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_11_s04.txt"
+    },
+    {
+      "scene_id": "history_chapter_11_s05",
+      "chapter_id": "history_chapter_11",
+      "order": 5,
+      "title": "A wedding procession at night",
+      "printed_pages": "43",
+      "evidence_ids": [
+        "EV_11_43"
+      ],
+      "objective_ids": [
+        "h11_o5"
+      ],
+      "character_ids": [
+        "shivaji_adult"
+      ],
+      "alt_text": "Festive moonlit marriage procession carrying marigold torches and palanquins along narrow Pune lanes.",
+      "narration_en": "Shivaji knew every door, corridor, and secret window of Lal Mahal because he had grown up there. On the night of 5 April 1663, a lively wedding procession passed through Pune with lights and music. Blending calmly into the crowd, Shivaji and his trusted followers slipped quietly toward Lal Mahal.",
+      "narration_hi": "लाल महल शिवाजी का अपना घर था, इसलिए वे उसका हर दरवाज़ा, खिड़की और रास्ता अच्छी तरह जानते थे। 5 अप्रैल 1663 की रात को पुणे की गलियों से एक धूमधाम भरी बारात गुज़र रही थी। भीड़ में घुलकर शिवाजी और उनके विश्वस्त साथी चुपचाप लाल महल की ओर बढ़ गए।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_11_s05_b01",
+          "order": 1,
+          "text": "Shivaji knew every door, corridor, and secret window of Lal Mahal because he had grown up there.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_11_s05_b02",
+          "order": 2,
+          "text": "On the night of 5 April 1663, a lively wedding procession passed through Pune with lights and music.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_11_s05_b03",
+          "order": 3,
+          "text": "Blending calmly into the crowd, Shivaji and his trusted followers slipped quietly toward Lal Mahal.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 23,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_11_s05.en",
+          "duration_ms": 27925
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_11_s05.txt"
+    },
+    {
+      "scene_id": "history_chapter_11_s06",
+      "chapter_id": "history_chapter_11",
+      "order": 6,
+      "title": "Inside his own home",
+      "printed_pages": "43-44",
+      "evidence_ids": [
+        "EV_11_43",
+        "EV_11_44"
+      ],
+      "objective_ids": [
+        "h11_o5"
+      ],
+      "character_ids": [
+        "shivaji_adult"
+      ],
+      "alt_text": "Moonlit quiet corridor inside Lal Mahal as Shivaji and companions move silently through shadowed doorways.",
+      "narration_en": "Shivaji entered Lal Mahal through a quiet gap made in the wall. Because he knew the layout by heart, he moved swiftly through darkened courtyards. Reaching Shaistakhan's upper chamber, Shivaji caught the mighty general completely by surprise.",
+      "narration_hi": "शिवाजी ने दीवार में बनाए गए रास्ते से लाल महल में चुपचाप प्रवेश किया। अपने ही घर की हर दीवार से परिचित होने के कारण वे तेज़ी से अँधेरे आँगन पार कर गए। सीधे शाहिस्ताखान के कक्ष तक पहुँचकर उन्होंने मुगल सरदार को पूरी तरह चौंका दिया।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_11_s06_b01",
+          "order": 1,
+          "text": "Shivaji entered Lal Mahal through a quiet gap made in the wall.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_11_s06_b02",
+          "order": 2,
+          "text": "Because he knew the layout by heart, he moved swiftly through darkened courtyards.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_11_s06_b03",
+          "order": 3,
+          "text": "Reaching Shaistakhan's upper chamber, Shivaji caught the mighty general completely by surprise.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 17,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_11_s06.en",
+          "duration_ms": 20913
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_11_s06.txt"
+    },
+    {
+      "scene_id": "history_chapter_11_s07",
+      "chapter_id": "history_chapter_11",
+      "order": 7,
+      "title": "Escape through the window",
+      "printed_pages": "44",
+      "evidence_ids": [
+        "EV_11_44"
+      ],
+      "objective_ids": [
+        "h11_o6"
+      ],
+      "character_ids": [
+        "shaistakhan"
+      ],
+      "alt_text": "Frightened Shaistakhan hurrying outward across a moonlit balcony sill above a shadowy garden courtyard.",
+      "narration_en": "Startled awake, terrified Shaistakhan scrambled toward the window to escape into the dark. As Shivaji swung at the window, Shaistakhan lost three fingers—barely escaping with his life. Raising a clever shout to confuse the camp, Shivaji and his men slipped safely back to Sinhagad.",
+      "narration_hi": "अचानक जागकर घबराया शाहिस्ताखान जान बचाने के लिए खिड़की की ओर भागा। खिड़की से निकलते समय उसकी तीन उँगलियाँ कट गईं और वह किसी तरह बच निकला। भ्रम पैदा करने के लिए चिल्लाते हुए शिवाजी और उनके साथी अँधेरे का लाभ उठाकर सुरक्षित सिंहगड पहुँच गए।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_11_s07_b01",
+          "order": 1,
+          "text": "Startled awake, terrified Shaistakhan scrambled toward the window to escape into the dark.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_11_s07_b02",
+          "order": 2,
+          "text": "As Shivaji swung at the window, Shaistakhan lost three fingers—barely escaping with his life.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_11_s07_b03",
+          "order": 3,
+          "text": "Raising a clever shout to confuse the camp, Shivaji and his men slipped safely back to Sinhagad.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 20,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_11_s07.en",
+          "duration_ms": 25427
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_11_s07.txt"
+    },
+    {
+      "scene_id": "history_chapter_11_s08",
+      "chapter_id": "history_chapter_11",
+      "order": 8,
+      "title": "Sent away to Bengal",
+      "printed_pages": "44",
+      "evidence_ids": [
+        "EV_11_44"
+      ],
+      "objective_ids": [
+        "h11_o7"
+      ],
+      "character_ids": [
+        "aurangzeb",
+        "shaistakhan"
+      ],
+      "alt_text": "Stern Emperor Aurangzeb ordering Shaistakhan away from Pune inside a grand marble court.",
+      "narration_en": "The bold night raid shattered Shaistakhan's courage—he feared a second surprise visit. Angry at this humiliation, Emperor Aurangzeb immediately transferred him far away to Bengal. Joy swept across Maharashtra as Swaraj stood tall against the mighty Moghul empire.",
+      "narration_hi": "इस साहसिक अभियान से शाहिस्ताखान का मनोबल पूरी तरह टूट गया और वह फिर से हमले से डरने लगा। इस अपमान से नाराज़ होकर औरंगज़ेब ने उसका तबादला दूर बंगाल में कर दिया। पूरे महाराष्ट्र में हर्ष की लहर दौड़ गई कि स्वराज्य ने मुगल सत्ता को कड़ी चुनौती दी थी।",
+      "captions": [
+        {
+          "beat_id": "history_chapter_11_s08_b01",
+          "order": 1,
+          "text": "The bold night raid shattered Shaistakhan's courage—he feared a second surprise visit.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_11_s08_b02",
+          "order": 2,
+          "text": "Angry at this humiliation, Emperor Aurangzeb immediately transferred him far away to Bengal.",
+          "start_ms": null,
+          "end_ms": null
+        },
+        {
+          "beat_id": "history_chapter_11_s08_b03",
+          "order": 3,
+          "text": "Joy swept across Maharashtra as Swaraj stood tall against the mighty Moghul empire.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 17,
+      "image": {
+        "status": "blocked_capacity",
+        "url": null,
+        "thumb_url": null,
+        "meta": null
+      },
+      "audio": {
+        "en": {
+          "status": "generated",
+          "language": "en-IN",
+          "voice": "Microsoft Heera",
+          "url": "/api/reader/audio/history_chapter_11_s08.en",
+          "duration_ms": 23081
+        },
+        "hi": {
+          "status": "blocked_no_hindi_voice",
+          "language": "hi-IN",
+          "script_ready": true,
+          "url": null,
+          "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+        }
+      },
+      "review_status": "needs_review",
+      "prompt_file": "content/history/prompts/history_chapter_11_s08.txt"
+    }
+  ]
+}

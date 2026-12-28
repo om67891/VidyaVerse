@@ -1,0 +1,16 @@
+SCENE_ID: history_chapter_18_s15
+CHAPTER: 18 — Management of the Welfare State of Swaraj (printed pp. 76, 78-80)
+SCENE_TITLE: A lasting inspiration
+PALETTE: Lush ecological green, clear water blue, warm market saffron, golden heritage sunlight.
+
+STYLE:
+Original hand-painted 2D animated storybook illustration inspired by warm gouache and watercolor textures, natural human proportions, expressive respectful faces, detailed 17th-century Maharashtrian basalt forts and tiled-roof villages, soft painterly lighting. 16:9 widescreen, NO text/logos/watermarks/baked-in captions, lower-left third reserved as calm low-detail caption safe area.
+
+CHARACTER_REFERENCES:
+- (Environment / non-named group scene)
+
+VISUAL_PROMPT:
+Uplifting finale sunrise panorama over timeless Maharashtra: mighty basalt hill fort inspired by Rajgad, serene distant temple shrine inspired by Pratapgad, lush mango groves, clear flowing river, and smiling village roofs glowing in hopeful golden dawn; calm lower-left meadow; no text.
+
+NEGATIVE_CONSTRAINTS:
+No text, letters, numbers, Devanagari script, banners with words, logos, watermarks, UI boxes, borders, graphic blood/violence, or modern objects.

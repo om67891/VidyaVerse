@@ -1058,6 +1058,8 @@ def process_chat(request: ChatRequest, user: Any = None) -> ChatResponse:
         "all",
         "history",
         "mathematics",
+        "english",
+        "evs1",
         "evs",
         "environmental_studies",
         "geography",
@@ -1093,7 +1095,7 @@ def process_chat(request: ChatRequest, user: Any = None) -> ChatResponse:
         text=request.message,
         scope=ScopeSpec(
             board_id=actor.board_id or "maharashtra_ssc",
-            standard=4 if inferred_sub == "history" else (5 if inferred_sub == "evs" else 10),
+            standard=actor.standard or 4,
             subject_id=inferred_sub,
             chapter_id=chapter.chapter_id if chapter else None,
             scope_type="chapter" if chapter else "subject",

@@ -1,0 +1,16 @@
+SCENE_ID: history_chapter_02_s03
+CHAPTER: 02 — Work of the Saints (printed pp. 3-4)
+SCENE_TITLE: Sant Namdeo
+PALETTE: Gentle pilgrimage palette: river blue, golden dawn, muted saffron and soft green.
+
+STYLE:
+Original hand-painted 2D animated storybook illustration inspired by warm gouache and watercolor textures, natural human proportions, expressive respectful faces, detailed 17th-century Maharashtrian basalt forts and tiled-roof villages, soft painterly lighting. 16:9 widescreen, NO text/logos/watermarks/baked-in captions, lower-left third reserved as calm low-detail caption safe area.
+
+CHARACTER_REFERENCES:
+- Sant Namdeo: Warm devotional poet in clean white dhoti and kurta, gentle forehead tilak, holding wooden chiplya/cymbals.
+
+VISUAL_PROMPT:
+13th-century Maharashtra village courtyard at dusk, Sant Namdeo in white dhoti/kurta holding wooden chiplya/cymbals performing keertan for joyful villagers; warm lantern glow; calm shaded lower-left paving; no text.
+
+NEGATIVE_CONSTRAINTS:
+No text, letters, numbers, Devanagari script, banners with words, logos, watermarks, UI boxes, borders, graphic blood/violence, or modern objects.

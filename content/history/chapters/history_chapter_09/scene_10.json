@@ -1,0 +1,69 @@
+{
+  "scene_id": "history_chapter_09_s10",
+  "chapter_id": "history_chapter_09",
+  "order": 10,
+  "title": "Fame echoes through Sahyadri",
+  "printed_pages": "35-36",
+  "evidence_ids": [
+    "EV_09_35",
+    "EV_09_36"
+  ],
+  "objective_ids": [
+    "h09_o9"
+  ],
+  "character_ids": [
+    "shivaji_adult"
+  ],
+  "alt_text": "Signal smoke rising peacefully from Pratapgad bastions as golden evening sun illuminates the Sahyadri hills.",
+  "narration_en": "Shivaji returned safely up to Pratapgad, and a signal cannon echoed across the valley. Unprepared in the difficult forested terrain, Afzalkhan's vast army was quickly routed. Songs celebrating foresight, courage, and teamwork spread across the hills of Sahyadri.",
+  "narration_hi": "शिवाजी सुरक्षित प्रतापगड लौट गए और तोप की गूँज से संकेत मिलते ही छिपी हुई मराठा सेना सक्रिय हो गई। कठिन पहाड़ी इलाके में बेखबर खड़ी अफ़ज़लखान की विशाल सेना की पूरी तरह हार हुई। दूरदर्शिता, साहस और एकजुटता के गीत पूरे सह्याद्रि में गूँजने लगे।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_09_s10_b01",
+      "order": 1,
+      "text": "Shivaji returned safely up to Pratapgad, and a signal cannon echoed across the valley.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_09_s10_b02",
+      "order": 2,
+      "text": "Unprepared in the difficult forested terrain, Afzalkhan's vast army was quickly routed.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_09_s10_b03",
+      "order": 3,
+      "text": "Songs celebrating foresight, courage, and teamwork spread across the hills of Sahyadri.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 17,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_09_s10.en",
+      "duration_ms": 23100
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_09_s10.txt"
+}

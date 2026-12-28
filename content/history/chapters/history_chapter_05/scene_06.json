@@ -1,0 +1,68 @@
+{
+  "scene_id": "history_chapter_05_s06",
+  "chapter_id": "history_chapter_05",
+  "order": 6,
+  "title": "Rebuilding the countryside",
+  "printed_pages": "18",
+  "evidence_ids": [
+    "EV_05_18"
+  ],
+  "objective_ids": [
+    "h05_o6"
+  ],
+  "character_ids": [
+    "jijabai_mature"
+  ],
+  "alt_text": "Families repairing stone cottages, ploughing green fields, and welcoming worshippers back to restored temples.",
+  "narration_en": "Jijabai reassured returning families that they would be safe in Pune. Houses were rebuilt, neglected temples were repaired, and farmers ploughed their fields again. Soon Pune was once again lively, hopeful, and filled with thriving homes.",
+  "narration_hi": "जिजाबाई ने लौटने वाले परिवारों को सुरक्षा का भरोसा दिलाया। घरों की मरम्मत हुई, मंदिर फिर से सजे और किसानों ने खेत जोतने शुरू किए। देखते ही देखते पुणे फिर से हरा-भरा और खुशहाल हो गया।",
+  "captions": [
+    {
+      "beat_id": "history_chapter_05_s06_b01",
+      "order": 1,
+      "text": "Jijabai reassured returning families that they would be safe in Pune.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_05_s06_b02",
+      "order": 2,
+      "text": "Houses were rebuilt, neglected temples were repaired, and farmers ploughed their fields again.",
+      "start_ms": null,
+      "end_ms": null
+    },
+    {
+      "beat_id": "history_chapter_05_s06_b03",
+      "order": 3,
+      "text": "Soon Pune was once again lively, hopeful, and filled with thriving homes.",
+      "start_ms": null,
+      "end_ms": null
+    }
+  ],
+  "captions_language": "en-IN",
+  "estimated_duration_seconds": 16,
+  "image": {
+    "status": "blocked_capacity",
+    "url": null,
+    "thumb_url": null,
+    "meta": null
+  },
+  "audio": {
+    "en": {
+      "status": "generated",
+      "language": "en-IN",
+      "voice": "Microsoft Heera",
+      "url": "/api/reader/audio/history_chapter_05_s06.en",
+      "duration_ms": 21069
+    },
+    "hi": {
+      "status": "blocked_no_hindi_voice",
+      "language": "hi-IN",
+      "script_ready": true,
+      "url": null,
+      "blocker": "No hi-IN TTS voice installed locally (SAPI/WinRT OneCore), VAKYAM_API_KEY unset, edge-tts/ffmpeg absent. Per spec, English voice is never substituted for Hindi."
+    }
+  },
+  "review_status": "needs_review",
+  "prompt_file": "content/history/prompts/history_chapter_05_s06.txt"
+}
