@@ -129,8 +129,8 @@ def book(subject: str, cid: str, user=Depends(require_user)):
 
 @router.get("/audio/{key}")
 def audio(key: str, user=Depends(require_user)):
-    # Strict allowlist prevents any path traversal; supports History, Math, and English EN-IN tracks.
-    if not re.fullmatch(r"(history|mathematics|english)_chapter_\d\d_s\d\d(\.en)?", key):
+    # Strict allowlist prevents any path traversal; supports History, Math, English, and Marathi tracks.
+    if not re.fullmatch(r"(history|mathematics|english|marathi)_chapter_\d\d_s\d\d(\.en)?", key):
         raise HTTPException(404)
     path = (AUDIO / (key + ".wav")).resolve()
     if not path.is_relative_to(AUDIO.resolve()) or not path.is_file():
@@ -160,7 +160,7 @@ def lesson(cid: str, user=Depends(require_student)):
         status="Draft · teacher review pending" if not state["reviewed"] else "Reviewed",
         review_status=c.get("review_status", "needs_review"),
         quiz_count=c.get("quiz_count", len(c["checkpoints"]) or 10),
-        captions_language="en-IN",
+        captions_language="mr-IN" if sub == "marathi" else "en-IN",
         progress=state,
         video=video,
         scenes=[

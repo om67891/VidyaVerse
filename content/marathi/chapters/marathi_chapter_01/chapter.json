@@ -1,0 +1,180 @@
+{
+  "schema_version": "1.0",
+  "subject_id": "marathi",
+  "chapter_id": "marathi_chapter_01",
+  "number": 1,
+  "title": "प्रकाशातले तारे तुम्ही",
+  "poet": "उमाकांत काणेकर",
+  "printed_pages": "1",
+  "source_note": "शिकू मराठी आनंदाने, इयत्ता चौथी, कविता १, पृष्ठ १.",
+  "learning_objective": "‘प्रकाशातले तारे तुम्ही’ या कवितेचा आनंद घेणे, सोपा अर्थ व भावार्थ समजणे, आणि अडचणींत धीर ठेवून एकमेकांना मदत करण्याचा संदेश आत्मसात करणे.",
+  "scene_count": 6,
+  "quiz_count": 10,
+  "review_status": "needs_review",
+  "scenes": [
+    {
+      "scene_id": "marathi_chapter_01_s01",
+      "chapter_id": "marathi_chapter_01",
+      "order": 1,
+      "title": "हसा, मुलांनो हसा ध्रुवपद",
+      "alt_text": "हसा, मुलांनो हसा — प्रकाशातले तारे तुम्ही",
+      "narration_en": "प्रकाशातले तारे तुम्ही, अंधारावर रुसा\nहसा, मुलांनो हसा ॥धृ॥\n\nसोपा अर्थ तारे जसे अंधार दूर करतात, तसे मुलांचे हसू उदासी दूर करते.",
+      "captions": [
+        {
+          "beat_id": "marathi_chapter_01_s01_b01",
+          "order": 1,
+          "text": "प्रकाशातले तारे तुम्ही, अंधारावर रुसा\nहसा, मुलांनो हसा ॥धृ॥\n\nसोपा अर्थ तारे जसे अंधार दूर करतात, तसे मुलांचे हसू उदासी दूर करते.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "mr-IN",
+      "estimated_duration_seconds": 18,
+      "review_status": "needs_review"
+    },
+    {
+      "scene_id": "marathi_chapter_01_s02",
+      "chapter_id": "marathi_chapter_01",
+      "order": 2,
+      "title": "फुलराणीची हाक कडवे १",
+      "alt_text": "फुलराणीची हाक — खेळ खेळती वारा पाणी",
+      "narration_en": "तुम्हां बोलवी ती फुलराणी\nखेळ खेळती वारा पाणी\nआनंदाच्या शिखरावरती, खुशाल जाऊन बसा ॥१॥\n\nसोपा अर्थ फुलराणी हाक मारते. वाऱ्याने पाण्यावर तरंग उठतात. हा खेळ पाहून मन आनंदाने भरून जाते. हेच आनंदाचे शिखर!",
+      "captions": [
+        {
+          "beat_id": "marathi_chapter_01_s02_b01",
+          "order": 1,
+          "text": "तुम्हां बोलवी ती फुलराणी\nखेळ खेळती वारा पाणी\nआनंदाच्या शिखरावरती, खुशाल जाऊन बसा ॥१॥\n\nसोपा अर्थ फुलराणी हाक मारते. वाऱ्याने पाण्यावर तरंग उठतात. हा खेळ पाहून मन आनंदाने भरून जाते. हेच आनंदाचे शिखर!",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "mr-IN",
+      "estimated_duration_seconds": 22,
+      "review_status": "needs_review"
+    },
+    {
+      "scene_id": "marathi_chapter_01_s03",
+      "chapter_id": "marathi_chapter_01",
+      "order": 3,
+      "title": "हसू आणि चांगुलपणा कडवे २",
+      "alt_text": "हसू आणि चांगुलपणा — भारतभूच्या आदर्शांचा मनी उमटु दे ठसा",
+      "narration_en": "रडणे हा ना धर्म आपुला\nहसण्यासाठी जन्म घेतला\nभारतभूच्या आदर्शांचा, मनी उमटु दे ठसा ॥२॥\n\nसोपा अर्थ अडचण आली तरी धीर धरून पुन्हा हसू या. प्रेमाने वागून आणि एकमेकांना मदत करून आपल्या देशाचे आदर्श जपू या.",
+      "captions": [
+        {
+          "beat_id": "marathi_chapter_01_s03_b01",
+          "order": 1,
+          "text": "रडणे हा ना धर्म आपुला\nहसण्यासाठी जन्म घेतला\nभारतभूच्या आदर्शांचा, मनी उमटु दे ठसा ॥२॥\n\nसोपा अर्थ अडचण आली तरी धीर धरून पुन्हा हसू या. प्रेमाने वागून आणि एकमेकांना मदत करून आपल्या देशाचे आदर्श जपू या.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "mr-IN",
+      "estimated_duration_seconds": 22,
+      "review_status": "needs_review"
+    },
+    {
+      "scene_id": "marathi_chapter_01_s04",
+      "chapter_id": "marathi_chapter_01",
+      "order": 4,
+      "title": "नव्या दिवसाची हाक कडवे ३",
+      "alt_text": "नव्या दिवसाची हाक — उगवता सूर्य अरुण",
+      "narration_en": "सर्व मागचा विसरा गुंता\nअरे उद्याच्या नकोत चिंता\nबघा, अरुण तो बाळांनो रे, तुम्हां खुणवितो कसा ॥३॥\n\nसोपा अर्थ ‘अरुण’ म्हणजे उगवता सूर्य. तो जणू म्हणतो, “कालचे दुःख विसरा. उद्याची चिंता सोडा. आजचा दिवस हसत सुरू करा!”",
+      "captions": [
+        {
+          "beat_id": "marathi_chapter_01_s04_b01",
+          "order": 1,
+          "text": "सर्व मागचा विसरा गुंता\nअरे उद्याच्या नकोत चिंता\nबघा, अरुण तो बाळांनो रे, तुम्हां खुणवितो कसा ॥३॥\n\nसोपा अर्थ ‘अरुण’ म्हणजे उगवता सूर्य. तो जणू म्हणतो, “कालचे दुःख विसरा. उद्याची चिंता सोडा. आजचा दिवस हसत सुरू करा!”",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "mr-IN",
+      "estimated_duration_seconds": 22,
+      "review_status": "needs_review"
+    },
+    {
+      "scene_id": "marathi_chapter_01_s05",
+      "chapter_id": "marathi_chapter_01",
+      "order": 5,
+      "title": "कवितेचा भावार्थ",
+      "alt_text": "कवितेचा भावार्थ — मुलांच्या हसण्याने सगळ्यांची मने उजळतात",
+      "narration_en": "मुलांच्या हसण्याने सगळ्यांची मने उजळतात.\nनिसर्गात रमू या, एकमेकांना मदत करू या आणि आनंद वाटू या.",
+      "captions": [
+        {
+          "beat_id": "marathi_chapter_01_s05_b01",
+          "order": 1,
+          "text": "मुलांच्या हसण्याने सगळ्यांची मने उजळतात.\nनिसर्गात रमू या, एकमेकांना मदत करू या आणि आनंद वाटू या.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "mr-IN",
+      "estimated_duration_seconds": 16,
+      "review_status": "needs_review"
+    },
+    {
+      "scene_id": "marathi_chapter_01_s06",
+      "chapter_id": "marathi_chapter_01",
+      "order": 6,
+      "title": "कवितेचा संदेश",
+      "alt_text": "कवितेचा संदेश — आज हसत नवी सुरुवात करू या",
+      "narration_en": "कालचे दुःख आणि उद्याची चिंता बाजूला ठेवू या.\nआज हसत नवी सुरुवात करू या आणि मित्रांनाही धीर देऊ या.",
+      "captions": [
+        {
+          "beat_id": "marathi_chapter_01_s06_b01",
+          "order": 1,
+          "text": "कालचे दुःख आणि उद्याची चिंता बाजूला ठेवू या.\nआज हसत नवी सुरुवात करू या आणि मित्रांनाही धीर देऊ या.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "mr-IN",
+      "estimated_duration_seconds": 16,
+      "review_status": "needs_review"
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "marathi_chapter_01_q01",
+      "after_scene": 5,
+      "question": "कवीने मुलांना ‘तारे’ का म्हटले आहे?",
+      "options": [
+        {
+          "id": "marathi_chapter_01_q01_o1",
+          "text": "अ) त्यांना रात्री तारे मोजायला आवडतात."
+        },
+        {
+          "id": "marathi_chapter_01_q01_o2",
+          "text": "ब) त्यांच्या हसण्याने इतरांनाही आनंद मिळतो."
+        },
+        {
+          "id": "marathi_chapter_01_q01_o3",
+          "text": "क) त्यांना आकाशात उडावेसे वाटते."
+        }
+      ],
+      "correct_option_id": "marathi_chapter_01_q01_o2",
+      "feedback": "मुलांच्या हसण्याने इतरांनाही आनंद मिळतो."
+    },
+    {
+      "id": "marathi_chapter_01_q02",
+      "after_scene": 6,
+      "question": "तुझ्या मित्राची कागदी होडी फाटली. तू त्याला काय म्हणशील?",
+      "options": [
+        {
+          "id": "marathi_chapter_01_q02_o1",
+          "text": "अ) “चल, आपण दोघे मिळून नवी होडी बनवू या!”"
+        },
+        {
+          "id": "marathi_chapter_01_q02_o2",
+          "text": "ब) “पुन्हा होडी फाटली तर? आता खेळच नको!”"
+        },
+        {
+          "id": "marathi_chapter_01_q02_o3",
+          "text": "क) “कालही तुझी होडी अशीच फाटली होती.”"
+        }
+      ],
+      "correct_option_id": "marathi_chapter_01_q02_o1",
+      "feedback": "नवी होडी बनवताना मित्राला धीर मिळतो आणि दोघे पुन्हा खेळू शकतात."
+    }
+  ]
+}

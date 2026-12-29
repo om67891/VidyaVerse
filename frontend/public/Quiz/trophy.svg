@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 180" width="220" height="180" fill="none">
+  <defs>
+    <linearGradient id="cupGold" x1="65" y1="16" x2="155" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF2A8"/>
+      <stop offset="28%" stop-color="#FFD24C"/>
+      <stop offset="68%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+    <linearGradient id="cupRim" x1="60" y1="18" x2="160" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF9CC"/>
+      <stop offset="50%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#92400E"/>
+    </linearGradient>
+    <linearGradient id="handleGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE68C"/>
+      <stop offset="100%" stop-color="#C96A04"/>
+    </linearGradient>
+    <linearGradient id="baseGold" x1="76" y1="126" x2="144" y2="168" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE58F"/>
+      <stop offset="50%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#78350F"/>
+    </linearGradient>
+    <linearGradient id="leafGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+    <filter id="tShadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#FFD16D" flood-opacity="0.35"/>
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#050B16" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+  <g filter="url(#tShadow)">
+    <!-- Subtle Laurel Leaves -->
+    <g fill="url(#leafGold)" stroke="#92400E" stroke-width="1">
+      <path d="M58 104c-14-12-16-28-10-40 9 7 16 22 10 40z"/>
+      <path d="M68 118c-16-6-22-18-20-31 11 4 21 15 20 31z"/>
+      <path d="M84 128c-14-1-25-9-28-21 12-1 25 6 28 21z"/>
+      <path d="M162 104c14-12 16-28 10-40-9 7-16 22-10 40z"/>
+      <path d="M152 118c16-6 22-18 20-31-11 4-21 15-20 31z"/>
+      <path d="M136 128c14-1 25-9 28-21-12-1-25 6-28 21z"/>
+    </g>
+    <!-- Handles -->
+    <path d="M72 34 C38 30 38 78 76 80" stroke="url(#handleGold)" stroke-width="10" stroke-linecap="round" fill="none"/>
+    <path d="M148 34 C182 30 182 78 144 80" stroke="url(#handleGold)" stroke-width="10" stroke-linecap="round" fill="none"/>
+    <path d="M72 34 C44 31 44 74 76 76" stroke="#FFF6C5" stroke-opacity="0.55" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+    <path d="M148 34 C176 31 176 74 144 76" stroke="#FFF6C5" stroke-opacity="0.55" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+    <!-- Stem & Pedestal -->
+    <path d="M98 108 H122 L126 132 H94 Z" fill="url(#cupGold)" stroke="#92400E" stroke-width="1.5"/>
+    <rect x="82" y="130" width="56" height="10" rx="5" fill="url(#cupRim)" stroke="#92400E" stroke-width="1.5"/>
+    <path d="M74 142 H146 L152 162 H68 Z" fill="url(#baseGold)" stroke="#78350F" stroke-width="1.8" stroke-linejoin="round"/>
+    <rect x="82" y="146" width="56" height="10" rx="3" fill="#FFF2B2" fill-opacity="0.22"/>
+    <!-- Main Cup -->
+    <path d="M64 24 H156 L150 70 C147 96 130 112 110 112 C90 112 73 96 70 70 Z" fill="url(#cupGold)" stroke="#92400E" stroke-width="2"/>
+    <ellipse cx="110" cy="24" rx="46" ry="7" fill="url(#cupRim)" stroke="#92400E" stroke-width="1.8"/>
+    <ellipse cx="110" cy="24" rx="38" ry="4" fill="#A16207"/>
+    <!-- Glossy Reflection -->
+    <path d="M78 34 L82 68 C84 82 90 92 98 98 C84 94 76 80 74 66 L71 34 Z" fill="#FFFFFF" fill-opacity="0.38"/>
+    <!-- Center Emblem Star -->
+    <path d="M110 42 L116.5 55.2 L131 57.3 L120.5 67.5 L123 82 L110 75.1 L97 82 L99.5 67.5 L89 57.3 L103.5 55.2 Z" fill="#FFF7C2" stroke="#B45309" stroke-width="1.6" stroke-linejoin="round"/>
+  </g>
+</svg>

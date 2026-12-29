@@ -1,13 +1,46 @@
 "use client";
 import { useState, useContext, useRef, useEffect, useCallback } from "react";
-import { Play, Pause, RotateCcw, ChevronLeft, ChevronRight, Maximize, ClosedCaption, MessagesSquare, Check, Trophy, Volume2 } from "lucide-react";
+import { Play, Pause, RotateCcw, ChevronLeft, ChevronRight, Maximize, ClosedCaption, MessagesSquare, Check, Trophy, Volume2, Loader2 } from "lucide-react";
 import Image from "next/image";
 import { api } from "@/lib/api";
+import { fetchVakyamAudio } from "@/lib/vakyamTts";
 import { ChatContext, useFetch, nameOf } from "./Learning";
 import ChapterQuizRunner from "./ChapterQuizRunner";
+import StoryQuiz from "./StoryQuiz";
 import SubjectVisuals from "./SubjectVisuals";
+import { useAuth } from "@/components/auth/AuthContext";
+import { STORY_QUIZZES } from "@/data/marathiChapter01Quiz";
 import type { Std4QuizAttempt } from "@/types/contracts";
 import { notifyQuizLockChanged } from "@/components/QuizLockBanner";
+
+const SUBJECT_DEFAULT_VOICE_PERSONA: Record<string, string> = {
+  history: "jijamata",
+  marathi: "marathi_tutor",
+  mathematics: "maths_guide",
+  english: "english_tutor",
+  evs1: "evs1_guide",
+};
+
+const HISTORY_VOICE_OPTIONS: Array<{ id: string; label: string }> = [
+  { id: "jijamata", label: "Jijamata (Vidya)" },
+  { id: "shivaji_maharaj", label: "Shivaji Maharaj (Vikram)" },
+  { id: "shahaji_raje", label: "Shahaji Raje (Mohan)" },
+  { id: "tanaji_malusare", label: "Tanaji Malusare (Yash)" },
+  { id: "baji_prabhu_deshpande", label: "Baji Prabhu (Anand)" },
+];
+
+const PERSONA_VOICE_LABELS: Record<string, string> = {
+  jijamata: "Vidya",
+  shivaji_maharaj: "Vikram",
+  shahaji_raje: "Mohan",
+  tanaji_malusare: "Yash",
+  baji_prabhu_deshpande: "Anand",
+  marathi_tutor: "Kiran",
+  maths_guide: "Amit",
+  english_tutor: "Archana",
+  evs1_guide: "Kavya",
+  global_guide: "Vikram",
+};
 
 type Progress = { visited: string[]; done: string[]; last: string; unlocked: boolean; reviewed: boolean };
 type Cue = { beat_id: string; start_ms: number; end_ms: number };
@@ -67,6 +100,8 @@ export default function Reader({ cid, subject = "history" }: { cid: string; subj
 }
 
 function Player({ book, defaultSubject = "history" }: { book: Lesson; defaultSubject?: string }) {
+  const { user } = useAuth();
+  const storyQuiz = STORY_QUIZZES[book.id] || null;
   const bookSubject = book.subject_id || defaultSubject || "history";
   const subjectLabel = nameOf(bookSubject);
   const url = "/api/reader/lesson/" + book.id;
@@ -91,8 +126,18 @@ function Player({ book, defaultSubject = "history" }: { book: Lesson; defaultSub
   const [quizLoading, setQuizLoading] = useState(false);
   const [brokenImg, setBrokenImg] = useState<Record<string, boolean>>({});
   const [brokenAudio, setBrokenAudio] = useState<Record<string, boolean>>({});
+  const [voicePersonaId, setVoicePersonaId] = useState<string>(
+    SUBJECT_DEFAULT_VOICE_PERSONA[bookSubject] || "global_guide"
+  );
+  const [vakyamUrls, setVakyamUrls] = useState<Record<string, string>>({});
+  const [vakyamLoading, setVakyamLoading] = useState(false);
+  const [storyQuizOpen, setStoryQuizOpen] = useState(false);
+  const [storyQuizMuted, setStoryQuizMuted] = useState(false);
 
   const audioRef = useRef<HTMLAudioElement>(null);
+  const vakyamAbortRef = useRef<AbortController | null>(null);
+  const vakyamUrlsRef = useRef<Map<string, string>>(new Map());
+  const pendingVakyamAutoPlayRef = useRef(false);
   const panelRef = useRef<HTMLDivElement>(null);
   const stripRef = useRef<HTMLDivElement>(null);
   const saveQueueRef = useRef(Promise.resolve());
@@ -104,10 +149,27 @@ function Player({ book, defaultSubject = "history" }: { book: Lesson; defaultSub
   const scene = book.scenes[i];
   const question = book.checks.find((q) => q.after_scene === i + 1);
   const isLast = i === book.scenes.length - 1;
+  const isMarathiBook = bookSubject === "marathi";
+  const effectiveLang: "en" | "hi" | "mr" =
+    isMarathiBook && audioLang === "en" ? "mr" : audioLang;
+  const vakyamKey = `${scene.id}:${effectiveLang}:${voicePersonaId}`;
+  const vakyamAudioUrl = vakyamUrls[vakyamKey] || null;
   const hasEnAudio = Boolean(scene.audio) && !brokenAudio[scene.id];
-  const hasHiAudio = Boolean(scene.audio_hi?.url);
-  const effectiveAudioUrl = audioLang === "hi" && hasHiAudio ? scene.audio_hi!.url : hasEnAudio ? scene.audio : null;
+  const hasHiAudio = Boolean(scene.audio_hi?.url || scene.narration_hi);
+  // Prefer generated Vakyam AI narration (per-persona tone); fall back to static WAV if any exists and user hasn't requested Vakyam.
+  const effectiveAudioUrl =
+    vakyamAudioUrl || (audioLang === "hi" && scene.audio_hi?.url ? scene.audio_hi.url : !isMarathiBook && hasEnAudio ? scene.audio : null);
   const playing = pstate === "playing";
+  const voiceLabel = PERSONA_VOICE_LABELS[voicePersonaId] || "Vikram";
+
+  useEffect(() => {
+    const cache = vakyamUrlsRef.current;
+    return () => {
+      vakyamAbortRef.current?.abort();
+      cache.forEach((u) => URL.revokeObjectURL(u));
+      cache.clear();
+    };
+  }, []);
   const allDone = state.done.length >= book.scenes.length;
   const unfinishedIndices = book.scenes
     .map((s, idx) => (state.done.includes(s.id) ? -1 : idx))
@@ -132,6 +194,11 @@ function Player({ book, defaultSubject = "history" }: { book: Lesson; defaultSub
   const pauseAudio = useCallback((showResume = false) => {
     genRef.current += 1;
     pendingPlayRef.current = false;
+    if (vakyamAbortRef.current) {
+      vakyamAbortRef.current.abort();
+      vakyamAbortRef.current = null;
+      setVakyamLoading(false);
+    }
     const el = audioRef.current;
     if (el && !el.paused) el.pause();
     setPstate((prev) => (prev === "playing" || prev === "advancing" ? "paused" : prev));
@@ -142,6 +209,11 @@ function Player({ book, defaultSubject = "history" }: { book: Lesson; defaultSub
     (n: number, resumeAuto = false) => {
       if (n < 0 || n >= book.scenes.length) return;
       genRef.current += 1;
+      if (vakyamAbortRef.current) {
+        vakyamAbortRef.current.abort();
+        vakyamAbortRef.current = null;
+        setVakyamLoading(false);
+      }
       audioRef.current?.pause();
       setVideoOpen(false);
       setShowCheck(false);
@@ -209,15 +281,18 @@ function Player({ book, defaultSubject = "history" }: { book: Lesson; defaultSub
       if (isLast) {
         setPstate("story_finished");
         setBeatIdx(-1);
+        if (storyQuiz && auto) {
+          setStoryQuizOpen(true);
+        }
         return;
       }
-      if (auto && hasEnAudio) {
+      if (auto && (hasEnAudio || Boolean(vakyamAudioUrl))) {
         goTo(i + 1, true);
       } else {
         setPstate("ready");
       }
     },
-    [auto, goTo, hasEnAudio, i, isLast, saveProgress, scene]
+    [auto, goTo, hasEnAudio, i, isLast, saveProgress, scene, storyQuiz, vakyamAudioUrl]
   );
 
   // Scene change effect: record visited, apply playbackRate + pitch preservation, honor pending auto-advance.
@@ -331,6 +406,133 @@ function Player({ book, defaultSubject = "history" }: { book: Lesson; defaultSub
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const generateAndPlayVakyam = useCallback(async () => {
+    if (vakyamAbortRef.current) {
+      vakyamAbortRef.current.abort();
+      vakyamAbortRef.current = null;
+    }
+    const existing = vakyamUrlsRef.current.get(vakyamKey);
+    if (existing) {
+      setVakyamUrls((prev) => (prev[vakyamKey] ? prev : { ...prev, [vakyamKey]: existing }));
+      const el = audioRef.current;
+      if (el) {
+        const tok = ++genRef.current;
+        el.playbackRate = speed;
+        el.play()
+          .then(() => {
+            if (genRef.current === tok) {
+              setShowResumeBanner(false);
+              setPstate("playing");
+            }
+          })
+          .catch(() => {
+            if (genRef.current === tok) setPstate("autoplay_blocked");
+          });
+      }
+      return;
+    }
+
+    const spokenParts = [
+      scene.title.replace(/\s+/g, " "),
+      audioLang === "hi" && scene.narration_hi ? scene.narration_hi : scene.text,
+    ];
+    if (isMarathiBook && question?.question) {
+      spokenParts.push(`प्रश्न: ${question.question}`);
+    }
+    const spokenText = spokenParts.filter(Boolean).join(". ");
+
+    const ac = new AbortController();
+    vakyamAbortRef.current = ac;
+    setVakyamLoading(true);
+    setNote(`Generating explanation with Vakyam AI (${voiceLabel})…`);
+    try {
+      const playback = await fetchVakyamAudio({
+        text: spokenText,
+        personaId: voicePersonaId,
+        language: effectiveLang,
+        signal: ac.signal,
+      });
+      if (ac.signal.aborted) {
+        playback.dispose();
+        return;
+      }
+      playback.audio.pause();
+      playback.audio.src = "";
+      vakyamUrlsRef.current.set(vakyamKey, playback.objectUrl);
+      pendingVakyamAutoPlayRef.current = true;
+      setVakyamUrls((prev) => ({ ...prev, [vakyamKey]: playback.objectUrl }));
+      setNote("");
+    } catch (err) {
+      if (ac.signal.aborted) return;
+      setNote(err instanceof Error ? err.message : "Could not generate Vakyam AI narration.");
+      setPstate("media_error");
+    } finally {
+      if (vakyamAbortRef.current === ac) vakyamAbortRef.current = null;
+      setVakyamLoading(false);
+    }
+  }, [audioLang, effectiveLang, isMarathiBook, question, scene.narration_hi, scene.text, scene.title, speed, vakyamKey, voiceLabel, voicePersonaId]);
+
+  useEffect(() => {
+    if (!vakyamAudioUrl || !pendingVakyamAutoPlayRef.current) return;
+    pendingVakyamAutoPlayRef.current = false;
+    const el = audioRef.current;
+    if (!el) return;
+    const tok = ++genRef.current;
+    el.playbackRate = speed;
+    if ("preservesPitch" in el) (el as HTMLAudioElement & { preservesPitch: boolean }).preservesPitch = true;
+    el.play()
+      .then(() => {
+        if (genRef.current === tok) {
+          setShowResumeBanner(false);
+          setPstate("playing");
+        }
+      })
+      .catch(() => {
+        if (genRef.current === tok) setPstate("autoplay_blocked");
+      });
+  }, [vakyamAudioUrl, speed]);
+
+  useEffect(() => {
+    if (!storyQuiz || !isLast) return;
+    [storyQuiz.assets.storybook, storyQuiz.assets.valley, storyQuiz.assets.celebration].forEach((src) => {
+      const img = new window.Image();
+      img.src = src;
+    });
+  }, [isLast, storyQuiz]);
+
+  const openStoryQuiz = useCallback(() => {
+    pauseAudio(false);
+    setVideoOpen(false);
+    setShowCheck(false);
+    saveProgress(scene, true);
+    setStoryQuizOpen(true);
+  }, [pauseAudio, saveProgress, scene]);
+
+  if (storyQuiz && storyQuizOpen) {
+    return (
+      <section className="reading">
+        <div ref={panelRef} className="player" style={{ padding: 0 }}>
+          <StoryQuiz
+            definition={storyQuiz}
+            learnerKey={user?.user_id || "guest"}
+            initialMuted={storyQuizMuted}
+            onMutedChange={setStoryQuizMuted}
+            panelRef={panelRef}
+            onBackToLesson={() => {
+              genRef.current += 1;
+              setStoryQuizOpen(false);
+            }}
+            onReplayPoem={() => {
+              genRef.current += 1;
+              setStoryQuizOpen(false);
+              goTo(0, false);
+            }}
+          />
+        </div>
+      </section>
+    );
+  }
+
   if (attempt) {
     return (
       <div className="legacy">
@@ -352,6 +554,9 @@ function Player({ book, defaultSubject = "history" }: { book: Lesson; defaultSub
     );
   }
 
+  const isMarathi = bookSubject === "marathi";
+  const marathiDigit = (n: number) => String(n).replace(/\d/g, (d) => "०१२३४५६७८९"[Number(d)]);
+  const slideLabel = isMarathi ? `स्लाइड ${marathiDigit(i + 1)}` : `Scene ${i + 1}`;
   const displayDurSec = durSec > 0 ? durSec : scene.timing_en?.duration_ms ? scene.timing_en.duration_ms / 1000 : 0;
   const nextScene = book.scenes[i + 1];
   const hasVisual = Boolean(scene.visual_type && scene.visual_data);
@@ -361,28 +566,31 @@ function Player({ book, defaultSubject = "history" }: { book: Lesson; defaultSub
   const activeToken = genRef.current;
 
   function togglePlay() {
-    const el = audioRef.current;
-    if (!el) return;
     setVideoOpen(false);
-    if (!el.paused) {
-      pauseAudio(false);
+    const el = audioRef.current;
+    if (el && effectiveAudioUrl) {
+      if (!el.paused) {
+        pauseAudio(false);
+        return;
+      }
+      const tok = ++genRef.current;
+      el.playbackRate = speed;
+      el.play()
+        .then(() => {
+          if (genRef.current === tok) {
+            setShowResumeBanner(false);
+            setPstate("playing");
+          }
+        })
+        .catch(() => {
+          if (genRef.current === tok) {
+            setPstate("autoplay_blocked");
+            setNote("Press Play to start audio narration.");
+          }
+        });
       return;
     }
-    const tok = ++genRef.current;
-    el.playbackRate = speed;
-    el.play()
-      .then(() => {
-        if (genRef.current === tok) {
-          setShowResumeBanner(false);
-          setPstate("playing");
-        }
-      })
-      .catch(() => {
-        if (genRef.current === tok) {
-          setPstate("autoplay_blocked");
-          setNote("Press Play to start audio narration.");
-        }
-      });
+    void generateAndPlayVakyam();
   }
 
   return (
@@ -419,11 +627,11 @@ function Player({ book, defaultSubject = "history" }: { book: Lesson; defaultSub
             </div>
           )}
           {cc && (imgUrl || hasVisual) && (
-            <div className="caption" aria-live="polite">
+            <div className="caption" aria-live="polite" style={{ whiteSpace: "pre-line" }}>
               <strong>
-                Scene {i + 1} · {scene.title}
+                {slideLabel} · {scene.title}
               </strong>
-              {activeCaption}
+              {isMarathi ? scene.text : activeCaption}
             </div>
           )}
           <button
@@ -441,7 +649,7 @@ function Player({ book, defaultSubject = "history" }: { book: Lesson; defaultSub
 
         {effectiveAudioUrl && (
           <audio
-            key={scene.id + ":" + audioLang}
+            key={effectiveAudioUrl}
             ref={audioRef}
             preload="metadata"
             src={effectiveAudioUrl}
@@ -493,38 +701,78 @@ function Player({ book, defaultSubject = "history" }: { book: Lesson; defaultSub
           <button disabled={i === 0} aria-label="Previous scene" onClick={() => goTo(i - 1, false)}>
             <ChevronLeft /> Back
           </button>
-          {effectiveAudioUrl ? (
-            <>
-              <button className="primary" onClick={togglePlay}>
-                {playing ? <Pause /> : <Play />}
-                {playing ? "Pause" : pstate === "autoplay_blocked" ? "Start story" : "Play"}
-              </button>
-              <button
-                aria-label="Replay scene"
-                onClick={() => {
-                  const el = audioRef.current;
-                  if (!el) return;
-                  setVideoOpen(false);
-                  el.currentTime = 0;
-                  setCurSec(0);
-                  setBeatIdx(0);
-                  const tok = ++genRef.current;
-                  el.play()
-                    .then(() => {
-                      if (genRef.current === tok) setPstate("playing");
-                    })
-                    .catch(() => setPstate("autoplay_blocked"));
-                }}
-              >
-                <RotateCcw />
-              </button>
-            </>
-          ) : (
-            <span>Read-only · audio pending</span>
-          )}
-          <button disabled={isLast} onClick={() => goTo(i + 1, false)}>
-            Next <ChevronRight />
+          <button className="primary" disabled={vakyamLoading} onClick={togglePlay} data-testid="slide-vakyam-play">
+            {vakyamLoading ? <Loader2 size={16} className="animate-spin" /> : playing ? <Pause /> : <Play />}
+            {vakyamLoading
+              ? "Explaining…"
+              : playing
+              ? "Pause"
+              : effectiveAudioUrl
+              ? pstate === "autoplay_blocked"
+                ? "Start story"
+                : "Play"
+              : "Explain"}
           </button>
+          {effectiveAudioUrl && (
+            <button
+              aria-label="Replay scene"
+              onClick={() => {
+                const el = audioRef.current;
+                if (!el) return;
+                setVideoOpen(false);
+                el.currentTime = 0;
+                setCurSec(0);
+                setBeatIdx(0);
+                const tok = ++genRef.current;
+                el.play()
+                  .then(() => {
+                    if (genRef.current === tok) setPstate("playing");
+                  })
+                  .catch(() => setPstate("autoplay_blocked"));
+              }}
+            >
+              <RotateCcw />
+            </button>
+          )}
+          {isLast && storyQuiz ? (
+            <button
+              type="button"
+              className="primary"
+              data-testid="enter-story-quiz-btn"
+              onClick={openStoryQuiz}
+              style={{
+                background: "linear-gradient(180deg, #FFE38F 0%, #FFAD31 100%)",
+                color: "#162135",
+                borderColor: "#FFF3C1",
+                fontWeight: 800,
+              }}
+            >
+              प्रश्नमंजुषा <ChevronRight />
+            </button>
+          ) : (
+            <button disabled={isLast} onClick={() => goTo(i + 1, false)}>
+              Next <ChevronRight />
+            </button>
+          )}
+          {bookSubject === "history" && (
+            <select
+              aria-label="Narrator persona voice"
+              value={voicePersonaId}
+              onChange={(e) => {
+                pauseAudio(false);
+                setVoicePersonaId(e.target.value);
+              }}
+            >
+              {HISTORY_VOICE_OPTIONS.map((opt) => (
+                <option key={opt.id} value={opt.id}>
+                  Voice: {opt.label}
+                </option>
+              ))}
+            </select>
+          )}
+          {bookSubject !== "history" && (
+            <small title="Vakyam AI persona narrator voice">Voice: {voiceLabel}</small>
+          )}
           {effectiveAudioUrl && (
             <>
               <label>
@@ -547,7 +795,7 @@ function Player({ book, defaultSubject = "history" }: { book: Lesson; defaultSub
               </select>
             </>
           )}
-          <label title={hasHiAudio ? "Switch narration audio language" : "Hindi narration audio pending — Devanagari script is available in transcript below"}>
+          <label title={hasHiAudio ? "Switch narration audio language" : "Hindi script available when present"}>
             <Volume2 size={15} />
             <select
               aria-label="Audio language"
@@ -555,14 +803,14 @@ function Player({ book, defaultSubject = "history" }: { book: Lesson; defaultSub
               onChange={(e) => {
                 const v = e.target.value as "en" | "hi";
                 if (v === "hi" && !hasHiAudio) {
-                  setNote("Hindi audio is not yet generated on this server. Read the Hindi script in the transcript below.");
+                  setNote("Hindi narration is not available for this chapter.");
                   return;
                 }
                 pauseAudio(false);
                 setAudioLang(v);
               }}
             >
-              <option value="en">EN audio</option>
+              <option value="en">{isMarathiBook ? "MR audio" : "EN audio"}</option>
               <option value="hi" disabled={!hasHiAudio}>
                 {hasHiAudio ? "HI audio" : "HI audio (pending)"}
               </option>
@@ -682,24 +930,62 @@ function Player({ book, defaultSubject = "history" }: { book: Lesson; defaultSub
         ))}
       </div>
 
-      <div className="tile">
-        <h3>{scene.title}</h3>
-        <details>
-          <summary>Transcript &amp; source reference (EN / HI script)</summary>
-          <p>{scene.text}</p>
-          {scene.narration_hi && (
-            <div className="hindi-script" lang="hi">
-              <small>Hindi script (audio track pending — English captions stay active during playback)</small>
-              <p>{scene.narration_hi}</p>
-            </div>
-          )}
-          <p>
-            <small>{book.objective}</small>
-          </p>
-          <a href={`/api/reader/book/${bookSubject}/${book.id}`} target="_blank" rel="noreferrer">
-            Open textbook · printed pages {book.pages}
-          </a>
-        </details>
+      <div className="tile" lang={isMarathi ? "mr" : undefined}>
+        <h3>
+          {slideLabel} &nbsp;&nbsp; {scene.title}
+        </h3>
+        {isMarathi ? (
+          <div className="space-y-4">
+            <p style={{ whiteSpace: "pre-line", lineHeight: 1.75 }}>{scene.text}</p>
+            {question && (
+              <div className="pt-3 border-t border-white/15 space-y-2.5">
+                <p>
+                  <strong>{question.question}</strong>
+                </p>
+                <div className="flex flex-col gap-2 items-start">
+                  {question.options.map((o) => (
+                    <button
+                      key={o.id}
+                      type="button"
+                      className="goldline text-left"
+                      onClick={async () => {
+                        try {
+                          const r = await api.request<{ correct: boolean; feedback: string }>(
+                            url + "/check/" + question.id + "/" + o.id,
+                            { method: "POST" }
+                          );
+                          setFeedback((r.correct ? "बरोबर! " : "पुन्हा प्रयत्न करा. ") + r.feedback);
+                        } catch (e) {
+                          setFeedback(String(e));
+                        }
+                      }}
+                    >
+                      {o.text}
+                    </button>
+                  ))}
+                </div>
+                {feedback && <p role="status">{feedback}</p>}
+              </div>
+            )}
+          </div>
+        ) : (
+          <details>
+            <summary>Transcript &amp; source reference (EN / HI script)</summary>
+            <p>{scene.text}</p>
+            {scene.narration_hi && (
+              <div className="hindi-script" lang="hi">
+                <small>Hindi script (audio track pending — English captions stay active during playback)</small>
+                <p>{scene.narration_hi}</p>
+              </div>
+            )}
+            <p>
+              <small>{book.objective}</small>
+            </p>
+            <a href={`/api/reader/book/${bookSubject}/${book.id}`} target="_blank" rel="noreferrer">
+              Open textbook · printed pages {book.pages}
+            </a>
+          </details>
+        )}
         <small>
           {!state.reviewed
             ? "Chapter test awaiting teacher review (does not block story study)"

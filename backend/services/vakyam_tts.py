@@ -12,22 +12,27 @@ import httpx
 
 from backend.config import settings
 
-# Exact voice gender mapping verified against the actual avatar portraits in Vidya-Verse-Avatars/.
-# Female personas use vakyam_female_voice; male personas and everywhere else use vakyam_male_voice.
-FEMALE_PERSONA_IDS: frozenset[str] = frozenset({
-    "jijamata",
-    "english_tutor",
-    "evs1_guide",
-})
+# Per-persona Vakyam AI voice & speaking tone profiles (verified against GET /v1/voices & avatar portraits).
+PERSONA_VOICE_PROFILES: dict[str, dict[str, Any]] = {
+    "jijamata": {"voice": "Vidya", "gender": "female", "speed": 0.92, "tone": "Warm, dignified and reassuring"},
+    "shivaji_maharaj": {"voice": "Vikram", "gender": "male", "speed": 0.95, "tone": "Inspiring, brave and commanding"},
+    "shahaji_raje": {"voice": "Mohan", "gender": "male", "speed": 0.92, "tone": "Calm, wise and stately"},
+    "tanaji_malusare": {"voice": "Yash", "gender": "male", "speed": 1.03, "tone": "Bold, energetic and determined"},
+    "baji_prabhu_deshpande": {"voice": "Anand", "gender": "male", "speed": 0.96, "tone": "Resolute, heroic and steady"},
+    "marathi_tutor": {"voice": "Kiran", "gender": "male", "speed": 0.94, "tone": "Warm, expressive Marathi teacher"},
+    "maths_guide": {"voice": "Amit", "gender": "male", "speed": 0.95, "tone": "Clear, patient and methodical"},
+    "english_tutor": {"voice": "Archana", "gender": "female", "speed": 0.96, "tone": "Friendly, clear and articulate"},
+    "evs1_guide": {"voice": "Kavya", "gender": "female", "speed": 1.00, "tone": "Curious, cheerful and encouraging"},
+    "global_guide": {"voice": "Vikram", "gender": "male", "speed": 0.95, "tone": "Clear, helpful Standard IV guide"},
+}
 
-MALE_PERSONA_IDS: frozenset[str] = frozenset({
-    "shivaji_maharaj",
-    "shahaji_raje",
-    "tanaji_malusare",
-    "baji_prabhu_deshpande",
-    "marathi_tutor",
-    "maths_guide",
-})
+FEMALE_PERSONA_IDS: frozenset[str] = frozenset(
+    pid for pid, p in PERSONA_VOICE_PROFILES.items() if p["gender"] == "female"
+)
+
+MALE_PERSONA_IDS: frozenset[str] = frozenset(
+    pid for pid, p in PERSONA_VOICE_PROFILES.items() if p["gender"] == "male"
+)
 
 LANG_CODE_MAP: dict[str, str] = {
     "en": "en-IN",
@@ -51,14 +56,30 @@ class VakyamTTSError(Exception):
         self.code = code
 
 
-def resolve_voice_for_persona(persona_id: str | None = None) -> tuple[str, str]:
-    """Return (voice_name, voice_gender). Defaults strictly to male voice everywhere else."""
+def resolve_voice_profile(persona_id: str | None = None) -> dict[str, Any]:
+    """Return {voice, gender, speed, tone} for the persona; defaults strictly to male voice elsewhere."""
     clean = (persona_id or "").strip().lower()
     if clean in ("rajmata_jijamata", "jijabai"):
         clean = "jijamata"
-    if clean in FEMALE_PERSONA_IDS:
-        return settings.vakyam_female_voice.strip(), "female"
-    return settings.vakyam_male_voice.strip(), "male"
+    elif clean in ("chhatrapati_shivaji_maharaj", "shivaji"):
+        clean = "shivaji_maharaj"
+    elif clean in ("prakriti_guide",):
+        clean = "evs1_guide"
+    profile = PERSONA_VOICE_PROFILES.get(clean)
+    if profile:
+        return dict(profile)
+    return {
+        "voice": settings.vakyam_male_voice.strip() or "Vikram",
+        "gender": "male",
+        "speed": 0.95,
+        "tone": "Clear, helpful Standard IV guide",
+    }
+
+
+def resolve_voice_for_persona(persona_id: str | None = None) -> tuple[str, str]:
+    """Return (voice_name, voice_gender). Defaults strictly to male voice everywhere else."""
+    p = resolve_voice_profile(persona_id)
+    return str(p["voice"]), str(p["gender"])
 
 
 def resolve_language_code(language: str | None, cleaned_text: str) -> str:
@@ -83,6 +104,7 @@ def clean_text_for_speech(text: str) -> str:
     """Strip Markdown/citations/HTML remnants before sending text to Vakyam AI."""
     s = text or ""
     s = re.sub(r"\[EV[_ -]?\d+\]", " ", s, flags=re.I)
+    s = re.sub(r"॥[^॥]{0,6}॥", "। ", s)
     s = re.sub(r"```[\s\S]*?```", " ", s)
     s = re.sub(r"`([^`]+)`", r"\1", s)
     s = re.sub(r"[#*_>~|]+", " ", s)
@@ -129,10 +151,10 @@ def synthesize_speech(
     text: str,
     persona_id: str | None = None,
     language: str = "en",
-) -> tuple[bytes, str, str, str, str]:
+) -> tuple[bytes, str, str, str, str, float, str]:
     """
     Synthesize MP3 audio strictly via Vakyam AI API.
-    Returns (audio_bytes, media_type, voice_name, voice_gender, bcp47_lang).
+    Returns (audio_bytes, media_type, voice_name, voice_gender, bcp47_lang, speed, tone).
     """
     api_key = settings.vakyam_api_key.strip()
     if not api_key:
@@ -146,16 +168,20 @@ def synthesize_speech(
     if not cleaned:
         raise VakyamTTSError("No readable text provided.", status_code=400, code="empty_text")
 
-    voice, voice_gender = resolve_voice_for_persona(persona_id)
+    profile = resolve_voice_profile(persona_id)
+    voice = str(profile["voice"]).strip()
+    voice_gender = str(profile["gender"])
+    speed = float(profile["speed"])
+    tone = str(profile["tone"])
     if not voice:
         raise VakyamTTSError("Vakyam AI voice name is not configured.", status_code=503, code="voice_missing")
 
     model_id = (settings.vakyam_model_id or "raaga-v1").strip()
     bcp47_lang = resolve_language_code(language, cleaned)
-    cache_key = hashlib.sha256(f"{voice}|{model_id}|{bcp47_lang}|{cleaned}".encode("utf-8")).hexdigest()
+    cache_key = hashlib.sha256(f"{voice}|{model_id}|{bcp47_lang}|{speed:.2f}|{cleaned}".encode("utf-8")).hexdigest()
     cached = _cache_get(cache_key)
     if cached is not None:
-        return cached[0], cached[1], voice, voice_gender, bcp47_lang
+        return cached[0], cached[1], voice, voice_gender, bcp47_lang, speed, tone
 
     base_url = (settings.vakyam_base_url or "https://api.vakyam.ai").rstrip("/")
     url = f"{base_url}/v1/tts/generate"
@@ -166,7 +192,7 @@ def synthesize_speech(
         "language": bcp47_lang,
         "output_format": "mp3",
         "sample_rate": 24000,
-        "speed": 1.0,
+        "speed": speed,
     }
     headers = {
         "Authorization": f"Bearer {api_key}",
@@ -242,4 +268,4 @@ def synthesize_speech(
     fmt = str(body.get("format") or "mp3").lower()
     media_type = "audio/wav" if fmt == "wav" else "audio/mpeg"
     _cache_put(cache_key, (audio_bytes, media_type))
-    return audio_bytes, media_type, voice, voice_gender, bcp47_lang
+    return audio_bytes, media_type, voice, voice_gender, bcp47_lang, speed, tone

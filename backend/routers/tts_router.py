@@ -10,8 +10,9 @@ from backend.schemas_v2 import UserProfile
 from backend.services.auth_service import require_user
 from backend.services.vakyam_tts import (
     FEMALE_PERSONA_IDS,
+    PERSONA_VOICE_PROFILES,
     VakyamTTSError,
-    resolve_voice_for_persona,
+    resolve_voice_profile,
     synthesize_speech,
 )
 
@@ -34,13 +35,14 @@ def tts_status(user: UserProfile = Depends(require_user)) -> dict:
         "male_voice": settings.vakyam_male_voice,
         "female_voice": settings.vakyam_female_voice,
         "female_persona_ids": sorted(FEMALE_PERSONA_IDS),
+        "persona_profiles": PERSONA_VOICE_PROFILES,
     }
 
 
 @router.post("/speak")
 def tts_speak(payload: TTSSpeakRequest, user: UserProfile = Depends(require_user)) -> Response:
     try:
-        audio_bytes, media_type, voice_name, voice_gender, bcp47_lang = synthesize_speech(
+        audio_bytes, media_type, voice_name, voice_gender, bcp47_lang, speed, tone = synthesize_speech(
             text=payload.text,
             persona_id=payload.persona_id,
             language=payload.language,
@@ -59,6 +61,8 @@ def tts_speak(payload: TTSSpeakRequest, user: UserProfile = Depends(require_user
             "X-TTS-Voice": voice_name,
             "X-TTS-Voice-Gender": voice_gender,
             "X-TTS-Language": bcp47_lang,
+            "X-TTS-Speed": f"{speed:.2f}",
+            "X-TTS-Tone": tone,
             "Cache-Control": "private, max-age=3600",
         },
     )
@@ -66,10 +70,12 @@ def tts_speak(payload: TTSSpeakRequest, user: UserProfile = Depends(require_user
 
 @router.get("/voice-for-persona")
 def tts_voice_for_persona(persona_id: str | None = None, user: UserProfile = Depends(require_user)) -> dict:
-    voice_name, gender = resolve_voice_for_persona(persona_id)
+    profile = resolve_voice_profile(persona_id)
     return {
         "persona_id": persona_id,
-        "voice": voice_name,
-        "voice_gender": gender,
+        "voice": profile["voice"],
+        "voice_gender": profile["gender"],
+        "speed": profile["speed"],
+        "tone": profile["tone"],
         "provider": "vakyam",
     }

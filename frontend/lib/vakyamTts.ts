@@ -23,6 +23,8 @@ export interface VakyamPlayback {
   voice: string;
   voiceGender: string;
   language: string;
+  speed: number;
+  tone: string;
   dispose: () => void;
 }
 
@@ -95,6 +97,8 @@ export async function fetchVakyamAudio(params: {
   const voice = res.headers.get("X-TTS-Voice") || "";
   const voiceGender = res.headers.get("X-TTS-Voice-Gender") || "male";
   const language = res.headers.get("X-TTS-Language") || "";
+  const speed = Number(res.headers.get("X-TTS-Speed") || "1") || 1;
+  const tone = res.headers.get("X-TTS-Tone") || "";
 
   let disposed = false;
   const dispose = () => {
@@ -107,5 +111,5 @@ export async function fetchVakyamAudio(params: {
     URL.revokeObjectURL(objectUrl);
   };
 
-  return { audio, objectUrl, voice, voiceGender, language, dispose };
+  return { audio, objectUrl, voice, voiceGender, language, speed, tone, dispose };
 }

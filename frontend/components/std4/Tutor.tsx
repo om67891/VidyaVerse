@@ -4,7 +4,8 @@ import { Send, Plus, X, Sparkles, Square, Lock } from "lucide-react";
 import { api } from "@/lib/api";
 import RichMarkdown from "@/components/RichMarkdown";
 import DiagramBlockRenderer from "@/components/VisualLearning/DiagramBlockRenderer";
-import type { ResponseBlock } from "@/types/contracts";
+import { SpeakTextButton } from "@/components/VoiceControls";
+import type { LanguageCode, ResponseBlock } from "@/types/contracts";
 
 type Guide = { persona_id: string; name: string; avatar_url: string; description?: string };
 type Thread = { conversation_id: string; title: string; persona_id: string };
@@ -17,11 +18,13 @@ type Citation = {
 type Turn = {
   role: string;
   content: string;
+  speaker_persona_id?: string | null;
   error?: boolean;
   blocks?: ResponseBlock[];
   citations?: Citation[];
   suggested_actions?: { label: string; params?: { prompt?: string } }[];
 };
+type VoiceProfileMap = Record<string, { voice: string; gender: string; speed: number; tone: string }>;
 type ChatUiState = "idle" | "sending" | "receiving" | "completed" | "error" | "cancelled";
 
 const HISTORY_GUIDES = ["shivaji_maharaj", "jijamata", "shahaji_raje", "tanaji_malusare"];
@@ -39,6 +42,7 @@ export default function Tutor({ subject, origin, close }: { subject: string; ori
   const [errorMsg, setErrorMsg] = useState("");
   const [uiState, setUiState] = useState<ChatUiState>("idle");
   const [lang, setLang] = useState("en");
+  const [voiceProfiles, setVoiceProfiles] = useState<VoiceProfileMap>({});
 
   const abortRef = useRef<AbortController | null>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -67,6 +71,12 @@ export default function Tutor({ subject, origin, close }: { subject: string; ori
           if (active) setErrorMsg(String(e));
         });
     }
+    api
+      .request<{ persona_profiles?: VoiceProfileMap }>("/api/tts/status")
+      .then((s) => {
+        if (active && s.persona_profiles) setVoiceProfiles(s.persona_profiles);
+      })
+      .catch(() => {});
     api
       .request<{ conversations: Thread[] }>("/api/v2/conversations?chat_scope=subject&subject_id=" + subject)
       .then((r) => {
@@ -153,6 +163,7 @@ export default function Tutor({ subject, origin, close }: { subject: string; ori
     try {
       const r = await api.request<{
         conversation_id: string;
+        speaker_persona_id?: string | null;
         status?: string;
         error_code?: string | null;
         error_message?: string | null;
@@ -212,6 +223,7 @@ export default function Tutor({ subject, origin, close }: { subject: string; ori
           {
             role: "assistant",
             content: md,
+            speaker_persona_id: r.speaker_persona_id || pid,
             blocks: r.blocks || [],
             citations: r.citations || [],
             suggested_actions: r.actions || [],
@@ -296,7 +308,12 @@ export default function Tutor({ subject, origin, close }: { subject: string; ori
           <span className="avatar" style={{ backgroundImage: "url(" + guide.avatar_url + ")" }} />
           <div>
             <strong>{guide.name}</strong>
-            <small>{threadId ? "Guide locked for this chat — click New chat to switch" : "Subject guide"}</small>
+            <small>
+              {threadId ? "Guide locked for this chat — click New chat to switch" : "Subject guide"}
+              {voiceProfiles[guide.persona_id]
+                ? ` · Voice: ${voiceProfiles[guide.persona_id].voice} (${voiceProfiles[guide.persona_id].tone})`
+                : ""}
+            </small>
           </div>
           {threadId && <Lock size={14} style={{ marginLeft: "auto", color: "#f4bc66" }} aria-label="Locked persona" />}
         </div>
@@ -315,7 +332,19 @@ export default function Tutor({ subject, origin, close }: { subject: string; ori
             {m.role === "user" ? (
               m.content
             ) : (
-              <RichMarkdown content={m.content} subjectId={subject} dark />
+              <>
+                <RichMarkdown content={m.content} subjectId={subject} dark />
+                {!m.error && m.content.trim() && (
+                  <div className="mt-2">
+                    <SpeakTextButton
+                      text={m.content}
+                      language={(lang === "hi" || lang === "mr" ? lang : "en") as LanguageCode}
+                      personaId={m.speaker_persona_id || pid || null}
+                      onError={(err) => setErrorMsg(err)}
+                    />
+                  </div>
+                )}
+              </>
             )}
             {!m.error &&
               m.blocks?.filter((b) => b.type !== "text").map((b) => <DiagramBlockRenderer block={b} key={b.block_id} />)}

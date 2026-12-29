@@ -43,10 +43,10 @@ const AVAILABLE_SUBJECTS: SubjectOption[] = [
 export default function FacultyUploadPage() {
   const { user, loading: authLoading } = useAuth();
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [rooms,setRooms] = useState<{classroom_id:string; name:string}[]>([]);
-  const [room,setRoom] = useState("");
+  const [rooms, setRooms] = useState<{ classroom_id: string; name: string }[]>([]);
+  const [room, setRoom] = useState("");
   useEffect(() => {
-    if(user) api.getMyClassrooms().then(r => setRooms(r.classrooms as typeof rooms)).catch(() => setErrorMessage("Could not load classrooms."));
+    if (user) api.getMyClassrooms().then(r => setRooms(r.classrooms as typeof rooms)).catch(() => setErrorMessage("Could not load classrooms."));
   }, [user]);
   // Form State
   const [selectedSubject, setSelectedSubject] = useState<string>("evs1");
@@ -168,7 +168,7 @@ export default function FacultyUploadPage() {
     }
 
     const formData = new FormData();
-    formData.append("classroom_id",room);
+    formData.append("classroom_id", room);
     formData.append("subject_id", selectedSubject);
     formData.append("class_number", String(classNumber));
     formData.append("chapter_number", String(chapterNumber));
@@ -344,9 +344,9 @@ export default function FacultyUploadPage() {
               </h2>
 
               <form onSubmit={handleUploadSubmit} className="space-y-5">
-                <select required aria-label="Classroom" className="p-3 border rounded-xl w-full" value={room} onChange={e=>setRoom(e.target.value)}>
+                <select required aria-label="Classroom" className="p-3 border rounded-xl w-full" value={room} onChange={e => setRoom(e.target.value)}>
                   <option value="">Choose a classroom</option>
-                  {rooms.map(r=><option key={r.classroom_id} value={r.classroom_id}>{r.name}</option>)}
+                  {rooms.map(r => <option key={r.classroom_id} value={r.classroom_id}>{r.name}</option>)}
                 </select>
                 {/* Subject Selector */}
                 <div>
@@ -361,11 +361,10 @@ export default function FacultyUploadPage() {
                           key={sub.id}
                           type="button"
                           onClick={() => handleSubjectChange(sub.id)}
-                          className={`flex items-center gap-2 p-3 rounded-xl border text-left transition-all ${
-                            isSelected
-                              ? "border-indigo-600 bg-indigo-50/60 ring-2 ring-indigo-500/20 shadow-2xs"
-                              : "border-slate-200 hover:border-slate-300 hover:bg-slate-50/50"
-                          }`}
+                          className={`flex items-center gap-2 p-3 rounded-xl border text-left transition-all ${isSelected
+                            ? "border-indigo-600 bg-indigo-50/60 ring-2 ring-indigo-500/20 shadow-2xs"
+                            : "border-slate-200 hover:border-slate-300 hover:bg-slate-50/50"
+                            }`}
                         >
                           <span className="text-xl">{sub.icon}</span>
                           <div className="min-w-0 flex-1">
@@ -446,13 +445,12 @@ export default function FacultyUploadPage() {
                     onDragLeave={() => setDragOver(false)}
                     onDrop={handleDrop}
                     onClick={() => fileInputRef.current?.click()}
-                    className={`border-2 border-dashed rounded-2xl p-6 text-center cursor-pointer transition-all ${
-                      dragOver
-                        ? "border-indigo-600 bg-indigo-50/50 scale-[0.99]"
-                        : file
+                    className={`border-2 border-dashed rounded-2xl p-6 text-center cursor-pointer transition-all ${dragOver
+                      ? "border-indigo-600 bg-indigo-50/50 scale-[0.99]"
+                      : file
                         ? "border-emerald-300 bg-emerald-50/20"
                         : "border-slate-300 hover:border-slate-400 hover:bg-slate-50/50"
-                    }`}
+                      }`}
                   >
                     <input
                       ref={fileInputRef}
@@ -497,11 +495,10 @@ export default function FacultyUploadPage() {
                   <button
                     type="submit"
                     disabled={uploading || !file || !chapterName.trim()}
-                    className={`w-full py-3 px-4 rounded-xl font-bold text-sm text-white flex items-center justify-center gap-2 shadow-sm transition-all ${
-                      uploading || !file || !chapterName.trim()
-                        ? "bg-slate-300 cursor-not-allowed text-slate-500"
-                        : "bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] shadow-indigo-600/20"
-                    }`}
+                    className={`w-full py-3 px-4 rounded-xl font-bold text-sm text-white flex items-center justify-center gap-2 shadow-sm transition-all ${uploading || !file || !chapterName.trim()
+                      ? "bg-slate-300 cursor-not-allowed text-slate-500"
+                      : "bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] shadow-indigo-600/20"
+                      }`}
                   >
                     {uploading ? (
                       <>
@@ -530,13 +527,12 @@ export default function FacultyUploadPage() {
                     Ingestion Pipeline Status
                   </h3>
                   <span
-                    className={`px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 ${
-                      activeResource.processing_status === "indexed"
-                        ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                        : activeResource.processing_status === "failed"
+                    className={`px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 ${activeResource.processing_status === "indexed"
+                      ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                      : activeResource.processing_status === "failed"
                         ? "bg-rose-50 text-rose-700 border border-rose-200"
                         : "bg-indigo-50 text-indigo-700 border border-indigo-200"
-                    }`}
+                      }`}
                   >
                     {activeResource.processing_status === "indexed" ? (
                       <>
@@ -734,13 +730,12 @@ export default function FacultyUploadPage() {
                         </td>
                         <td className="py-3.5 px-3">
                           <span
-                            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold ${
-                              isIndexed
-                                ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                                : res.processing_status === "failed"
+                            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold ${isIndexed
+                              ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                              : res.processing_status === "failed"
                                 ? "bg-rose-50 text-rose-700 border border-rose-200"
                                 : "bg-indigo-50 text-indigo-700 border border-indigo-200"
-                            }`}
+                              }`}
                           >
                             {isIndexed ? (
                               <CheckCircle2 size={11} className="text-emerald-600" />
@@ -752,13 +747,12 @@ export default function FacultyUploadPage() {
                             <span className="capitalize">{res.processing_status}</span>
                           </span>
                           <span
-                            className={`mt-1 inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold capitalize ${
-                              res.review_status === "approved"
-                                ? "bg-teal-50 text-teal-800 border border-teal-200"
-                                : res.review_status === "quarantined" || res.review_status === "revoked"
+                            className={`mt-1 inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold capitalize ${res.review_status === "approved"
+                              ? "bg-teal-50 text-teal-800 border border-teal-200"
+                              : res.review_status === "quarantined" || res.review_status === "revoked"
                                 ? "bg-amber-50 text-amber-800 border border-amber-200"
                                 : "bg-slate-100 text-slate-600 border border-slate-200"
-                            }`}
+                              }`}
                           >
                             Review: {res.review_status || "pending"}
                           </span>
@@ -787,7 +781,7 @@ export default function FacultyUploadPage() {
                                 Approve
                               </button>
                             )}
-                            {res.review_status === "approved" && <button onClick={()=>handleReviewResource(res.resource_id,"revoked")}>Revoke</button>}
+                            {res.review_status === "approved" && <button onClick={() => handleReviewResource(res.resource_id, "revoked")}>Revoke</button>}
                             {res.review_status !== "quarantined" && (
                               <button
                                 onClick={() => handleReviewResource(res.resource_id, "quarantined")}

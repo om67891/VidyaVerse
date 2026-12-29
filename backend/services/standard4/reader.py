@@ -18,10 +18,11 @@ MASTER = ROOT / "backend/content/history.json"
 CONTENT_ROOT = ROOT / "content"
 CONTENT_CH = ROOT / "content/history/chapters"
 PUBLIC = ROOT / "frontend/public/learning"
-LESSON_ASSETS = ROOT / "frontend/public/lesson-assets/history"
+LESSON_ASSETS_ROOT = ROOT / "frontend/public/lesson-assets"
+LESSON_ASSETS = LESSON_ASSETS_ROOT / "history"
 AUDIO = ROOT / "data/narration"
 
-MULTIMEDIA_SUBJECTS = ("history", "mathematics", "english")
+MULTIMEDIA_SUBJECTS = ("history", "mathematics", "english", "marathi")
 
 
 def validate(master):
@@ -114,7 +115,7 @@ def _load_subject_authored_chapters(subject_id: str) -> dict:
             "learning_objective": doc.get("learning_objective", ""),
             "review_status": doc.get("review_status", "needs_review"),
             "scenes": scenes,
-            "checkpoints": [],
+            "checkpoints": doc.get("checkpoints", []),
             "quiz_count": quiz_count or doc.get("quiz_count", 10),
         }
     return out
@@ -128,7 +129,7 @@ def history_chapters():
 @lru_cache
 def chapters():
     merged = dict(history_chapters())
-    for sub in ("mathematics", "english"):
+    for sub in ("mathematics", "english", "marathi"):
         merged.update(_load_subject_authored_chapters(sub))
     return merged
 
@@ -148,19 +149,19 @@ def revision(c):
 
 
 def artwork_info(s, thumb=False):
-    m = re.fullmatch(r"(history_chapter_\d{2})_s(\d{2,3})", s["id"])
+    m = re.fullmatch(r"((history|mathematics|english|marathi)_chapter_\d{2})_s(\d{2,3})", s["id"])
     if m:
-        cid, num = m.group(1), int(m.group(2))
+        cid, sub_name, num = m.group(1), m.group(2), int(m.group(3))
         sub = (
-            (LESSON_ASSETS / cid / "thumbs" / f"scene_{num:02d}.webp")
+            (LESSON_ASSETS_ROOT / sub_name / cid / "thumbs" / f"scene_{num:02d}.webp")
             if thumb
-            else (LESSON_ASSETS / cid / f"scene_{num:02d}.webp")
+            else (LESSON_ASSETS_ROOT / sub_name / cid / f"scene_{num:02d}.webp")
         )
         if sub.is_file():
             url = (
-                f"/lesson-assets/history/{cid}/thumbs/scene_{num:02d}.webp"
+                f"/lesson-assets/{sub_name}/{cid}/thumbs/scene_{num:02d}.webp"
                 if thumb
-                else f"/lesson-assets/history/{cid}/scene_{num:02d}.webp"
+                else f"/lesson-assets/{sub_name}/{cid}/scene_{num:02d}.webp"
             )
             return url, "new_native"
     if s.get("visual_type"):

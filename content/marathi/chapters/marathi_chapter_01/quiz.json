@@ -1,0 +1,198 @@
+{
+  "schema_version": "1.0",
+  "chapter_id": "marathi_chapter_01",
+  "visibility": "SERVER_ONLY_ANSWER_KEYS",
+  "question_count": 10,
+  "questions": [
+    {
+      "id": "m1_q01",
+      "question_number": 1,
+      "type": "fill_blank",
+      "difficulty": "easy",
+      "prompt": "प्रकाशातले तारे तुम्ही, ______ रुसा",
+      "question": "प्रकाशातले तारे तुम्ही, ______ रुसा",
+      "options": [
+        { "id": "m1_q01_o1", "text": "ढगांवर" },
+        { "id": "m1_q01_o2", "text": "अंधारावर" },
+        { "id": "m1_q01_o3", "text": "वाऱ्यावर" },
+        { "id": "m1_q01_o4", "text": "पावसावर" }
+      ],
+      "correct_option_id": "m1_q01_o2",
+      "correct_index": 1,
+      "explanation": "कवी मुलांना अंधारावर रुसायला आणि हसायला सांगतात.",
+      "feedback": "कवी मुलांना अंधारावर रुसायला आणि हसायला सांगतात.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "m1_q02",
+      "question_number": 2,
+      "type": "fill_blank",
+      "difficulty": "easy",
+      "prompt": "तुम्हां बोलवी ती ______",
+      "question": "तुम्हां बोलवी ती ______",
+      "options": [
+        { "id": "m1_q02_o1", "text": "चिमणी" },
+        { "id": "m1_q02_o2", "text": "मैना" },
+        { "id": "m1_q02_o3", "text": "परी" },
+        { "id": "m1_q02_o4", "text": "फुलराणी" }
+      ],
+      "correct_option_id": "m1_q02_o4",
+      "correct_index": 3,
+      "explanation": "फुलराणी जणू मुलांना निसर्गात खेळायला बोलावते.",
+      "feedback": "फुलराणी जणू मुलांना निसर्गात खेळायला बोलावते.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "m1_q03",
+      "question_number": 3,
+      "type": "fill_blank",
+      "difficulty": "easy",
+      "prompt": "खेळ खेळती ______ पाणी",
+      "question": "खेळ खेळती ______ पाणी",
+      "options": [
+        { "id": "m1_q03_o1", "text": "वारा" },
+        { "id": "m1_q03_o2", "text": "ऊन" },
+        { "id": "m1_q03_o3", "text": "धुके" },
+        { "id": "m1_q03_o4", "text": "पाने" }
+      ],
+      "correct_option_id": "m1_q03_o1",
+      "correct_index": 0,
+      "explanation": "वाऱ्याने पाण्यावर तरंग उठतात. जणू वारा आणि पाणी खेळतात.",
+      "feedback": "वाऱ्याने पाण्यावर तरंग उठतात. जणू वारा आणि पाणी खेळतात.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "m1_q04",
+      "question_number": 4,
+      "type": "fill_blank",
+      "difficulty": "easy",
+      "prompt": "भारतभूच्या ______, मनी उमटु दे ठसा",
+      "question": "भारतभूच्या ______, मनी उमटु दे ठसा",
+      "options": [
+        { "id": "m1_q04_o1", "text": "पर्वतांचा" },
+        { "id": "m1_q04_o2", "text": "सणांचा" },
+        { "id": "m1_q04_o3", "text": "आदर्शांचा" },
+        { "id": "m1_q04_o4", "text": "रंगांचा" }
+      ],
+      "correct_option_id": "m1_q04_o3",
+      "correct_index": 2,
+      "explanation": "आपल्या देशाचे चांगले विचार मुलांच्या मनात रुजावेत, असे कवींना वाटते.",
+      "feedback": "आपल्या देशाचे चांगले विचार मुलांच्या मनात रुजावेत, असे कवींना वाटते.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "m1_q05",
+      "question_number": 5,
+      "type": "fill_blank",
+      "difficulty": "easy",
+      "prompt": "अरे ______ नकोत चिंता",
+      "question": "अरे ______ नकोत चिंता",
+      "options": [
+        { "id": "m1_q05_o1", "text": "कालच्या" },
+        { "id": "m1_q05_o2", "text": "उद्याच्या" },
+        { "id": "m1_q05_o3", "text": "आजच्या" },
+        { "id": "m1_q05_o4", "text": "परवाच्या" }
+      ],
+      "correct_option_id": "m1_q05_o2",
+      "correct_index": 1,
+      "explanation": "पुढे काय होईल याची चिंता करत बसू नये, असे कवी सांगतात.",
+      "feedback": "पुढे काय होईल याची चिंता करत बसू नये, असे कवी सांगतात.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "m1_q06",
+      "question_number": 6,
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "‘आनंदाच्या शिखरावरती’ म्हणजे काय?",
+      "question": "‘आनंदाच्या शिखरावरती’ म्हणजे काय?",
+      "options": [
+        { "id": "m1_q06_o1", "text": "उंच डोंगरावर चढणे" },
+        { "id": "m1_q06_o2", "text": "झाडावर बसणे" },
+        { "id": "m1_q06_o3", "text": "आकाशात उडणे" },
+        { "id": "m1_q06_o4", "text": "खूप आनंद होणे" }
+      ],
+      "correct_option_id": "m1_q06_o4",
+      "correct_index": 3,
+      "explanation": "शिखर म्हणजे सर्वांत उंच जागा. इथे कवी खूप आनंद झाल्याचे सांगतात.",
+      "feedback": "शिखर म्हणजे सर्वांत उंच जागा. इथे कवी खूप आनंद झाल्याचे सांगतात.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "m1_q07",
+      "question_number": 7,
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "कवितेत ‘अरुण’ कोणाला म्हटले आहे?",
+      "question": "कवितेत ‘अरुण’ कोणाला म्हटले आहे?",
+      "options": [
+        { "id": "m1_q07_o1", "text": "उगवत्या सूर्याला" },
+        { "id": "m1_q07_o2", "text": "चमकत्या ताऱ्याला" },
+        { "id": "m1_q07_o3", "text": "वाहत्या वाऱ्याला" },
+        { "id": "m1_q07_o4", "text": "उगवत्या चंद्राला" }
+      ],
+      "correct_option_id": "m1_q07_o1",
+      "correct_index": 0,
+      "explanation": "उगवता सूर्य मुलांना नव्या दिवसाची सुरुवात करायला खुणवतो.",
+      "feedback": "उगवता सूर्य मुलांना नव्या दिवसाची सुरुवात करायला खुणवतो.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "m1_q08",
+      "question_number": 8,
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "‘रुसा’ या शब्दाशी यमक जुळणारा शब्द कोणता?",
+      "question": "‘रुसा’ या शब्दाशी यमक जुळणारा शब्द कोणता?",
+      "options": [
+        { "id": "m1_q08_o1", "text": "वारा" },
+        { "id": "m1_q08_o2", "text": "पाणी" },
+        { "id": "m1_q08_o3", "text": "हसा" },
+        { "id": "m1_q08_o4", "text": "चिंता" }
+      ],
+      "correct_option_id": "m1_q08_o3",
+      "correct_index": 2,
+      "explanation": "‘रुसा’ आणि ‘हसा’ या दोन्ही शब्दांच्या शेवटी ‘सा’ हा आवाज येतो.",
+      "feedback": "‘रुसा’ आणि ‘हसा’ या दोन्ही शब्दांच्या शेवटी ‘सा’ हा आवाज येतो.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "m1_q09",
+      "question_number": 9,
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "कवी मुलांना ‘तारे’ का म्हणतात?",
+      "question": "कवी मुलांना ‘तारे’ का म्हणतात?",
+      "options": [
+        { "id": "m1_q09_o1", "text": "मुले रात्री जागी राहतात." },
+        { "id": "m1_q09_o2", "text": "मुले आकाशाकडे पाहतात." },
+        { "id": "m1_q09_o3", "text": "मुले तारे मोजतात." },
+        { "id": "m1_q09_o4", "text": "मुले हसून आनंद पसरवतात." }
+      ],
+      "correct_option_id": "m1_q09_o4",
+      "correct_index": 3,
+      "explanation": "तारे जसे अंधार दूर करतात, तसे मुलांचे हसू उदासी दूर करते.",
+      "feedback": "तारे जसे अंधार दूर करतात, तसे मुलांचे हसू उदासी दूर करते.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "m1_q10",
+      "question_number": 10,
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "सईचा वाळूचा किल्ला पडला. कवितेचा संदेश आठवून तू तिला काय सांगशील?",
+      "question": "सईचा वाळूचा किल्ला पडला. कवितेचा संदेश आठवून तू तिला काय सांगशील?",
+      "options": [
+        { "id": "m1_q10_o1", "text": "“चल, पुन्हा किल्ला बांधू या!”" },
+        { "id": "m1_q10_o2", "text": "“कालही असंच झालं होतं.”" },
+        { "id": "m1_q10_o3", "text": "“परत पडला तर काय होईल?”" },
+        { "id": "m1_q10_o4", "text": "“आता हा खेळच सोडून दे.”" }
+      ],
+      "correct_option_id": "m1_q10_o1",
+      "correct_index": 0,
+      "explanation": "सईला धीर देऊन तिच्यासोबत पुन्हा खेळणे म्हणजे आनंद वाटणे.",
+      "feedback": "सईला धीर देऊन तिच्यासोबत पुन्हा खेळणे म्हणजे आनंद वाटणे.",
+      "review_status": "needs_review"
+    }
+  ]
+}
