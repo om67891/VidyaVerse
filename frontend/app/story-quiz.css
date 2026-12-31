@@ -967,3 +967,29 @@
     justify-content: flex-end;
   }
 }
+
+/* Scoped clean Latin typography overrides for English StoryQuiz chapters */
+.vv .sq-shell[lang="en"],
+.vv .sq-shell[lang="en"] .sq-btn-gold,
+.vv .sq-shell[lang="en"] .sq-btn-navy,
+.vv .sq-shell[lang="en"] .sq-opt,
+.vv .sq-shell[lang="en"] .sq-blank,
+.vv .sq-shell[lang="en"] .sq-footer-btn,
+.vv .sq-shell[lang="en"] .sq-footer-gold {
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+}
+
+.vv .sq-shell[lang="en"] .sq-opt {
+  font-size: clamp(14.5px, 1.48cqw, 21px);
+  line-height: 1.25;
+}
+
+.vv .sq-shell[lang="en"] .sq-prompt {
+  font-size: clamp(22px, 2.5cqw, 38px);
+}
+
+@media (max-width: 760px) {
+  .vv .sq-shell[lang="en"] .sq-opt {
+    font-size: 14.5px;
+  }
+}

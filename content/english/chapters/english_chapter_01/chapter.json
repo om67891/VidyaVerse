@@ -4,8 +4,10 @@
   "chapter_id": "english_chapter_01",
   "number": 1,
   "title": "1.1 Rainbow after Rain",
+  "poet": "Anonymous",
   "printed_pages": "1-2",
-  "learning_objective": "Understand the joyful mood of the poem, identify rhyming pairs, match vocabulary meanings, and classify naming, action, and describing words.",
+  "source_note": "English Balbharati, Grade Four (2026), Unit 1.1, p. 1.",
+  "learning_objective": "Enjoy the poem 'Rainbow after Rain', understand its simple meaning, notice how nature acts like a friend, and answer comprehension questions about the changing sky and joyful mood.",
   "scene_count": 6,
   "quiz_count": 10,
   "review_status": "needs_review",
@@ -14,97 +16,74 @@
       "scene_id": "english_chapter_01_s01",
       "chapter_id": "english_chapter_01",
       "order": 1,
-      "title": "Setting the Scene: After the Rain",
-      "visual_type": "eng_theme_card",
-      "visual_data": {
-        "badge": "Poem Explorer",
-        "heading": "When Sunlight Meets Raindrops",
-        "points": [
-          "A rainbow appears when sunlight passes through falling raindrops.",
-          "There are seven colours: Violet, Indigo, Blue, Green, Yellow, Orange, Red (VIBGYOR)."
-        ],
-        "palette": "sky"
-      },
-      "alt_text": "Setting the Scene: After the Rain",
-      "narration_en": "Have you ever noticed how clean and sparkling a street looks right after rain? This short poem celebrates the happy moment when rain slows down and the sun peeks back out. Sunlight shining through tiny raindrops paints a bright seven-colour rainbow across the sky!",
-      "narration_hi": "क्या आपने कभी बारिश के ठीक बाद चमकती सड़क और ताज़े हरे पत्ते देखे हैं? यह कविता उस खुशी भरे पल की बात करती है जब बारिश थमने पर सूरज झाँकता है और सात रंगों का इंद्रधनुष खिल उठता है।",
+      "title": "Silver lines of rain",
+      "alt_text": "Silver lines of rain — children happily watching silver rain fall outside",
+      "narration_en": "Rain falls down in silver lines,\nFrom the clouds in busy times.\nRoads shine bright, leaves look new,\nEverything feels fresh and true.\n\nMeaning: Falling rain looks like silver threads. It washes the leaves clean and makes the roads shine.",
       "captions": [
         {
           "beat_id": "english_chapter_01_s01_b01",
           "order": 1,
-          "text": "Have you ever noticed how clean and sparkling a street looks right after rain?",
-          "start_ms": null,
-          "end_ms": null
-        },
-        {
-          "beat_id": "english_chapter_01_s01_b02",
-          "order": 2,
-          "text": "This short poem celebrates the happy moment when rain slows down and the sun peeks back out.",
-          "start_ms": null,
-          "end_ms": null
-        },
-        {
-          "beat_id": "english_chapter_01_s01_b03",
-          "order": 3,
-          "text": "Sunlight shining through tiny raindrops paints a bright seven-colour rainbow across the sky!",
+          "text": "Rain falls down in silver lines,\nFrom the clouds in busy times.\nRoads shine bright, leaves look new,\nEverything feels fresh and true.\n\nMeaning: Falling rain looks like silver threads. It washes the leaves clean and makes the roads shine.",
           "start_ms": null,
           "end_ms": null
         }
       ],
       "captions_language": "en-IN",
-      "estimated_duration_seconds": 20,
+      "estimated_duration_seconds": 18,
       "review_status": "needs_review"
     },
     {
       "scene_id": "english_chapter_01_s02",
       "chapter_id": "english_chapter_01",
       "order": 2,
-      "title": "Word Meanings & Pronunciation",
-      "visual_type": "eng_vocab_cards",
-      "visual_data": {
-        "words": [
-          {
-            "word": "peeps",
-            "pronounce": "PEEPS",
-            "meaning": "looks out quickly or shyly",
-            "example": "The sun peeps out behind a cloud."
-          },
-          {
-            "word": "glow",
-            "pronounce": "GLOH",
-            "meaning": "to shine warmly and brightly",
-            "example": "Wet leaves glow in morning light."
-          },
-          {
-            "word": "fresh",
-            "pronounce": "FRESH",
-            "meaning": "clean, cool, and new",
-            "example": "The air feels fresh after rain."
-          }
-        ]
-      },
-      "alt_text": "Word Meanings & Pronunciation",
-      "narration_en": "Let's learn three friendly words from the poem! Peeps means looks out gently—like the sun appearing behind a cloud. Glow means to shine warmly, and fresh means clean, cool, and brand-new.",
-      "narration_hi": "आइए कविता के तीन नए शब्द सीखते हैं। 'Peeps' यानी धीरे से झाँकना, 'Glow' यानी गर्मजोशी से चमकना, और 'Fresh' यानी साफ और बिल्कुल नया जैसा लगना।",
+      "title": "A rainbow waves hello",
+      "alt_text": "A rainbow waves hello — sun peeps out and a bright rainbow appears across the sky",
+      "narration_en": "When the rain says, “Now I’ll go,”\nSun peeps out and starts to glow.\nColours dance across the sky,\nRainbow waves a bright “Hi!”\n\nMeaning: As the rain stops, the sun peeps out. A bright rainbow appears, as if it is waving to us.",
       "captions": [
         {
           "beat_id": "english_chapter_01_s02_b01",
           "order": 1,
-          "text": "Let's learn three friendly words from the poem!",
+          "text": "When the rain says, “Now I’ll go,”\nSun peeps out and starts to glow.\nColours dance across the sky,\nRainbow waves a bright “Hi!”\n\nMeaning: As the rain stops, the sun peeps out. A bright rainbow appears, as if it is waving to us.",
           "start_ms": null,
           "end_ms": null
-        },
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 18,
+      "review_status": "needs_review"
+    },
+    {
+      "scene_id": "english_chapter_01_s03",
+      "chapter_id": "english_chapter_01",
+      "order": 3,
+      "title": "Smiles all around",
+      "alt_text": "Smiles all around — children smiling together under the rain and rainbow",
+      "narration_en": "Rain and sun together play,\nMaking beauty every day.\nNature smiles, we smile too,\nRain and rainbow friends so true.\n\nMeaning: Rain and sunshine work together like friends. The colours they make bring a smile to our faces.",
+      "captions": [
         {
-          "beat_id": "english_chapter_01_s02_b02",
-          "order": 2,
-          "text": "Peeps means looks out gently—like the sun appearing behind a cloud.",
+          "beat_id": "english_chapter_01_s03_b01",
+          "order": 1,
+          "text": "Rain and sun together play,\nMaking beauty every day.\nNature smiles, we smile too,\nRain and rainbow friends so true.\n\nMeaning: Rain and sunshine work together like friends. The colours they make bring a smile to our faces.",
           "start_ms": null,
           "end_ms": null
-        },
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 18,
+      "review_status": "needs_review"
+    },
+    {
+      "scene_id": "english_chapter_01_s04",
+      "chapter_id": "english_chapter_01",
+      "order": 4,
+      "title": "The changing sky",
+      "alt_text": "The changing sky — sunlight passing through tiny raindrops to form a rainbow",
+      "narration_en": "First, rain washes the world clean. Then sunlight passes through tiny raindrops and a rainbow appears.",
+      "captions": [
         {
-          "beat_id": "english_chapter_01_s02_b03",
-          "order": 3,
-          "text": "Glow means to shine warmly, and fresh means clean, cool, and brand-new.",
+          "beat_id": "english_chapter_01_s04_b01",
+          "order": 1,
+          "text": "First, rain washes the world clean. Then sunlight passes through tiny raindrops and a rainbow appears.",
           "start_ms": null,
           "end_ms": null
         }
@@ -114,237 +93,121 @@
       "review_status": "needs_review"
     },
     {
-      "scene_id": "english_chapter_01_s03",
-      "chapter_id": "english_chapter_01",
-      "order": 3,
-      "title": "Musical Rhyming Pairs",
-      "visual_type": "eng_rhyme_pairs",
-      "visual_data": {
-        "pairs": [
-          [
-            "lines",
-            "times"
-          ],
-          [
-            "new",
-            "true"
-          ],
-          [
-            "go",
-            "glow"
-          ],
-          [
-            "sky",
-            "Hi"
-          ],
-          [
-            "play",
-            "day"
-          ],
-          [
-            "too",
-            "true"
-          ]
-        ]
-      },
-      "alt_text": "Musical Rhyming Pairs",
-      "narration_en": "Poems sound like songs because matching words sit at the ends of lines. Listen carefully: go rhymes with glow, play rhymes with day, and sky rhymes with Hi! Notice how rhyming words share the same ending sound, even when spelling differs slightly.",
-      "narration_hi": "कविताएँ गीत की तरह इसलिए लगती हैं क्योंकि पंक्तियों के अंत में तुकांत शब्द आते हैं। जैसे go–glow, play–day, और sky–Hi। इनकी अंतिम ध्वनि एक जैसी होती है।",
-      "captions": [
-        {
-          "beat_id": "english_chapter_01_s03_b01",
-          "order": 1,
-          "text": "Poems sound like songs because matching words sit at the ends of lines.",
-          "start_ms": null,
-          "end_ms": null
-        },
-        {
-          "beat_id": "english_chapter_01_s03_b02",
-          "order": 2,
-          "text": "Listen carefully: go rhymes with glow, play rhymes with day, and sky rhymes with Hi!",
-          "start_ms": null,
-          "end_ms": null
-        },
-        {
-          "beat_id": "english_chapter_01_s03_b03",
-          "order": 3,
-          "text": "Notice how rhyming words share the same ending sound, even when spelling differs slightly.",
-          "start_ms": null,
-          "end_ms": null
-        }
-      ],
-      "captions_language": "en-IN",
-      "estimated_duration_seconds": 19,
-      "review_status": "needs_review"
-    },
-    {
-      "scene_id": "english_chapter_01_s04",
-      "chapter_id": "english_chapter_01",
-      "order": 4,
-      "title": "Grammar Word Bank",
-      "visual_type": "eng_grammar_bank",
-      "visual_data": {
-        "columns": [
-          {
-            "title": "Naming words (Nouns)",
-            "words": [
-              "rain",
-              "sun",
-              "clouds",
-              "roads",
-              "leaves",
-              "rainbow"
-            ]
-          },
-          {
-            "title": "Action words (Verbs)",
-            "words": [
-              "falls",
-              "shine",
-              "peeps",
-              "glow",
-              "dance",
-              "waves",
-              "play"
-            ]
-          },
-          {
-            "title": "Describing words (Adjectives)",
-            "words": [
-              "silver",
-              "bright",
-              "fresh",
-              "true",
-              "new",
-              "busy"
-            ]
-          }
-        ]
-      },
-      "alt_text": "Grammar Word Bank",
-      "narration_en": "We can sort poem words into three helpful groups! Naming words name things like rain, sun, and leaves. Action words tell what happens—falls, dance, shine—and describing words tell how things look, like bright and fresh.",
-      "narration_hi": "हम कविता के शब्दों को तीन समूहों में बाँट सकते हैं: संज्ञा (Naming words) जैसे rain, sun; क्रिया (Action words) जैसे falls, dance; और विशेषण (Describing words) जैसे bright, fresh।",
-      "captions": [
-        {
-          "beat_id": "english_chapter_01_s04_b01",
-          "order": 1,
-          "text": "We can sort poem words into three helpful groups!",
-          "start_ms": null,
-          "end_ms": null
-        },
-        {
-          "beat_id": "english_chapter_01_s04_b02",
-          "order": 2,
-          "text": "Naming words name things like rain, sun, and leaves.",
-          "start_ms": null,
-          "end_ms": null
-        },
-        {
-          "beat_id": "english_chapter_01_s04_b03",
-          "order": 3,
-          "text": "Action words tell what happens—falls, dance, shine—and describing words tell how things look, like bright and fresh.",
-          "start_ms": null,
-          "end_ms": null
-        }
-      ],
-      "captions_language": "en-IN",
-      "estimated_duration_seconds": 16,
-      "review_status": "needs_review"
-    },
-    {
       "scene_id": "english_chapter_01_s05",
       "chapter_id": "english_chapter_01",
       "order": 5,
-      "title": "Reading Comprehension Check",
-      "visual_type": "eng_comprehension",
-      "visual_data": {
-        "prompts": [
-          {
-            "q": "Who peeps out after the rain stops?",
-            "a": "The sun peeps out and begins to glow."
-          },
-          {
-            "q": "Why do leaves 'look new'?",
-            "a": "Rain washes dust off them so they look clean and bright."
-          }
-        ]
-      },
-      "alt_text": "Reading Comprehension Check",
-      "narration_en": "Good readers ask quick questions while reading a poem. When the rain slows down, the sun peeks out and brightens the wet streets. Saying 'leaves look new' is a poetic way of describing how clean and shiny the washed leaves appear!",
-      "narration_hi": "समझकर पढ़ने से कविता और मज़ेदार लगती है। बारिश रुकते ही सूरज निकलता है और धूल धुल जाने से पत्ते बिल्कुल नए व चमकदार दिखाई देते हैं।",
+      "title": "Nature as a friend",
+      "alt_text": "Nature as a friend — rain, sun, and rainbow acting like friendly companions",
+      "narration_en": "The poet imagines that nature can act like a friend. The rain says goodbye and the rainbow waves hello.",
       "captions": [
         {
           "beat_id": "english_chapter_01_s05_b01",
           "order": 1,
-          "text": "Good readers ask quick questions while reading a poem.",
-          "start_ms": null,
-          "end_ms": null
-        },
-        {
-          "beat_id": "english_chapter_01_s05_b02",
-          "order": 2,
-          "text": "When the rain slows down, the sun peeks out and brightens the wet streets.",
-          "start_ms": null,
-          "end_ms": null
-        },
-        {
-          "beat_id": "english_chapter_01_s05_b03",
-          "order": 3,
-          "text": "Saying 'leaves look new' is a poetic way of describing how clean and shiny the washed leaves appear!",
+          "text": "The poet imagines that nature can act like a friend. The rain says goodbye and the rainbow waves hello.",
           "start_ms": null,
           "end_ms": null
         }
       ],
       "captions_language": "en-IN",
-      "estimated_duration_seconds": 19,
+      "estimated_duration_seconds": 14,
       "review_status": "needs_review"
     },
     {
       "scene_id": "english_chapter_01_s06",
       "chapter_id": "english_chapter_01",
       "order": 6,
-      "title": "Write Your Own Short Poem!",
-      "visual_type": "eng_theme_card",
-      "visual_data": {
-        "badge": "Try It Yourself",
-        "heading": "Mini Poem Topics",
-        "points": [
-          "Rain — tap, tap on the roof!",
-          "Nature — green hills & smiling trees",
-          "Birds — morning songs in the sky",
-          "Trees — cool shade & rustling leaves"
-        ],
-        "palette": "green"
-      },
-      "alt_text": "Write Your Own Short Poem!",
-      "narration_en": "Now it's your turn to become a young poet! Pick one topic—Rain, Nature, Birds, or Trees—and pair two rhyming words at the end. Even two cheerful lines can paint a vivid picture for your reader.",
-      "narration_hi": "अब आपकी बारी है एक नन्हा कवि बनने की! बारिश, प्रकृति, पक्षी या पेड़ में से कोई विषय चुनें और दो तुकांत शब्दों के साथ छोटी कविता बनाएँ।",
+      "title": "A reason to smile",
+      "alt_text": "A reason to smile — two children smiling at a rainbow reflected in a small puddle",
+      "narration_en": "Even a small puddle can reflect a big rainbow. The poem reminds us to enjoy the beauty we see around us.",
       "captions": [
         {
           "beat_id": "english_chapter_01_s06_b01",
           "order": 1,
-          "text": "Now it's your turn to become a young poet!",
-          "start_ms": null,
-          "end_ms": null
-        },
-        {
-          "beat_id": "english_chapter_01_s06_b02",
-          "order": 2,
-          "text": "Pick one topic—Rain, Nature, Birds, or Trees—and pair two rhyming words at the end.",
-          "start_ms": null,
-          "end_ms": null
-        },
-        {
-          "beat_id": "english_chapter_01_s06_b03",
-          "order": 3,
-          "text": "Even two cheerful lines can paint a vivid picture for your reader.",
+          "text": "Even a small puddle can reflect a big rainbow. The poem reminds us to enjoy the beauty we see around us.",
           "start_ms": null,
           "end_ms": null
         }
       ],
       "captions_language": "en-IN",
-      "estimated_duration_seconds": 16,
+      "estimated_duration_seconds": 14,
       "review_status": "needs_review"
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "english_chapter_01_q01",
+      "after_scene": 4,
+      "question": "Which order matches the poem?",
+      "options": [
+        {
+          "id": "english_chapter_01_q01_o1",
+          "text": "A. Sun, rainbow, rain"
+        },
+        {
+          "id": "english_chapter_01_q01_o2",
+          "text": "B. Rain, sun, rainbow"
+        },
+        {
+          "id": "english_chapter_01_q01_o3",
+          "text": "C. Rainbow, rain, sun"
+        },
+        {
+          "id": "english_chapter_01_q01_o4",
+          "text": "D. Sun, rain, rainbow"
+        }
+      ],
+      "correct_option_id": "english_chapter_01_q01_o2",
+      "feedback": "First rain washes the world clean, then the sun peeps out, and then a rainbow appears."
+    },
+    {
+      "id": "english_chapter_01_q02",
+      "after_scene": 5,
+      "question": "Which line makes the sun sound like a person?",
+      "options": [
+        {
+          "id": "english_chapter_01_q02_o1",
+          "text": "A. Rain falls down in silver lines,"
+        },
+        {
+          "id": "english_chapter_01_q02_o2",
+          "text": "B. Roads shine bright, leaves look new,"
+        },
+        {
+          "id": "english_chapter_01_q02_o3",
+          "text": "C. Colours dance across the sky,"
+        },
+        {
+          "id": "english_chapter_01_q02_o4",
+          "text": "D. Sun peeps out and starts to glow."
+        }
+      ],
+      "correct_option_id": "english_chapter_01_q02_o4",
+      "feedback": "Saying the sun 'peeps out' gives it a playful human action, like a friend looking out."
+    },
+    {
+      "id": "english_chapter_01_q03",
+      "after_scene": 6,
+      "question": "Which child shares the joy of the poem?",
+      "options": [
+        {
+          "id": "english_chapter_01_q03_o1",
+          "text": "A. “Look! A rainbow in our puddle!”"
+        },
+        {
+          "id": "english_chapter_01_q03_o2",
+          "text": "B. “Will my shoes dry by tomorrow?”"
+        },
+        {
+          "id": "english_chapter_01_q03_o3",
+          "text": "C. “Where did I leave my umbrella?”"
+        },
+        {
+          "id": "english_chapter_01_q03_o4",
+          "text": "D. “I hope the rain stops soon.”"
+        }
+      ],
+      "correct_option_id": "english_chapter_01_q03_o1",
+      "feedback": "Spotting the rainbow in a puddle shows joy in the beauty around us."
     }
   ]
 }

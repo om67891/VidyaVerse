@@ -1,0 +1,766 @@
+/* Strictly scoped foreground styles for the VidyaVerse Maths Ch 1 interactive quiz games.
+ * NEVER touches global styles or overrides existing StoryQuiz backgrounds. */
+
+.vv .mq-blue { --mc: #738bff; --mb: #3546c3; --medge: #242b88; --mrim: #bdc9ff; --mtrace: #86adff; }
+.vv .mq-teal { --mc: #12b4bc; --mb: #007179; --medge: #03485c; --mrim: #92f1e7; --mtrace: #62e9d7; }
+.vv .mq-purple { --mc: #ad69ee; --mb: #6633b6; --medge: #442178; --mrim: #e1b9ff; --mtrace: #d3a0ff; }
+.vv .mq-rose { --mc: #ee7460; --mb: #bd3959; --medge: #8b243c; --mrim: #ffc2bc; --mtrace: #ff9b96; }
+
+/* Floating drag clone appended to body during active pointer drag */
+.mq-flying {
+  position: fixed !important;
+  pointer-events: none !important;
+  z-index: 9999 !important;
+  transform: rotate(-6deg) scale(1.04) !important;
+  box-shadow: 0 8px 0 var(--medge, #162344), 0 18px 34px rgba(1, 6, 20, 0.58) !important;
+  opacity: 0.96;
+  margin: 0 !important;
+}
+.mq-flying.mq-blue { --mc: #738bff; --mb: #3546c3; --medge: #242b88; --mrim: #bdc9ff; }
+.mq-flying.mq-teal { --mc: #12b4bc; --mb: #007179; --medge: #03485c; --mrim: #92f1e7; }
+.mq-flying.mq-purple { --mc: #ad69ee; --mb: #6633b6; --medge: #442178; --mrim: #e1b9ff; }
+.mq-flying.mq-rose { --mc: #ee7460; --mb: #bd3959; --medge: #8b243c; --mrim: #ffc2bc; }
+.mq-flying.mq-token {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  font: 800 40px/1 Inter, "Segoe UI", system-ui, sans-serif;
+  color: #fffdf3;
+  background: linear-gradient(175deg, var(--mc), var(--mb));
+  border: 2px solid var(--mrim);
+}
+.mq-flying.mq-bike {
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  overflow: hidden;
+  background: linear-gradient(175deg, var(--mc), var(--mb));
+  border: 2px solid var(--mrim);
+  color: #fffdf3;
+}
+.mq-flying.mq-bike .mq-bikeart {
+  flex: 1;
+  background: linear-gradient(145deg, #fffefb 10%, #fff6df 95%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+}
+.mq-flying.mq-bike .mq-bikeart img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.mq-flying.mq-bike .mq-cost {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 800 22px/1 Inter, sans-serif;
+}
+
+.vv .mq-raised {
+  background: linear-gradient(175deg, var(--mc), var(--mb));
+  border: 2px solid var(--mrim);
+  box-shadow: inset 0 3px 1px rgba(255, 255, 255, 0.16), 0 4px 0 var(--medge), 0 7px 14px rgba(6, 10, 52, 0.48);
+  color: #fffdf6;
+  text-shadow: 0 2px 3px rgba(3, 14, 68, 0.42);
+}
+
+.vv .mq-grip {
+  opacity: 0.72;
+  flex: none;
+}
+
+.vv .mq-dragsrc { opacity: 0.25 !important; }
+.vv .mq-dragto,
+.vv .mq-picked {
+  border-color: #ffe27c !important;
+  box-shadow: 0 0 0 3px #ffcc43, 0 0 22px rgba(255, 204, 67, 0.72) !important;
+  filter: brightness(1.1);
+}
+
+/* Interactive Question Wrapper inside StoryQuiz */
+.vv .sq-interactive-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  gap: clamp(4px, 0.8cqw, 10px);
+  padding: 0 4% 2px;
+  transition: opacity 220ms ease, transform 240ms ease;
+}
+
+.vv .sq-interactive-body .sq-instruction {
+  margin: 0;
+  line-height: 1.15;
+}
+
+.vv .sq-interactive-body .sq-prompt {
+  margin: 0;
+  font-size: clamp(20px, 2.35cqw, 34px);
+  line-height: 1.18;
+}
+
+.vv .sq-interactive-body.exiting {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+.vv .mq-play-area {
+  width: min(100%, 960px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+
+/* Action bar inside stage for the 6 games (Reset + Check answer / Unlock) */
+.vv .mq-action-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 12px;
+  min-height: 46px;
+  z-index: 4;
+}
+
+.vv .mq-btn-reset {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 14px;
+  border: 1.5px solid #889cbc;
+  background: linear-gradient(180deg, #273b5d, #122742);
+  color: #ffe292;
+  box-shadow: 0 3px 0 rgba(7, 19, 43, 0.75);
+  cursor: pointer;
+}
+
+.vv .mq-btn-reset:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.1); }
+.vv .mq-btn-reset:disabled { opacity: 0.45; cursor: default; }
+
+.vv .mq-btn-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-width: 196px;
+  height: 46px;
+  padding: 0 24px;
+  border-radius: 15px;
+  border: 2px solid #fff1b5;
+  background: linear-gradient(180deg, #ffe996, #ffca56 57%, #ffb438);
+  color: #371d05;
+  font: 800 17px/1 Inter, "Segoe UI", system-ui, sans-serif;
+  box-shadow: inset 0 2px 1px rgba(255, 255, 232, 0.55), 0 4px 0 #b56718, 0 7px 15px rgba(4, 18, 47, 0.5);
+  cursor: pointer;
+}
+
+.vv .mq-btn-check:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.06); }
+.vv .mq-btn-check:disabled { opacity: 0.6; cursor: default; }
+
+/* ── 1. Number Hunt ─────────────────────────────────────────────────────── */
+.vv .mq-numgrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(112px, 168px));
+  gap: clamp(12px, 1.8cqw, 20px) clamp(14px, 2cqw, 24px);
+  justify-content: center;
+  touch-action: manipulation;
+}
+
+.vv .mq-num {
+  position: relative;
+  height: clamp(64px, 7.2cqw, 86px);
+  min-height: 48px;
+  border-radius: 18px;
+  font: 800 clamp(22px, 2.5cqw, 33px)/1 Inter, "Segoe UI", system-ui, sans-serif;
+  letter-spacing: -0.02em;
+  color: #fffdf3;
+  background: linear-gradient(165deg, #3858ae, #162d74);
+  border: 2px solid #93aff3;
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.14), 0 4px 0 #0d205c, 0 7px 14px rgba(6, 14, 57, 0.44);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 150ms ease, filter 150ms ease, border-color 180ms ease;
+}
+
+.vv .mq-num:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.09); }
+.vv .mq-num.circled {
+  background: linear-gradient(165deg, #099593, #07526a);
+  border-color: #76e1df;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.16), 0 4px 0 #073556, 0 4px 20px rgba(53, 255, 232, 0.25);
+}
+
+.vv .mq-circle {
+  position: absolute;
+  inset: -4px;
+  width: calc(100% + 8px);
+  height: calc(100% + 8px);
+  pointer-events: none;
+  filter: drop-shadow(0 1px 3px rgba(121, 67, 5, 0.7));
+}
+.vv .mq-circle path {
+  stroke-dasharray: 510;
+  animation: mq-draw 360ms ease-out both;
+}
+@keyframes mq-draw {
+  from { stroke-dashoffset: 510; }
+  to { stroke-dashoffset: 0; }
+}
+.vv .mq-tw {
+  position: absolute;
+  top: -6px;
+  right: -5px;
+  color: #ffe786;
+  filter: drop-shadow(0 0 4px #f6b82b);
+  pointer-events: none;
+}
+.vv .mq-tw.small {
+  top: auto;
+  bottom: 2px;
+  right: auto;
+  left: -6px;
+  transform: scale(0.65);
+}
+.vv .mq-tile-check {
+  position: absolute;
+  bottom: 5px;
+  right: 7px;
+  color: #d8ffef;
+  pointer-events: none;
+}
+
+/* ── 3. Digit Builder ───────────────────────────────────────────────────── */
+.vv .mq-builder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(12px, 1.5cqw, 18px);
+}
+.vv .mq-place-row {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: clamp(10px, 1.6cqw, 20px);
+}
+.vv .mq-tower {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.vv .mq-place-label {
+  font-size: clamp(12.5px, 1.3cqw, 16px);
+  font-weight: 700;
+  color: #edf3ff;
+  text-shadow: 0 2px 4px rgba(11, 18, 57, 0.85);
+}
+.vv .mq-slot-open,
+.vv .mq-token {
+  width: clamp(72px, 9.5cqw, 122px);
+  height: clamp(64px, 7.2cqw, 86px);
+  min-width: 48px;
+  min-height: 48px;
+  border-radius: 16px;
+  position: relative;
+  touch-action: none;
+}
+.vv .mq-slot-open {
+  background: rgba(8, 24, 59, 0.78);
+  border: 3px dashed #ffda80;
+  cursor: default;
+}
+.vv .mq-slot-open::after {
+  content: "";
+  position: absolute;
+  left: 25%;
+  right: 25%;
+  bottom: 18px;
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(251, 225, 145, 0.65);
+}
+.vv .mq-token {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: 800 clamp(32px, 3.8cqw, 48px)/1 Inter, "Segoe UI", system-ui, sans-serif;
+  cursor: grab;
+  padding-left: 8px;
+}
+.vv .mq-token .mq-grip {
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.vv .mq-rack {
+  display: flex;
+  gap: clamp(12px, 1.6cqw, 20px);
+  justify-content: center;
+  padding: 6px 10px;
+  border-radius: 16px;
+  transition: background 180ms ease;
+}
+.vv .mq-rack.mq-dragto-rack {
+  background: rgba(255, 226, 124, 0.16);
+}
+.vv .mq-rack .mq-token,
+.vv .mq-hole {
+  width: clamp(66px, 8cqw, 98px);
+  height: clamp(54px, 5.8cqw, 72px);
+  font-size: clamp(28px, 3.2cqw, 42px);
+  border-radius: 14px;
+}
+.vv .mq-hole {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(6, 18, 54, 0.5);
+  border: 2px solid rgba(235, 237, 255, 0.28);
+  color: rgba(208, 239, 255, 0.5);
+}
+
+/* ── 5. Place Value Pairs ───────────────────────────────────────────────── */
+.vv .mq-match-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+}
+.vv .mq-match {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(112px, 174px) minmax(112px, 174px);
+  justify-content: center;
+  gap: clamp(120px, 21cqw, 280px);
+  touch-action: none;
+  padding: 0 12px;
+}
+.vv .mq-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 2;
+}
+.vv .mq-plug {
+  height: clamp(38px, 3.6cqw, 46px);
+  min-height: 38px;
+  border-radius: 13px;
+  font: 800 clamp(18px, 1.9cqw, 24px)/1 Inter, "Segoe UI", system-ui, sans-serif;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+  touch-action: none;
+}
+.vv .mq-pair-undo-side {
+  position: absolute;
+  right: max(12px, 6%);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+}
+.vv .mq-plug.dim {
+  background: linear-gradient(180deg, #294383, #14285c);
+  border-color: #91abee;
+  box-shadow: inset 0 2px rgba(255, 255, 255, 0.08), 0 3px 0 #0b1647, 0 5px 10px rgba(8, 14, 91, 0.35);
+}
+.vv .mq-plug i {
+  position: absolute;
+  right: -11px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #0f2054;
+  border: 3.5px solid #e8f3ff;
+  box-shadow: 0 0 0 2px rgba(16, 27, 73, 0.65);
+}
+.vv .mq-plug.mq-right i {
+  right: auto;
+  left: -11px;
+}
+.vv .mq-plug.on i {
+  background: #fff;
+  border-color: var(--mtrace);
+  box-shadow: 0 0 10px var(--mtrace);
+}
+.vv .mq-wires {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: visible;
+}
+.vv .mq-wire {
+  fill: none;
+  stroke: var(--mtrace);
+  stroke-width: 5.5;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 4px var(--mtrace));
+}
+.vv .mq-wire.mq-lead {
+  stroke: #ffde77;
+  filter: drop-shadow(0 0 5px #ffde77);
+}
+.vv .mq-inline-util {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  min-height: 34px;
+  border-radius: 999px;
+  border: 1px solid rgba(155, 178, 224, 0.55);
+  background: rgba(16, 30, 52, 0.8);
+  color: #edf3ff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.vv .mq-inline-util:disabled { opacity: 0.45; cursor: default; }
+
+/* ── 6. Bicycle Shop ────────────────────────────────────────────────────── */
+.vv .mq-shop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: min(100%, 820px);
+}
+.vv .mq-bikerow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(120px, 184px));
+  gap: clamp(10px, 1.5cqw, 18px);
+  width: 100%;
+  justify-content: center;
+}
+.vv .mq-bike {
+  height: clamp(144px, 15.6cqw, 184px);
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+  cursor: grab;
+  touch-action: none;
+  transition: transform 180ms ease, filter 160ms ease;
+}
+.vv .mq-bike:hover:not(:disabled),
+.vv .mq-bike.mq-picked {
+  transform: translateY(-7px) rotate(1.5deg);
+}
+.vv .mq-bikeart {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px;
+  background: linear-gradient(145deg, #fffefb 10%, #fff6df 95%);
+  box-shadow: inset 0 -4px 8px rgba(109, 39, 7, 0.1);
+}
+.vv .mq-bikeart::before {
+  content: "";
+  position: absolute;
+  bottom: 7px;
+  width: 72%;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(147, 89, 32, 0.22);
+  filter: blur(2.5px);
+}
+.vv .mq-bikeart .mq-grip {
+  position: absolute;
+  left: 7px;
+  top: 8px;
+  color: #636379;
+}
+.vv .mq-bikeart img {
+  position: relative;
+  z-index: 1;
+  max-width: 92%;
+  max-height: 92%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.vv .mq-cost {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: clamp(40px, 4cqw, 50px);
+  width: 100%;
+  font: 800 clamp(20px, 2cqw, 26px)/1 Inter, "Segoe UI", system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+.vv .mq-cost em {
+  font-style: normal;
+  font-weight: 700;
+  font-size: 0.88em;
+}
+.vv .mq-track {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(100%, 760px);
+  font-size: clamp(13px, 1.3cqw, 16px);
+  font-weight: 700;
+  color: #fff7db;
+  text-shadow: 0 2px 3px rgba(6, 15, 53, 0.85);
+}
+.vv .mq-track s {
+  flex: 1;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, rgba(255, 242, 184, 0.56), #ffe07f);
+  position: relative;
+  text-decoration: none;
+}
+.vv .mq-track s::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -4.5px;
+  width: 10px;
+  height: 10px;
+  border-top: 3px solid #ffe07f;
+  border-right: 3px solid #ffe07f;
+  transform: rotate(45deg);
+}
+
+/* ── 8. Peak Challenge ──────────────────────────────────────────────────── */
+.vv .mq-peaks {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 3cqw, 40px);
+  width: 100%;
+}
+.vv .mq-hill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.vv .mq-hillart {
+  width: clamp(130px, 17cqw, 224px);
+  height: clamp(86px, 11.2cqw, 138px);
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(9, 19, 76, 0.52));
+}
+.vv .mq-hillname {
+  font-size: clamp(14px, 1.5cqw, 19px);
+  font-weight: 700;
+  color: #fffdf6;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
+}
+.vv .mq-height {
+  font: 800 clamp(20px, 2.4cqw, 30px)/1.1 Inter, "Segoe UI", system-ui, sans-serif;
+  color: #ffe287;
+  text-shadow: 0 2px 6px rgba(4, 15, 78, 0.85);
+}
+.vv .mq-chalk-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+}
+.vv .mq-chalk {
+  position: relative;
+  width: clamp(128px, 14cqw, 174px);
+  height: clamp(112px, 12cqw, 148px);
+  border-radius: 22px;
+  background: radial-gradient(ellipse at 45% 0, rgba(39, 62, 121, 0.9), rgba(11, 25, 61, 0.94));
+  border: 3px dashed #ffdc7e;
+  box-shadow: inset 0 6px 12px rgba(3, 14, 62, 0.6), 0 8px 16px rgba(18, 33, 67, 0.36);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.vv .mq-pad {
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+  border-radius: 20px;
+}
+.vv .mq-placeholder {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: #ffdd84;
+  font-size: 15px;
+  font-weight: 700;
+  pointer-events: none;
+}
+.vv .mq-sign-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  background: transparent;
+  border: 0;
+  pointer-events: none;
+}
+.vv .mq-sign-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.vv .mq-sign-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 44px;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(155, 178, 224, 0.65);
+  background: rgba(16, 30, 52, 0.85);
+  color: #fffdf3;
+  font: 800 17px/1 Inter, sans-serif;
+  cursor: pointer;
+}
+.vv .mq-sign-chip.active {
+  border-color: #ffe27c;
+  background: rgba(102, 71, 37, 0.72);
+  color: #ffe27c;
+}
+.vv .mq-sign-chip.clear {
+  font-size: 12.5px;
+  padding: 0 10px;
+}
+
+/* ── 10. Treasure Lock ──────────────────────────────────────────────────── */
+.vv .mq-combo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(20px, 4cqw, 48px);
+}
+.vv .mq-dials {
+  display: flex;
+  gap: clamp(8px, 1.1cqw, 14px);
+  padding: 12px 14px;
+  border-radius: 26px;
+  background: linear-gradient(165deg, rgba(23, 46, 95, 0.56), rgba(8, 21, 54, 0.78));
+  border: 2px solid rgba(141, 175, 240, 0.46);
+  box-shadow: 0 5px 0 rgba(9, 22, 56, 0.4), inset 0 3px 13px rgba(7, 9, 69, 0.4);
+}
+.vv .mq-dial {
+  width: clamp(62px, 7.2cqw, 88px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 14px;
+  overflow: hidden;
+  touch-action: none;
+}
+.vv .mq-dial button {
+  width: 100%;
+  height: 44px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  color: #fffdf6;
+  cursor: pointer;
+}
+.vv .mq-dial button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.22);
+}
+.vv .mq-dial b {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: clamp(60px, 6.6cqw, 82px);
+  font: 800 clamp(38px, 4.4cqw, 56px)/1 Inter, "Segoe UI", system-ui, sans-serif;
+  color: #112247;
+  text-shadow: 0 2px #fff;
+  background: linear-gradient(#dcd9db, #fffdf1 17%, #fffefa 45%, #eee8da 48%, #fffceb 54%, #dfd5c1);
+  cursor: ns-resize;
+  touch-action: none;
+}
+.vv .mq-dial b.mq-rolling {
+  animation: mq-roll 220ms ease-out;
+}
+@keyframes mq-roll {
+  0% { opacity: 0.6; transform: rotateX(60deg); }
+  100% { opacity: 1; transform: none; }
+}
+.vv .mq-chest-wrap {
+  width: clamp(160px, 21cqw, 268px);
+  height: clamp(130px, 16.5cqw, 206px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 10px 8px rgba(21, 13, 57, 0.52));
+}
+.vv .mq-chest-wrap img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.vv .mq-chest-wrap.won {
+  filter: drop-shadow(0 0 18px rgba(255, 194, 55, 0.68));
+  animation: mq-pop 380ms cubic-bezier(0.2, 0.7, 0.33, 1.48) both;
+}
+@keyframes mq-pop {
+  0% { transform: scale(0.86); }
+  100% { transform: scale(1); }
+}
+
+/* ── Responsive tablet & phone (<= 760px) ───────────────────────────────── */
+@media (max-width: 760px) {
+  .vv .sq-interactive-body { padding: 0 6px; gap: 10px; }
+  .vv .mq-numgrid { grid-template-columns: repeat(2, minmax(120px, 160px)); gap: 12px; }
+  .vv .mq-num { height: 64px; font-size: 24px; }
+  .vv .mq-match-wrap { flex-direction: column; gap: 10px; }
+  .vv .mq-match { grid-template-columns: 112px 112px; gap: 90px; }
+  .vv .mq-plug { height: 44px; min-height: 44px; }
+  .vv .mq-pair-undo-side { position: static; transform: none; }
+  .vv .mq-bikerow { grid-template-columns: repeat(2, minmax(136px, 164px)); gap: 12px; }
+  .vv .mq-bike { height: 146px; }
+  .vv .mq-peaks { flex-direction: column; gap: 12px; }
+  .vv .mq-hillart { width: 146px; height: 92px; }
+  .vv .mq-chalk { width: 158px; height: 124px; }
+  .vv .mq-combo { flex-direction: column-reverse; gap: 12px; }
+  .vv .mq-chest-wrap { width: 184px; height: 136px; }
+  .vv .mq-dials { gap: 8px; padding: 10px; }
+  .vv .mq-dial { width: 62px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vv .mq-circle path,
+  .vv .mq-dial b.mq-rolling,
+  .vv .mq-chest-wrap.won {
+    animation: none !important;
+  }
+}

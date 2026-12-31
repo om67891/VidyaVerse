@@ -1,0 +1,136 @@
+{
+  "schema_version": "1.0",
+  "subject_id": "evs1",
+  "chapter_id": "evs1_chapter_01",
+  "number": 1,
+  "title": "Treasure of Nature",
+  "printed_pages": "1-14",
+  "source_note": "The World Around Us, Part 1, Standard Four (2026), Chapter 1, pp. 1–14.",
+  "learning_objective": "Understand sources and safe use of water, rainwater harvesting, the three kinds of soil (sandy, clayey, loamy), and how roots and compost protect soil from erosion and pollution.",
+  "scene_count": 6,
+  "quiz_count": 10,
+  "review_status": "needs_review",
+  "scenes": [
+    {
+      "scene_id": "evs1_chapter_01_s01",
+      "chapter_id": "evs1_chapter_01",
+      "order": 1,
+      "title": "Where does our water come from?",
+      "alt_text": "Where does our water come from — river, bund, lake, and village well",
+      "narration_en": "All living things need water. Rivers, lakes and wells are sources of water. Rain that soaks deep into the ground becomes groundwater. Wells help us reach it. Dams, tanks and low walls called bunds help store water.",
+      "captions": [
+        {
+          "beat_id": "evs1_chapter_01_s01_b01",
+          "order": 1,
+          "text": "All living things need water. Rivers, lakes and wells are sources of water. Rain that soaks deep into the ground becomes groundwater. Wells help us reach it. Dams, tanks and low walls called bunds help store water.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 18,
+      "review_status": "needs_review"
+    },
+    {
+      "scene_id": "evs1_chapter_01_s02",
+      "chapter_id": "evs1_chapter_01",
+      "order": 2,
+      "title": "One bowl of water, two uses",
+      "alt_text": "One bowl of water, two uses — children reusing vegetable-rinsing water to water flowers",
+      "narration_en": "Water covers about 71% of Earth’s surface, but most of it is salty. Only a small share is available for drinking. After rinsing vegetables, the children turn off the tap and use the same water to give their flowers a drink.",
+      "captions": [
+        {
+          "beat_id": "evs1_chapter_01_s02_b01",
+          "order": 1,
+          "text": "Water covers about 71% of Earth’s surface, but most of it is salty. Only a small share is available for drinking. After rinsing vegetables, the children turn off the tap and use the same water to give their flowers a drink.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 18,
+      "review_status": "needs_review"
+    },
+    {
+      "scene_id": "evs1_chapter_01_s03",
+      "chapter_id": "evs1_chapter_01",
+      "order": 3,
+      "title": "Is clear water always safe?",
+      "alt_text": "Is clear water always safe — settling dirt, filtering particles, and boiling water to kill germs",
+      "narration_en": "Plastic, soap and chemicals can pollute water. When water stands still, dirt settles at the bottom. A filter catches small particles. Even clear water can hide germs. Boiling or disinfection can kill germs. Water that is safe to drink is called potable water.",
+      "captions": [
+        {
+          "beat_id": "evs1_chapter_01_s03_b01",
+          "order": 1,
+          "text": "Plastic, soap and chemicals can pollute water. When water stands still, dirt settles at the bottom. A filter catches small particles. Even clear water can hide germs. Boiling or disinfection can kill germs. Water that is safe to drink is called potable water.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 20,
+      "review_status": "needs_review"
+    },
+    {
+      "scene_id": "evs1_chapter_01_s04",
+      "chapter_id": "evs1_chapter_01",
+      "order": 4,
+      "title": "Catching the rain",
+      "alt_text": "Catching the rain — rooftop rainwater harvesting barrel, farm pond, and hillside trenches",
+      "narration_en": "Watch the rain run off the roof and into the barrel. Collecting rainwater for later use is called rainwater harvesting. Farm ponds store water for crops. Trenches on hillsides slow the flow so more water soaks into the ground.",
+      "captions": [
+        {
+          "beat_id": "evs1_chapter_01_s04_b01",
+          "order": 1,
+          "text": "Watch the rain run off the roof and into the barrel. Collecting rainwater for later use is called rainwater harvesting. Farm ponds store water for crops. Trenches on hillsides slow the flow so more water soaks into the ground.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 18,
+      "review_status": "needs_review"
+    },
+    {
+      "scene_id": "evs1_chapter_01_s05",
+      "chapter_id": "evs1_chapter_01",
+      "order": 5,
+      "title": "Three kinds of soil",
+      "alt_text": "Three kinds of soil — comparing sandy, clayey, and loamy soil",
+      "narration_en": "Which soil can you roll into a ball? Water drains quickly through sandy soil. Wet clayey soil feels sticky, holds water and keeps its shape. Loamy soil is a mixture of sand, silt and clay. It holds enough moisture for crops to grow.",
+      "captions": [
+        {
+          "beat_id": "evs1_chapter_01_s05_b01",
+          "order": 1,
+          "text": "Which soil can you roll into a ball? Water drains quickly through sandy soil. Wet clayey soil feels sticky, holds water and keeps its shape. Loamy soil is a mixture of sand, silt and clay. It holds enough moisture for crops to grow.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 18,
+      "review_status": "needs_review"
+    },
+    {
+      "scene_id": "evs1_chapter_01_s06",
+      "chapter_id": "evs1_chapter_01",
+      "order": 6,
+      "title": "Roots protect the soil",
+      "alt_text": "Roots protect the soil — children planting a sapling with leaf compost near a stream",
+      "narration_en": "Fertile topsoil takes years to form. When rain washes it away, we call this soil erosion. Roots hold soil in place. Factory waste and too much chemical fertiliser can pollute soil. The children use compost made from fallen leaves.",
+      "captions": [
+        {
+          "beat_id": "evs1_chapter_01_s06_b01",
+          "order": 1,
+          "text": "Fertile topsoil takes years to form. When rain washes it away, we call this soil erosion. Roots hold soil in place. Factory waste and too much chemical fertiliser can pollute soil. The children use compost made from fallen leaves.",
+          "start_ms": null,
+          "end_ms": null
+        }
+      ],
+      "captions_language": "en-IN",
+      "estimated_duration_seconds": 18,
+      "review_status": "needs_review"
+    }
+  ],
+  "checkpoints": []
+}

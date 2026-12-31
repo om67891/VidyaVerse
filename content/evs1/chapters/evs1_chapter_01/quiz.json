@@ -1,0 +1,198 @@
+{
+  "schema_version": "1.0",
+  "chapter_id": "evs1_chapter_01",
+  "visibility": "SERVER_ONLY_ANSWER_KEYS",
+  "question_count": 10,
+  "questions": [
+    {
+      "id": "evs1_chapter_01_q01",
+      "question_number": 1,
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "Which of these helps us draw water from deep underground?",
+      "question": "Which of these helps us draw water from deep underground?",
+      "options": [
+        { "id": "evs1_chapter_01_q01_o1", "text": "A bund" },
+        { "id": "evs1_chapter_01_q01_o2", "text": "A well" },
+        { "id": "evs1_chapter_01_q01_o3", "text": "A tank" },
+        { "id": "evs1_chapter_01_q01_o4", "text": "A canal" }
+      ],
+      "correct_option_id": "evs1_chapter_01_q01_o2",
+      "correct_index": 1,
+      "explanation": "Some rainwater seeps into the ground. A well lets us reach this water.",
+      "feedback": "Some rainwater seeps into the ground. A well lets us reach this water.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "evs1_chapter_01_q02",
+      "question_number": 2,
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "Riya rinses carrots in plain water. How can she reuse the water?",
+      "question": "Riya rinses carrots in plain water. How can she reuse the water?",
+      "options": [
+        { "id": "evs1_chapter_01_q02_o1", "text": "Pour it down the drain." },
+        { "id": "evs1_chapter_01_q02_o2", "text": "Leave it in the sun to dry up." },
+        { "id": "evs1_chapter_01_q02_o3", "text": "Use it to water the plants." },
+        { "id": "evs1_chapter_01_q02_o4", "text": "Empty it onto the road." }
+      ],
+      "correct_option_id": "evs1_chapter_01_q02_o3",
+      "correct_index": 2,
+      "explanation": "Water used to rinse vegetables can help plants grow.",
+      "feedback": "Water used to rinse vegetables can help plants grow.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "evs1_chapter_01_q03",
+      "question_number": 3,
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "What can happen when muddy water passes through a clean cloth?",
+      "question": "What can happen when muddy water passes through a clean cloth?",
+      "options": [
+        { "id": "evs1_chapter_01_q03_o1", "text": "The cloth can trap dirt but leave germs." },
+        { "id": "evs1_chapter_01_q03_o2", "text": "All the germs are killed." },
+        { "id": "evs1_chapter_01_q03_o3", "text": "The cloth removes dissolved salt." },
+        { "id": "evs1_chapter_01_q03_o4", "text": "All the dirt dissolves in the water." }
+      ],
+      "correct_option_id": "evs1_chapter_01_q03_o1",
+      "correct_index": 0,
+      "explanation": "Even water that looks clear can contain germs too small to see.",
+      "feedback": "Even water that looks clear can contain germs too small to see.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "evs1_chapter_01_q04",
+      "question_number": 4,
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "Which type of soil is sticky when wet and rolls easily into a ball?",
+      "question": "Which type of soil is sticky when wet and rolls easily into a ball?",
+      "options": [
+        { "id": "evs1_chapter_01_q04_o1", "text": "Sandy soil" },
+        { "id": "evs1_chapter_01_q04_o2", "text": "Gravelly soil" },
+        { "id": "evs1_chapter_01_q04_o3", "text": "Loamy soil" },
+        { "id": "evs1_chapter_01_q04_o4", "text": "Clayey soil" }
+      ],
+      "correct_option_id": "evs1_chapter_01_q04_o4",
+      "correct_index": 3,
+      "explanation": "Clayey soil has tiny, closely packed particles and holds water well.",
+      "feedback": "Clayey soil has tiny, closely packed particles and holds water well.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "evs1_chapter_01_q05",
+      "question_number": 5,
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "Which activity can cause soil pollution?",
+      "question": "Which activity can cause soil pollution?",
+      "options": [
+        { "id": "evs1_chapter_01_q05_o1", "text": "Planting grass on a slope" },
+        { "id": "evs1_chapter_01_q05_o2", "text": "Dumping plastic waste in a field" },
+        { "id": "evs1_chapter_01_q05_o3", "text": "Adding compost to a garden" },
+        { "id": "evs1_chapter_01_q05_o4", "text": "Growing crops on a farm" }
+      ],
+      "correct_option_id": "evs1_chapter_01_q05_o2",
+      "correct_index": 1,
+      "explanation": "Plastic waste can stay in the soil for a long time and harm it.",
+      "feedback": "Plastic waste can stay in the soil for a long time and harm it.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "evs1_chapter_01_q06",
+      "question_number": 6,
+      "type": "fill_blank",
+      "difficulty": "easy",
+      "prompt": "Water covers about ________ of the Earth’s surface.",
+      "question": "Water covers about ________ of the Earth’s surface.",
+      "options": [
+        { "id": "evs1_chapter_01_q06_o1", "text": "17%" },
+        { "id": "evs1_chapter_01_q06_o2", "text": "71%" },
+        { "id": "evs1_chapter_01_q06_o3", "text": "31%" },
+        { "id": "evs1_chapter_01_q06_o4", "text": "97%" }
+      ],
+      "correct_option_id": "evs1_chapter_01_q06_o2",
+      "correct_index": 1,
+      "explanation": "Water covers about seven out of every ten parts of the Earth’s surface.",
+      "feedback": "Water covers about seven out of every ten parts of the Earth’s surface.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "evs1_chapter_01_q07",
+      "question_number": 7,
+      "type": "fill_blank",
+      "difficulty": "easy",
+      "prompt": "Water that is safe to drink is called ________ water.",
+      "question": "Water that is safe to drink is called ________ water.",
+      "options": [
+        { "id": "evs1_chapter_01_q07_o1", "text": "muddy" },
+        { "id": "evs1_chapter_01_q07_o2", "text": "salty" },
+        { "id": "evs1_chapter_01_q07_o3", "text": "polluted" },
+        { "id": "evs1_chapter_01_q07_o4", "text": "potable" }
+      ],
+      "correct_option_id": "evs1_chapter_01_q07_o4",
+      "correct_index": 3,
+      "explanation": "Potable water is water we can drink safely.",
+      "feedback": "Potable water is water we can drink safely.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "evs1_chapter_01_q08",
+      "question_number": 8,
+      "type": "fill_blank",
+      "difficulty": "easy",
+      "prompt": "Collecting and storing rainwater for later use is called rainwater ________.",
+      "question": "Collecting and storing rainwater for later use is called rainwater ________.",
+      "options": [
+        { "id": "evs1_chapter_01_q08_o1", "text": "harvesting" },
+        { "id": "evs1_chapter_01_q08_o2", "text": "boiling" },
+        { "id": "evs1_chapter_01_q08_o3", "text": "washing" },
+        { "id": "evs1_chapter_01_q08_o4", "text": "filtering" }
+      ],
+      "correct_option_id": "evs1_chapter_01_q08_o1",
+      "correct_index": 0,
+      "explanation": "A tank can collect rainwater that flows off a roof.",
+      "feedback": "A tank can collect rainwater that flows off a roof.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "evs1_chapter_01_q09",
+      "question_number": 9,
+      "type": "fill_blank",
+      "difficulty": "easy",
+      "prompt": "A mixture of sand, silt and clay forms ________ soil.",
+      "question": "A mixture of sand, silt and clay forms ________ soil.",
+      "options": [
+        { "id": "evs1_chapter_01_q09_o1", "text": "sandy" },
+        { "id": "evs1_chapter_01_q09_o2", "text": "rocky" },
+        { "id": "evs1_chapter_01_q09_o3", "text": "loamy" },
+        { "id": "evs1_chapter_01_q09_o4", "text": "clayey" }
+      ],
+      "correct_option_id": "evs1_chapter_01_q09_o3",
+      "correct_index": 2,
+      "explanation": "Loamy soil holds moisture and helps crops grow.",
+      "feedback": "Loamy soil holds moisture and helps crops grow.",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "evs1_chapter_01_q10",
+      "question_number": 10,
+      "type": "fill_blank",
+      "difficulty": "easy",
+      "prompt": "Plant roots hold soil in place and help prevent soil ________.",
+      "question": "Plant roots hold soil in place and help prevent soil ________.",
+      "options": [
+        { "id": "evs1_chapter_01_q10_o1", "text": "erosion" },
+        { "id": "evs1_chapter_01_q10_o2", "text": "testing" },
+        { "id": "evs1_chapter_01_q10_o3", "text": "formation" },
+        { "id": "evs1_chapter_01_q10_o4", "text": "storage" }
+      ],
+      "correct_option_id": "evs1_chapter_01_q10_o1",
+      "correct_index": 0,
+      "explanation": "Roots keep rainwater from washing away the fertile top layer of soil.",
+      "feedback": "Roots keep rainwater from washing away the fertile top layer of soil.",
+      "review_status": "needs_review"
+    }
+  ]
+}

@@ -1,7 +1,14 @@
 .vv .player{padding:12px;background:#101d31}
+.vv .paper:has(.reading){padding:8px clamp(14px,2vw,28px) 24px}
+.vv .paper:has(.reading)>.crumb{margin:0 0 2px;font-size:12.5px;line-height:1.25}
+.vv .paper:has(.reading)>h1{font-size:clamp(18px,1.55vw,24px);margin:0 0 6px;line-height:1.25;letter-spacing:-.02em}
+.vv .reading .player{padding:9px 12px 10px}
 .player:fullscreen{overflow:auto;display:flex;flex-direction:column;justify-content:center}
 .vv .stage{position:relative;aspect-ratio:16/9;max-height:66vh;background:#091524;border-radius:11px;overflow:hidden;margin:0 auto;width:100%}
-.player:fullscreen .stage{aspect-ratio:16/9;max-height:80vh}
+.vv .reading .stage{width:100%;aspect-ratio:16/9;max-height:calc(100dvh - 246px);min-height:280px}
+.vv .reading .stage>img{object-fit:cover;object-position:center 35%}
+.vv .reading .stage.visualmode{width:100%;max-height:calc(100dvh - 246px);min-height:320px}
+.player:fullscreen .stage,.vv .reading .player:fullscreen .stage{aspect-ratio:16/9;max-height:80vh;width:100%}
 .vv .stage>img,.vv .strip img{width:100%;height:100%;object-fit:cover}
 .vv .stage:after{content:"";position:absolute;inset:52% 0 0;background:linear-gradient(transparent,#07102188);pointer-events:none}
 .vv .legacy-pill{position:absolute;top:12px;left:12px;z-index:4;padding:4px 10px;border-radius:999px;background:#0b1324d8;border:1px solid #f4bc6670;color:#ffe1ae;font-size:11px;font-weight:600;letter-spacing:.02em}
@@ -12,8 +19,11 @@
 .vv .ask{right:2.5%;border-radius:26px;padding:9px 15px}
 .caption{left:2.5%;width:min(62%,680px);padding:11px 16px;background:#0b1324e8;border:1px solid #ffffff26;border-left:4px solid var(--gold);border-radius:12px;color:#fff6dc;font-size:clamp(14px,1.15vw,18px);font-weight:520;line-height:1.42;box-shadow:0 4px 14px #07102155;transition:opacity .2s ease}
 .caption strong{display:block;color:var(--gold);font-size:12.5px;margin-bottom:3px;font-weight:650}
+.vv .reading .caption{font-size:clamp(12.5px,1vw,15px);line-height:1.38;padding:8px 13px;width:min(64%,620px);max-height:54%;overflow-y:auto}
+.vv .reading .ask{padding:7px 13px;font-size:13.5px}
 @media(prefers-reduced-motion:reduce){.caption{transition:none}}
 .vv .seek-row{display:flex;align-items:center;gap:10px;margin:10px 0 8px}
+.vv .reading .seek-row{margin:6px 0 3px}
 .vv .seek-row input[type=range]{flex:1;accent-color:var(--gold);cursor:pointer;height:6px}
 .vv .seek-row span{font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums;min-width:74px;text-align:right}
 .vv .hindi-script{margin-top:10px;padding:10px 14px;border-radius:10px;background:#0e192b;border:1px solid var(--line);color:#e4ecf6;line-height:1.7}
@@ -25,9 +35,16 @@
 .vv .persona-card-locked span.avatar{width:34px;height:34px;border-radius:50%;background-size:cover;background-position:center top;flex:none;border:1px solid var(--gold)}
 .vv .persona-chooser-hint{font-size:12.5px;color:#ffe1ae;background:#1a2b44;border:1px dashed #ce9f59;padding:8px 10px;border-radius:10px}
 .vv .player progress{margin:12px 0;accent-color:var(--gold)}
+.vv .reading .player progress{margin:4px 0 7px;height:5px}
 .vv .player progress::-webkit-progress-value{background:var(--gold)}
 .vv .controls button,.vv .controls select{border:1px solid #3d5069;padding:8px 11px;min-height:40px}
+.vv .reading .controls{gap:7px}
+.vv .reading .controls button,.vv .reading .controls select{padding:5px 10px;min-height:36px;font-size:13px}
+.vv .reading .controls label{font-size:13px;gap:5px}
+.vv .reading .controls small{font-size:12.5px;margin-block:0}
+@media(min-width:761px){.vv .reading .sq-stage{max-height:calc(100dvh - 246px)}}
 .vv .controls svg{width:18px;height:18px}
+.vv .reading .controls svg{width:16px;height:16px}
 .vv .controls label{display:flex;align-items:center;gap:6px;font-size:14px}
 .vv input[type=checkbox]{accent-color:var(--gold);width:18px;height:18px}
 .vv [aria-pressed=true]:not(.primary){color:var(--gold);border-color:var(--gold)}
@@ -89,8 +106,11 @@
  .vv .directory{display:block;height:auto}.vv .cover{min-height:285px;margin-bottom:15px;background-position:center 35%}.vv .booklist{padding:0 8px 8px}.vv .chapter{padding:9px;font-size:13px}.chapter .mini{width:58px}.vv .chapter .goldline{font-size:12px;padding:6px}.chapter .goldline svg{display:none}
  .vv .shelf{grid-template-columns:repeat(2,minmax(0,1fr))}
  .vv .hero{background-position:72% center}.vv .hero h2{max-width:100%}.vv .hero progress{width:80%}
- .vv .stage,.player:fullscreen .stage{aspect-ratio:auto;max-height:none;min-height:210px}.vv .stage>img{height:auto;aspect-ratio:16/9}
- .vv .caption{position:relative;left:auto;width:100%;padding:12px;font-size:15px}.vv .ask{bottom:auto;top:6px;right:6px;font-size:12px;padding:6px 9px}
+ .vv .stage,.player:fullscreen .stage,.vv .reading .stage,.vv .reading .stage.visualmode,.vv .reading .player:fullscreen .stage{aspect-ratio:auto;max-height:none;min-height:210px;width:100%}.vv .stage>img{height:auto;aspect-ratio:16/9}
+ .vv .caption,.vv .reading .caption{position:relative;left:auto;width:100%;max-height:none;padding:12px;font-size:15px}.vv .ask,.vv .reading .ask{bottom:auto;top:6px;right:6px;font-size:12px;padding:6px 9px}
+ .vv .paper:has(.reading){padding:12px 14px 20px}
+ .vv .reading .player{padding:7px}
+ .vv .reading .controls{gap:6px}.vv .reading .controls button,.vv .reading .controls select{padding:6px 8px;min-height:34px;font-size:12.5px}
  .vv .textmode{padding:48px 15px 22px}.vv .player{padding:7px}
  .vv .controls{gap:6px}.vv .controls button{padding:7px;font-size:13px}.vv .controls small{width:100%}.vv .status .push{margin:0}.vv .paper{padding:14px}
  .vv .strip button{width:106px}.vv .stage:after{display:none}

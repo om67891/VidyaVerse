@@ -3,6 +3,7 @@ import "./globals.css";
 import "./production.css";
 import "./reader.css";
 import "./story-quiz.css";
+import "./maths-quiz.css";
 import { AuthProvider } from "@/components/auth/AuthContext";
 import { ToastProvider } from "@/components/ui/ToastContext";
 import { AppShell } from "@/components/GlobalSidebar";

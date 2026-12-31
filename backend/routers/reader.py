@@ -130,7 +130,7 @@ def book(subject: str, cid: str, user=Depends(require_user)):
 @router.get("/audio/{key}")
 def audio(key: str, user=Depends(require_user)):
     # Strict allowlist prevents any path traversal; supports History, Math, English, and Marathi tracks.
-    if not re.fullmatch(r"(history|mathematics|english|marathi)_chapter_\d\d_s\d\d(\.en)?", key):
+    if not re.fullmatch(r"(history|mathematics|english|marathi|evs1)_chapter_\d\d_s\d\d(\.en)?", key):
         raise HTTPException(404)
     path = (AUDIO / (key + ".wav")).resolve()
     if not path.is_relative_to(AUDIO.resolve()) or not path.is_file():

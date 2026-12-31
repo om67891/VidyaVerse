@@ -22,7 +22,7 @@ LESSON_ASSETS_ROOT = ROOT / "frontend/public/lesson-assets"
 LESSON_ASSETS = LESSON_ASSETS_ROOT / "history"
 AUDIO = ROOT / "data/narration"
 
-MULTIMEDIA_SUBJECTS = ("history", "mathematics", "english", "marathi")
+MULTIMEDIA_SUBJECTS = ("history", "mathematics", "english", "marathi", "evs1")
 
 
 def validate(master):
@@ -129,7 +129,7 @@ def history_chapters():
 @lru_cache
 def chapters():
     merged = dict(history_chapters())
-    for sub in ("mathematics", "english", "marathi"):
+    for sub in ("mathematics", "english", "marathi", "evs1"):
         merged.update(_load_subject_authored_chapters(sub))
     return merged
 
@@ -149,7 +149,7 @@ def revision(c):
 
 
 def artwork_info(s, thumb=False):
-    m = re.fullmatch(r"((history|mathematics|english|marathi)_chapter_\d{2})_s(\d{2,3})", s["id"])
+    m = re.fullmatch(r"((history|mathematics|english|marathi|evs1)_chapter_\d{2})_s(\d{2,3})", s["id"])
     if m:
         cid, sub_name, num = m.group(1), m.group(2), int(m.group(3))
         sub = (

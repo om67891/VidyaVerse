@@ -438,6 +438,8 @@ function Player({ book, defaultSubject = "history" }: { book: Lesson; defaultSub
     ];
     if (isMarathiBook && question?.question) {
       spokenParts.push(`प्रश्न: ${question.question}`);
+    } else if (book.id === "english_chapter_01" && question?.question) {
+      spokenParts.push(`Question: ${question.question}`);
     }
     const spokenText = spokenParts.filter(Boolean).join(". ");
 
@@ -555,8 +557,13 @@ function Player({ book, defaultSubject = "history" }: { book: Lesson; defaultSub
   }
 
   const isMarathi = bookSubject === "marathi";
+  const isFormattedEnglish =
+    book.id === "english_chapter_01" ||
+    book.id === "evs1_chapter_01" ||
+    book.id === "mathematics_chapter_01";
+  const hasFormattedSlides = isMarathi || isFormattedEnglish;
   const marathiDigit = (n: number) => String(n).replace(/\d/g, (d) => "०१२३४५६७८९"[Number(d)]);
-  const slideLabel = isMarathi ? `स्लाइड ${marathiDigit(i + 1)}` : `Scene ${i + 1}`;
+  const slideLabel = isMarathi ? `स्लाइड ${marathiDigit(i + 1)}` : isFormattedEnglish ? `Slide ${i + 1}` : `Scene ${i + 1}`;
   const displayDurSec = durSec > 0 ? durSec : scene.timing_en?.duration_ms ? scene.timing_en.duration_ms / 1000 : 0;
   const nextScene = book.scenes[i + 1];
   const hasVisual = Boolean(scene.visual_type && scene.visual_data);
@@ -631,7 +638,7 @@ function Player({ book, defaultSubject = "history" }: { book: Lesson; defaultSub
               <strong>
                 {slideLabel} · {scene.title}
               </strong>
-              {isMarathi ? scene.text : activeCaption}
+              {hasFormattedSlides ? scene.text : activeCaption}
             </div>
           )}
           <button
@@ -747,7 +754,7 @@ function Player({ book, defaultSubject = "history" }: { book: Lesson; defaultSub
                 fontWeight: 800,
               }}
             >
-              प्रश्नमंजुषा <ChevronRight />
+              {storyQuiz.locale === "en" ? "Start Quiz" : "प्रश्नमंजुषा"} <ChevronRight />
             </button>
           ) : (
             <button disabled={isLast} onClick={() => goTo(i + 1, false)}>
@@ -934,7 +941,7 @@ function Player({ book, defaultSubject = "history" }: { book: Lesson; defaultSub
         <h3>
           {slideLabel} &nbsp;&nbsp; {scene.title}
         </h3>
-        {isMarathi ? (
+        {hasFormattedSlides ? (
           <div className="space-y-4">
             <p style={{ whiteSpace: "pre-line", lineHeight: 1.75 }}>{scene.text}</p>
             {question && (
@@ -954,7 +961,9 @@ function Player({ book, defaultSubject = "history" }: { book: Lesson; defaultSub
                             url + "/check/" + question.id + "/" + o.id,
                             { method: "POST" }
                           );
-                          setFeedback((r.correct ? "बरोबर! " : "पुन्हा प्रयत्न करा. ") + r.feedback);
+                          const okPrefix = isMarathi ? "बरोबर! " : "Correct! ";
+                          const retryPrefix = isMarathi ? "पुन्हा प्रयत्न करा. " : "Try again. ";
+                          setFeedback((r.correct ? okPrefix : retryPrefix) + r.feedback);
                         } catch (e) {
                           setFeedback(String(e));
                         }
@@ -966,6 +975,11 @@ function Player({ book, defaultSubject = "history" }: { book: Lesson; defaultSub
                 </div>
                 {feedback && <p role="status">{feedback}</p>}
               </div>
+            )}
+            {isFormattedEnglish && (
+              <a href={`/api/reader/book/${bookSubject}/${book.id}`} target="_blank" rel="noreferrer">
+                Open textbook · printed pages {book.pages}
+              </a>
             )}
           </div>
         ) : (
